@@ -1,0 +1,43 @@
+# Virtualenvs and Node
+venv/
+.venv/
+node_modules/
+
+# Build and tool caches
+site-output/
+dist/
+build/
+out/
+coverage/
+target/
+.pw-browsers/
+
+# Checks, screenshots, and logs
+screenshots-review/
+screenshots/
+__pycache__/
+*.pyc
+*.pyo
+*.log
+logs/
+
+# Site lock and local temp
+.build.lock
+*.pid
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+id_rsa.pub
+secrets/
+gh-device-code.txt
+gh-login.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*~

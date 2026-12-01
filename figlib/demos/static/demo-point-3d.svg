@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="262.582144pt" height="263.298319pt" viewBox="0 0 262.582144 263.298319" version="1.1" role="img">
+ <title>Three-dimensional coordinate axes with the point P(3, 2, 4) plotted. Dashed segments form a box: from the origin, move 3 units along the x-axis, 2 units parallel to the y-axis to reach (3, 2, 0) in the xy-plane, then 4 units up parallel to the z-axis to reach P.</title><style>
+.demo-point-3d-c1{fill:var(--fig-bg)}
+.demo-point-3d-c2{fill:var(--fig-region-fill);opacity:var(--fig-region-opacity)}
+.demo-point-3d-c3{fill:none;stroke:var(--fig-muted, var(--ctrl-label-color, var(--fig-axes-color)));stroke-dasharray:2.25066,1.50044;stroke-dashoffset:0;stroke-linecap:round;stroke-width:calc(var(--fig-line-width-thin) * 0.75)}
+.demo-point-3d-c4{fill:none;stroke:var(--fig-axes-color);stroke-linecap:round;stroke-width:calc(var(--fig-axes-width) * 0.75)}
+.demo-point-3d-c5{fill:var(--fig-axes-color);stroke:var(--fig-axes-color);stroke-linecap:round;stroke-width:calc(var(--fig-axes-width) * 0.75)}
+.demo-point-3d-c6{fill:none;stroke:var(--fig-axis-x, var(--fig-axes-color));stroke-linecap:round;stroke-width:calc(var(--fig-line-width) * 0.75)}
+.demo-point-3d-c7{fill:none;stroke:var(--fig-axis-y, var(--fig-axes-color));stroke-linecap:round;stroke-width:calc(var(--fig-line-width) * 0.75)}
+.demo-point-3d-c8{fill:none;stroke:var(--fig-axis-z, var(--fig-axes-color));stroke-linecap:round;stroke-width:calc(var(--fig-line-width) * 0.75)}
+.demo-point-3d-c9{fill:var(--fig-axis-x, var(--fig-axes-color))}
+.demo-point-3d-c10{fill:var(--fig-muted, var(--ctrl-label-color, var(--fig-axes-color)))}
+.demo-point-3d-c11{fill:var(--fig-axis-y, var(--fig-axes-color))}
+.demo-point-3d-c12{fill:var(--fig-axis-z, var(--fig-axes-color))}
+.demo-point-3d-c13{stroke:var(--fig-bg);stroke-width:calc(var(--fig-line-width-thin) * 0.75)}
+.demo-point-3d-c14{fill:var(--fig-point, var(--fig-highlight));stroke:var(--fig-bg);stroke-width:calc(var(--fig-line-width-thin) * 0.75)}
+.demo-point-3d-c15{fill:var(--fig-muted, var(--ctrl-label-color, var(--fig-axes-color)));stroke:var(--fig-bg);stroke-width:calc(var(--fig-line-width-thin) * 0.75)}
+.demo-point-3d-c16{fill:var(--fig-ink, var(--fig-axes-color))}
+</style><defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="i1">
+  <g id="i2">
+   <path d="M 0 263.298319  L 262.582144 263.298319  L 262.582144 0  L 0 0  z " class="demo-point-3d-c1" />
+  </g>
+  <g id="i3">
+   <g id="i4">
+    <path d="M 107.280049 184.707203  L 51.628628 223.258723  L 115.963225 239.188945  L 166.751643 197.410987  z " clip-path="url(#p12a620b078)" class="demo-point-3d-c2" />
+   </g>
+   <g id="i5">
+    <path d="M 51.628628 223.258723  L 115.963225 239.188945  " clip-path="url(#p12a620b078)" class="demo-point-3d-c3" />
+   </g>
+   <g id="i6">
+    <path d="M 166.751643 197.410987  L 115.963225 239.188945  " clip-path="url(#p12a620b078)" class="demo-point-3d-c3" />
+   </g>
+   <g id="i7">
+    <path d="M 115.963225 239.188945  L 114.370882 90.872147  " clip-path="url(#p12a620b078)" class="demo-point-3d-c3" />
+   </g>
+   <g id="i8">
+    <path d="M 105.396347 55.431601  L 45.674668 80.434551  " clip-path="url(#p12a620b078)" class="demo-point-3d-c3" />
+   </g>
+   <g id="i9">
+    <path d="M 105.396347 55.431601  L 168.581117 63.631005  " clip-path="url(#p12a620b078)" class="demo-point-3d-c3" />
+   </g>
+   <g id="i10">
+    <path d="M 51.628628 223.258723  L 45.674668 80.434551  " clip-path="url(#p12a620b078)" class="demo-point-3d-c3" />
+   </g>
+   <g id="i11">
+    <path d="M 166.751643 197.410987  L 168.581117 63.631005  " clip-path="url(#p12a620b078)" class="demo-point-3d-c3" />
+   </g>
+   <g id="i12">
+    <path d="M 45.674668 80.434551  L 114.370882 90.872147  " clip-path="url(#p12a620b078)" class="demo-point-3d-c3" />
+   </g>
+   <g id="i13">
+    <path d="M 168.581117 63.631005  L 114.370882 90.872147  " clip-path="url(#p12a620b078)" class="demo-point-3d-c3" />
+   </g>
+   <g id="i14">
+    <path d="M 107.280049 184.707203  Q 61.767421 216.235257 16.944388 247.285605  " clip-path="url(#p12a620b078)" class="demo-point-3d-c4" />
+    <path d="M 23.584899 246.335018  L 16.944388 247.285605  L 20.168225 241.402844  z " clip-path="url(#p12a620b078)" class="demo-point-3d-c5" />
+   </g>
+   <g id="i15">
+    <path d="M 107.280049 184.707203  Q 175.879942 199.360891 243.659449 213.839336  " clip-path="url(#p12a620b078)" class="demo-point-3d-c4" />
+    <path d="M 238.418519 209.652135  L 243.659449 213.839336  L 237.16513 215.519759  z " clip-path="url(#p12a620b078)" class="demo-point-3d-c5" />
+   </g>
+   <g id="i16">
+    <path d="M 107.280049 184.707203  Q 106.084436 102.654098 104.901045 21.439799  " clip-path="url(#p12a620b078)" class="demo-point-3d-c4" />
+    <path d="M 101.988781 27.482871  L 104.901045 21.439799  L 107.988144 27.395453  z " clip-path="url(#p12a620b078)" class="demo-point-3d-c5" />
+   </g>
+   <g id="i17">
+    <path d="M 91.783026 199.091993  Q 90.928857 197.85895 90.074689 196.625907  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i18">
+    <path d="M 73.283155 211.907446  Q 72.428986 210.674403 71.574817 209.441359  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i19">
+    <path d="M 53.336965 225.72481  Q 52.482796 224.491766 51.628628 223.258723  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i20">
+    <path d="M 31.767948 240.666358  Q 30.913779 239.433315 30.059611 238.200271  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i21">
+    <path d="M 135.825493 193.872504  Q 136.13884 192.405598 136.452187 190.938691  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i22">
+    <path d="M 166.124949 200.344799  Q 166.438296 198.877893 166.751643 197.410987  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i23">
+    <path d="M 197.618355 207.072135  Q 197.931702 205.605229 198.24505 204.138323  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i24">
+    <path d="M 230.377702 214.069891  Q 230.691049 212.602984 231.004397 211.136078  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i25">
+    <path d="M 103.830115 153.850825  Q 105.329956 153.82897 106.829797 153.807116  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i26">
+    <path d="M 103.36649 122.032956  Q 104.866331 122.011101 106.366172 121.989247  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i27">
+    <path d="M 102.888888 89.2558  Q 104.388728 89.233945 105.888569 89.212091  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i28">
+    <path d="M 102.396665 55.47531  Q 103.896506 55.453456 105.396347 55.431601  " class="demo-point-3d-c4" />
+   </g>
+   <g id="i29">
+    <path d="M 107.280049 184.707203  L 51.628628 223.258723  " clip-path="url(#p12a620b078)" class="demo-point-3d-c6" />
+   </g>
+   <g id="i30">
+    <path d="M 51.628628 223.258723  L 115.963225 239.188945  " clip-path="url(#p12a620b078)" class="demo-point-3d-c7" />
+   </g>
+   <g id="i31">
+    <path d="M 115.963225 239.188945  L 114.370882 90.872147  " clip-path="url(#p12a620b078)" class="demo-point-3d-c8" />
+   </g>
+   <g id="i32">
+    
+    <g transform="translate(4.32 256.839245) scale(0.0975 -0.0975)" class="demo-point-3d-c9">
+     <defs>
+      <path id="i33" d="M 444 263  Q 444 175 575 141  L 550 0  L -28 0  Q -78 41 -78 134  Q -78 222 20 350  Q 119 478 350 691  L 1203 1484  L 666 2719  L 331 2797  L 356 2938  L 1131 2938  L 1584 1819  L 1972 2188  Q 2172 2378 2253 2487  Q 2334 2597 2334 2675  Q 2334 2706 2306 2729  Q 2278 2753 2150 2797  L 2175 2938  L 2728 2938  Q 2794 2888 2794 2803  Q 2794 2619 2363 2209  L 1694 1581  L 2294 206  L 2656 141  L 2631 0  L 1831 0  L 1309 1250  L 775 738  Q 603 572 523 464  Q 444 356 444 263  z " transform="scale(0.015625)" />
+     </defs>
+     <use xlink:href="#i33" transform="translate(0 0.09375)" />
+    </g>
+   </g>
+   <g id="i34">
+    
+    <g transform="translate(94.658037 208.63918) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <defs>
+      <path id="i35" d="M 1959 250  L 2816 166  L 2816 0  L 563 0  L 563 166  L 1422 250  L 1422 3669  L 575 3366  L 575 3531  L 1797 4225  L 1959 4225  L 1959 250  z " transform="scale(0.015625)" />
+     </defs>
+     <use xlink:href="#i35" />
+    </g>
+   </g>
+   <g id="i36">
+    
+    <g transform="translate(76.158166 221.454632) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <defs>
+      <path id="i37" d="M 2847 0  L 281 0  L 281 459  L 863 988  Q 1422 1478 1684 1781  Q 1947 2084 2061 2406  Q 2175 2728 2175 3144  Q 2175 3550 1990 3762  Q 1806 3975 1388 3975  Q 1222 3975 1047 3929  Q 872 3884 738 3809  L 628 3297  L 422 3297  L 422 4103  Q 991 4238 1388 4238  Q 2075 4238 2420 3952  Q 2766 3666 2766 3144  Q 2766 2794 2630 2483  Q 2494 2172 2212 1864  Q 1931 1556 1281 1003  Q 1003 766 691 481  L 2847 481  L 2847 0  z " transform="scale(0.015625)" />
+     </defs>
+     <use xlink:href="#i37" />
+    </g>
+   </g>
+   <g id="i38">
+    
+    <g transform="translate(56.211977 235.271996) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <defs>
+      <path id="i39" d="M 2950 1141  Q 2950 575 2562 256  Q 2175 -63 1466 -63  Q 872 -63 341 72  L 306 953  L 513 953  L 653 366  Q 775 297 998 247  Q 1222 197 1416 197  Q 1906 197 2140 422  Q 2375 647 2375 1172  Q 2375 1584 2159 1798  Q 1944 2013 1491 2034  L 1044 2059  L 1044 2316  L 1491 2344  Q 1844 2363 2012 2563  Q 2181 2763 2181 3169  Q 2181 3591 1998 3783  Q 1816 3975 1416 3975  Q 1250 3975 1069 3929  Q 888 3884 750 3809  L 641 3297  L 434 3297  L 434 4103  Q 744 4184 969 4211  Q 1194 4238 1416 4238  Q 2759 4238 2759 3206  Q 2759 2772 2520 2514  Q 2281 2256 1844 2194  Q 2413 2128 2681 1867  Q 2950 1606 2950 1141  z " transform="scale(0.015625)" />
+     </defs>
+     <use xlink:href="#i39" />
+    </g>
+   </g>
+   <g id="i40">
+    
+    <g transform="translate(34.64296 250.213544) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <defs>
+      <path id="i41" d="M 2531 922  L 2531 0  L 1994 0  L 1994 922  L 125 922  L 125 1338  L 2172 4213  L 2531 4213  L 2531 1369  L 3100 1369  L 3100 922  L 2531 922  z M 1994 3478  L 1978 3478  L 478 1369  L 1994 1369  L 1994 3478  z " transform="scale(0.015625)" />
+     </defs>
+     <use xlink:href="#i41" />
+    </g>
+   </g>
+   <g id="i42">
+    
+    <g transform="translate(253.874644 218.797649) scale(0.0975 -0.0975)" class="demo-point-3d-c11">
+     <defs>
+      <path id="i43" d="M 163 2938  L 963 2938  L 1416 650  L 2150 1919  Q 2350 2269 2350 2522  Q 2350 2638 2284 2706  Q 2219 2775 2144 2797  L 2169 2938  L 2763 2938  Q 2844 2866 2844 2741  Q 2844 2494 2584 2053  L 1347 -31  Q 991 -638 783 -891  Q 575 -1144 372 -1262  Q 169 -1381 -69 -1381  Q -322 -1381 -534 -1325  L -419 -691  L -278 -691  L -228 -991  Q -150 -1063 28 -1063  Q 450 -1063 919 -219  L 1059 38  L 488 2719  L 138 2797  L 163 2938  z " transform="scale(0.015625)" />
+     </defs>
+     <use xlink:href="#i43" transform="translate(0 0.09375)" />
+    </g>
+   </g>
+   <g id="i44">
+    
+    <g transform="translate(131.695409 204.822866) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <use xlink:href="#i35" />
+    </g>
+   </g>
+   <g id="i45">
+    
+    <g transform="translate(161.994865 211.295161) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <use xlink:href="#i37" />
+    </g>
+   </g>
+   <g id="i46">
+    
+    <g transform="translate(193.488272 218.022498) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <use xlink:href="#i39" />
+    </g>
+   </g>
+   <g id="i47">
+    
+    <g transform="translate(226.247619 225.020253) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <use xlink:href="#i41" />
+    </g>
+   </g>
+   <g id="i48">
+    
+    <g transform="translate(102.814922 11.080254) scale(0.0975 -0.0975)" class="demo-point-3d-c12">
+     <defs>
+      <path id="i49" d="M -72 0  L -44 141  L 1719 2688  L 1253 2688  Q 1078 2688 912 2658  Q 747 2628 672 2578  L 500 2156  L 353 2156  L 494 2938  L 2406 2938  L 2381 2784  L 625 250  L 1241 250  Q 1416 250 1581 289  Q 1747 328 1856 397  L 2094 856  L 2241 856  L 2016 0  L -72 0  z " transform="scale(0.015625)" />
+     </defs>
+     <use xlink:href="#i49" transform="translate(0 0.09375)" />
+    </g>
+   </g>
+   <g id="i50">
+    
+    <g transform="translate(92.581071 156.130877) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <use xlink:href="#i35" />
+    </g>
+   </g>
+   <g id="i51">
+    
+    <g transform="translate(92.117446 124.313008) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <use xlink:href="#i37" />
+    </g>
+   </g>
+   <g id="i52">
+    
+    <g transform="translate(91.639843 91.535853) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <use xlink:href="#i39" />
+    </g>
+   </g>
+   <g id="i53">
+    
+    <g transform="translate(91.14762 57.755363) scale(0.09 -0.09)" class="demo-point-3d-c10">
+     <use xlink:href="#i41" />
+    </g>
+   </g>
+   <g id="i54">
+    <defs>
+     <path id="i55" d="M 0 2.625  C 0.696158 2.625 1.363897 2.348413 1.856155 1.856155  C 2.348413 1.363897 2.625 0.696158 2.625 0  C 2.625 -0.696158 2.348413 -1.363897 1.856155 -1.856155  C 1.363897 -2.348413 0.696158 -2.625 0 -2.625  C -0.696158 -2.625 -1.363897 -2.348413 -1.856155 -1.856155  C -2.348413 -1.363897 -2.625 -0.696158 -2.625 0  C -2.625 0.696158 -2.348413 1.363897 -1.856155 1.856155  C -1.363897 2.348413 -0.696158 2.625 0 2.625  z " class="demo-point-3d-c13" />
+    </defs>
+    <g clip-path="url(#p12a620b078)">
+     <use xlink:href="#i55" x="114.370882" y="90.872147" class="demo-point-3d-c14" />
+    </g>
+   </g>
+   <g id="i56">
+    <defs>
+     <path id="i57" d="M 0 2.625  C 0.696158 2.625 1.363897 2.348413 1.856155 1.856155  C 2.348413 1.363897 2.625 0.696158 2.625 0  C 2.625 -0.696158 2.348413 -1.363897 1.856155 -1.856155  C 1.363897 -2.348413 0.696158 -2.625 0 -2.625  C -0.696158 -2.625 -1.363897 -2.348413 -1.856155 -1.856155  C -2.348413 -1.363897 -2.625 -0.696158 -2.625 0  C -2.625 0.696158 -2.348413 1.363897 -1.856155 1.856155  C -1.363897 2.348413 -0.696158 2.625 0 2.625  z " class="demo-point-3d-c13" />
+    </defs>
+    <g clip-path="url(#p12a620b078)">
+     <use xlink:href="#i57" x="115.963225" y="239.188945" class="demo-point-3d-c15" />
+    </g>
+   </g>
+   <g id="i58">
+    
+    <g transform="translate(119.620882 93.212147) scale(0.0975 -0.0975)" class="demo-point-3d-c16">
+     <defs>
+      <path id="i59" d="M 1913 1925  Q 3125 1925 3125 3041  Q 3125 3488 2898 3698  Q 2672 3909 2216 3909  L 1753 3909  L 1403 1925  L 1913 1925  z M 1353 1644  L 1106 250  L 1791 166  L 1759 0  L -34 0  L -3 166  L 503 250  L 1156 3944  L 631 4025  L 663 4191  L 2341 4191  Q 3016 4191 3381 3911  Q 3747 3631 3747 3081  Q 3747 2381 3289 2012  Q 2831 1644 1981 1644  L 1353 1644  z " transform="scale(0.015625)" />
+      <path id="i60" d="M 884 1544  Q 884 731 993 248  Q 1103 -234 1337 -565  Q 1572 -897 1925 -1100  L 1925 -1363  Q 1306 -1034 957 -645  Q 609 -256 445 270  Q 281 797 281 1544  Q 281 2288 443 2811  Q 606 3334 953 3721  Q 1300 4109 1925 4441  L 1925 4178  Q 1544 3959 1319 3617  Q 1094 3275 989 2819  Q 884 2363 884 1544  z " transform="scale(0.015625)" />
+      <path id="i61" d="M 1197 153  Q 1197 -275 948 -564  Q 700 -853 244 -984  L 244 -744  Q 794 -569 794 -219  Q 794 -156 747 -106  Q 700 -56 584 3  Q 372 113 372 313  Q 372 481 478 570  Q 584 659 750 659  Q 950 659 1073 515  Q 1197 372 1197 153  z " transform="scale(0.015625)" />
+      <path id="i62" d="M 206 -1363  L 206 -1100  Q 559 -897 793 -564  Q 1028 -231 1137 251  Q 1247 734 1247 1544  Q 1247 2363 1142 2819  Q 1038 3275 813 3617  Q 588 3959 206 4178  L 206 4441  Q 831 4106 1178 3720  Q 1525 3334 1687 2811  Q 1850 2288 1850 1544  Q 1850 800 1687 273  Q 1525 -253 1178 -640  Q 831 -1028 206 -1363  z " transform="scale(0.015625)" />
+     </defs>
+     <use xlink:href="#i59" transform="translate(0 0.609375)" />
+     <use xlink:href="#i60" transform="translate(61.083984 0.609375)" />
+     <use xlink:href="#i39" transform="translate(94.384766 0.609375)" />
+     <use xlink:href="#i61" transform="translate(144.384766 0.609375)" />
+     <use xlink:href="#i37" transform="translate(195.864499 0.609375)" />
+     <use xlink:href="#i61" transform="translate(245.864499 0.609375)" />
+     <use xlink:href="#i41" transform="translate(297.344231 0.609375)" />
+     <use xlink:href="#i62" transform="translate(347.344231 0.609375)" />
+    </g>
+   </g>
+   <g id="i63">
+    
+    <g transform="translate(119.638225 247.588945) scale(0.0975 -0.0975)" class="demo-point-3d-c10">
+     <defs>
+      <path id="i64" d="M 2956 2113  Q 2956 -63 1581 -63  Q 919 -63 581 493  Q 244 1050 244 2113  Q 244 3153 581 3704  Q 919 4256 1606 4256  Q 2269 4256 2612 3711  Q 2956 3166 2956 2113  z M 2381 2113  Q 2381 3119 2190 3562  Q 2000 4006 1581 4006  Q 1175 4006 997 3587  Q 819 3169 819 2113  Q 819 1050 1000 617  Q 1181 184 1581 184  Q 1994 184 2187 639  Q 2381 1094 2381 2113  z " transform="scale(0.015625)" />
+     </defs>
+     <use xlink:href="#i60" transform="translate(0 0.609375)" />
+     <use xlink:href="#i39" transform="translate(33.300781 0.609375)" />
+     <use xlink:href="#i61" transform="translate(83.300781 0.609375)" />
+     <use xlink:href="#i37" transform="translate(134.780514 0.609375)" />
+     <use xlink:href="#i61" transform="translate(184.780514 0.609375)" />
+     <use xlink:href="#i64" transform="translate(236.260247 0.609375)" />
+     <use xlink:href="#i62" transform="translate(286.260247 0.609375)" />
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="i65">
+   <rect x="5.043418" y="9.498319" width="250.61975" height="249.48" />
+  </clipPath>
+ </defs>
+</svg>

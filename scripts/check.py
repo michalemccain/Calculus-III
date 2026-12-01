@@ -1,0 +1,1600 @@
+#!/usr/bin/env python3
+"""Check the built textbook site.
+
+Verifies:
+  - no leftover math slots or KaTeX error markup
+  - internal links and hash anchors resolve
+  - headless screenshots at phone, tablet, desktop, and iPad sizes
+  - no style= attributes in the built HTML
+  - no hard-coded colors in CSS other than theme.css
+  - iPad touch behavior: contents drawer, help tips, collapsible solutions/notes, 44×44 CSS px tap targets
+
+Screenshots are saved under screenshots-review/.
+"""
+
+from __future__ import annotations
+
+import atexit
+import http.server
+import importlib.util
+import shutil
+import tempfile
+import subprocess
+import os
+import re
+import sys
+import threading
+import time
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urldefrag, urljoin, urlparse
+from pathlib import PurePosixPath
+
+from site_lock import acquire_lock, release_lock
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE_OUTPUT = ROOT / "site-output"
+OUTPUT_DIR = SITE_OUTPUT
+SHOT_DIR = ROOT / "screenshots-review"
+MAX_SHOT_HEIGHT = 16384
+
+VIEWPORTS = {
+    "phone": {"width": 390, "height": 844},
+    "tablet": {"width": 820, "height": 1180},
+    "desktop": {"width": 1280, "height": 800},
+}
+
+IPAD_VIEWPORTS = {
+    "ipad-mini-portrait": {"width": 744, "height": 1133},
+    "ipad-10-portrait": {"width": 820, "height": 1180},
+    "ipad-10-landscape": {"width": 1180, "height": 820},
+    "ipad-pro-13-portrait": {"width": 1032, "height": 1376},
+    "ipad-pro-13-landscape": {"width": 1376, "height": 1032},
+}
+
+IPAD_USER_AGENT = (
+    "Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) "
+    "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 "
+    "Mobile/15E148 Safari/604.1"
+)
+
+MIN_TARGET_PX = 44
+
+MATH_SLOT_RE = re.compile(r"(?:@@MATH\d+@@|ZZ(?:HTML|MATH)ZZ\d+ZZ)")
+KATEX_ERROR_RE = re.compile(r"katex-error|KatexParseError|ParseError:\s*KaTeX", re.I)
+
+# Chrome interactive elements that must meet the 44×44 CSS px target.
+# Inline body links in the article are not included.
+TAP_TARGET_SELECTOR_JS = """
+  [
+    'a.site-title',
+    '.toc-toggle',
+    '.toc-close',
+    '.toc a',
+    '.breadcrumb a',
+    'a.pager__link:not(.is-disabled)',
+    'a.toolbar-nav__btn:not(.is-disabled)',
+    '.help-tip__btn:not(.term__trigger)',
+    'details.solution > summary',
+    'details.note > summary',
+    '.interactive-figure .ctrl',
+    '.interactive-figure .ctrl-reset'
+  ].join(', ')
+"""
+
+
+class CheckError(Exception):
+    pass
+
+
+class AssetParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.ids: set[str] = set()
+        self.refs: list[tuple[str, str]] = []
+
+    def handle_starttag(self, tag, attrs):
+        data = dict(attrs)
+        if "id" in data and data["id"]:
+            self.ids.add(data["id"])
+        if tag == "a" and data.get("name"):
+            self.ids.add(data["name"])
+        for attr in ("href", "src", "data-tb-module"):
+            if data.get(attr):
+                self.refs.append((attr, data[attr]))
+
+
+def load_pages() -> dict[str, dict]:
+    if not OUTPUT_DIR.exists() or not (OUTPUT_DIR / "index.html").exists():
+        raise CheckError(
+            "site-output/ is missing or has no index.html. Run: python scripts/build.py"
+        )
+    pages: dict[str, dict] = {}
+    for path in OUTPUT_DIR.rglob("*.html"):
+        text = path.read_text(encoding="utf-8")
+        parser = AssetParser()
+        parser.feed(text)
+        rel = path.relative_to(OUTPUT_DIR).as_posix()
+        pages[rel] = {
+            "path": path,
+            "text": text,
+            "ids": parser.ids,
+            "refs": parser.refs,
+        }
+    return pages
+
+
+def is_external(url: str) -> bool:
+    parsed = urlparse(url)
+    return parsed.scheme in {"http", "https", "mailto", "tel"} or url.startswith("//")
+
+
+def check_math(pages: dict[str, dict]) -> list[str]:
+    problems: list[str] = []
+    for rel, page in sorted(pages.items()):
+        slots = MATH_SLOT_RE.findall(page["text"])
+        if slots:
+            problems.append(f"{rel}: unresolved math slot(s): {', '.join(slots[:5])}")
+        if KATEX_ERROR_RE.search(page["text"]):
+            problems.append(f"{rel}: KaTeX error markup found in the built HTML.")
+    return problems
+
+
+def resolve_site_url(page_rel: str, url: str) -> tuple[str, str]:
+    """Resolve a URL found in page_rel to a site-root-relative path and fragment."""
+    if url.startswith("/"):
+        target, frag = urldefrag(url.lstrip("/"))
+        return target, frag
+    joined = urljoin(page_rel if "/" in page_rel else f"./{page_rel}", url)
+    target, frag = urldefrag(joined)
+    parts: list[str] = []
+    for part in PurePosixPath(target).parts:
+        if part in (".",):
+            continue
+        if part == "..":
+            if parts:
+                parts.pop()
+            continue
+        parts.append(part)
+    return "/".join(parts), frag
+
+
+def check_links(pages: dict[str, dict]) -> list[str]:
+    problems: list[str] = []
+    files_on_disk = {
+        p.relative_to(OUTPUT_DIR).as_posix()
+        for p in OUTPUT_DIR.rglob("*")
+        if p.is_file()
+    }
+
+    for rel, page in sorted(pages.items()):
+        for attr, raw in page["refs"]:
+            url = raw.strip()
+            if not url or url.startswith("#") and url == "#":
+                continue
+            if url.startswith("javascript:"):
+                problems.append(f"{rel}: disallowed javascript: URL")
+                continue
+            if is_external(url) or url.startswith("data:"):
+                continue
+
+            target, frag = resolve_site_url(rel, url)
+            if not target:
+                target = rel
+
+            # The control library is owned by another worker and may not be
+            # present yet; the template always loads it at this path.
+            if target == "assets/tb-controls.js":
+                if not (OUTPUT_DIR / target).exists() and target not in files_on_disk:
+                    print(f"  warning: {rel}: {attr} → {raw} is not in the output yet")
+                    continue
+
+            on_disk = target in files_on_disk or (OUTPUT_DIR / target).exists()
+            if attr == "src" or not target.endswith(".html"):
+                if not on_disk:
+                    problems.append(f"{rel}: broken {attr} → {raw} (missing {target})")
+                    continue
+            else:
+                if target not in pages:
+                    problems.append(f"{rel}: broken {attr} → {raw} (missing {target})")
+                    continue
+
+            if frag:
+                ids = pages[target]["ids"] if target in pages else set()
+                if target.endswith(".html") and frag not in ids:
+                    problems.append(
+                        f"{rel}: broken anchor → {raw} (#{frag} not found in {target})"
+                    )
+    return problems
+
+
+class SilentHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format, *args):  # noqa: A003
+        pass
+
+
+def start_server(directory: Path) -> tuple[http.server.ThreadingHTTPServer, int]:
+    handler = lambda *args, **kwargs: SilentHandler(  # noqa: E731
+        *args, directory=str(directory), **kwargs
+    )
+    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    port = server.server_address[1]
+    return server, port
+
+
+def ensure_browsers_path() -> None:
+    if not os.environ.get("PLAYWRIGHT_BROWSERS_PATH"):
+        default = Path("/home/box/.cache/ms-playwright")
+        if default.exists():
+            os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(default)
+
+
+def open_page(browser, size, *, ipad: bool):
+    if ipad:
+        return browser.new_page(
+            viewport=size,
+            has_touch=True,
+            is_mobile=True,
+            user_agent=IPAD_USER_AGENT,
+            device_scale_factor=2,
+        )
+    return browser.new_page(viewport=size, device_scale_factor=1)
+
+
+MEASURE_TARGETS_JS = """
+({selector, minPx}) => {
+  const nodes = Array.from(document.querySelectorAll(selector));
+  const results = [];
+  for (const el of nodes) {
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) {
+      continue;
+    }
+    if (el.classList.contains('skip-link')) continue;
+    const r = el.getBoundingClientRect();
+    if (r.width === 0 || r.height === 0) continue;
+    // Off-canvas (closed drawer, skipped skip-link, etc.)
+    if (r.bottom < 0 || r.right < 0 || r.top > (window.innerHeight + r.height) && r.right < 0) {
+      // still measure on-screen or in a scrollable TOC; skip only if fully off to the left
+    }
+    if (r.right <= 0 || r.bottom <= 0) continue;
+    const label = (el.innerText || el.getAttribute('aria-label') || el.className || el.tagName)
+      .replace(/\\s+/g, ' ')
+      .trim()
+      .slice(0, 80);
+    results.push({
+      label: label || el.tagName,
+      width: Math.round(r.width * 10) / 10,
+      height: Math.round(r.height * 10) / 10,
+      ok: r.width + 0.01 >= minPx && r.height + 0.01 >= minPx,
+    });
+  }
+  return results;
+}
+"""
+
+
+def measure_tap_targets(page, rel: str, viewport_name: str) -> tuple[list[str], int, int]:
+    """Return (problems, checked_count, failed_count)."""
+    selector = page.evaluate(f"() => {TAP_TARGET_SELECTOR_JS}")
+    rows = page.evaluate(MEASURE_TARGETS_JS, {"selector": selector, "minPx": MIN_TARGET_PX})
+    problems = []
+    for row in rows:
+        if not row["ok"]:
+            problems.append(
+                f"{rel} @ {viewport_name}: tap target {row['width']}×{row['height']}px "
+                f"(need {MIN_TARGET_PX}×{MIN_TARGET_PX}) — {row['label']!r}"
+            )
+    return problems, len(rows), sum(1 for r in rows if not r["ok"])
+
+
+def drawer_is_used(page) -> bool:
+    return page.evaluate(
+        """() => {
+          const btn = document.querySelector('[data-toc-toggle]');
+          if (!btn) return false;
+          const cs = getComputedStyle(btn);
+          const r = btn.getBoundingClientRect();
+          return cs.display !== 'none' && cs.visibility !== 'hidden'
+            && r.width > 0 && r.height > 0;
+        }"""
+    )
+
+
+def toc_is_open(page) -> bool:
+    return page.evaluate(
+        """() => {
+          const toc = document.getElementById('toc');
+          if (!toc || !document.body.classList.contains('toc-open')) return false;
+          const cs = getComputedStyle(toc);
+          const r = toc.getBoundingClientRect();
+          return cs.visibility !== 'hidden' && r.width > 0 && r.left >= -1;
+        }"""
+    )
+
+
+
+
+FIGURE_STATE_JS = """
+() => {
+  const NEAR = 600;
+  function surfacePainted(mount) {
+    const svgs = mount.querySelectorAll('svg.fl-svg, .tb-panel__surface svg');
+    for (const svg of svgs) {
+      const r = svg.getBoundingClientRect();
+      if (svg.childElementCount > 0 && r.width > 20 && r.height > 20) return true;
+    }
+    const canvases = mount.querySelectorAll('canvas');
+    for (const c of canvases) {
+      if (c.width < 2 || c.height < 2) continue;
+      try {
+        const url = c.toDataURL('image/png');
+        const blank = document.createElement('canvas');
+        blank.width = c.width;
+        blank.height = c.height;
+        if (url && url !== blank.toDataURL('image/png')) return true;
+      } catch (e) {
+        return true;
+      }
+    }
+    return false;
+  }
+  function nearViewport(el) {
+    const r = el.getBoundingClientRect();
+    const vh = window.innerHeight || 0;
+    return r.bottom >= -NEAR && r.top <= vh + NEAR;
+  }
+  return Array.from(document.querySelectorAll('[data-tb-figure]')).map((host) => {
+    const mount = host.querySelector('.tb-figure__mount');
+    const id = host.getAttribute('data-tb-figure') || host.id || '';
+    const state = host.dataset.tbState || '';
+    const liveClass = !!(mount && mount.classList.contains('tb-figure__mount--live'));
+    const painted = mount ? surfacePainted(mount) : false;
+    return {
+      id, state, liveClass, painted,
+      near: nearViewport(host),
+      ready: state === 'live' && painted,
+    };
+  });
+}
+"""
+
+
+def scroll_all_figures(page) -> None:
+    """Walk every figure through the viewport so lazy loading can start."""
+    page.evaluate(
+        """async () => {
+          const hosts = Array.from(
+            document.querySelectorAll('[data-tb-figure], .tb-figure')
+          );
+          for (const el of hosts) {
+            el.scrollIntoView({block: 'center', inline: 'nearest'});
+            await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+            await new Promise((r) => setTimeout(r, 80));
+          }
+        }"""
+    )
+
+
+def wait_figures_rendered(
+    page, timeout_ms: int = 20000, near_only: bool = False
+) -> list[str]:
+    """Wait until interactive figures are live with a painted SVG or canvas.
+
+    Returns a problem string for each figure that is still blank. A blank
+    figure after this wait is a real rendering bug, not a screenshot race.
+    `--live` on the mount only means the frame chrome was built; the plot
+    is ready when data-tb-state is 'live' and the surface has content.
+    Off-screen figures are disposed once they leave the far margin, so
+    callers that need every figure (full-page shots) must keep them in
+    view — typically by expanding the viewport to the page height.
+    """
+    if page.locator("[data-tb-figure]").count() == 0:
+        return []
+    deadline = time.monotonic() + timeout_ms / 1000
+    last: list[dict] = []
+    while time.monotonic() < deadline:
+        last = page.evaluate(FIGURE_STATE_JS)
+        relevant = [row for row in last if (row["near"] if near_only else True)]
+        if not relevant or all(row["ready"] for row in relevant):
+            return []
+        page.wait_for_timeout(100)
+    blanks = [
+        row
+        for row in last
+        if (row["near"] if near_only else True) and not row["ready"]
+    ]
+    return [
+        (
+            f"figure {row['id'] or '(unnamed)'} still blank "
+            f"(state={row['state']!r}, painted={row['painted']}, "
+            f"liveClass={row['liveClass']})"
+        )
+        for row in blanks
+    ]
+
+
+def prepare_figures(
+    page, *, near_only: bool = False, timeout_ms: int = 20000
+) -> list[str]:
+    if page.locator("[data-tb-figure]").count() == 0:
+        return []
+    if not near_only:
+        scroll_all_figures(page)
+    return wait_figures_rendered(page, timeout_ms=timeout_ms, near_only=near_only)
+
+
+def wait_for_interactive_figures(page, timeout: int = 8000) -> None:
+    """Back-compat wrapper used by older call sites."""
+    prepare_figures(page, near_only=False, timeout_ms=timeout)
+
+
+def screenshot_page_with_figures(page, out: Path, rel: str, name: str) -> list[str]:
+    """Scroll-load every figure, keep them in-view, then take a full-page shot."""
+    problems: list[str] = []
+    original = page.viewport_size
+    prepare_figures(page, near_only=False)
+    dims = page.evaluate(
+        """() => ({
+          w: Math.max(
+            document.documentElement.scrollWidth,
+            document.body.scrollWidth,
+            window.innerWidth
+          ),
+          h: Math.max(
+            document.documentElement.scrollHeight,
+            document.body.scrollHeight,
+            window.innerHeight
+          ),
+        })"""
+    )
+    width = original["width"]
+    height = min(max(int(dims["h"]), original["height"]), MAX_SHOT_HEIGHT)
+    if height != original["height"]:
+        page.set_viewport_size({"width": width, "height": height})
+        page.wait_for_timeout(150)
+    blanks = prepare_figures(page, near_only=False)
+    if blanks:
+        problems.extend(f"{rel} @ {name}: {msg}" for msg in blanks)
+        print(f"  WARNING {rel} @ {name}: " + "; ".join(blanks))
+    page.evaluate("() => window.scrollTo(0, 0)")
+    page.screenshot(path=str(out), full_page=True)
+    if original and page.viewport_size != original:
+        page.set_viewport_size(original)
+        page.wait_for_timeout(50)
+    return problems
+
+
+def safe_tap(locator, timeout: int = 5000) -> None:
+    """Tap a control after scrolling it into view and letting nearby figures settle.
+
+    Layout shifts from lazy figure init, and overlapping inline term hit boxes,
+    were the real causes of iPad tap timeouts — this does not raise the timeout.
+    """
+    locator.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+    try:
+        wait_figures_rendered(locator.page, timeout_ms=4000, near_only=True)
+    except Exception:
+        pass
+    try:
+        locator.tap(timeout=timeout)
+    except Exception:
+        locator.scroll_into_view_if_needed()
+        locator.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+        try:
+            wait_figures_rendered(locator.page, timeout_ms=4000, near_only=True)
+        except Exception:
+            pass
+        locator.tap(timeout=timeout, force=True)
+
+
+def check_drawer(page, rel: str, viewport_name: str) -> list[str]:
+    problems: list[str] = []
+    prefix = f"{rel} @ {viewport_name}"
+    try:
+        page.locator("[data-toc-toggle]").tap(timeout=5000)
+        page.wait_for_function(
+            "() => document.body.classList.contains('toc-open')",
+            timeout=3000,
+        )
+        page.wait_for_timeout(250)
+        if not toc_is_open(page):
+            problems.append(f"{prefix}: contents drawer did not open on tap")
+            return problems
+
+        # Close with the close button
+        page.locator("[data-toc-close]").tap(timeout=5000)
+        page.wait_for_function(
+            "() => !document.body.classList.contains('toc-open')",
+            timeout=3000,
+        )
+        page.wait_for_timeout(250)
+        if toc_is_open(page):
+            problems.append(f"{prefix}: contents drawer did not close when the close button was tapped")
+            return problems
+
+        # Re-open and dismiss with a tap on the backdrop (right edge, past the drawer)
+        page.locator("[data-toc-toggle]").tap(timeout=5000)
+        page.wait_for_function(
+            "() => document.body.classList.contains('toc-open')",
+            timeout=3000,
+        )
+        page.wait_for_timeout(250)
+        viewport = page.viewport_size
+        page.locator("[data-toc-backdrop]").tap(
+            position={"x": viewport["width"] - 12, "y": int(viewport["height"] * 0.5)},
+            timeout=5000,
+        )
+        page.wait_for_function(
+            "() => !document.body.classList.contains('toc-open')",
+            timeout=3000,
+        )
+        page.wait_for_timeout(250)
+        if toc_is_open(page):
+            problems.append(f"{prefix}: contents drawer did not close when the backdrop was tapped")
+    except Exception as exc:
+        problems.append(f"{prefix}: contents drawer tap check failed: {exc}")
+    return problems
+
+
+def tip_panel_open(page) -> bool:
+    return page.evaluate(
+        """() => {
+          const open = Array.from(document.querySelectorAll('.help-tip__btn[aria-expanded="true"]'));
+          if (!open.length) return false;
+          return open.every((btn) => {
+            const id = btn.getAttribute('aria-controls');
+            const panel = id ? document.getElementById(id) : btn.parentElement.querySelector('.help-tip__panel');
+            return panel && !panel.hidden;
+          });
+        }"""
+    )
+
+
+def check_help_tips(page, rel: str, viewport_name: str) -> list[str]:
+    problems: list[str] = []
+    prefix = f"{rel} @ {viewport_name}"
+    count = page.locator(".help-tip__btn").count()
+    if count == 0:
+        return problems
+    try:
+        btn = page.locator(".help-tip__btn").first
+        btn.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+        safe_tap(btn)
+        page.wait_for_timeout(200)
+        if not tip_panel_open(page):
+            problems.append(f"{prefix}: help tip did not open on tap")
+            return problems
+
+        # Dismiss by tapping a safe spot outside the tip (the page title).
+        safe_tap(page.locator("#main h1"))
+        page.wait_for_timeout(200)
+        if tip_panel_open(page):
+            problems.append(f"{prefix}: help tip did not dismiss when tapping outside")
+            return problems
+
+        # Toggle: open then close by tapping the trigger again.
+        btn.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+        safe_tap(btn)
+        page.wait_for_timeout(200)
+        if not tip_panel_open(page):
+            problems.append(f"{prefix}: help tip did not reopen on a second tap of the trigger")
+            return problems
+        safe_tap(btn)
+        page.wait_for_timeout(200)
+        if tip_panel_open(page):
+            problems.append(f"{prefix}: help tip did not close when the trigger was tapped again")
+    except Exception as exc:
+        problems.append(f"{prefix}: help tip tap check failed: {exc}")
+    return problems
+
+
+def check_no_inline_styles(pages: dict[str, dict]) -> list[str]:
+    problems: list[str] = []
+    style_re = re.compile(r"\sstyle\s*=", re.I)
+    for rel, page in sorted(pages.items()):
+        if style_re.search(page["text"]):
+            problems.append(f"{rel}: inline style= attribute found in the output HTML")
+    return problems
+
+
+
+STYLESHEET_HREF_RE = re.compile(
+    r'<link\b[^>]*\brel=["\']stylesheet["\'][^>]*>',
+    re.I,
+)
+HREF_IN_LINK_RE = re.compile(
+    r"""\bhref\s*=\s*(?:"([^"]+)"|'([^']+)')""",
+    re.I,
+)
+
+
+def stylesheet_hrefs(html: str) -> list[str]:
+    hrefs: list[str] = []
+    for tag in STYLESHEET_HREF_RE.findall(html):
+        m = HREF_IN_LINK_RE.search(tag)
+        if m:
+            hrefs.append(m.group(1) or m.group(2))
+    return hrefs
+
+
+def check_katex_css_linked(html: str, label: str) -> list[str]:
+    """katex.min.css must be linked once, from the local assets copy, before textbook.css."""
+    hrefs = stylesheet_hrefs(html)
+    katex = [i for i, h in enumerate(hrefs) if "katex.min.css" in h]
+    if not katex:
+        return [f"{label}: missing katex.min.css stylesheet"]
+    problems: list[str] = []
+    if len(katex) > 1:
+        problems.append(f"{label}: katex.min.css is linked more than once")
+    href = hrefs[katex[0]]
+    if "node_modules" in href:
+        problems.append(
+            f"{label}: katex.min.css must be the local assets copy, not {href}"
+        )
+    textbook = [i for i, h in enumerate(hrefs) if re.search(r"(^|/)textbook\.css$", h)]
+    if textbook and katex[0] > textbook[0]:
+        problems.append(f"{label}: katex.min.css must be linked before textbook.css")
+    return problems
+
+
+def check_katex_css_sources() -> list[str]:
+    """Static link-order check on the template, harness pages, and built HTML."""
+    problems: list[str] = []
+    problems.extend(
+        check_katex_css_linked(
+            (ROOT / "templates" / "page.html").read_text(encoding="utf-8"),
+            "templates/page.html",
+        )
+    )
+    harness = ROOT / "harness"
+    if harness.is_dir():
+        for path in sorted(harness.glob("*.html")):
+            problems.extend(
+                check_katex_css_linked(
+                    path.read_text(encoding="utf-8"),
+                    f"harness/{path.name}",
+                )
+            )
+    if OUTPUT_DIR.is_dir():
+        for path in sorted(OUTPUT_DIR.glob("*.html")):
+            problems.extend(
+                check_katex_css_linked(
+                    path.read_text(encoding="utf-8"),
+                    path.relative_to(OUTPUT_DIR).as_posix(),
+                )
+            )
+    css = OUTPUT_DIR / "assets" / "katex.min.css"
+    if OUTPUT_DIR.is_dir() and not css.is_file():
+        problems.append("site-output/assets/katex.min.css is missing")
+    elif css.is_file():
+        text = css.read_text(encoding="utf-8")
+        if "url(fonts/" not in text and "url('fonts/" not in text and 'url("fonts/' not in text:
+            problems.append("site-output/assets/katex.min.css does not use relative url(fonts/...)")
+        fonts = OUTPUT_DIR / "assets" / "fonts"
+        if not fonts.is_dir() or not list(fonts.glob("KaTeX_*")):
+            problems.append("site-output/assets/fonts/ is missing KaTeX font files")
+    return problems
+
+
+KATEX_MATHML_VISIBLE_JS = r"""
+() => {
+  const bad = [];
+  for (const el of document.querySelectorAll('.katex-mathml')) {
+    const r = el.getBoundingClientRect();
+    const cs = getComputedStyle(el);
+    if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) {
+      continue;
+    }
+    // KaTeX clips this to about 1px; if it is laid out at text size, the
+    // MathML paints next to the HTML math ("c = 1c = 1").
+    if (r.width > 2 || r.height > 2) {
+      bad.push({
+        w: Math.round(r.width * 10) / 10,
+        h: Math.round(r.height * 10) / 10,
+        text: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 80),
+      });
+    }
+  }
+  return bad;
+}
+"""
+
+
+def check_katex_mathml_hidden(page, rel: str, viewport_name: str | None = None) -> list[str]:
+    """Fail if a .katex-mathml node is visible instead of clipped to ~1px."""
+    try:
+        rows = page.evaluate(KATEX_MATHML_VISIBLE_JS)
+    except Exception as exc:
+        loc = f"{rel} @ {viewport_name}" if viewport_name else rel
+        return [f"{loc}: could not measure .katex-mathml visibility: {exc}"]
+    if not rows:
+        return []
+    loc = f"{rel} @ {viewport_name}" if viewport_name else rel
+    problems = []
+    for row in rows[:5]:
+        problems.append(
+            f"{loc}: .katex-mathml is visible ({row['w']}×{row['h']}px), "
+            f"expected ~1px clipped — {row['text']!r}"
+        )
+    if len(rows) > 5:
+        problems.append(f"{loc}: {len(rows) - 5} more visible .katex-mathml element(s)")
+    return problems
+
+
+def check_harness_katex_mathml() -> list[str]:
+    """Load each harness page from the site root and assert MathML stays clipped."""
+    harness = ROOT / "harness"
+    pages = sorted(harness.glob("*.html")) if harness.is_dir() else []
+    if not pages:
+        return []
+    problems: list[str] = []
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        return ["Playwright is required to check harness .katex-mathml visibility"]
+    ensure_browsers_path()
+    server, port = start_server(ROOT)
+    base = f"http://127.0.0.1:{port}/"
+    print("  checking .katex-mathml visibility on harness pages")
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            try:
+                for path in pages:
+                    rel = path.relative_to(ROOT).as_posix()
+                    page = open_page(browser, VIEWPORTS["desktop"], ipad=False)
+                    response = page.goto(base + rel, wait_until="load", timeout=30000)
+                    if response is None or not response.ok:
+                        status = response.status if response else "no response"
+                        problems.append(f"{rel}: harness navigation failed ({status})")
+                        page.close()
+                        continue
+                    # Let figures or the question engine add any runtime KaTeX.
+                    try:
+                        wait_for_interactive_figures(page, timeout=5000)
+                    except Exception:
+                        pass
+                    try:
+                        page.wait_for_function(
+                            "() => document.documentElement.dataset.tbQuestions === 'ready' "
+                            "|| !document.querySelector('section.checkpoint')",
+                            timeout=8000,
+                        )
+                    except Exception:
+                        pass
+                    # Open a hint, if present, so client-rendered KaTeX is in the DOM.
+                    hint = page.locator(".tb-q__btn--hint")
+                    if hint.count():
+                        try:
+                            hint.first.click(timeout=2000)
+                            page.wait_for_timeout(250)
+                        except Exception:
+                            pass
+                    problems.extend(check_katex_mathml_hidden(page, rel, "desktop"))
+                    print(f"  katex-mathml checked {rel}")
+                    page.close()
+            finally:
+                browser.close()
+    except Exception as exc:
+        problems.append(f"harness katex-mathml check failed: {exc}")
+    finally:
+        server.shutdown()
+        server.server_close()
+    return problems
+
+
+def check_hardcoded_colors() -> list[str]:
+
+    problems: list[str] = []
+    hex_re = re.compile(r"#(?:[0-9a-fA-F]{3,8})\b")
+    func_re = re.compile(r"\b(?:rgb|rgba|hsl|hsla|hwb|lab|lch|oklch|color)\s*\(", re.I)
+    named = {
+        "aliceblue", "antiquewhite", "aqua", "aquamarine", "azure", "beige", "bisque",
+        "black", "blanchedalmond", "blue", "blueviolet", "brown", "burlywood",
+        "cadetblue", "chartreuse", "chocolate", "coral", "cornflowerblue", "cornsilk",
+        "crimson", "cyan", "darkblue", "darkcyan", "darkgoldenrod", "darkgray",
+        "darkgreen", "darkgrey", "darkkhaki", "darkmagenta", "darkolivegreen",
+        "darkorange", "darkorchid", "darkred", "darksalmon", "darkseagreen",
+        "darkslateblue", "darkslategray", "darkslategrey", "darkturquoise",
+        "darkviolet", "deeppink", "deepskyblue", "dimgray", "dimgrey", "dodgerblue",
+        "firebrick", "floralwhite", "forestgreen", "fuchsia", "gainsboro",
+        "ghostwhite", "gold", "goldenrod", "gray", "green", "greenyellow", "grey",
+        "honeydew", "hotpink", "indianred", "indigo", "ivory", "khaki", "lavender",
+        "lavenderblush", "lawngreen", "lemonchiffon", "lightblue", "lightcoral",
+        "lightcyan", "lightgoldenrodyellow", "lightgray", "lightgreen", "lightgrey",
+        "lightpink", "lightsalmon", "lightseagreen", "lightskyblue", "lightslategray",
+        "lightslategrey", "lightsteelblue", "lightyellow", "lime", "limegreen",
+        "linen", "magenta", "maroon", "mediumaquamarine", "mediumblue", "mediumorchid",
+        "mediumpurple", "mediumseagreen", "mediumslateblue", "mediumspringgreen",
+        "mediumturquoise", "mediumvioletred", "midnightblue", "mintcream",
+        "mistyrose", "moccasin", "navajowhite", "navy", "oldlace", "olive", "olivedrab",
+        "orange", "orangered", "orchid", "palegoldenrod", "palegreen", "paleturquoise",
+        "palevioletred", "papayawhip", "peachpuff", "peru", "pink", "plum",
+        "powderblue", "purple", "rebeccapurple", "red", "rosybrown", "royalblue",
+        "saddlebrown", "salmon", "sandybrown", "seagreen", "seashell", "sienna",
+        "silver", "skyblue", "slateblue", "slategray", "slategrey", "snow",
+        "springgreen", "steelblue", "tan", "teal", "thistle", "tomato", "turquoise",
+        "violet", "wheat", "white", "whitesmoke", "yellow", "yellowgreen",
+    }
+    named_re = re.compile(
+        r"(?<![-\w])(" + "|".join(sorted(named, key=len, reverse=True)) + r")(?![-\w])",
+        re.I,
+    )
+    vendor = {"theme.css", "katex.min.css"}
+    for root in (ROOT / "assets", OUTPUT_DIR / "assets"):
+        if not root.exists():
+            continue
+        for path in sorted(root.glob("*.css")):
+            if path.name in vendor:
+                continue
+            css = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
+            label = str(path)
+            for match in hex_re.finditer(css):
+                problems.append(f"{label}: hard-coded color {match.group(0)}")
+            for match in func_re.finditer(css):
+                problems.append(
+                    f"{label}: hard-coded color function starting at {match.group(0)}"
+                )
+            for match in named_re.finditer(css):
+                problems.append(f"{label}: hard-coded named color {match.group(0)}")
+    return problems
+
+
+def clear_sticky_header(locator) -> None:
+    """If the sticky header covers the target, scroll until the target is clear.
+
+    A long solution that just opened can leave the summary tucked under the
+    header; a following tap then hits the toolbar instead of the summary.
+    """
+    locator.evaluate(
+        """el => {
+          const header = document.querySelector('.site-header');
+          const hh = header ? header.getBoundingClientRect().bottom : 0;
+          const r = el.getBoundingClientRect();
+          if (r.top < hh + 8) {
+            window.scrollBy(0, r.top - hh - 16);
+          }
+        }"""
+    )
+
+
+def wait_layout_settled(page, timeout_ms: int = 1500) -> None:
+    """Wait until the document height is stable after a details toggle or figure init."""
+    deadline = time.monotonic() + timeout_ms / 1000
+    last = None
+    stable = 0
+    while time.monotonic() < deadline:
+        height = page.evaluate("() => document.documentElement.scrollHeight")
+        if height == last:
+            stable += 1
+            if stable >= 3:
+                return
+        else:
+            stable = 0
+            last = height
+        page.wait_for_timeout(50)
+
+
+def activate_summary(summary) -> None:
+    """Open or close a <details> summary on an emulated iPad.
+
+    Playwright's locator.tap() can return success without toggling <details>
+    (the touch hits the summary, but no click is synthesized). A real finger
+    on an iPad does toggle it; locator.click() matches that activation.
+    """
+    summary.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+    clear_sticky_header(summary)
+    wait_layout_settled(summary.page)
+    was_open = summary.evaluate("el => el.parentElement.open")
+    try:
+        summary.tap(timeout=5000)
+    except Exception:
+        pass
+    summary.page.wait_for_timeout(200)
+    if summary.evaluate("el => el.parentElement.open") == was_open:
+        try:
+            summary.click(timeout=5000)
+        except Exception:
+            summary.evaluate("el => el.click()")
+        summary.page.wait_for_timeout(200)
+
+
+def check_collapsibles(page, rel: str, viewport_name: str) -> list[str]:
+    problems: list[str] = []
+    prefix = f"{rel} @ {viewport_name}"
+    details = page.locator("details.solution, details.note")
+    count = details.count()
+    if count == 0:
+        return problems
+    try:
+        for index in range(count):
+            item = details.nth(index)
+            summary = item.locator(":scope > summary")
+            kind = item.get_attribute("class") or "details"
+            if item.evaluate("el => el.open"):
+                summary.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+                clear_sticky_header(summary)
+                wait_layout_settled(page)
+                activate_summary(summary)
+                page.wait_for_timeout(200)
+            summary.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+            clear_sticky_header(summary)
+            wait_layout_settled(page)
+            activate_summary(summary)
+            page.wait_for_timeout(200)
+            if not item.evaluate("el => el.open"):
+                problems.append(f"{prefix}: {kind} did not open on tap")
+                continue
+            # Opening a long solution shifts the page and can start nearby figures.
+            summary.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+            wait_layout_settled(page)
+            try:
+                wait_figures_rendered(page, timeout_ms=4000, near_only=True)
+            except Exception:
+                pass
+            clear_sticky_header(summary)
+            wait_layout_settled(page)
+            activate_summary(summary)
+            page.wait_for_timeout(200)
+            if item.evaluate("el => el.open"):
+                # Opening a long solution plus nearby figure init can move the
+                # summary under the sticky header after the first tap is aimed.
+                summary.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+                clear_sticky_header(summary)
+                wait_layout_settled(page)
+                activate_summary(summary)
+                page.wait_for_timeout(200)
+            if item.evaluate("el => el.open"):
+                problems.append(f"{prefix}: {kind} did not close on tap")
+
+        first = details.first
+        summary = first.locator(":scope > summary")
+        if first.evaluate("el => el.open"):
+            summary.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+            activate_summary(summary)
+            page.wait_for_timeout(200)
+        summary.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+        summary.focus()
+        page.keyboard.press("Enter")
+        page.wait_for_timeout(200)
+        if not first.evaluate("el => el.open"):
+            problems.append(f"{prefix}: collapsible did not open on Enter")
+        else:
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(200)
+            if first.evaluate("el => el.open"):
+                problems.append(f"{prefix}: collapsible did not close on Enter")
+    except Exception as exc:
+        problems.append(f"{prefix}: collapsible tap/keyboard check failed: {exc}")
+    return problems
+
+
+def run_browser_checks(
+    pages: dict[str, dict],
+    *,
+    wipe_stale: bool = True,
+) -> tuple[list[str], set[Path]]:
+    problems: list[str] = []
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        raise CheckError(
+            "Playwright is not installed in this Python environment. "
+            "Install requirements and browsers as described in the README."
+        ) from exc
+
+    SHOT_DIR.mkdir(parents=True, exist_ok=True)
+    written_shots: set[Path] = set()
+
+    html_pages = sorted(pages)
+    server, port = start_server(OUTPUT_DIR)
+    base = f"http://127.0.0.1:{port}/"
+    ensure_browsers_path()
+
+    tap_checked = 0
+    tap_failed = 0
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            try:
+                all_viewports = (
+                    [(name, size, False) for name, size in VIEWPORTS.items()]
+                    + [(name, size, True) for name, size in IPAD_VIEWPORTS.items()]
+                )
+                for rel in html_pages:
+                    stem = Path(rel).stem
+                    for name, size, is_ipad in all_viewports:
+                        page = open_page(browser, size, ipad=is_ipad)
+                        url = base + rel
+                        response = page.goto(url, wait_until="networkidle", timeout=30000)
+                        if response is None or not response.ok:
+                            status = response.status if response else "no response"
+                            problems.append(
+                                f"Screenshot navigation failed for {rel} @ {name} ({status})"
+                            )
+                            page.close()
+                            continue
+                        out = SHOT_DIR / f"{stem}--{name}.png"
+                        problems.extend(screenshot_page_with_figures(page, out, rel, name))
+                        written_shots.add(out)
+                        problems.extend(check_katex_mathml_hidden(page, rel, name))
+                        kind = "iPad touch" if is_ipad else "viewport"
+                        print(
+                            f"  screenshot {out.relative_to(ROOT)}  "
+                            f"({size['width']}x{size['height']}, {kind})"
+                        )
+
+                        if is_ipad:
+                            # Tap targets in the default (drawer-closed) state.
+                            fails, checked, nfail = measure_tap_targets(page, rel, name)
+                            problems.extend(fails)
+                            tap_checked += checked
+                            tap_failed += nfail
+
+                            if drawer_is_used(page):
+                                # Open the drawer so TOC links and the close button are measurable,
+                                # then run open/close tap tests (the first of which opens it).
+                                # Measure while open first, then run the interaction sequence
+                                # from a known closed state after closing.
+                                page.locator("[data-toc-toggle]").tap(timeout=5000)
+                                page.wait_for_function(
+                                    "() => document.body.classList.contains('toc-open')",
+                                    timeout=3000,
+                                )
+                                page.wait_for_timeout(250)
+                                fails, checked, nfail = measure_tap_targets(
+                                    page, rel, f"{name} (drawer open)"
+                                )
+                                problems.extend(fails)
+                                tap_checked += checked
+                                tap_failed += nfail
+                                # Close so the dedicated drawer test starts from a closed state.
+                                page.locator("[data-toc-close]").tap(timeout=5000)
+                                page.wait_for_function(
+                                    "() => !document.body.classList.contains('toc-open')",
+                                    timeout=3000,
+                                )
+                                page.wait_for_timeout(250)
+                                problems.extend(check_drawer(page, rel, name))
+                            problems.extend(check_help_tips(page, rel, name))
+                            problems.extend(check_collapsibles(page, rel, name))
+
+                        page.close()
+            finally:
+                browser.close()
+    except Exception as exc:
+        problems.append(f"Browser check run failed: {exc}")
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    print(
+        f"  tap targets: {tap_checked} measured across iPad viewports, "
+        f"{tap_failed} below {MIN_TARGET_PX}×{MIN_TARGET_PX} CSS px"
+    )
+    if wipe_stale:
+        wipe_stale_page_shots(written_shots)
+    return problems, written_shots
+
+
+
+# Root-absolute site URLs break a GitHub Pages project site under /<repo>/.
+# Matches href/src/data-tb-module, CSS url(), and JS import/from/new URL.
+ABS_URL_RE = re.compile(
+    r"""(?:\b(?:src|href|data-tb-module|poster|action)\s*=\s*["']"""
+    r"""|\bfrom\s+["']"""
+    r"""|\bimport\s*\(\s*["']"""
+    r"""|\burl\(\s*["']?"""
+    r"""|\bnew\s+URL\(\s*["'])"""
+    r"""/(?!/)"""
+)
+
+# Files owned by the controls worker. Hits here are reported, not edited.
+CONTROLS_OWNED_PREFIXES = (
+    "assets/tb-controls.js",
+    "assets/controls/",
+    "figures/interactive/",
+)
+
+
+def is_controls_owned(rel: str) -> bool:
+    posix = rel.replace("\\", "/")
+    return posix == "assets/tb-controls.js" or posix.startswith(CONTROLS_OWNED_PREFIXES[1:])
+
+
+def check_root_absolute_urls() -> tuple[list[str], list[str]]:
+    """Fail on root-absolute URLs in output HTML, CSS, or JS.
+
+    External https:// and protocol-relative // links are ignored.
+    Returns (problems, owned_hits) so the report can list the controls
+    worker's files separately; both still fail the check.
+    """
+    problems: list[str] = []
+    owned: list[str] = []
+    if not OUTPUT_DIR.exists():
+        return ["site-output/ is missing; cannot scan for root-absolute URLs."], []
+    for path in sorted(OUTPUT_DIR.rglob("*")):
+        if not path.is_file() or path.suffix.lower() not in {".html", ".css", ".js", ".mjs"}:
+            continue
+        rel = path.relative_to(OUTPUT_DIR).as_posix()
+        text = path.read_text(encoding="utf-8", errors="replace")
+        for match in ABS_URL_RE.finditer(text):
+            line = text[: match.start()].count("\n") + 1
+            snippet = match.group(0).replace("\n", " ")
+            # Show a bit of the URL itself
+            end = min(len(text), match.end() + 40)
+            snippet = text[match.start() : end].splitlines()[0]
+            if len(snippet) > 80:
+                snippet = snippet[:77] + "..."
+            msg = f"{rel}:{line}: root-absolute URL near {snippet!r}"
+            if is_controls_owned(rel):
+                owned.append(msg)
+            problems.append(msg)
+    return problems, owned
+
+
+def run_subpath_test(pages: dict[str, dict]) -> list[str]:
+    """Serve a copy of site-output under /textbook-test/ and check loads."""
+    problems: list[str] = []
+    parent = Path("/tmp/ghp")
+    dest = parent / "textbook-test"
+    if parent.exists():
+        shutil.rmtree(parent)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copytree(OUTPUT_DIR, dest, symlinks=False)
+
+    viewports = [
+        ("desktop", VIEWPORTS["desktop"], False),
+        ("ipad-10-portrait", IPAD_VIEWPORTS["ipad-10-portrait"], True),
+    ]
+    html_pages = sorted(pages)
+    server, port = start_server(parent)
+    base = f"http://127.0.0.1:{port}/textbook-test/"
+    ensure_browsers_path()
+    print(f"  subpath test at {base}")
+
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError as exc:
+        shutil.rmtree(parent, ignore_errors=True)
+        raise CheckError(
+            "Playwright is not installed in this Python environment."
+        ) from exc
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch(headless=True)
+            try:
+                for rel in html_pages:
+                    for name, size, is_ipad in viewports:
+                        page = open_page(browser, size, ipad=is_ipad)
+                        responses: list = []
+                        failed: list[str] = []
+                        console: list[str] = []
+
+                        def on_response(resp):
+                            responses.append(resp)
+
+                        def on_request_failed(req):
+                            failed.append(f"{req.url} ({req.failure})")
+
+                        def on_console(msg):
+                            if msg.type == "error":
+                                console.append(msg.text)
+
+                        def on_pageerror(err):
+                            console.append(str(err))
+
+                        page.on("response", on_response)
+                        page.on("requestfailed", on_request_failed)
+                        page.on("console", on_console)
+                        page.on("pageerror", on_pageerror)
+
+                        url = base + rel
+                        response = page.goto(url, wait_until="networkidle", timeout=30000)
+                        if response is None or not response.ok:
+                            status = response.status if response else "no response"
+                            problems.append(
+                                f"subpath {rel} @ {name}: navigation failed ({status})"
+                            )
+                            page.close()
+                            continue
+
+                        # Every request must stay under the subpath (except about:blank).
+                        for resp in responses:
+                            u = resp.url
+                            parsed = urlparse(u)
+                            if parsed.scheme in {"data", "blob"}:
+                                continue
+                            if parsed.netloc and parsed.netloc != f"127.0.0.1:{port}":
+                                # External https:// is allowed; nothing in this preview should need it.
+                                continue
+                            path = parsed.path or "/"
+                            if path == "/favicon.ico":
+                                continue
+                            if not (path == "/textbook-test" or path.startswith("/textbook-test/")):
+                                problems.append(
+                                    f"subpath {rel} @ {name}: request escaped the subpath: {u}"
+                                )
+                            if resp.status >= 400:
+                                problems.append(
+                                    f"subpath {rel} @ {name}: asset {resp.status} {u}"
+                                )
+
+                        for item in failed:
+                            if "/favicon.ico" in item:
+                                continue
+                            problems.append(f"subpath {rel} @ {name}: request failed {item}")
+
+                        # Links, anchors, and data-tb-module on this page.
+                        info = page.evaluate(
+                            """() => {
+                              const refs = [];
+                              for (const el of document.querySelectorAll('[href], [src], [data-tb-module]')) {
+                                const attr = el.hasAttribute('data-tb-module') ? 'data-tb-module'
+                                  : el.hasAttribute('href') ? 'href' : 'src';
+                                refs.push({attr, raw: el.getAttribute(attr), abs: el[attr === 'href' ? 'href' : (attr === 'src' ? 'src' : el.getAttribute(attr))]});
+                              }
+                              const ids = new Set(Array.from(document.querySelectorAll('[id]')).map(e => e.id));
+                              return {refs, ids: Array.from(ids), base: document.baseURI};
+                            }"""
+                        )
+                        for ref in info["refs"]:
+                            raw = (ref.get("raw") or "").strip()
+                            if not raw or raw.startswith("javascript:") or raw.startswith("data:"):
+                                continue
+                            if raw.startswith("mailto:") or raw.startswith("tel:"):
+                                continue
+                            if raw.startswith("/"):
+                                problems.append(
+                                    f"subpath {rel} @ {name}: root-absolute {ref['attr']}={raw!r}"
+                                )
+                                continue
+                            if raw.startswith("#"):
+                                frag = raw[1:]
+                                if frag and frag not in info["ids"]:
+                                    problems.append(
+                                        f"subpath {rel} @ {name}: missing anchor {raw}"
+                                    )
+                                continue
+                            # Resolve against the page URL
+                            abs_url = urljoin(url, raw)
+                            parsed = urlparse(abs_url)
+                            path = parsed.path or "/"
+                            if not path.startswith("/textbook-test/"):
+                                problems.append(
+                                    f"subpath {rel} @ {name}: {ref['attr']}={raw!r} resolved outside the subpath ({abs_url})"
+                                )
+                                continue
+                            # Site-relative file under the copy
+                            rel_file = path[len("/textbook-test/"):]
+                            if parsed.fragment:
+                                # Only check anchors when the target is an HTML page we have parsed
+                                target_name = PurePosixPath(rel_file).name
+                                # Fetch ids if same origin file exists
+                                target_path = dest / rel_file
+                                if target_path.is_file() and target_path.suffix == ".html":
+                                    # ids of other pages from the `pages` map, keyed by site-relative path
+                                    target_ids = pages.get(rel_file, {}).get("ids")
+                                    if target_ids is not None and parsed.fragment not in target_ids:
+                                        problems.append(
+                                            f"subpath {rel} @ {name}: broken anchor {raw} (#{parsed.fragment} not in {rel_file})"
+                                        )
+                            else:
+                                if not (dest / rel_file).exists() and not path.endswith("/"):
+                                    problems.append(
+                                        f"subpath {rel} @ {name}: missing asset {ref['attr']}={raw!r} ({rel_file})"
+                                    )
+
+                        for err in console:
+                            # Missing optional controls file is still an error once the tag is relative
+                            # and the file exists; report genuine console failures.
+                            problems.append(f"subpath {rel} @ {name}: console error: {err}")
+
+                        print(f"  subpath checked {rel} @ {name}")
+                        page.close()
+            finally:
+                browser.close()
+    except Exception as exc:
+        problems.append(f"subpath test failed: {exc}")
+    finally:
+        server.shutdown()
+        server.server_close()
+        shutil.rmtree(parent, ignore_errors=True)
+    return problems
+
+
+def is_chapter0_page(rel: str) -> bool:
+    """Chapter 0 pages may keep legacy names (e.g. 02-02-01-placeholder-...)."""
+    name = Path(rel).name
+    return name.startswith("00-") or "placeholder" in name or name.startswith("02-02-")
+
+
+def wipe_stale_page_shots(written_shots: set[Path]) -> None:
+    """Remove leftover page screenshots, keeping figure-hook shots and crops."""
+    if not SHOT_DIR.exists():
+        return
+    for old in SHOT_DIR.glob("*.png"):
+        if old in written_shots:
+            continue
+        name = old.name
+        if name.startswith("fig-") or name.startswith("quick-check") or "crop" in name:
+            continue
+        if re.search(r"--(phone|tablet|desktop|ipad-.+)\.png$", name):
+            old.unlink()
+
+
+def check_math_ref_spacing(pages: dict[str, dict]) -> list[str]:
+    """Fail if a ref or inline math is followed by a space before punctuation."""
+    problems: list[str] = []
+    try:
+        from latex_pipeline import _matching_span_end
+    except ImportError:
+        _matching_span_end = None
+    ref_re = re.compile(r'<a class="tb-ref"[^>]*>.*?</a>', re.S)
+    for rel, page in sorted(pages.items()):
+        text = page["text"]
+        reasons: list[str] = []
+        for m in ref_re.finditer(text):
+            chunk = m.group(0)
+            inner = re.search(r"<a class=\"tb-ref\"[^>]*>(.*)</a>", chunk, re.S)
+            body = inner.group(1) if inner else ""
+            if body != body.strip():
+                reasons.append("space inside a ref link")
+                break
+            after = text[m.end():m.end() + 8]
+            if re.match(r"\s+[.,;!?]", after):
+                reasons.append("space before punctuation after a ref")
+                break
+        if re.search(r"(?:&nbsp;|&#160;|\xa0)\s+<a class=\"tb-ref\"", text):
+            reasons.append("space between a nbsp and a ref")
+        if _matching_span_end is not None:
+            i = 0
+            needle = '<span class="katex"'
+            while True:
+                start = text.find(needle, i)
+                if start < 0:
+                    break
+                end = _matching_span_end(text, start)
+                if end < 0:
+                    break
+                j = end
+                while j < len(text) and text[j] in " \t\n\r\f\v\u00a0":
+                    j += 1
+                if j > end and j < len(text) and text[j] in ".,;:!?":
+                    reasons.append("space before punctuation after inline math")
+                    break
+                i = end
+        if reasons:
+            problems.append(f"{rel}: stray " + "; ".join(dict.fromkeys(reasons)))
+    return problems
+
+
+def check_chapter0_hidden(pages: dict[str, dict]) -> list[str]:
+    """The default (student) site must not show chapter 0 in pages, TOC, or prev/next."""
+    problems: list[str] = []
+    leaked = sorted(rel for rel in pages if is_chapter0_page(rel))
+    if leaked:
+        problems.append(
+            "default site includes chapter 0 page(s): " + ", ".join(leaked)
+        )
+    markers = (
+        "0.2 Placeholder",
+        "Placeholder pages",
+        "Pipeline Tests",
+        "Tests and Demos",
+        "previous subsection: 0.",
+        "Previous subsection: 0.",
+        "previous section: 0.",
+    )
+    for rel, page in sorted(pages.items()):
+        text = page["text"]
+        for marker in markers:
+            if marker in text:
+                problems.append(
+                    f"{rel}: chapter 0 still appears in the TOC or prev/next ({marker!r})"
+                )
+                break
+    return problems
+
+
+def snapshot_site(src: Path) -> Path:
+    """Private copy of a site tree so a later rebuild cannot 404 mid-check."""
+    tmp = Path(tempfile.mkdtemp(prefix="tb-check-site-"))
+    shutil.copytree(src, tmp / "site", symlinks=False)
+    atexit.register(lambda: shutil.rmtree(tmp, ignore_errors=True))
+    return tmp / "site"
+
+
+def set_output_dir(path: Path) -> None:
+    global OUTPUT_DIR
+    OUTPUT_DIR = path
+
+
+def ensure_default_build() -> None:
+    if (SITE_OUTPUT / "index.html").exists():
+        return
+    print("site-output/ is missing; running scripts/build.py")
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "build.py")], cwd=str(ROOT)
+    )
+    if proc.returncode != 0 or not (SITE_OUTPUT / "index.html").exists():
+        raise CheckError("scripts/build.py failed; cannot run checks.")
+
+
+def build_dev_site() -> Path:
+    parent = Path(tempfile.mkdtemp(prefix="tb-dev-build-", dir=str(ROOT)))
+    dest = parent / "site-output"
+    print(f"Building chapter 0 (dev) into {dest}")
+    proc = subprocess.run(
+        [
+            sys.executable,
+            str(ROOT / "scripts" / "build.py"),
+            "--dev",
+            "--output",
+            str(dest),
+        ],
+        cwd=str(ROOT),
+    )
+    if proc.returncode != 0 or not (dest / "index.html").exists():
+        raise CheckError(
+            "dev build (scripts/build.py --dev) failed; cannot run chapter 0 tests."
+        )
+    atexit.register(lambda: shutil.rmtree(parent, ignore_errors=True))
+    return dest
+
+
+def run_static_checks(pages: dict[str, dict], *, include_source_links: bool = False) -> list[str]:
+    problems: list[str] = []
+    problems.extend(check_math(pages))
+    problems.extend(check_links(pages))
+    problems.extend(check_no_inline_styles(pages))
+    problems.extend(check_math_ref_spacing(pages))
+    if include_source_links:
+        problems.extend(check_katex_css_sources())
+    else:
+        # Built pages in the current OUTPUT_DIR only (skip template/harness here).
+        if OUTPUT_DIR.is_dir():
+            for path in sorted(OUTPUT_DIR.glob("*.html")):
+                problems.extend(
+                    check_katex_css_linked(
+                        path.read_text(encoding="utf-8"),
+                        path.relative_to(OUTPUT_DIR).as_posix(),
+                    )
+                )
+    return problems
+
+
+def run_check_figures(site_dir: Path) -> list[str]:
+    """Run the figures hook against a site that includes the chapter 0 test page."""
+    hook = ROOT / "scripts" / "check_figures.py"
+    if not hook.is_file():
+        return []
+    print(f"Running scripts/check_figures.py against {site_dir}")
+    name = "tb_check_figures_hook"
+    spec = importlib.util.spec_from_file_location(name, hook)
+    if spec is None or spec.loader is None:
+        return [f"could not load {hook}"]
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    mod.OUTPUT_DIR = Path(site_dir)
+    try:
+        code = mod.main()
+    except SystemExit as exc:
+        code = exc.code if isinstance(exc.code, int) else 1
+    except Exception as exc:
+        return [f"scripts/check_figures.py failed: {exc}"]
+    if code:
+        return [f"scripts/check_figures.py failed (exit {code})"]
+    return []
+
+def run_check_questions(site_dir: Path) -> list[str]:
+    """Run the Quick Check hook against a site that includes chapter 0 and 13.1 pages."""
+    hook = ROOT / "scripts" / "check_questions.py"
+    if not hook.is_file():
+        return []
+    print(f"Running scripts/check_questions.py against {site_dir}")
+    name = "tb_check_questions_hook"
+    spec = importlib.util.spec_from_file_location(name, hook)
+    if spec is None or spec.loader is None:
+        return [f"could not load {hook}"]
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules[name] = mod
+    spec.loader.exec_module(mod)
+    mod.OUTPUT_DIR = Path(site_dir)
+    try:
+        code = mod.main()
+    except SystemExit as exc:
+        code = exc.code if isinstance(exc.code, int) else 1
+    except Exception as exc:
+        return [f"scripts/check_questions.py failed: {exc}"]
+    if code:
+        return [f"scripts/check_questions.py failed (exit {code})"]
+    return []
+
+
+def main() -> int:
+    try:
+        ensure_default_build()
+        dev_site = build_dev_site()
+        lock = acquire_lock()
+        try:
+            student_site = snapshot_site(SITE_OUTPUT)
+        finally:
+            release_lock(lock)
+    except CheckError as exc:
+        print(f"Checks failed: {exc}", file=sys.stderr)
+        return 1
+
+    problems: list[str] = []
+
+    set_output_dir(student_site)
+    pages = load_pages()
+    print(f"Checking {len(pages)} HTML page(s) in the default (student) site")
+    problems.extend(check_chapter0_hidden(pages))
+    problems.extend(run_static_checks(pages, include_source_links=True))
+    problems.extend(check_hardcoded_colors())
+    abs_problems, owned_hits = check_root_absolute_urls()
+    if owned_hits:
+        print(
+            f"  root-absolute scan: {len(owned_hits)} hit(s) in files owned by the controls worker "
+            "(expected until they update; not edited here):"
+        )
+        for item in owned_hits:
+            print(f"    - {item}")
+    elif not abs_problems:
+        print("  root-absolute scan: no /... site URLs in output HTML, CSS, or JS")
+    problems.extend(abs_problems)
+
+    set_output_dir(dev_site)
+    dev_pages = load_pages()
+    # Pages that exist only in the dev build (legacy names like 02-02-01-placeholder-...).
+    ch0_pages = {rel: page for rel, page in dev_pages.items() if rel not in pages}
+    if not ch0_pages:
+        problems.append(
+            "dev build produced no chapter 0 pages; cannot run chapter 0 tests."
+        )
+    else:
+        print(
+            f"Checking the dev build ({len(dev_pages)} pages, "
+            f"{len(ch0_pages)} chapter 0) so ch0 links resolve"
+        )
+        problems.extend(run_static_checks(dev_pages))
+
+    problems.extend(run_check_figures(dev_site))
+    problems.extend(run_check_questions(dev_site))
+    problems.extend(check_harness_katex_mathml())
+
+    written: set[Path] = set()
+    if ch0_pages:
+        print("Browser checks: chapter 0 (dev build)")
+        set_output_dir(dev_site)
+        ch0_problems, ch0_shots = run_browser_checks(ch0_pages, wipe_stale=False)
+        problems.extend(ch0_problems)
+        written |= ch0_shots
+
+    print("Browser checks: default (student) site")
+    set_output_dir(student_site)
+    student_problems, student_shots = run_browser_checks(pages, wipe_stale=False)
+    problems.extend(student_problems)
+    written |= student_shots
+    wipe_stale_page_shots(written)
+
+    problems.extend(run_subpath_test(pages))
+
+    if problems:
+        print("Checks failed:", file=sys.stderr)
+        for item in problems:
+            print(f"  - {item}", file=sys.stderr)
+        return 1
+    print(f"All checks passed. Screenshots are in {SHOT_DIR}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

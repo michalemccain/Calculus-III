@@ -1,0 +1,9 @@
+{
+ "id": "demo-point-3d",
+ "alt": "Three-dimensional coordinate axes with the point P(3, 2, 4) plotted. Dashed segments form a box: from the origin, move 3 units along the x-axis, 2 units parallel to the y-axis to reach (3, 2, 0) in the xy-plane, then 4 units up parallel to the z-axis to reach P.",
+ "caption": "To plot <em>P</em>(3, 2, 4), move 3 units along the <em>x</em>-axis, 2 units in the <em>y</em>-direction, then 4 units up.",
+ "label": "Demo Figure 0.6",
+ "svg": "demo-point-3d.svg",
+ "png": "demo-point-3d.png",
+ "tokens_from": "assets/theme.css"
+}

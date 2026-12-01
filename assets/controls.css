@@ -1,0 +1,670 @@
+/* Interactive figure controls and panels (assets/controls.css).
+   Injected by tb-controls.js when the page does not link it. Every value comes from
+   var(--ctrl-*), var(--fig-*) or site tokens in theme.css; no colors are written here. */
+
+.tb-figure--interactive {
+  margin: var(--space-6) 0;
+}
+
+.tb-figure--interactive figcaption {
+  margin: var(--space-2) 0 0;
+  font-family: var(--fig-caption-font);
+  font-size: var(--fig-caption-size);
+  font-weight: var(--fig-caption-weight);
+  color: var(--fig-caption-color);
+}
+
+.tb-figure--interactive .tb-figure__mount.tb-figure__mount--live {
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border-radius: 0;
+}
+
+.tb-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fig-frame-gap);
+  padding: var(--fig-frame-padding);
+  background: var(--fig-frame-bg);
+  border-radius: var(--fig-frame-radius);
+}
+
+/* ---------- controls column ---------- */
+.tb-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--ctrl-column-width)), 1fr));
+  align-content: start;
+  gap: var(--ctrl-gap) var(--fig-frame-gap);
+  font-family: var(--ctrl-font-family);
+  font-size: var(--ctrl-font-size);
+  font-weight: var(--ctrl-font-weight);
+  line-height: var(--line-height-ui);
+  color: var(--ctrl-label-color);
+  letter-spacing: var(--ctrl-label-tracking);
+  min-width: 0;
+}
+
+.tb-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ctrl-row-gap);
+  min-width: 0;
+}
+
+.tb-ctrl[hidden] {
+  display: none;
+}
+
+.tb-ctrl__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ctrl-gap);
+}
+
+.tb-ctrl__row {
+  display: flex;
+  align-items: center;
+  gap: var(--ctrl-gap);
+}
+
+.tb-ctrl__stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.tb-ctrl__label {
+  color: var(--ctrl-label-color);
+  font-weight: var(--font-weight-bold);
+}
+
+.tb-ctrl__hint {
+  margin: 0;
+  color: var(--ctrl-label-color);
+}
+
+.tb-readout {
+  font-family: var(--ctrl-readout-font);
+  color: var(--ctrl-readout-color);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--letter-spacing-normal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- shared target sizing and focus ---------- */
+.tb-target {
+  min-width: var(--ctrl-min-target);
+  min-height: var(--ctrl-min-target);
+  box-sizing: border-box;
+  touch-action: manipulation;
+}
+
+.tb-figure--interactive :focus {
+  outline: none;
+}
+
+.tb-figure--interactive :focus-visible,
+.tb-check:focus-within,
+.tb-radio:focus-within {
+  outline: var(--focus-outline-width) solid var(--ctrl-focus-color);
+  outline-offset: 1px;
+}
+
+.tb-check:has(:focus:not(:focus-visible)),
+.tb-radio:has(:focus:not(:focus-visible)) {
+  outline: none;
+}
+
+/* ---------- buttons ---------- */
+.tb-button,
+.tb-setter__btn,
+.tb-panel__toggle,
+.tb-reload {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  padding: var(--ctrl-padding);
+  border: var(--border-width) solid var(--ctrl-button-border);
+  border-radius: var(--ctrl-radius);
+  background: var(--ctrl-button-bg);
+  color: var(--ctrl-button-color);
+  font-family: var(--ctrl-font-family);
+  font-size: var(--ctrl-font-size);
+  letter-spacing: var(--ctrl-label-tracking);
+  cursor: pointer;
+  -webkit-tap-highlight-color: var(--ctrl-tap-highlight);
+}
+
+.tb-button--reset {
+  align-self: flex-start;
+}
+
+.tb-button--icon {
+  padding: 0;
+}
+
+.tb-icon {
+  width: var(--ctrl-icon-size);
+  height: var(--ctrl-icon-size);
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 0;
+}
+
+.tb-icon--repeat path,
+.tb-icon--bounce path,
+.tb-icon--once path {
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tb-button[aria-pressed="true"],
+.tb-setter__btn[aria-checked="true"] {
+  background: var(--ctrl-pressed-bg);
+  border-color: var(--ctrl-pressed-border);
+  color: var(--ctrl-pressed-color);
+  font-weight: var(--font-weight-bold);
+}
+
+/* ---------- range (slider, animator scrubber) ---------- */
+.tb-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  margin: 0;
+  background: var(--ctrl-range-bg);
+  cursor: pointer;
+  --tb-fill: 0%;
+}
+
+.tb-range::-webkit-slider-runnable-track {
+  height: var(--ctrl-track-height);
+  border-radius: var(--ctrl-track-height);
+  background: linear-gradient(to right, var(--ctrl-fill) var(--tb-fill), var(--ctrl-track-color) var(--tb-fill));
+}
+
+.tb-range::-moz-range-track {
+  height: var(--ctrl-track-height);
+  border-radius: var(--ctrl-track-height);
+  background: var(--ctrl-track-color);
+}
+
+.tb-range::-moz-range-progress {
+  height: var(--ctrl-track-height);
+  background: var(--ctrl-fill);
+}
+
+.tb-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: var(--ctrl-thumb-size);
+  height: var(--ctrl-thumb-size);
+  margin-top: calc((var(--ctrl-track-height) - var(--ctrl-thumb-size)) / 2);
+  border: var(--border-width) solid var(--ctrl-bg);
+  border-radius: 50%;
+  background: var(--ctrl-thumb-color);
+}
+
+.tb-range::-moz-range-thumb {
+  width: var(--ctrl-thumb-size);
+  height: var(--ctrl-thumb-size);
+  border: var(--border-width) solid var(--ctrl-bg);
+  border-radius: 50%;
+  background: var(--ctrl-thumb-color);
+}
+
+/* ---------- text-like fields ---------- */
+.tb-number,
+.tb-input,
+.tb-select {
+  padding: 0 var(--space-2);
+  border: var(--border-width) solid var(--ctrl-border-color);
+  border-radius: var(--ctrl-radius);
+  background: var(--ctrl-input-bg);
+  color: var(--ctrl-input-color);
+  font-family: var(--ctrl-font-family);
+  font-size: max(16px, var(--ctrl-font-size));
+  letter-spacing: var(--letter-spacing-normal);
+}
+
+.tb-number,
+.tb-input--number {
+  width: var(--ctrl-input-width);
+  font-variant-numeric: tabular-nums;
+}
+
+.tb-input--text,
+.tb-ctrl--popup .tb-select {
+  width: 100%;
+}
+
+.tb-input[aria-invalid="true"] {
+  border-color: var(--ctrl-error-color);
+  box-shadow: inset 0 0 0 1px var(--ctrl-error-color);
+}
+
+.tb-input__error {
+  margin: 0;
+  color: var(--ctrl-error-color);
+}
+
+.tb-input__error:empty {
+  display: none;
+}
+
+/* ---------- checkbox and radio ---------- */
+.tb-check,
+.tb-radio {
+  display: flex;
+  align-items: center;
+  gap: var(--ctrl-gap);
+  padding: 0 var(--space-1);
+  border-radius: var(--ctrl-radius);
+  cursor: pointer;
+}
+
+.tb-check__box,
+.tb-radio__input {
+  width: var(--ctrl-check-size);
+  height: var(--ctrl-check-size);
+  margin: 0;
+  flex: 0 0 auto;
+  accent-color: var(--ctrl-fill);
+}
+
+/* ---------- setter ---------- */
+.tb-setter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.tb-setter--radio {
+  flex-direction: column;
+  gap: 0;
+}
+
+.tb-setter__btn {
+  flex: 1 0 auto;
+}
+
+/* ---------- color ---------- */
+.tb-color {
+  width: var(--ctrl-swatch-size);
+  height: var(--ctrl-swatch-size);
+  padding: var(--space-1);
+  border: var(--border-width) solid var(--ctrl-border-color);
+  border-radius: var(--ctrl-radius);
+  background: var(--ctrl-bg);
+  cursor: pointer;
+}
+
+.tb-color::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+
+.tb-color::-webkit-color-swatch {
+  border: none;
+  border-radius: var(--ctrl-radius);
+}
+
+.tb-color::-moz-color-swatch {
+  border: none;
+}
+
+/* ---------- 2D slider pad ---------- */
+.tb-pad {
+  position: relative;
+  width: min(100%, var(--ctrl-pad-size));
+  aspect-ratio: 1 / 1;
+  border: var(--border-width) solid var(--ctrl-border-color);
+  border-radius: var(--ctrl-radius);
+  background: var(--ctrl-pad-bg);
+  touch-action: none;
+  cursor: crosshair;
+  overflow: hidden;
+}
+
+.tb-pad__h,
+.tb-pad__v {
+  position: absolute;
+  background: var(--ctrl-pad-crosshair);
+  pointer-events: none;
+}
+
+.tb-pad__h {
+  left: 0;
+  right: 0;
+  height: var(--border-width);
+}
+
+.tb-pad__v {
+  top: 0;
+  bottom: 0;
+  width: var(--border-width);
+}
+
+.tb-pad__thumb {
+  position: absolute;
+  width: var(--ctrl-pad-thumb-size);
+  height: var(--ctrl-pad-thumb-size);
+  margin: calc(var(--ctrl-pad-thumb-size) / -2) 0 0 calc(var(--ctrl-pad-thumb-size) / -2);
+  border: 2px solid var(--ctrl-locator-ring);
+  border-radius: 50%;
+  background: var(--ctrl-pad-thumb);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+/* ---------- animator ---------- */
+.tb-anim__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.tb-select--speed {
+  width: auto;
+  font-size: max(16px, var(--ctrl-font-size));
+}
+
+/* ---------- panels ---------- */
+.tb-panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--fig-frame-gap);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tb-panel {
+  position: relative;
+  aspect-ratio: var(--ctrl-panel-aspect);
+  min-height: var(--ctrl-panel-min-height);
+  /* never taller than ~85% of the viewport (iPhone landscape); dvh where supported, vh otherwise */
+  max-height: calc(var(--ctrl-panel-max-vh) * 1vh);
+  max-height: calc(var(--ctrl-panel-max-vh) * 1dvh);
+  background: var(--ctrl-panel-bg);
+  border: var(--border-width) solid var(--ctrl-panel-border);
+  overflow: hidden;
+}
+
+.tb-panel > .tb-panel__surface {
+  position: absolute;
+  inset: 0;
+  touch-action: pan-x pan-y pinch-zoom;
+}
+
+.tb-panel__surface > svg,
+.tb-panel__surface > canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tb-panel.is-interact .tb-panel__surface {
+  touch-action: none;
+}
+
+.tb-panel__cover {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ctrl-cover-bg);
+  touch-action: pan-x pan-y pinch-zoom;
+  cursor: pointer;
+}
+
+.tb-panel__cover[hidden],
+.tb-panel__toggle[hidden],
+.tb-panel__toolbar[hidden],
+.tb-locator[hidden] {
+  display: none;
+}
+
+.tb-panel--pill-corner .tb-panel__cover {
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--space-1);
+  box-sizing: border-box;
+}
+
+/* Real focusable button (keyboard and screen-reader entry in scroll mode). */
+.tb-panel__pill {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--ctrl-min-target);
+  margin: 0;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--ctrl-cover-pill-radius);
+  background: var(--ctrl-cover-pill-bg);
+  color: var(--ctrl-cover-pill-fg);
+  font-family: var(--ctrl-font-family);
+  font-size: var(--ctrl-font-size);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: var(--ctrl-label-tracking);
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: var(--ctrl-tap-highlight);
+}
+
+/* In interact mode, a single Done button occupies the same bottom-right
+   corner as the pill — never the top-right, so it cannot cover a readout. */
+.tb-touch .tb-panel:not(.tb-panel--pill-none).is-interact > .tb-panel__toggle {
+  position: absolute;
+  top: auto;
+  right: var(--space-1);
+  bottom: var(--space-1);
+  left: auto;
+  z-index: 4;
+}
+
+.tb-panel__toggle[aria-pressed="true"] {
+  background: var(--ctrl-toggle-active-bg);
+  border-color: var(--ctrl-toggle-active-bg);
+  color: var(--ctrl-toggle-active-fg);
+  font-weight: var(--font-weight-bold);
+}
+
+/* Toolbar row for tapToInteract:false: sits just below the readout, not overlaid
+   on the plot chrome. JS sets top from the readout's height. */
+.tb-panel__toolbar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--space-1);
+  box-sizing: border-box;
+  padding: var(--space-1) var(--space-2);
+  pointer-events: none;
+}
+
+.tb-panel__toolbar > .tb-panel__toggle {
+  position: static;
+  pointer-events: auto;
+  background: var(--ctrl-toggle-bg);
+}
+
+/* Panel readouts wrap on their own line and never run under an overlay button. */
+.tb-panel .fl-readout {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.tb-panel__notice {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ctrl-notice-bg);
+}
+
+/* ---------- locator handles ---------- */
+.tb-locator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  width: var(--ctrl-handle-size);
+  height: var(--ctrl-handle-size);
+  margin: calc(var(--ctrl-handle-size) / -2) 0 0 calc(var(--ctrl-handle-size) / -2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  touch-action: none;
+  cursor: grab;
+}
+
+.tb-locator.is-dragging {
+  cursor: grabbing;
+}
+
+.tb-locator__dot {
+  width: var(--ctrl-locator-dot);
+  height: var(--ctrl-locator-dot);
+  border: 2px solid var(--ctrl-locator-ring);
+  border-radius: 50%;
+  background: var(--ctrl-locator-color);
+  box-sizing: border-box;
+  transition: width var(--ctrl-transition), height var(--ctrl-transition);
+  pointer-events: none;
+}
+
+.tb-locator.is-dragging .tb-locator__dot,
+.tb-locator:focus-visible .tb-locator__dot {
+  width: var(--ctrl-locator-active-dot);
+  height: var(--ctrl-locator-active-dot);
+}
+
+/* ---------- fallback, screen-reader text ---------- */
+.tb-fallback img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.tb-fallback__msg {
+  margin: var(--space-2) 0 0;
+  font-family: var(--ctrl-font-family);
+  font-size: var(--ctrl-font-size);
+  color: var(--ctrl-label-color);
+}
+
+.tb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- layout: panels side by side when the panel area is >= --ctrl-panel-row-min,
+   controls on the left when the figure itself is wide enough (both set by tb-controls.js
+   from the figure's own width, not the viewport) ---------- */
+.tb-panels.tb-panels--row {
+  flex-direction: row;
+}
+
+.tb-panels--row > .tb-panel {
+  flex: 1 1 0;
+  min-width: 0;
+  aspect-ratio: var(--ctrl-panel-aspect-row);
+}
+
+.tb-frame.tb-frame--controls-left {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.tb-frame--controls-left > .tb-controls {
+  flex: 0 0 var(--ctrl-column-width);
+  width: var(--ctrl-column-width);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.tb-frame--controls-left > .tb-controls[hidden] {
+  display: none;
+}
+
+.tb-controls[hidden] {
+  display: none;
+}
+
+/* Hover only for fine pointers, so a tap never leaves a stuck highlight on iPad. */
+@media (hover: hover) and (pointer: fine) {
+  .tb-button:hover,
+  .tb-setter__btn:hover,
+  .tb-reload:hover {
+    background: var(--ctrl-pressed-bg);
+  }
+
+  .tb-check:hover .tb-ctrl__label,
+  .tb-radio:hover {
+    color: var(--color-hover);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-locator__dot {
+    transition: none;
+  }
+}
+
+@media print {
+  .tb-controls,
+  .tb-panel__toggle,
+  .tb-panel__cover,
+  .tb-panel__pill,
+  .tb-panel__toolbar,
+  .tb-locator {
+    display: none !important;
+  }
+}
+
+/* ----- disabled controls (ctx.setControlEnabled(name, false)) ----- */
+.tb-ctrl.is-disabled,
+.tb-locator.is-disabled {
+  opacity: var(--ctrl-disabled-opacity);
+}
+.tb-ctrl.is-disabled *,
+.tb-locator.is-disabled {
+  pointer-events: none;
+  cursor: default;
+}
+.tb-locator.is-disabled .tb-locator__dot {
+  box-shadow: none;
+}
+
+.tb-fallback__alt {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--font-size-figure);
+  color: var(--color-body-text);
+}

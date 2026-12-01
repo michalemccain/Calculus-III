@@ -1,0 +1,9 @@
+{
+ "id": "demo-space-point",
+ "alt": "Right-handed x, y and z axes with the xy-plane shaded. The point P(3, 2, 2.5) has a dashed box drawn back to the three coordinate planes, with its shadows (3, 2, 0), (0, 2, 2.5) and (3, 0, 2.5) marked.",
+ "caption": "The point <em>P</em>(3, 2, 2.5) and its coordinate box.",
+ "label": "Demo: point in space",
+ "svg": null,
+ "png": "demo-space-point.png",
+ "tokens_from": "assets/theme.css"
+}

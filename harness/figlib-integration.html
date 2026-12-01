@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>figlib integration harness — Interactive Textbook, Calculus III (MATH V21C)</title>
+  <!-- Serve /workspace/textbook-site (at the root or any subpath), e.g. python3 -m http.server 8010 -d /workspace/textbook-site
+       then open http://127.0.0.1:8010/harness/controls-demo.html. All URLs here are relative.  (local test page; never published) -->
+  <link rel="stylesheet" href="../assets/theme.css">
+  <link rel="stylesheet" href="../assets/katex.min.css">
+  <link rel="stylesheet" href="../assets/textbook.css">
+  <link rel="stylesheet" href="../assets/controls.css">
+  <link rel="stylesheet" href="harness.css">
+  <script type="module" src="../assets/tb-controls.js"></script>
+</head>
+<body>
+  <main class="harness" id="main">
+    <h1>figlib integration harness</h1>
+    <p class="harness__note">The Figures bot's surface demo on the real control library: a WebGL panel, a linked SVG contour panel, and a locator that drags through the 3D projection.</p>
+    <figure class="tb-figure tb-figure--interactive" id="figlib-demo-surface-contour" data-tb-figure="figlib-demo-surface-contour" data-tb-module="../figlib/demos/demo-surface-contour.js"><div class="tb-figure__mount"></div><noscript><p>This interactive figure needs JavaScript.</p></noscript><figcaption>figlib demo (Figures bot): a surface linked to its level curves.</figcaption></figure>
+  </main>
+</body>
+</html>

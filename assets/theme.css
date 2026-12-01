@@ -1,0 +1,529 @@
+/* Interactive Textbook — single theme file.
+   Every visual choice (color, type, size, spacing, box and nav look,
+   figure and control tokens) is a custom property here. Other CSS
+   consumes these variables and must not hard-code colors or theme values.
+*/
+
+/* ----- Web fonts (Tinos ≈ Times; Source Sans 3 ≈ Helvetica/Arial) ----- */
+
+@font-face {
+  font-family: "Tinos";
+  src: url("fonts/Tinos-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tinos";
+  src: url("fonts/Tinos-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tinos";
+  src: url("fonts/Tinos-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Tinos";
+  src: url("fonts/Tinos-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/SourceSans3-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("fonts/SourceSans3-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* ===== Brand / plot colors (CDF Initialization palette) ===== */
+  --color-raspberry: #eb1c45;
+  --color-cyan-blue: #00a1d9;
+  --color-teal-green: #009966;
+  --color-orange: #ff8000;
+  --color-frame-blue: #0066cc;
+  --color-area-fill: #cbe8da;
+  --color-area-border: #77c0a6;
+
+  /* ===== Typography colors ===== */
+  --color-section-title: #005773;
+  --color-figure-caption: #005496;
+  --color-definition: #d69433;
+  --color-theorem: #00754d;
+  --color-procedure: #004d99;
+  --color-summary: #004d99;
+  --color-callout-note: #167f55;
+  --color-table: #009883;
+  --color-annotation: #00a4d7;
+  --color-example: #eb1c45;
+  --color-exercise: #cc0066;
+  --color-exercise-group: #106484;
+  --color-link: #454f99;
+  --color-link-hover: #ff8000;
+  --color-hover: #ff8000;
+  --color-editorial-note: #996666;
+
+  /* ===== Neutrals, frames, and fills ===== */
+  --color-ink: #000000;
+  --color-control-label: #666666;
+  --color-frame: #d9d9d9;
+  --color-badge: #ededed;
+  --color-figure-frame: #f2f2f2;
+  --color-callout-bg: #f7f7f7;
+  --color-answer-bg: #f2f2f2;
+  --color-solution-bg: #f0e8e0;
+  --color-paper: #ffffff;
+  --color-plot-bg: #fdfdfd;
+  --color-quickcheck-icon-frame: #f9da83;
+  --color-toolbar-bg: #f7f7f7;
+  --color-toolbar-rule: #d9d9d9;
+  --color-backdrop: rgba(0, 0, 0, 0.45);
+  --color-focus: #004d99;
+  --color-skip-bg: #005773;
+  --color-skip-fg: #ffffff;
+
+  /* Semantic aliases used by the template CSS */
+  --color-body-bg: var(--color-paper);
+  --color-body-text: var(--color-ink);
+  --color-muted: var(--color-control-label);
+  --color-rule: var(--color-frame);
+  --color-placeholder-bg: #f7f7f7;
+  --color-placeholder-ink: var(--color-control-label);
+  --color-placeholder-border: var(--color-frame);
+  --color-current-bg: var(--color-badge);
+  --color-header-bg: var(--color-toolbar-bg);
+  --color-header-fg: var(--color-ink);
+  --color-header-muted: var(--color-control-label);
+  --color-header-border: var(--color-toolbar-rule);
+  --color-footer-bg: var(--color-callout-bg);
+  --color-footer-fg: var(--color-control-label);
+  --color-drawer-bg: var(--color-paper);
+  --color-toc-kicker: var(--color-control-label);
+  --color-pager-bg: var(--color-paper);
+  --color-pager-border: var(--color-frame);
+  --color-pager-active-bg: var(--color-badge);
+
+  /* ===== Faces ===== */
+  --font-serif: "Tinos", "Source Serif 4", "Liberation Serif", "Times New Roman", Times, serif;
+  --font-sans: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: var(--font-serif);
+  --font-heading: var(--font-sans);
+  --font-ui: var(--font-sans);
+  --font-caption: var(--font-sans);
+
+  /* ===== Type scale (18 px body ≈ 14 pt) ===== */
+  --font-size-root: 18px;
+  --font-size-section: 1.67rem;
+  --font-size-subsection: 1.5rem;
+  --font-size-body: 1rem;
+  --font-size-subhead: 1rem;
+  --font-size-callout: 0.93rem;
+  --font-size-figure: 0.86rem;
+  --font-size-control: 0.79rem;
+  --font-size-toolbar-brand: 0.78rem;
+  --font-size-toolbar-sub: 0.61rem;
+  --font-size-kicker: 0.72rem;
+  --font-size-small: 0.79rem;
+  --font-size-footer: 0.79rem;
+
+  --font-weight-regular: 400;
+  --font-weight-bold: 700;
+  --letter-spacing-normal: 0;
+  --letter-spacing-extended: 0.04em;
+  --letter-spacing-wide: 0.06em;
+  --letter-spacing-condensed: -0.02em;
+  --letter-spacing-kicker: 0.08em;
+  --line-height-body: 1.22;
+  --line-height-heading: 1.2;
+  --line-height-ui: 1.3;
+  --text-indent-body: 1.5em;
+
+  /* ===== Spacing and layout ===== */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.7rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-7: 2rem;
+  --space-8: 2.5rem;
+  --space-paragraph: 0.5rem;
+  --measure: 42rem;
+  --figure-wide-max: 62rem;
+  --content-padding-start: 2.5rem;
+  --content-padding-end: 1.5rem;
+  --sidebar-width: 16rem;
+  --sidebar-width-mid: 16rem;
+  --layout-max: calc(var(--sidebar-width) + var(--measure) + 6rem);
+  --layout-gap: 2rem;
+  --layout-gap-mid: 1.25rem;
+  --layout-pad-x: 1rem;
+  --layout-pad-x-mid: 0.85rem;
+  --layout-pad-bottom: 3rem;
+  --breakpoint-sidebar: 1100px;
+  --min-target: 44px;
+  --header-height: 3.6rem;
+  --header-height-short: 3.25rem;
+  --header-pad-y: 0.4rem;
+  --header-pad-x: 1.1rem;
+  --header-gap: 0.85rem;
+
+  /* ===== Borders, radii, shadows, z-index ===== */
+  --border-width: 1px;
+  --border-width-thick: 3px;
+  --rule-width: 1px;
+  --hairline: 0.5px;
+  --radius-none: 0;
+  --radius-box: 0;
+  --radius-chip: 5px;
+  --radius-figure: 5px;
+  --radius-badge: 5px;
+  --radius-button: 3px;
+  --shadow-drawer: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 16px 40px rgba(0, 0, 0, 0.18);
+  --z-skip: 1000;
+  --z-header: 40;
+  --z-backdrop: 50;
+  --z-drawer: 60;
+  --drawer-width: min(22rem, 92vw);
+  --drawer-hidden-transform: translateX(-105%);
+  --drawer-visible-transform: none;
+  --focus-outline-width: 3px;
+  --focus-outline-offset: 3px;
+  --skip-offset: 0.75rem;
+
+  /* ===== Environment boxes ===== */
+  --box-border-width: var(--border-width);
+  --box-border-color: var(--color-frame);
+  --box-border-radius: var(--radius-box);
+  --box-padding-y: 0.7rem;
+  --box-padding-x: 1rem;
+  --box-bg: var(--color-paper);
+  --box-gap: 0.35rem;
+  --box-margin-y: 1rem;
+  --label-size: var(--font-size-body);
+  --label-weight: var(--font-weight-bold);
+  --label-font: var(--font-sans);
+
+  /* ===== Navigation look ===== */
+  --toolbar-bg: var(--color-toolbar-bg);
+  --toolbar-fg: var(--color-ink);
+  --toolbar-muted: var(--color-control-label);
+  --toolbar-border: var(--color-toolbar-rule);
+  --toolbar-btn-border: var(--color-frame);
+  --toolbar-btn-bg: var(--color-paper);
+  --toc-heading-size: var(--font-size-kicker);
+  --toc-heading-tracking: var(--letter-spacing-kicker);
+  --toc-font-size: 0.86rem;
+  --toc-indent: 0.7rem;
+  --breadcrumb-size: 0.8rem;
+  --breadcrumb-sep: "/";
+  --pager-radius: var(--radius-button);
+  --pager-pad: 0.65rem 0.8rem;
+  --guillemet: "»";
+
+  /* ===== Interactive figure frame ===== */
+  --fig-frame-bg: var(--color-figure-frame);
+  --fig-frame-radius: var(--radius-figure);
+  --fig-frame-padding: 0.75rem;
+  --fig-frame-gap: 0.75rem;
+  --fig-controls-width: 14rem;
+  --fig-caption-color: var(--color-figure-caption);
+  --fig-caption-size: var(--font-size-figure);
+  --fig-caption-weight: var(--font-weight-bold);
+  --fig-caption-font: var(--font-caption);
+  --fig-plot-bg: var(--color-plot-bg);
+  --fig-plot-min-height: 16rem;
+
+  /* ===== Figure tokens (read by figlib/theme.js) ===== */
+  --fig-curve-1: var(--color-raspberry);
+  --fig-curve-2: var(--color-cyan-blue);
+  --fig-curve-3: var(--color-teal-green);
+  --fig-curve-4: var(--color-orange);
+  --fig-curve-5: #000000;
+  --fig-curve-6: var(--color-frame-blue);
+  --fig-surface-colormap: #004d99, #00a1d9, #cbe8da, #f9da83, #ff8000, #eb1c45;
+  --fig-highlight: var(--color-orange);
+  --fig-region-fill: var(--color-area-fill);
+  --fig-region-opacity: 0.55;
+  --fig-line-width: 2px;
+  --fig-line-width-thin: 1px;
+  --fig-point-size: 7px;
+  --fig-arrow-size: 8px;
+  --fig-axes-color: #000000;
+  --fig-axes-width: 1px;
+  --fig-tick-size: 4px;
+  --fig-grid-color: #d3d3d3;
+  --fig-grid-opacity: 1;
+  --fig-font-family: var(--font-serif);
+  --fig-label-size: 13px;
+  --fig-tick-label-size: 12px;
+  --fig-bg: var(--color-plot-bg);
+  --fig-surface-opacity: 0.5;
+  --fig-wireframe-color: #000000;
+  --fig-wireframe-opacity: 0.15;
+  --fig-light-ambient: 0.55;
+  --fig-light-directional: 0.45;
+  --fig-light-direction: 0.4 0.3 0.8;
+  --fig-shading: smooth;
+  --fig-specular: 0.08;
+
+  /* ===== Control tokens (--ctrl-*) ===== */
+  --ctrl-font-family: var(--font-sans);
+  --ctrl-font-size: var(--font-size-control);
+  --ctrl-font-weight: var(--font-weight-regular);
+  --ctrl-label-color: var(--color-control-label);
+  --ctrl-label-tracking: var(--letter-spacing-wide);
+  --ctrl-heading-color: var(--color-control-label);
+  --ctrl-track-color: #e0e0e0;
+  --ctrl-track-height: 4px;
+  --ctrl-thumb-color: #666666;
+  --ctrl-thumb-size: 16px;
+  --ctrl-border-color: var(--color-frame);
+  --ctrl-bg: var(--color-paper);
+  --ctrl-fill: var(--color-cyan-blue);
+  --ctrl-radius: var(--radius-button);
+  --ctrl-gap: 0.4rem;
+  --ctrl-column-width: var(--fig-controls-width);
+  --ctrl-min-target: var(--min-target);
+  --ctrl-button-bg: var(--color-paper);
+  --ctrl-button-border: var(--color-frame);
+  --ctrl-button-color: var(--color-ink);
+  --ctrl-button-active-bg: var(--color-badge);
+  --ctrl-focus-color: var(--color-focus);
+  --ctrl-disabled-opacity: 0.55;
+  --ctrl-delimiter-color: var(--color-frame);
+  --ctrl-padding: 0.25rem 0.4rem;
+}
+
+/* ===== BEGIN tb-controls tokens (appended by the control library; append-only) =====
+   Used by assets/controls.css and assets/tb-controls.js. Change values here to
+   restyle every interactive figure's controls, panels, locators and overlays. */
+:root {
+  --ctrl-row-gap: 0.15rem;
+  --ctrl-readout-color: var(--color-ink);
+  --ctrl-readout-font: var(--font-ui);
+  --ctrl-input-width: 5.5em;
+  --ctrl-input-bg: var(--color-paper);
+  --ctrl-input-color: var(--color-ink);
+  --ctrl-error-color: var(--color-raspberry);
+  --ctrl-pressed-bg: var(--color-badge);
+  --ctrl-pressed-border: var(--color-control-label);
+  --ctrl-pressed-color: var(--color-ink);
+  --ctrl-icon-size: 1rem;
+  --ctrl-swatch-size: var(--min-target);
+  --ctrl-check-size: 1.1rem;
+  --ctrl-pad-size: 9rem;
+  --ctrl-pad-bg: var(--color-paper);
+  --ctrl-pad-crosshair: var(--color-frame);
+  --ctrl-pad-thumb: var(--fig-highlight);
+  --ctrl-pad-thumb-size: 14px;
+  --ctrl-handle-size: var(--min-target);
+  --ctrl-locator-color: var(--fig-highlight);
+  --ctrl-locator-ring: var(--color-paper);
+  --ctrl-locator-dot: 12px;
+  --ctrl-locator-active-dot: 16px;
+  --ctrl-panel-bg: var(--fig-plot-bg);
+  --ctrl-panel-border: var(--color-frame);
+  --ctrl-panel-aspect: 4 / 3;
+  --ctrl-panel-aspect-row: 1 / 1;
+  --ctrl-panel-min-height: 13rem;
+  --ctrl-panel-row-min: 640px;
+  --ctrl-cover-bg: rgba(255, 255, 255, 0);
+  --ctrl-cover-pill-bg: rgba(0, 0, 0, 0.62);
+  --ctrl-cover-pill-fg: var(--color-paper);
+  --ctrl-cover-pill-radius: 999px;
+  --ctrl-toggle-bg: var(--color-paper);
+  --ctrl-toggle-active-bg: var(--color-section-title);
+  --ctrl-toggle-active-fg: var(--color-paper);
+  --ctrl-notice-bg: var(--color-callout-bg);
+  --ctrl-transition: 120ms ease-out;
+  --ctrl-tap-highlight: transparent;
+  --ctrl-range-bg: transparent;
+}
+/* ===== END tb-controls tokens ===== */
+
+/* ===== START authoring tokens (tip, term popup, exercise) ===== */
+:root {
+  --color-tip-label: var(--color-callout-note);
+  --color-tip-bg: var(--color-callout-bg);
+  --color-term: var(--color-ink);
+  --color-term-underline: var(--color-section-title);
+  --color-term-popup-bg: var(--color-paper);
+  --color-term-popup-border: var(--color-frame);
+  --color-term-popup-term: var(--color-section-title);
+  --color-exercise-label: var(--color-exercise);
+  --z-help-tip: 30;
+  --term-popup-max-width: 22rem;
+  --term-popup-shadow: 0 2px 10px color-mix(in srgb, var(--color-ink) 16%, transparent);
+}
+/* ===== END authoring tokens ===== */
+
+/* ===== START style-brief tokens (surfaces, glyphs, tables, tech badge) ===== */
+:root {
+  /* 3D surfaces: solid brand pair, not a height heatmap (style-brief §12.7, §12.9). */
+  --color-surface-top: #d99933;
+  --color-surface-bottom: #879b91;
+  --color-surface-bottom-light: #afbcb6;
+  --fig-surface-top: var(--color-surface-top);
+  --fig-surface-bottom: var(--color-surface-bottom);
+  --fig-surface-bottom-light: var(--color-surface-bottom-light);
+  --fig-surface-colormap: var(--fig-surface-bottom), var(--fig-surface-bottom-light), var(--fig-surface-top);
+  --fig-surface-specularity: 100;
+
+  /* Purple glyph accent for rotation / pulsar icons (style-brief §12.1). */
+  --color-glyph-purple: #800080;
+  --fig-glyph-accent: var(--color-glyph-purple);
+
+  /* Negative / inward-flux region fill, counterpart to --fig-region-fill (style-brief §12.1). */
+  --color-area-fill-negative: #f9decf;
+  --fig-region-fill-negative: var(--color-area-fill-negative);
+
+  /* Tables: TableFont caption and thick GrayLevel[0.85] rules (style-brief §12.2). */
+  --color-table-caption: var(--color-table);
+  --color-table-rule: var(--color-frame);
+  --font-table-caption: var(--font-ui);
+  --font-size-table-caption: 13px;
+  --font-weight-table-caption: var(--font-weight-bold);
+  --table-rule-width: 2px;
+  --table-cell-pad: 0.45rem 0.7rem;
+
+  /* Technology "T" badge (style-brief §12.8). */
+  --color-tech-badge-bg: #004d99;
+  --color-tech-badge-fg: #ffffff;
+  --tech-badge-width: 12pt;
+  --tech-badge-height: 14pt;
+  --tech-badge-size: 10pt;
+
+  /* Quick Check label (temporary checkpoint box). */
+  --color-quickcheck-label: var(--color-ink);
+  --color-quickcheck-bg: #ededed;
+  --color-quickcheck-answer-bg: #f2f2f2;
+}
+/* ===== END style-brief tokens ===== */
+
+/* ===== BEGIN tb-questions tokens (appended by the Quick Check engine; append-only) =====
+   Used by assets/questions.css and assets/questions/*.js. Change values here to restyle
+   every Quick Check box (inputs, buttons, feedback, hint and answer panels). */
+:root {
+  --q-font: var(--font-ui);
+  --q-font-size: var(--font-size-callout);
+  --q-gap: var(--space-3);
+  --q-radius: var(--radius-button);
+  --q-min-target: var(--min-target, 44px);
+  --q-focus: var(--color-focus);
+  --q-label-color: var(--color-control-label);
+  --q-input-bg: var(--color-paper);
+  --q-input-color: var(--color-ink);
+  --q-input-border: var(--color-control-label);
+  --q-input-invalid: var(--color-raspberry);
+  --q-preview-bg: color-mix(in srgb, var(--color-paper) 70%, transparent);
+  --q-preview-border: var(--color-frame);
+  --q-preview-error: var(--color-control-label);
+  --q-btn-bg: var(--color-paper);
+  --q-btn-color: var(--color-ink);
+  --q-btn-border: var(--color-control-label);
+  --q-btn-hover-bg: var(--color-badge);
+  --q-btn-primary-bg: var(--color-section-title);
+  --q-btn-primary-color: var(--color-paper);
+  --q-btn-primary-hover-bg: var(--color-procedure);
+  --q-correct-color: var(--color-teal-green);
+  --q-correct-bg: color-mix(in srgb, var(--color-teal-green) 12%, var(--color-paper));
+  --q-wrong-color: var(--color-raspberry);
+  --q-wrong-bg: color-mix(in srgb, var(--color-raspberry) 10%, var(--color-paper));
+  --q-invalid-color: var(--color-definition);
+  --q-invalid-bg: color-mix(in srgb, var(--color-definition) 12%, var(--color-paper));
+  --q-revealed-color: var(--color-procedure);
+  --q-revealed-bg: color-mix(in srgb, var(--color-procedure) 8%, var(--color-paper));
+  --q-hint-bg: var(--color-paper);
+  --q-hint-border: var(--color-quickcheck-icon-frame);
+  --q-reveal-bg: var(--color-paper);
+  --q-reveal-border: var(--color-frame);
+  --q-choice-bg: var(--color-paper);
+  --q-choice-border: var(--color-frame);
+  --q-choice-checked-border: var(--color-section-title);
+  --q-choice-answer-border: var(--color-teal-green);
+  --q-choice-letter-color: var(--color-control-label);
+  --q-transition: 120ms ease-out;
+}
+/* ===== END tb-questions tokens ===== */
+
+/* ===== BEGIN tb-figure tokens (appended by the control library for figlib / ch13+ figures; append-only) =====
+   Requested by the Figures agent. Reused, not redefined here: --ctrl-disabled-opacity (control tokens),
+   --fig-surface-top/-bottom/-bottom-light, --fig-surface-specularity (replaces a shininess token), the glyph
+   accent and --fig-region-fill-negative (LaTeX worker's style-brief block). */
+:root {
+  --fig-ghost-opacity: 0.35;
+  --fig-dash: 3 2;                              /* on/off lengths as multiples of the line width (figlib) */
+  --fig-vector-font-weight: var(--font-weight-bold);
+  --fig-vector-u: var(--fig-curve-1);
+  --fig-vector-v: var(--fig-curve-2);
+  --fig-vector-w: var(--fig-curve-3);
+  --fig-vector-result: var(--fig-highlight);
+  --fig-ink: var(--color-ink);
+  --fig-muted: var(--color-control-label);
+  --fig-point: var(--color-ink);
+  --fig-slice-fill: var(--color-area-fill);
+  --fig-slice-edge: var(--color-teal-green);
+  --fig-region-edge: var(--color-area-border);
+  --fig-axis-x: var(--color-raspberry);
+  --fig-axis-y: var(--color-teal-green);
+  --fig-axis-z: var(--color-frame-blue);
+  --fig-plane-opacity: 0.35;
+  --fig-font-math: var(--fig-font-family);
+
+  /* 3D / vector-field figures */
+  --fig-normal: #996633;
+  --fig-curl: #00aaaa;
+  --fig-vector-3d: var(--color-raspberry);      /* #EB1C45 */
+  --fig-stream: var(--color-cyan-blue);         /* #00A1D9 */
+  --fig-stream-width: 1px;
+  --fig-field: var(--color-exercise);           /* #CC0066 */
+  --fig-tangent: var(--color-teal-green);       /* #009966 */
+  --fig-position: var(--color-orange);          /* #FF8000 */
+  --fig-contour: var(--color-ink);
+  --fig-contour-width: 2px;
+  --fig-surface-mesh: var(--fig-curve-3);      /* thick teal level curves (#009966), style brief 12.9 */
+  --fig-plane: rgba(0, 161, 217, 0.35);         /* cyan-blue #00A1D9 at 35%, distinct from the surface; color-mix below where supported */
+  --fig-plane-with-surface: var(--fig-plane);
+  /* coordinate planes, each tinted by the axis it is perpendicular to */
+  --fig-plane-xy: rgba(0, 102, 204, 0.18);      /* z-axis blue #0066CC */
+  --fig-plane-yz: rgba(235, 28, 69, 0.16);      /* x-axis raspberry #EB1C45 */
+  --fig-plane-xz: rgba(0, 153, 102, 0.18);      /* y-axis teal #009966 */
+  --fig-solid-opacity: 0.4;                     /* closed translucent solids (spheres, etc.) */
+  --fig-3d-box: none;
+  --fig-view-azimuth: 37deg;
+  --fig-view-elevation: 17deg;
+  --fig-box-ratio-z: 0.4;
+  --fig-light-preset: neutral;
+
+  /* panel height cap: panels are never taller than this share of the viewport (dvh where supported) */
+  --ctrl-panel-max-vh: 85;
+}
+@supports (color: color-mix(in srgb, red 50%, transparent)) {
+  :root {
+    --fig-plane: color-mix(in srgb, var(--color-cyan-blue) 35%, transparent);
+    --fig-plane-xy: color-mix(in srgb, var(--fig-axis-z) 18%, transparent);
+    --fig-plane-yz: color-mix(in srgb, var(--fig-axis-x) 16%, transparent);
+    --fig-plane-xz: color-mix(in srgb, var(--fig-axis-y) 18%, transparent);
+  }
+}
+/* ===== END tb-figure tokens ===== */

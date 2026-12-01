@@ -1,0 +1,131 @@
+%---
+% chapter: 13
+% section: 1
+% subsection: 2
+% title: Scalar Multiplication
+%---
+
+The first operation we can perform on a vector is to stretch it, shrink it, or
+flip it around. Think of a hiker's displacement: walking the same route twice
+doubles the displacement, and walking it backward reverses it. Multiplying a
+vector by a number captures exactly this.
+
+\section{Stretching, shrinking, and reversing}\label{sec:131-scalar-mult}
+
+\begin{definition}[Scalar multiple]
+\label{def:131-scalar-multiple}
+Let $\vecb{v}$ be a vector and $c$ a real number. The \term{scalar-multiple}{scalar multiple}
+$c\vecb{v}$ is the vector whose magnitude is $\abs{c}$ times the magnitude of
+$\vecb{v}$ and whose direction is
+\begin{itemize}
+  \item the same as the direction of $\vecb{v}$ if $c > 0$, and
+  \item opposite to the direction of $\vecb{v}$ if $c < 0$.
+\end{itemize}
+If $c = 0$ or $\vecb{v} = \vecb{0}$, then $c\vecb{v} = \vecb{0}$.
+\end{definition}
+
+The word \emph{scalar} comes from exactly this use: a real number \emph{scales}
+a vector. Two special cases deserve their own names. The vector $(-1)\vecb{v}$
+is written $-\vecb{v}$ and is called the \term{negative-of-a-vector}{negative} (or opposite) of
+$\vecb{v}$; it has the same length as $\vecb{v}$ and points the other way. And
+dividing by a nonzero scalar means multiplying by its reciprocal:
+$\vecb{v}/c = \tfrac{1}{c}\vecb{v}$.
+
+\interactivefigure{fig-13-1-2}{Drag the head of v and move the slider for the scalar c, or press play to animate it. The arrow cv is the scalar multiple; watch it flip direction as c passes through zero.}
+
+\begin{example}[Scaling a displacement]
+\label{ex:131-scaling-displacement}
+A delivery robot's displacement $\vecb{d}$ is $6$ meters due east. Describe the
+vectors $\tfrac{3}{2}\vecb{d}$, $-\tfrac{1}{3}\vecb{d}$, and $-2\vecb{d}$.
+\begin{solution}
+Multiply the length by the absolute value of the scalar and read the direction
+from its sign.
+\begin{itemize}
+  \item $\tfrac{3}{2}\vecb{d}$ has length $\tfrac{3}{2}\cdot 6 = 9$ meters and
+        points east, because $\tfrac{3}{2} > 0$.
+  \item $-\tfrac{1}{3}\vecb{d}$ has length $\tfrac{1}{3}\cdot 6 = 2$ meters and
+        points west, because the scalar is negative.
+  \item $-2\vecb{d}$ has length $12$ meters and points west.
+\end{itemize}
+\end{solution}
+\end{example}
+
+\section{Parallel vectors}\label{sec:131-parallel}
+
+Scalar multiplication never rotates an arrow by anything other than a half
+turn, so every multiple of $\vecb{v}$ lies along the same line of direction as
+$\vecb{v}$. This leads to a precise meaning for ``parallel.''
+
+\begin{definition}[Parallel vectors]
+\label{def:131-parallel}
+Call $\vecb{u}$ and $\vecb{v}$ \term{parallel-vectors}{parallel} when some
+stretch, shrink, or flip turns one into the other; that is, when $\vecb{u} = c\vecb{v}$
+or $\vecb{v} = c\vecb{u}$ for a real number $c$. Since $\vecb{0} = 0\vecb{v}$
+for any $\vecb{v}$ at all, the zero vector counts as parallel to every vector.
+\end{definition}
+
+Parallel vectors can point the same way or in opposite directions. For
+instance, $\vecb{v}$ and $-4\vecb{v}$ are parallel even though they point in
+opposite directions.
+
+\begin{example}[Deciding which vectors are parallel]
+\label{ex:131-which-parallel}
+Suppose $\vecb{a}$ is a vector of length $2$ pointing straight up. A vector
+$\vecb{b}$ has length $5$ and points straight down, and a vector $\vecb{c}$ has
+length $2$ and points to the right. Which pairs among $\vecb{a}$, $\vecb{b}$,
+$\vecb{c}$ are parallel? For each parallel pair, find the scalar.
+\begin{solution}
+The vector $\vecb{b}$ is $\tfrac{5}{2}$ times as long as $\vecb{a}$ and points
+the opposite way, so $\vecb{b} = -\tfrac{5}{2}\vecb{a}$. Hence $\vecb{a}$ and
+$\vecb{b}$ are parallel (and equivalently $\vecb{a} = -\tfrac{2}{5}\vecb{b}$).
+
+No scalar multiple of a vertical arrow can be horizontal, so $\vecb{c}$ is not
+parallel to $\vecb{a}$ or to $\vecb{b}$. Notice that $\vecb{a}$ and $\vecb{c}$
+have the \emph{same length} but are still not parallel: being parallel is about
+direction, not size.
+\end{solution}
+\end{example}
+
+\begin{note}
+Once vectors have components, checking whether two vectors are parallel becomes
+a quick computation; see Example~\ref{ex:131-parallel-components}.
+\end{note}
+
+\section{Exercises}\label{sec:131-ex-scalar}
+
+\begin{exercise}
+A vector $\vecb{w}$ has length $8$ and points northeast. Give the length and
+direction of (a) $\tfrac{1}{4}\vecb{w}$, (b) $-3\vecb{w}$, (c) $-\vecb{w}/2$.
+\begin{solution}
+(a) length $2$, northeast; (b) length $24$, southwest; (c) length $4$,
+southwest.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+If $\vecb{v} \neq \vecb{0}$ and $c\vecb{v}$ has the same length as $\vecb{v}$,
+what are the possible values of $c$?
+\begin{solution}
+$\abs{c} = 1$, so $c = 1$ or $c = -1$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+True or false: if $\vecb{u}$ is parallel to $\vecb{v}$ and $\vecb{v}$ is parallel
+to $\vecb{w}$, then $\vecb{u}$ is parallel to $\vecb{w}$. (Hint: think about the
+zero vector.)
+\begin{solution}
+False in general. Take $\vecb{v} = \vecb{0}$: it is parallel to every vector,
+so $\vecb{u}$ and $\vecb{w}$ could be any two non-parallel vectors. The
+statement is true when $\vecb{v} \neq \vecb{0}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Explain why $c\vecb{v} = \vecb{0}$ forces $c = 0$ or $\vecb{v} = \vecb{0}$.
+\begin{solution}
+The length of $c\vecb{v}$ is $\abs{c}$ times the length of $\vecb{v}$. A product
+of two nonnegative numbers is $0$ only if one factor is $0$, so either
+$\abs{c} = 0$ or $\vecb{v}$ has length $0$, which means $\vecb{v} = \vecb{0}$.
+\end{solution}
+\end{exercise}

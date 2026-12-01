@@ -1,0 +1,74 @@
+%---
+% chapter: 0
+% section: 2
+% subsection: 2
+% title: The Dot Product
+% placeholder: true
+%---
+
+This page is \textbf{placeholder content} written for the website template
+preview. It is not a draft of the textbook and was not copied from the
+style-reference source or from other bots' files.
+
+\section{The algebraic definition}\label{the-algebraic-definition}
+
+If $\mathbf{u} = \langle u_1, u_2, u_3 \rangle$ and
+$\mathbf{v} = \langle v_1, v_2, v_3 \rangle$, their \textbf{dot product}
+is the scalar
+\[
+  \mathbf{u} \cdot \mathbf{v} = u_1 v_1 + u_2 v_2 + u_3 v_3.
+\]
+The same quantity has a geometric form that uses the magnitudes from
+section~\ref{vectors-in-r3} (see also Definition~\ref{def:placeholder-length})
+and the angle $\theta$ between the two vectors:
+\[
+  \mathbf{u} \cdot \mathbf{v} = \norm{\mathbf{u}}\,\norm{\mathbf{v}}\cos\theta.
+\]
+
+\begin{definition}[The dot product (placeholder)]
+\label{def:placeholder-dot}
+A placeholder definition: the dot product of two lists of components of the
+same length is the sum of the products of corresponding components. The
+result is a single real number, not a vector.
+\end{definition}
+
+\begin{theorem}[A test for orthogonality (placeholder)]
+\label{thm:placeholder-ortho}
+A placeholder theorem: two nonzero vectors $\mathbf{u}$ and $\mathbf{v}$
+are orthogonal if and only if $\mathbf{u} \cdot \mathbf{v} = 0$.
+\end{theorem}
+
+\begin{procedure}[To recover the angle (placeholder)]
+\label{proc:placeholder-angle}
+\begin{enumerate}
+  \item Compute the three quantities $\mathbf{u} \cdot \mathbf{v}$,
+        $\norm{\mathbf{u}}$, and $\norm{\mathbf{v}}$.
+  \item If neither length is zero, set
+        $\displaystyle \cos\theta = (\mathbf{u} \cdot \mathbf{v})/(\norm{\mathbf{u}}\,\norm{\mathbf{v}})$
+        and solve for the angle $\theta$ in $[0,\pi]$.
+\end{enumerate}
+\end{procedure}
+
+\begin{example}[An orthogonal pair (placeholder)]
+\label{ex:placeholder-dot}
+Let $\mathbf{u} = \langle 1, 2, 2 \rangle$ and
+$\mathbf{v} = \langle -2, 1, 0 \rangle$. Decide whether the vectors are
+orthogonal, and record their lengths.
+\begin{solution}
+The dot product is $\mathbf{u} \cdot \mathbf{v} = -2 + 2 + 0 = 0$, so the
+vectors are orthogonal. Their lengths are $\norm{\mathbf{u}} = 3$ and
+$\norm{\mathbf{v}} = \sqrt{5}$.
+\end{solution}
+\end{example}
+
+\begin{note}
+A placeholder note: the angle $\theta$ is the smaller angle between the two
+directions, so $0 \leq \theta \leq \pi$. When the vectors point the same
+way, $\cos\theta = 1$ and the dot product is as large as the product of the
+lengths. When they are perpendicular, $\cos\theta = 0$ and the dot product
+is zero.
+\end{note}
+
+The identity $\norm{\mathbf{u}}^2 = \mathbf{u} \cdot \mathbf{u}$ ties this
+page back to magnitude: the square of a length is a dot product of a vector
+with itself.

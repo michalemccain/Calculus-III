@@ -1,0 +1,162 @@
+%---
+% chapter: 13
+% section: 1
+% subsection: 1
+% title: Basic Vector Operations
+%---
+
+Up to now, almost every quantity you have worked with in calculus has been a
+single number: the value of a function, the slope of a tangent line, the area
+under a curve. Many things in the physical world need more than one number to
+describe them, though. If a friend tells you a storm is moving at 40 kilometers
+per hour, your next question is surely, \emph{toward where?} Multivariable
+calculus is built on objects that carry both a size and a direction, and this
+section introduces them in the plane, where we can draw everything.
+
+\section{Scalars and vectors}\label{sec:131-scalars-vectors}
+
+A quantity that is completely described by one real number is called a
+\term{scalar}{scalar}. The mass of a backpack (7 kg), the temperature of a cup of
+coffee ($68^\circ$C), and the time it takes to drive to campus (25 minutes) are
+all scalars.
+
+A quantity that has both a size and a direction is called a \term{vector}{vector}.
+Some everyday examples:
+\begin{itemize}
+  \item \textbf{Displacement:} ``the library is 300 meters northwest of the
+        parking structure'' tells you how far \emph{and} which way.
+  \item \textbf{Velocity:} a cyclist riding 9 meters per second due south.
+  \item \textbf{Force:} a push of 50 newtons directed straight down on a
+        tabletop.
+\end{itemize}
+The size of a vector is called its \term{magnitude}{magnitude} (or length). Notice that
+\emph{speed} is a scalar, while \emph{velocity} is a vector; the speed is the
+magnitude of the velocity.
+
+\begin{checkpoint}[type=mc, multi=true]
+\label{cp:131-scalar-or-vector}
+Which of the following quantities are vectors? Select all that apply.
+\choice{The length of a running track, 400 meters}
+\choice*{A plane's velocity, 800 km/h heading west}
+\choice{The price of a textbook}
+\choice*{The force of gravity on a 2 kg rock}
+\explanation{A vector needs a direction as well as a size. The velocity and the
+gravitational force both point somewhere; the length and the price do not.}
+\end{checkpoint}
+
+\section{Drawing and naming vectors}\label{sec:131-drawing-vectors}
+
+The natural picture of a vector is an arrow. The length of the arrow
+represents the magnitude, and the arrowhead points in the direction.
+
+\begin{definition}[Vector in the plane]
+\label{def:131-vector}
+A \term{vector}{vector} in the plane is a quantity with a magnitude and a direction.
+It is represented by a directed line segment, or arrow. If the arrow starts at
+the point $P$ and ends at the point $Q$, then $P$ is the \term{initial-point}{initial point}
+(or \term{initial-point}{tail}), $Q$ is the \term{terminal-point}{terminal point} (or \term{terminal-point}{head}), and the
+vector is written $\overrightarrow{PQ}$.
+\end{definition}
+
+When we do not need to mention the endpoints, we name vectors with single
+bold letters such as $\vecb{u}$, $\vecb{v}$, and $\vecb{w}$. Bold type is hard
+to produce with a pencil, so on paper most people draw a small arrow over the
+letter: $\vec{v}$. Plain italic letters such as $c$ and $t$ will always stand
+for scalars.
+
+\begin{note}
+Get into the habit now of marking every vector you write by hand with an arrow.
+Mixing up a vector and a scalar is one of the most common sources of lost
+points in this course, and the arrow makes the difference visible.
+\end{note}
+
+\section{When are two vectors equal?}\label{sec:131-equal-vectors}
+
+A vector records \emph{how far} and \emph{which way}, but not \emph{where}. Moving
+an arrow around the plane without rotating or stretching it does not change
+the vector it represents.
+
+\begin{definition}[Equal vectors and the zero vector]
+\label{def:131-equal}
+Think of an arrow as a single move across the plane. Two arrows describe the
+same move, and the vectors they represent are \term{equal-vectors}{equal}, exactly
+when a pure translation (a slide with no turning and no stretching) carries
+one arrow onto the other. We record this as $\vecb{u} = \vecb{v}$. Only length
+and direction survive a slide, so they are the only things equality checks. The \term{zero-vector}{zero vector},
+written $\vecb{0}$, has magnitude $0$; its initial and terminal points
+coincide, and it has no specified direction.
+\end{definition}
+
+\interactivefigure{fig-13-1-1}{Drag the arrow anywhere in the plane. Its tail and head move together, so it always represents the same vector. Drag the head alone to change the vector, and turn on Show equal copies to see other arrows that represent it.}
+
+\begin{example}[Recognizing equal arrows on a grid]
+\label{ex:131-equal-arrows}
+On a coordinate grid, consider the points
+\[
+  A(1, 1),\quad B(4, 3),\quad C(-2, 0),\quad D(1, 2),\quad E(0, -1),\quad F(2, -4).
+\]
+Which of the vectors $\overrightarrow{AB}$, $\overrightarrow{CD}$, and
+$\overrightarrow{EF}$ are equal?
+\begin{solution}
+Describe each arrow by how far it runs horizontally and vertically.
+\begin{itemize}
+  \item Going from $A$ to $B$, we move $3$ units right and $2$ units up.
+  \item Going from $C$ to $D$, we move $3$ units right and $2$ units up.
+  \item Going from $E$ to $F$, we move $2$ units right and $3$ units down.
+\end{itemize}
+The arrows $\overrightarrow{AB}$ and $\overrightarrow{CD}$ have the same length and
+point the same way, so $\overrightarrow{AB} = \overrightarrow{CD}$ even though
+they start at different places. The arrow $\overrightarrow{EF}$ points
+down and to the right, so it is not equal to either of the others.
+\end{solution}
+\end{example}
+
+The idea in this example, describing an arrow by its horizontal and vertical
+runs, will become the \emph{component form} of a vector in
+Definition~\ref{def:131-components}.
+
+\begin{note}
+Reversing an arrow changes the vector. The vector $\overrightarrow{QP}$ has the
+same length as $\overrightarrow{PQ}$ but points the opposite way, so
+$\overrightarrow{QP} \neq \overrightarrow{PQ}$ unless $P = Q$.
+\end{note}
+
+\section{Exercises}\label{sec:131-ex-basic}
+
+\begin{exercise}
+Classify each quantity as a scalar or a vector: (a) the volume of a water
+bottle; (b) a gust of wind blowing east at 15 km/h; (c) the number of
+students in a class; (d) the pull of a dog's leash on your hand.
+\begin{solution}
+(a) scalar; (b) vector; (c) scalar; (d) vector.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Let $P(2, -1)$, $Q(5, 3)$, $R(-4, 0)$, and $S(-1, 4)$. Is
+$\overrightarrow{PQ} = \overrightarrow{RS}$? Is
+$\overrightarrow{PQ} = \overrightarrow{SR}$? Explain.
+\begin{solution}
+Both $\overrightarrow{PQ}$ and $\overrightarrow{RS}$ go $3$ right and $4$ up, so
+$\overrightarrow{PQ} = \overrightarrow{RS}$. The vector $\overrightarrow{SR}$ goes
+$3$ left and $4$ down, the opposite direction, so
+$\overrightarrow{PQ} \neq \overrightarrow{SR}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+A vector $\vecb{v}$ has its tail at $(0, 0)$ and its head at $(-2, 5)$. An arrow
+equal to $\vecb{v}$ has its tail at $(3, 1)$. Where is its head?
+\begin{solution}
+The arrow must also move $2$ left and $5$ up, so its head is at $(1, 6)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Explain why it makes sense that the zero vector has no particular direction.
+\begin{solution}
+Its initial and terminal points are the same point, so the ``arrow'' has no
+length and there is nothing to point along. Any direction we assigned would be
+arbitrary.
+\end{solution}
+\end{exercise}

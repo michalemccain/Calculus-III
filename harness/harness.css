@@ -1,0 +1,51 @@
+/* Harness-only layout (not part of the site). Uses theme tokens only. */
+.harness {
+  max-width: calc(var(--measure) + 2 * var(--layout-pad-x));
+  margin: 0 auto;
+  padding: var(--space-4) var(--layout-pad-x) var(--layout-pad-bottom);
+  font-family: var(--font-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  color: var(--color-body-text);
+}
+
+.harness h1,
+.harness h2 {
+  font-family: var(--font-heading);
+  color: var(--color-section-title);
+}
+
+.harness__note {
+  font-family: var(--font-ui);
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.harness__spacer {
+  min-height: 3600px;
+  border-left: var(--border-width) dashed var(--color-rule);
+  padding-left: var(--space-4);
+}
+
+.harness__outside {
+  min-height: var(--min-target);
+  padding: var(--space-4);
+  background: var(--color-callout-bg);
+}
+
+.lifecycle .tb-controls {
+  display: none;
+}
+
+.lifecycle .tb-panel {
+  min-height: 3rem;
+  aspect-ratio: 16 / 1;
+}
+
+.lifecycle .tb-figure--interactive figcaption {
+  margin: 0;
+}
+
+.lifecycle .tb-figure--interactive {
+  margin: var(--space-2) 0;
+}

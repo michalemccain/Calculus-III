@@ -1,0 +1,9 @@
+{
+ "id": "demo-plane-region",
+ "alt": "The region D in the xy-plane between the parabola y = x squared (below) and the line y = 2x (above), for x from 0 to 2. The curves meet at the origin and at (2, 4). A thin vertical strip at one value of x runs from the parabola up to the line, showing that y goes from x squared to 2x.",
+ "caption": "A region of Type I: <em>D</em> = {(<em>x</em>, <em>y</em>) : 0 ≤ <em>x</em> ≤ 2, <em>x</em><sup>2</sup> ≤ <em>y</em> ≤ 2<em>x</em>}. Each vertical strip enters <em>D</em> on the lower curve and leaves on the upper curve.",
+ "label": "Demo Figure 0.7",
+ "svg": "demo-plane-region.svg",
+ "png": "demo-plane-region.png",
+ "tokens_from": "assets/theme.css"
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if not_found %}Page not found — {{ book.title }}{% elif is_glossary|default(false) %}Glossary — {{ book.title }}{% elif page %}{{ page.number_label }} {{ page.subsection_title }} — {{ book.title }}{% else %}{{ book.title }} · {{ book.subtitle }}{% endif %}</title>
+  <meta name="description" content="{{ book.description | trim }}">
+  <meta name="author" content="{{ book.author }}, {{ book.institution }}">
+  <link rel="stylesheet" href="{{ rel('assets/theme.css') }}">
+  <link rel="stylesheet" href="{{ rel('assets/katex.min.css') }}">
+  <link rel="stylesheet" href="{{ rel('assets/textbook.css') }}">
+  <link rel="stylesheet" href="{{ rel('assets/generated-layout.css') }}">
+  <link rel="stylesheet" href="{{ rel('assets/questions.css') }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc">
+        <span class="toc-toggle__icon" aria-hidden="true"></span>
+        Contents
+      </button>
+      <a class="site-title" href="{{ rel('index.html') }}">
+        <span class="site-title__book">{{ book.title }}</span>
+        <span class="site-title__sub">{{ book.subtitle }}</span>
+      </a>
+      <p class="site-byline">{{ book.author }}, {{ book.institution }}</p>
+      {% if page %}
+      <nav class="toolbar-nav" aria-label="Previous and next subsection">
+        {% if page.prev %}
+        <a class="toolbar-nav__btn" href="{{ rel(page.prev.href) }}" aria-label="Previous subsection: {{ page.prev.number_label }} {{ page.prev.subsection_title }}">‹</a>
+        {% else %}
+        <span class="toolbar-nav__btn is-disabled" aria-disabled="true" title="No previous subsection">‹</span>
+        {% endif %}
+        {% if page.next %}
+        <a class="toolbar-nav__btn" href="{{ rel(page.next.href) }}" aria-label="Next subsection: {{ page.next.number_label }} {{ page.next.subsection_title }}">›</a>
+        {% else %}
+        <span class="toolbar-nav__btn is-disabled" aria-disabled="true" title="No next subsection">›</span>
+        {% endif %}
+      </nav>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="toc-backdrop" data-toc-backdrop hidden></div>
+
+  <div class="layout">
+    <aside id="toc" class="toc" aria-label="Table of contents">
+      <div class="toc__head">
+        <h2 class="toc__heading">Contents</h2>
+        <button type="button" class="toc-close" data-toc-close>
+          Close contents
+        </button>
+      </div>
+      <nav class="toc__nav">
+        <ol class="toc__chapters">
+          {% for chapter in toc %}
+          <li class="toc__chapter{% if page and page.chapter == chapter.number %} is-current-chapter{% endif %}">
+            {% if chapter.href %}
+            <a class="toc__chapter-link" href="{{ rel(chapter.href) }}">
+              <span class="toc__kicker">Chapter {{ chapter.number }}</span>
+              <span class="toc__name">{{ chapter.title }}</span>
+            </a>
+            {% else %}
+            <span class="toc__chapter-link toc__coming-soon">
+              <span class="toc__kicker">Chapter {{ chapter.number }}</span>
+              <span class="toc__name">{{ chapter.title }}</span>
+            </span>
+            {% endif %}
+            <ol class="toc__sections">
+              {% for section in chapter.sections %}
+              <li class="toc__section{% if page and page.chapter == chapter.number and page.section == section.number %} is-current-section{% endif %}">
+                {% if section.href %}
+                <a href="{{ rel(section.href) }}">{{ section.number_label }} {{ section.title }}</a>
+                {% else %}
+                <span class="toc__coming-soon">{{ section.number_label }} {{ section.title }}</span>
+                {% endif %}
+                {% if section.subsections %}
+                <ol class="toc__subsections">
+                  {% for sub in section.subsections %}
+                  <li{% if page and page.slug == sub.slug %} class="is-current"{% endif %}>
+                    <a href="{{ rel(sub.href) }}"{% if page and page.slug == sub.slug %} aria-current="page"{% endif %}>{{ sub.number_label }} {{ sub.subsection_title }}</a>
+                  </li>
+                  {% endfor %}
+                </ol>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ol>
+          </li>
+          {% endfor %}
+        </ol>
+      </nav>
+      <p class="toc__footer">
+        <a class="toc__footer-link"{% if is_glossary|default(false) %} aria-current="page"{% endif %} href="{{ rel('glossary.html') }}">Glossary</a>
+      </p>
+    </aside>
+
+    <div class="main-col">
+      {% if page %}
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="{{ rel('index.html') }}">{{ book.title }}</a></li>
+          <li><a href="{{ rel(page.chapter_href) }}">Chapter {{ page.chapter }} · {{ page.chapter_title }}</a></li>
+          <li><a href="{{ rel(page.section_href) }}">{{ page.section_label }} {{ page.section_title }}</a></li>
+          <li aria-current="page">{{ page.number_label }} {{ page.subsection_title }}</li>
+        </ol>
+      </nav>
+      {% endif %}
+
+      <main id="main">
+        {% if not_found %}
+        <article class="article">
+          <h1>Page not found</h1>
+          <p>That address is not part of this Interactive Textbook. Return to the <a href="{{ rel('index.html') }}">home page</a> or pick a section from the contents.</p>
+        </article>
+        {% elif is_glossary|default(false) %}
+        <article class="article article--glossary">
+          <h1>Glossary</h1>
+          {{ content | safe }}
+        </article>
+        {% elif page %}
+        <article class="article">
+          {% if page.placeholder %}
+          <p class="placeholder-banner" role="note">
+            Placeholder section — sample math for layout and build checks, not textbook prose.
+          </p>
+          {% endif %}
+          <p class="article__section-title">{{ page.section_label }} {{ page.section_title }}</p>
+          <h1>{{ page.number_label }} {{ page.subsection_title }}</h1>
+          {{ content | safe }}
+        </article>
+        {% else %}
+        <article class="article article--home">
+          <h1>{{ book.title }}</h1>
+          <p class="lede">{{ book.subtitle }} by {{ book.author }}, {{ book.institution }}.</p>
+          <p>This is the Interactive Textbook for Calculus III (MATH V21C) at Ventura College. Section 13.1, Vectors in the Plane, is available below. Later sections will appear as they are written.</p>
+          <nav class="home-toc" aria-label="Book contents">
+            {% for chapter in toc %}
+            <section class="home-toc__chapter">
+              <h2>Chapter {{ chapter.number }}. {{ chapter.title }}</h2>
+              {% for section in chapter.sections %}
+              <h3>{{ section.number_label }} {{ section.title }}</h3>
+              {% if section.subsections %}
+              <ol>
+                {% for sub in section.subsections %}
+                <li>
+                  <a href="{{ rel(sub.href) }}">{{ sub.number_label }} {{ sub.subsection_title }}</a>
+                  {% if sub.placeholder %}<span class="tag">Placeholder</span>{% endif %}
+                </li>
+                {% endfor %}
+              </ol>
+              {% else %}
+              <p class="coming-soon">Coming soon</p>
+              {% endif %}
+              {% endfor %}
+            </section>
+            {% endfor %}
+          </nav>
+        </article>
+        {% endif %}
+      </main>
+
+      {% if page %}
+      <nav class="pager" aria-label="Previous and next pages">
+        <div class="pager__row pager__row--subsections">
+          <p class="pager__label">Subsections</p>
+          <div class="pager__links">
+            {% if page.prev %}
+            <a class="pager__link pager__link--prev" href="{{ rel(page.prev.href) }}">
+              <span class="pager__dir">Previous subsection</span>
+              <span class="pager__title">{{ page.prev.number_label }} {{ page.prev.subsection_title }}</span>
+            </a>
+            {% else %}
+            <span class="pager__link pager__link--prev is-disabled">
+              <span class="pager__dir">Previous subsection</span>
+              <span class="pager__title">None — this is the first subsection</span>
+            </span>
+            {% endif %}
+            {% if page.next %}
+            <a class="pager__link pager__link--next" href="{{ rel(page.next.href) }}">
+              <span class="pager__dir">Next subsection</span>
+              <span class="pager__title">{{ page.next.number_label }} {{ page.next.subsection_title }}</span>
+            </a>
+            {% else %}
+            <span class="pager__link pager__link--next is-disabled">
+              <span class="pager__dir">Next subsection</span>
+              <span class="pager__title">None — this is the last subsection</span>
+            </span>
+            {% endif %}
+          </div>
+        </div>
+        <div class="pager__row pager__row--sections">
+          <p class="pager__label">Sections</p>
+          <div class="pager__links">
+            {% if page.prev_section %}
+            <a class="pager__link pager__link--prev" href="{{ rel(page.prev_section.href) }}">
+              <span class="pager__dir">Previous section</span>
+              <span class="pager__title">{{ page.prev_section.section_label }} {{ page.prev_section.section_title }}</span>
+            </a>
+            {% else %}
+            <span class="pager__link pager__link--prev is-disabled">
+              <span class="pager__dir">Previous section</span>
+              <span class="pager__title">None — this is the first section in the preview</span>
+            </span>
+            {% endif %}
+            {% if page.next_section %}
+            <a class="pager__link pager__link--next" href="{{ rel(page.next_section.href) }}">
+              <span class="pager__dir">Next section</span>
+              <span class="pager__title">{{ page.next_section.section_label }} {{ page.next_section.section_title }}</span>
+            </a>
+            {% else %}
+            <span class="pager__link pager__link--next is-disabled">
+              <span class="pager__dir">Next section</span>
+              <span class="pager__title">None — this is the last section in the preview</span>
+            </span>
+            {% endif %}
+          </div>
+        </div>
+      </nav>
+      {% endif %}
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <p>{{ book.title }} · {{ book.subtitle }} · {{ book.author }}, {{ book.institution }}</p>
+      <p>A work in progress. Later sections will be added as they are written.</p>
+    </div>
+  </footer>
+
+  <script type="application/json" id="tb-tex-macros">{{ tex_macros_json | default('{}') | safe }}</script>
+  <script src="{{ rel('assets/textbook.js') }}"></script>
+  <script type="module" src="{{ rel('assets/tb-controls.js') }}"></script>
+  <script type="module" src="{{ rel('assets/tb-questions.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+# Placeholder glossary for the Interactive Textbook preview.
+# Keys are the first argument of \term{key}{display text}.
+# Definitions are original wording for this site; they may include $math$
+# and course macros from content/macros.tex.
+
+magnitude:
+  term: "magnitude"
+  definition: "The magnitude of a vector $\\vecb{v}$, written $\\norm{\\vecb{v}}$, is its length: the nonnegative distance from its tail to its head. In components it is the square root of the sum of the squares of the components, so $\\norm{\\langle a, b \\rangle} = \\sqrt{a^2 + b^2}$ in the plane and $\\norm{\\langle a, b, c \\rangle} = \\sqrt{a^2 + b^2 + c^2}$ in space."
+
+unit-vector:
+  term: "unit vector"
+  definition: "A unit vector is a vector whose magnitude is $1$. If $\\vecb{v}$ is not the zero vector, then $\\vecb{v}/\\norm{\\vecb{v}}$ is the unit vector pointing in the same direction as $\\vecb{v}$."
+
+dot-product:
+  term: "dot product"
+  definition: "The dot product of $\\vecb{u} = \\langle u_1, u_2, u_3 \\rangle$ and $\\vecb{v} = \\langle v_1, v_2, v_3 \\rangle$ is the number $u_1 v_1 + u_2 v_2 + u_3 v_3$. It is a scalar, not a vector."
+
+component:
+  term: "component"
+  definition: "A component of a vector is one of the numbers in its ordered list, telling how far the vector reaches along one coordinate direction. A vector $\\langle a, b \\rangle$ in the plane has two components, and a vector $\\langle a, b, c \\rangle$ in space has three."
+
+# --- Section 13.1 Vectors in the Plane (Interactive Textbook Writer) ---
+
+scalar:
+  term: "scalar"
+  definition: "A quantity described completely by a single real number, such as a mass, a temperature, or a length of time."
+
+vector:
+  term: "vector"
+  definition: "A quantity that has both a size (its magnitude) and a direction, pictured as an arrow from an initial point to a terminal point."
+
+initial-point:
+  term: "initial point"
+  definition: "The point where the arrow representing a vector begins; also called the tail. For $\\overrightarrow{PQ}$ it is $P$."
+
+terminal-point:
+  term: "terminal point"
+  definition: "The point where the arrow representing a vector ends, at the arrowhead; also called the head. For $\\overrightarrow{PQ}$ it is $Q$."
+
+equal-vectors:
+  term: "equal vectors"
+  definition: "Vectors whose arrows can be slid onto one another by a translation, with no turning or stretching; equality depends only on length and direction, never on location."
+
+zero-vector:
+  term: "zero vector"
+  definition: "The vector $\\vecb{0}$ of magnitude zero, whose initial and terminal points coincide; it has no particular direction. In the plane, $\\vecb{0} = \\langle 0, 0 \\rangle$."
+
+scalar-multiple:
+  term: "scalar multiple"
+  definition: "The vector $c\\vecb{v}$ whose length is $\\abs{c}$ times the length of $\\vecb{v}$, pointing the same way as $\\vecb{v}$ when $c > 0$ and the opposite way when $c < 0$."
+
+negative-of-a-vector:
+  term: "negative of a vector"
+  definition: "The vector $-\\vecb{v} = (-1)\\vecb{v}$, which has the same length as $\\vecb{v}$ but points in the opposite direction."
+
+parallel-vectors:
+  term: "parallel vectors"
+  definition: "Vectors related by scaling: $\\vecb{u} = c\\vecb{v}$ or $\\vecb{v} = c\\vecb{u}$ for some real number $c$. Their arrows run in the same or opposite directions, and the zero vector counts as parallel to every vector."
+
+vector-sum:
+  term: "vector sum"
+  definition: "The single move $\\vecb{u} + \\vecb{v}$ equivalent to making the move $\\vecb{u}$ and then the move $\\vecb{v}$: if $\\vecb{u} = \\overrightarrow{AB}$ and $\\vecb{v} = \\overrightarrow{BC}$, then $\\vecb{u} + \\vecb{v} = \\overrightarrow{AC}$. In components, corresponding entries are added."
+
+triangle-rule:
+  term: "triangle rule"
+  definition: "Adding vectors by chaining them as successive moves: go from $A$ to $B$ by the first vector and from $B$ to $C$ by the second; the sum is the direct move from $A$ to $C$, and the three arrows form a triangle."
+
+parallelogram-rule:
+  term: "parallelogram rule"
+  definition: "A construction of $\\vecb{u} + \\vecb{v}$: draw both vectors from a common tail, complete the parallelogram, and take the diagonal leaving the common tail."
+
+vector-difference:
+  term: "vector difference"
+  definition: "The vector $\\vecb{u} - \\vecb{v} = \\vecb{u} + (-\\vecb{v})$. Drawn tail to tail, it runs from the head of $\\vecb{v}$ to the head of $\\vecb{u}$."
+
+standard-position:
+  term: "standard position"
+  definition: "The placement of a vector with its initial point at the origin."
+
+position-vector:
+  term: "position vector"
+  definition: "The vector in standard position whose head is a given point; the position vector of the point $(a, b)$ is $\\langle a, b \\rangle$."
+
+component-form:
+  term: "component form"
+  definition: "The description of a vector by its displacements along the coordinate axes, written $\\langle a, b \\rangle$ in the plane."
+
+standard-unit-vectors:
+  term: "standard unit vectors"
+  definition: "In the plane, the vectors $\\vecb{i} = \\langle 1, 0 \\rangle$ and $\\vecb{j} = \\langle 0, 1 \\rangle$, which let any vector be written as $\\langle a, b \\rangle = a\\vecb{i} + b\\vecb{j}$."
+
+normalize:
+  term: "normalize"
+  definition: "To divide a nonzero vector by its own magnitude, producing the unit vector $\\vecb{v}/\\norm{\\vecb{v}}$ with the same direction."
+
+direction-angle:
+  term: "direction angle"
+  definition: "For a nonzero vector in the plane, the angle $\\theta$ measured counterclockwise from the positive $x$-axis, so that $\\vecb{v} = \\norm{\\vecb{v}}\\langle \\cos\\theta, \\sin\\theta \\rangle$."
+
+velocity:
+  term: "velocity"
+  definition: "The vector describing how an object moves: its direction is the direction of motion and its magnitude is the speed."
+
+speed:
+  term: "speed"
+  definition: "The magnitude of a velocity vector; a scalar that says how fast an object moves but not in which direction."
+
+force:
+  term: "force"
+  definition: "A push or pull on an object, modeled as a vector whose magnitude is the strength of the push or pull, measured in newtons."
+
+resultant-force:
+  term: "resultant force"
+  definition: "The vector sum of all forces acting on an object; it has the same effect as the individual forces combined."
+
+equilibrium:
+  term: "equilibrium"
+  definition: "The state of an object whose resultant force is the zero vector, so the forces on it balance."

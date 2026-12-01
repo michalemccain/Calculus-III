@@ -1,0 +1,171 @@
+%---
+% chapter: 13
+% section: 1
+% subsection: 6
+% title: Vector Operations in Terms of Components
+%---
+
+We defined scaling, adding, and subtracting vectors with pictures. Now that
+vectors have components, each of those operations turns out to be a simple
+rule applied one coordinate at a time. This is what makes vectors so practical:
+the geometry is in the pictures, and the computation is in the components.
+
+\section{Componentwise rules}\label{sec:131-componentwise}
+
+\begin{definition}[Vector operations in components]
+\label{def:131-component-ops}
+Let $\vecb{u} = \langle u_1, u_2 \rangle$ and $\vecb{v} = \langle v_1, v_2 \rangle$
+be vectors and $c$ a scalar. Then
+\begin{align*}
+  \vecb{u} + \vecb{v} &= \langle u_1 + v_1,\; u_2 + v_2 \rangle, \\
+  \vecb{u} - \vecb{v} &= \langle u_1 - v_1,\; u_2 - v_2 \rangle, \\
+  c\vecb{u} &= \langle c\,u_1,\; c\,u_2 \rangle.
+\end{align*}
+\end{definition}
+
+Why do these agree with the arrow pictures? For the sum, follow the triangle
+rule: starting at the origin, the arrow $\vecb{u}$ moves you $u_1$ across and
+$u_2$ up, and then $\vecb{v}$ moves you a further $v_1$ across and $v_2$ up.
+Your total horizontal move is $u_1 + v_1$ and your total vertical move is
+$u_2 + v_2$. For the scalar multiple, stretching an arrow by a factor $c$
+stretches its horizontal and vertical runs by the same factor, and a negative
+$c$ reverses both runs, which reverses the arrow.
+
+\interactivefigure{fig-13-1-6}{Drag the heads of u and v and move the sliders for the scalars a and b. The figure builds the combination a u + b v tip to tail and reports its components.}
+
+\begin{example}[Combining two vectors]
+\label{ex:131-combining}
+Let $\vecb{u} = \langle 2, -5 \rangle$ and $\vecb{v} = \langle -3, 1 \rangle$.
+Find $4\vecb{u} - 3\vecb{v}$ and $\norm{\vecb{u} + \vecb{v}}$.
+\begin{solution}
+Scale first, then subtract componentwise:
+\[
+  4\vecb{u} - 3\vecb{v} = \langle 8, -20 \rangle - \langle -9, 3 \rangle
+  = \langle 8 + 9,\; -20 - 3 \rangle = \langle 17, -23 \rangle.
+\]
+For the second quantity, $\vecb{u} + \vecb{v} = \langle -1, -4 \rangle$, so
+\[
+  \norm{\vecb{u} + \vecb{v}} = \sqrt{(-1)^2 + (-4)^2} = \sqrt{17}.
+\]
+Notice that $\norm{\vecb{u}} + \norm{\vecb{v}} = \sqrt{29} + \sqrt{10} \approx 8.55$,
+which is larger than $\sqrt{17} \approx 4.12$. In general the length of a sum is
+\emph{not} the sum of the lengths.
+\end{solution}
+\end{example}
+
+\begin{checkpoint}[type=vector, answer={-12, 17}, tol=0.001]
+\label{cp:131-combination}
+With $\vecb{u} = \langle 2, -5 \rangle$ and $\vecb{v} = \langle -3, 1 \rangle$
+as in Example~\ref{ex:131-combining}, find the components of
+$2\vecb{v} - 3\vecb{u}$.
+\hint{Compute $2\vecb{v}$ and $3\vecb{u}$ first, then subtract one coordinate at a time.}
+\explanation{$2\vecb{v} - 3\vecb{u} = \langle -6, 2 \rangle - \langle 6, -15 \rangle = \langle -12, 17 \rangle$.}
+\end{checkpoint}
+
+\section{Length of a scalar multiple}\label{sec:131-length-scalar}
+
+The componentwise rule for $c\vecb{v}$ lets us confirm, with algebra, a fact we
+built into the geometric definition.
+
+\begin{theorem}[Magnitude of a scalar multiple]
+\label{thm:131-scalar-length}
+For every vector $\vecb{v}$ and every scalar $c$,
+\[
+  \norm{c\vecb{v}} = \abs{c}\,\norm{\vecb{v}}.
+\]
+\end{theorem}
+
+\textbf{Why it is true.} Write $\vecb{v} = \langle a, b \rangle$. Then
+$c\vecb{v} = \langle ca, cb \rangle$ and
+\[
+  \norm{c\vecb{v}} = \sqrt{c^2a^2 + c^2b^2} = \sqrt{c^2}\,\sqrt{a^2 + b^2} = \abs{c}\,\norm{\vecb{v}},
+\]
+using $\sqrt{c^2} = \abs{c}$, which holds for every real number $c$.
+
+\section{Solving vector equations and testing for parallel vectors}\label{sec:131-vector-equations}
+
+Componentwise rules let us solve equations in which the unknown is a vector.
+Because the rules look just like ordinary arithmetic, the familiar algebra
+steps carry over.
+
+\begin{example}[Solving for an unknown vector]
+\label{ex:131-solve-vector}
+Find the vector $\vecb{x}$ that satisfies
+$2\vecb{x} + \langle 1, -6 \rangle = \langle 7, 4 \rangle - \vecb{x}$.
+\begin{solution}
+Collect the unknown on one side by adding $\vecb{x}$ to both sides and
+subtracting $\langle 1, -6 \rangle$ from both sides:
+\[
+  3\vecb{x} = \langle 7, 4 \rangle - \langle 1, -6 \rangle = \langle 6, 10 \rangle.
+\]
+Multiplying by $\tfrac{1}{3}$ gives $\vecb{x} = \langle 2, \tfrac{10}{3} \rangle$.
+Check: $2\vecb{x} + \langle 1, -6\rangle = \langle 5, \tfrac{2}{3} \rangle$ and
+$\langle 7, 4 \rangle - \vecb{x} = \langle 5, \tfrac{2}{3} \rangle$.
+\end{solution}
+\end{example}
+
+Definition~\ref{def:131-parallel} asks for a scaling factor that turns one
+vector into the other. In components, $\langle a, b \rangle$ is a multiple
+of $\langle c, d \rangle$ when there is a single number $k$ with $a = kc$ and
+$b = kd$; the \emph{same} $k$ has to work for both components.
+
+\begin{example}[Testing for parallel vectors]
+\label{ex:131-parallel-components}
+Decide whether each pair is parallel: (a) $\langle 6, -9 \rangle$ and
+$\langle -4, 6 \rangle$; (b) $\langle 3, 5 \rangle$ and $\langle 6, 9 \rangle$.
+\begin{solution}
+\begin{enumerate}
+  \item We look for $k$ with $\langle -4, 6 \rangle = k\langle 6, -9 \rangle$.
+        The first components need $k = -\tfrac{4}{6} = -\tfrac{2}{3}$, and the
+        second components need $k = \tfrac{6}{-9} = -\tfrac{2}{3}$. The same
+        value works, so $\langle -4, 6 \rangle = -\tfrac{2}{3}\langle 6, -9 \rangle$
+        and the vectors are parallel (pointing in opposite directions).
+  \item Matching first components needs $k = 2$, but matching second components
+        needs $k = \tfrac{9}{5}$. No single scalar works, so the vectors are not
+        parallel.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\section{Exercises}\label{sec:131-ex-component-ops}
+
+\begin{exercise}
+Let $\vecb{a} = \langle -1, 4 \rangle$ and $\vecb{b} = \langle 5, 2 \rangle$.
+Compute (a) $\vecb{a} + \vecb{b}$, (b) $3\vecb{a} - 2\vecb{b}$,
+(c) $\norm{\vecb{b} - \vecb{a}}$.
+\begin{solution}
+(a) $\langle 4, 6 \rangle$; (b) $\langle -13, 8 \rangle$;
+(c) $\norm{\langle 6, -2 \rangle} = \sqrt{40} = 2\sqrt{10}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Solve $5\vecb{x} - \langle 2, 3 \rangle = 2\vecb{x} + \langle 7, -9 \rangle$ for $\vecb{x}$.
+\begin{solution}
+$3\vecb{x} = \langle 9, -6 \rangle$, so $\vecb{x} = \langle 3, -2 \rangle$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Find the value of $m$ that makes $\langle m, 10 \rangle$ parallel to
+$\langle -3, 4 \rangle$.
+\begin{solution}
+We need $10 = 4k$, so $k = \tfrac{5}{2}$, and then $m = -3k = -\tfrac{15}{2}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Find scalars $s$ and $t$ so that $s\langle 1, 2 \rangle + t\langle 3, -1 \rangle = \langle 10, 6 \rangle$.
+\begin{solution}
+Componentwise, $s + 3t = 10$ and $2s - t = 6$. Solving gives $s = 4$, $t = 2$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Show that for every $\vecb{v}$, the vector $-\vecb{v}$ has the same magnitude as
+$\vecb{v}$.
+\begin{solution}
+By Theorem~\ref{thm:131-scalar-length} with $c = -1$,
+$\norm{-\vecb{v}} = \abs{-1}\,\norm{\vecb{v}} = \norm{\vecb{v}}$.
+\end{solution}
+\end{exercise}

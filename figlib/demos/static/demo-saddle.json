@@ -1,0 +1,9 @@
+{
+ "id": "demo-saddle",
+ "alt": "A saddle-shaped surface z = x² − y² over the square −2 ≤ x ≤ 2, −2 ≤ y ≤ 2. Along the x-direction it curves upward like a parabola; along the y-direction it curves downward.",
+ "caption": "The saddle surface <em>z</em> = <em>x</em><sup>2</sup> − <em>y</em><sup>2</sup>.",
+ "label": "Demo Figure 0.1",
+ "svg": null,
+ "png": "demo-saddle.png",
+ "tokens_from": "assets/theme.css"
+}

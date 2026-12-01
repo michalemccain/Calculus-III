@@ -1,0 +1,172 @@
+%---
+% chapter: 13
+% section: 1
+% subsection: 8
+% title: Properties of Vector Operations
+%---
+
+When you simplified $3(x - 2) + 5x$ in algebra, you used rules such as the
+distributive law without a second thought. Vector addition and scalar
+multiplication obey a nearly identical list of rules. Knowing them lets you
+manipulate vector expressions confidently, without converting everything to
+components at every step.
+
+\section{The algebraic rules}\label{sec:131-rules}
+
+\begin{theorem}[Properties of vector operations]
+\label{thm:131-properties}
+For all vectors $\vecb{u}$, $\vecb{v}$, $\vecb{w}$ in $\R^2$ and all scalars
+$a$ and $c$:
+\begin{enumerate}
+  \item $\vecb{u} + \vecb{v} = \vecb{v} + \vecb{u}$
+        \quad (commutative law of addition)
+  \item $(\vecb{u} + \vecb{v}) + \vecb{w} = \vecb{u} + (\vecb{v} + \vecb{w})$
+        \quad (associative law of addition)
+  \item $\vecb{v} + \vecb{0} = \vecb{v}$
+        \quad (additive identity)
+  \item $\vecb{v} + (-\vecb{v}) = \vecb{0}$
+        \quad (additive inverse)
+  \item $a(c\vecb{v}) = (ac)\vecb{v}$
+        \quad (associative law of scalar multiplication)
+  \item $c(\vecb{u} + \vecb{v}) = c\vecb{u} + c\vecb{v}$
+        \quad (distributing a scalar over a vector sum)
+  \item $(a + c)\vecb{v} = a\vecb{v} + c\vecb{v}$
+        \quad (distributing a vector over a scalar sum)
+  \item $1\vecb{v} = \vecb{v}$ and $0\vecb{v} = \vecb{0}$
+        \quad (multiplying by one and by zero)
+\end{enumerate}
+\end{theorem}
+
+Each rule can be checked in components, where it reduces to the matching rule
+for real numbers applied in each coordinate. Here is one such check; the
+exercises ask you to try a few more.
+
+\textbf{Checking rule 6.} Let $\vecb{u} = \langle u_1, u_2 \rangle$ and
+$\vecb{v} = \langle v_1, v_2 \rangle$. Then
+\[
+\begin{aligned}
+  c(\vecb{u} + \vecb{v})
+  &= c\langle u_1 + v_1,\; u_2 + v_2 \rangle
+   = \langle c u_1 + c v_1,\; c u_2 + c v_2 \rangle \\
+  &= \langle c u_1, c u_2 \rangle + \langle c v_1, c v_2 \rangle
+   = c\vecb{u} + c\vecb{v}.
+\end{aligned}
+\]
+The only real work happened in the first line, where the ordinary distributive
+law $c(u_1 + v_1) = cu_1 + cv_1$ was used in each coordinate.
+
+Several of the rules also have a geometric meaning. Rule 1 is the
+parallelogram from Definition~\ref{def:131-sum}. Rule 6 says that if you scale
+a whole triangle of vectors by $c$, you get a similar triangle: the scaled
+sides still close up. Rule 2 says that when you chain three arrows tip to tail,
+it does not matter which pair you combine first.
+
+\interactivefigure{fig-13-1-8}{Drag the heads of u, v, and w. Toggle between grouping u and v first and grouping v and w first; both chains of arrows end at the same point. Shuffle or step through the order of the three vectors to see that the order does not matter either.}
+
+\section{Using the rules}\label{sec:131-using-rules}
+
+\begin{example}[Simplifying a vector expression]
+\label{ex:131-simplify}
+Simplify $3(\vecb{u} - 2\vecb{v}) + 2(4\vecb{v} - \vecb{u}) - \vecb{v}$.
+\begin{solution}
+Distribute the scalars (rule 6), then collect like terms (rules 1, 2, and 7):
+\[
+\begin{aligned}
+  3(\vecb{u} - 2\vecb{v}) + 2(4\vecb{v} - \vecb{u}) - \vecb{v}
+  &= 3\vecb{u} - 6\vecb{v} + 8\vecb{v} - 2\vecb{u} - \vecb{v} \\
+  &= (3 - 2)\vecb{u} + (-6 + 8 - 1)\vecb{v} \\
+  &= \vecb{u} + \vecb{v}.
+\end{aligned}
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Solving for a vector symbolically]
+\label{ex:131-solve-symbolic}
+Solve $5(\vecb{x} - \vecb{a}) = 2\vecb{x} + \vecb{b}$ for $\vecb{x}$ in terms of
+$\vecb{a}$ and $\vecb{b}$. Then find $\vecb{x}$ when $\vecb{a} = \langle 1, -1 \rangle$
+and $\vecb{b} = \langle 4, 8 \rangle$.
+\begin{solution}
+Distribute and collect the $\vecb{x}$ terms:
+\[
+  5\vecb{x} - 5\vecb{a} = 2\vecb{x} + \vecb{b}
+  \quad\Rightarrow\quad 3\vecb{x} = 5\vecb{a} + \vecb{b}
+  \quad\Rightarrow\quad \vecb{x} = \tfrac{1}{3}(5\vecb{a} + \vecb{b}).
+\]
+With the given vectors, $5\vecb{a} + \vecb{b} = \langle 5, -5 \rangle + \langle 4, 8 \rangle = \langle 9, 3 \rangle$,
+so $\vecb{x} = \langle 3, 1 \rangle$.
+\end{solution}
+\end{example}
+
+\begin{example}[The midpoint formula, with vectors]
+\label{ex:131-midpoint}
+Let $\vecb{p}$ and $\vecb{q}$ be the position vectors of points $P$ and $Q$.
+Show that the midpoint $M$ of segment $PQ$ has position vector
+$\tfrac{1}{2}(\vecb{p} + \vecb{q})$.
+\begin{solution}
+To reach $M$ from the origin, go to $P$ and then halfway along
+$\overrightarrow{PQ} = \vecb{q} - \vecb{p}$:
+\[
+  \overrightarrow{OM} = \vecb{p} + \tfrac{1}{2}(\vecb{q} - \vecb{p})
+  = \vecb{p} - \tfrac{1}{2}\vecb{p} + \tfrac{1}{2}\vecb{q}
+  = \tfrac{1}{2}(\vecb{p} + \vecb{q}).
+\]
+In coordinates, this is the familiar midpoint
+$\left(\tfrac{x_1 + x_2}{2}, \tfrac{y_1 + y_2}{2}\right)$.
+\end{solution}
+\end{example}
+
+\begin{checkpoint}[type=mc]
+\label{cp:131-properties}
+Which expression is equal to $2(\vecb{u} + 3\vecb{v}) - (\vecb{u} - \vecb{v})$?
+\choice{$\vecb{u} + 5\vecb{v}$}
+\choice*{$\vecb{u} + 7\vecb{v}$}
+\choice{$3\vecb{u} + 7\vecb{v}$}
+\choice{$\vecb{u} + 6\vecb{v}$}
+\explanation{$2\vecb{u} + 6\vecb{v} - \vecb{u} + \vecb{v} = \vecb{u} + 7\vecb{v}$.
+The minus sign in front of the parentheses changes $-\vecb{v}$ into $+\vecb{v}$.}
+\end{checkpoint}
+
+\section{Exercises}\label{sec:131-ex-properties}
+
+\begin{exercise}
+Simplify $4(2\vecb{a} - \vecb{b}) - 3(\vecb{a} + 2\vecb{b})$.
+\begin{solution}
+$5\vecb{a} - 10\vecb{b}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Prove rule 7 of Theorem~\ref{thm:131-properties} using components.
+\begin{solution}
+With $\vecb{v} = \langle v_1, v_2 \rangle$,
+$(a + c)\vecb{v} = \langle (a + c)v_1, (a + c)v_2 \rangle = \langle av_1 + cv_1, av_2 + cv_2 \rangle
+= a\vecb{v} + c\vecb{v}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Solve $\vecb{a} - 2\vecb{x} = 3(\vecb{x} + \vecb{b})$ for $\vecb{x}$.
+\begin{solution}
+$\vecb{a} - 3\vecb{b} = 5\vecb{x}$, so $\vecb{x} = \tfrac{1}{5}(\vecb{a} - 3\vecb{b})$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Let $P$ and $Q$ have position vectors $\vecb{p}$ and $\vecb{q}$. Find the position
+vector of the point one third of the way from $P$ to $Q$, and use it to find
+that point when $P = (-3, 6)$ and $Q = (9, 0)$.
+\begin{solution}
+$\vecb{p} + \tfrac{1}{3}(\vecb{q} - \vecb{p}) = \tfrac{2}{3}\vecb{p} + \tfrac{1}{3}\vecb{q}$.
+For the given points: $\tfrac{2}{3}\langle -3, 6 \rangle + \tfrac{1}{3}\langle 9, 0 \rangle = \langle 1, 4 \rangle$,
+so the point is $(1, 4)$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Use the rules in Theorem~\ref{thm:131-properties} to show that $-(\vecb{u} + \vecb{v}) = -\vecb{u} - \vecb{v}$.
+\begin{solution}
+$-(\vecb{u} + \vecb{v}) = (-1)(\vecb{u} + \vecb{v}) = (-1)\vecb{u} + (-1)\vecb{v} = -\vecb{u} - \vecb{v}$
+by rule 6 and the definition of the negative.
+\end{solution}
+\end{exercise}

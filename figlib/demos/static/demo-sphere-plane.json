@@ -1,0 +1,9 @@
+{
+ "id": "demo-sphere-plane",
+ "alt": "A translucent sphere of radius 1.5 centered at (1, 2, 1) and the plane 2x + y + 2z = 6 through its center, with the normal vector n = ⟨2, 1, 2⟩ drawn from the point Q(2, 0, 1) on the plane.",
+ "caption": "The sphere (<em>x</em> − 1)² + (<em>y</em> − 2)² + (<em>z</em> − 1)² = 2.25 and the plane 2<em>x</em> + <em>y</em> + 2<em>z</em> = 6.",
+ "label": "Demo: sphere and plane",
+ "svg": null,
+ "png": "demo-sphere-plane.png",
+ "tokens_from": "assets/theme.css"
+}

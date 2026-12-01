@@ -1,0 +1,157 @@
+%---
+% chapter: 13
+% section: 1
+% subsection: 3
+% title: Vector Addition and Subtraction
+%---
+
+Suppose you walk across a quad along one path and then turn and walk along a
+second path. Your overall change in position is a single arrow from where you
+started to where you finished. That arrow is the \emph{sum} of the two
+displacements, and it is the model for adding any two vectors.
+
+\section{Adding vectors geometrically}\label{sec:131-adding}
+
+\begin{definition}[Vector sum]
+\label{def:131-sum}
+Treat $\vecb{u}$ and $\vecb{v}$ as two moves made one after the other. Start at
+any point $A$ and make the move $\vecb{u}$, arriving at a point $B$; from $B$,
+make the move $\vecb{v}$, arriving at $C$. The \term{vector-sum}{sum}
+$\vecb{u} + \vecb{v}$ is the one-step move that goes straight from $A$ to $C$:
+\[
+  \vecb{u} + \vecb{v} = \overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{AC}.
+\]
+The three arrows outline a triangle, so this way of combining moves is called
+the \term{triangle-rule}{triangle rule} (or tip-to-tail rule). The result does
+not depend on the starting point $A$.
+\end{definition}
+
+There is a second, equally useful picture. Draw $\vecb{u}$ and $\vecb{v}$ with a
+common tail and complete the parallelogram they span. The diagonal starting at
+the common tail is $\vecb{u} + \vecb{v}$. This is the \term{parallelogram-rule}{parallelogram rule}.
+The two rules always agree: the far side of the parallelogram is a copy of
+$\vecb{v}$ sitting at the head of $\vecb{u}$, which is exactly the triangle rule.
+
+The parallelogram also shows that the order does not matter. Walking along
+$\vecb{u}$ then $\vecb{v}$, or along $\vecb{v}$ then $\vecb{u}$, takes you around
+opposite sides of the same parallelogram to the same corner, so
+$\vecb{u} + \vecb{v} = \vecb{v} + \vecb{u}$.
+
+\interactivefigure{fig-13-1-3}{Drag the heads of u and v. Switch between the tip-to-tail view, the parallelogram view, and the difference view to see how each one is built.}
+
+\begin{example}[Two legs of a walk]
+\label{ex:131-walk}
+A student walks $120$ meters due north from a bus stop, then $50$ meters due
+east to a classroom building. Describe the single displacement vector from the
+bus stop to the building.
+\begin{solution}
+Call the two legs $\vecb{n}$ (north, length $120$) and $\vecb{e}$ (east,
+length $50$). By the triangle rule, the total displacement is
+$\vecb{n} + \vecb{e}$, the arrow from the bus stop to the building. The two
+legs meet at a right angle, so the Pythagorean theorem gives its length:
+\[
+  \sqrt{120^2 + 50^2} = \sqrt{14400 + 2500} = \sqrt{16900} = 130 \text{ meters}.
+\]
+The direction is east of north by the angle $\theta$ with
+$\tan\theta = \tfrac{50}{120}$, so $\theta = \arctan\tfrac{5}{12} \approx 22.6^\circ$.
+The building is $130$ meters away, about $22.6^\circ$ east of due north.
+\end{solution}
+\end{example}
+
+\section{Subtracting vectors}\label{sec:131-subtracting}
+
+Subtraction is defined the same way it is for numbers: subtracting a vector
+means adding its negative.
+
+\begin{definition}[Vector difference]
+\label{def:131-difference}
+The \term{vector-difference}{difference} of $\vecb{u}$ and $\vecb{v}$ is
+$\vecb{u} - \vecb{v} = \vecb{u} + (-\vecb{v})$.
+\end{definition}
+
+There is a handy shortcut for drawing a difference. Put $\vecb{u}$ and
+$\vecb{v}$ tail to tail. Then $\vecb{u} - \vecb{v}$ is the arrow from the
+\emph{head of} $\vecb{v}$ to the \emph{head of} $\vecb{u}$. To see why, notice
+that following $\vecb{v}$ and then this arrow lands you at the head of
+$\vecb{u}$, so $\vecb{v} + (\vecb{u} - \vecb{v}) = \vecb{u}$. In the
+parallelogram picture, $\vecb{u} + \vecb{v}$ and $\vecb{u} - \vecb{v}$ are the
+two diagonals.
+
+\begin{note}
+A quick way to get the direction of $\vecb{u} - \vecb{v}$ right: the difference
+points \emph{toward} the first vector, $\vecb{u}$. Many sign errors come from
+drawing the arrow the wrong way.
+\end{note}
+
+\begin{example}[Diagonals of a parallelogram]
+\label{ex:131-parallelogram}
+Let $ABCD$ be a parallelogram with vertices listed in order around the figure,
+and let $\vecb{u} = \overrightarrow{AB}$ and $\vecb{v} = \overrightarrow{AD}$.
+Express each of the following in terms of $\vecb{u}$ and $\vecb{v}$:
+(a) $\overrightarrow{DC}$, (b) $\overrightarrow{AC}$, (c) $\overrightarrow{DB}$,
+(d) $\overrightarrow{AM}$, where $M$ is the point where the diagonals cross.
+\begin{solution}
+\begin{enumerate}
+  \item Opposite sides of a parallelogram are parallel, of equal length, and
+        (traversed in the same sense) point the same way, so
+        $\overrightarrow{DC} = \overrightarrow{AB} = \vecb{u}$.
+  \item Go from $A$ to $D$ and then from $D$ to $C$:
+        $\overrightarrow{AC} = \overrightarrow{AD} + \overrightarrow{DC} = \vecb{v} + \vecb{u}$.
+  \item The vectors $\overrightarrow{AB}$ and $\overrightarrow{AD}$ share the tail $A$, so
+        the arrow from the head of $\vecb{v}$ (at $D$) to the head of
+        $\vecb{u}$ (at $B$) is $\overrightarrow{DB} = \vecb{u} - \vecb{v}$.
+  \item The diagonals of a parallelogram bisect each other, so $M$ is the
+        midpoint of $AC$ and
+        $\overrightarrow{AM} = \tfrac{1}{2}\overrightarrow{AC} = \tfrac{1}{2}(\vecb{u} + \vecb{v})$.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\section{Exercises}\label{sec:131-ex-addition}
+
+\begin{exercise}
+A kayaker paddles $3$ km due west and then $4$ km due south. Find the length
+of the total displacement and its direction measured from due west.
+\begin{solution}
+Length $\sqrt{3^2 + 4^2} = 5$ km; the direction is $\arctan\tfrac{4}{3} \approx 53.1^\circ$
+south of due west.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+For any three points $P$, $Q$, $R$, explain why
+$\overrightarrow{PQ} + \overrightarrow{QR} + \overrightarrow{RP} = \vecb{0}$.
+\begin{solution}
+By the triangle rule, $\overrightarrow{PQ} + \overrightarrow{QR} = \overrightarrow{PR}$.
+Adding $\overrightarrow{RP}$ takes you from $P$ back to $P$, so the total
+displacement is $\overrightarrow{PP} = \vecb{0}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+In the parallelogram of Example~\ref{ex:131-parallelogram}, express
+$\overrightarrow{CA}$ and $\overrightarrow{BD}$ in terms of $\vecb{u}$ and $\vecb{v}$.
+\begin{solution}
+$\overrightarrow{CA} = -(\vecb{u} + \vecb{v})$ and
+$\overrightarrow{BD} = \vecb{v} - \vecb{u}$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+In triangle $PQR$, let $\vecb{a} = \overrightarrow{PQ}$ and
+$\vecb{b} = \overrightarrow{PR}$, and let $N$ be the midpoint of side $QR$.
+Show that $\overrightarrow{PN} = \tfrac{1}{2}(\vecb{a} + \vecb{b})$.
+\begin{solution}
+$\overrightarrow{QR} = \vecb{b} - \vecb{a}$, so
+$\overrightarrow{PN} = \overrightarrow{PQ} + \tfrac{1}{2}\overrightarrow{QR}
+= \vecb{a} + \tfrac{1}{2}(\vecb{b} - \vecb{a}) = \tfrac{1}{2}(\vecb{a} + \vecb{b})$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Can the sum of two nonzero vectors be the zero vector? If so, describe when.
+\begin{solution}
+Yes, exactly when the second is the negative of the first: same length,
+opposite direction.
+\end{solution}
+\end{exercise}

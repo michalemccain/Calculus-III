@@ -1,0 +1,217 @@
+%---
+% chapter: 0
+% section: 0
+% subsection: 1
+% title: LaTeX test page
+% placeholder: true
+%---
+
+This page is a \textbf{LaTeX test page}. It is placeholder material written
+to exercise the local preview pipeline: every supported math delimiter and
+environment, the course macros, the semantic boxes, labels and
+cross-references, glossary terms, tips, exercises, and the figure macros. It is not a draft of the textbook
+and was not copied from another source.
+
+\section{Delimiters, macros, and headings}\label{sec:latex-delimiters}
+
+Inline math appears in two equivalent forms. Dollar delimiters give
+$\vecb{v} = \langle v_1, v_2, v_3 \rangle$ in $\R^3$, and escaped
+parentheses give the same idea as \(\norm{\vecb{v}}\) and \(\abs{k}\).
+The course macros \(\R\), \(\norm{\cdot}\), \(\vecb{v}\), and \(\abs{\cdot}\)
+are loaded from a shared file so Pandoc and KaTeX agree.
+
+A display without a number uses escaped brackets:
+\[
+  \mathbf{v} = v_1\,\mathbf{i} + v_2\,\mathbf{j} + v_3\,\mathbf{k}.
+\]
+The same display can wrap an \texttt{aligned} block:
+\[
+\begin{aligned}
+  \vec{a} &= \langle 1, 0, 0 \rangle, \\
+  \vec{b} &= \langle 0, 1, 0 \rangle.
+\end{aligned}
+\]
+
+\subsection{Numbered displays}\label{subsec:numbered-displays}
+
+A numbered equation can be referred to later. The first one is
+\begin{equation}
+  \label{eq:length}
+  \norm{\vecb{v}} = \sqrt{v_1^2 + v_2^2 + v_3^2}.
+\end{equation}
+An unnumbered companion is
+\begin{equation*}
+  \norm{\vecb{0}} = 0.
+\end{equation*}
+Several lines can be aligned and numbered,
+\begin{align}
+  \label{eq:align-a}
+  \vecb{u} \cdot \vecb{v} &= u_1 v_1 + u_2 v_2 + u_3 v_3, \\
+  \label{eq:align-b}
+  \vecb{u} \cdot \vecb{v} &= \norm{\vecb{u}}\,\norm{\vecb{v}}\cos\theta,
+\end{align}
+or left unnumbered,
+\begin{align*}
+  \vecb{u} \cdot \vecb{u} &= \norm{\vecb{u}}^2, \\
+  \vecb{u} \cdot \vecb{0} &= 0.
+\end{align*}
+A \texttt{gather} environment numbers a centered line,
+\begin{gather}
+  \label{eq:gather}
+  \abs{\vecb{u} \cdot \vecb{v}} \leq \norm{\vecb{u}}\,\norm{\vecb{v}},
+\end{gather}
+and a piecewise rule uses \texttt{cases}:
+\[
+  \abs{t} =
+  \begin{cases}
+    t  & t \geq 0, \\
+    -t & t < 0.
+  \end{cases}
+\]
+A custom tag marks Euler's identity
+\begin{equation}
+  \label{eq:euler}
+  e^{i\pi} + 1 = 0 \tag{Euler}.
+\end{equation}
+
+On this page, the length identity is~\eqref{eq:length}, the first aligned
+line is~\eqref{eq:align-a}, the Cauchy bound is~\eqref{eq:gather}, and the
+tagged display is~\eqref{eq:euler}. The heading of this part is
+section~\ref{sec:latex-delimiters}, and the subheading is
+~\ref{subsec:numbered-displays}.
+
+\section{Semantic boxes}\label{sec:boxes}
+
+\begin{definition}[Length $\norm{\vecb{u}}$ of a list of components (placeholder)]
+\label{def:latex-length}
+A placeholder definition: if a vector is written
+$\vecb{u} = \langle a, b, c \rangle$, its length is
+$\norm{\vecb{u}} = \sqrt{a^2 + b^2 + c^2}$. The zero vector is the unique
+list whose length is $0$.
+\end{definition}
+
+\begin{theorem}[Scaling a length (placeholder)]
+\label{thm:latex-scaling}
+A placeholder theorem: for any real number $k$ and any vector $\vecb{v}$,
+\[
+  \norm{k\vecb{v}} = \abs{k}\,\norm{\vecb{v}}.
+\]
+In particular, multiplying by $-1$ leaves the length unchanged.
+\end{theorem}
+
+\begin{procedure}[To form a unit vector (placeholder)]
+\label{proc:latex-unit}
+\begin{enumerate}
+  \item Compute the length $\norm{\vecb{v}}$ and confirm that it is not zero.
+  \item Divide each component of $\vecb{v}$ by that length. The result
+        $\hat{\vecb{v}} = \vecb{v}/\norm{\vecb{v}}$ satisfies
+        $\norm{\hat{\vecb{v}}} = 1$.
+\end{enumerate}
+\end{procedure}
+
+\begin{example}[A sample length and unit vector (placeholder)]
+\label{ex:latex-inside}
+Let $\vecb{a} = \langle 2, -1, 2 \rangle$. Find $\norm{\vecb{a}}$ and the
+unit vector in the direction of $\vecb{a}$.
+\begin{solution}
+The length is
+\[
+  \norm{\vecb{a}} = \sqrt{2^2 + (-1)^2 + 2^2} = \sqrt{9} = 3,
+\]
+so the unit vector is $\hat{\vecb{a}} = \langle \tfrac{2}{3}, -\tfrac{1}{3}, \tfrac{2}{3} \rangle$.
+\end{solution}
+\end{example}
+
+\begin{example}[A second placeholder calculation]
+\label{ex:latex-after}
+Let $\vecb{b} = \langle 0, 3, 4 \rangle$. Record its length.
+\end{example}
+\begin{solution}
+The length is $\norm{\vecb{b}} = 5$. This solution sits after the example,
+not inside it, so the pipeline must accept either placement.
+\end{solution}
+
+\begin{note}
+A placeholder note: the bars around a vector name its length in space, not
+the absolute value of a single number. Under the square root you add the
+squares of the components, just as the Pythagorean theorem measures a
+diagonal in a box. This note is collapsible.
+\end{note}
+
+\begin{summary}
+This placeholder summary collects the moving parts of the test: Definition~\ref{def:latex-length},
+Theorem~\ref{thm:latex-scaling}, and Procedure~\ref{proc:latex-unit} sit on
+this page; the length formula is~\eqref{eq:length}. A later chapter states
+the same idea as Definition~\ref{def:placeholder-length} on the
+components-and-magnitude placeholder page. Figure~\ref{fig-0-0-1} is the
+interactive control demo, and Figure~\ref{fig-0-0-2} is the static
+drawing.
+\end{summary}
+
+\section{Figures}\label{sec:figures}
+
+The first figure is reserved for the interactive control library. A missing
+module file is only a warning while that library is still being written.
+
+\interactivefigure{fig-0-0-1}{Demo of every control}
+
+The second figure is a small original static drawing. Its SVG is inlined and
+sanitized at build time; a PNG remains as a print and no-JS fallback.
+
+\staticfigure{fig-0-0-2}{A placeholder vector in the plane, drawn on labeled axes}{A placeholder static figure of $\vecb{v}$}
+
+Those two figures can also be reached by the ordinary references
+Figure~\ref{fig-0-0-1} and Figure~\ref{fig-0-0-2}.
+
+\section{Terms, tips, and exercises}\label{sec:terms-tips-exercises}
+
+The \term{magnitude}{magnitude} of a vector is written $\norm{\vecb{v}}$,
+and a \term{unit-vector}{unit vector} is one whose magnitude is $1$.
+The same idea can appear again as a second \term{magnitude}{length} trigger
+on this page, still looking up the key \texttt{magnitude}. A related
+operation is the \term{dot-product}{dot product}, which returns a scalar.
+Each component of $\vecb{v}$ is a \term{component}{component} of that list.
+
+\begin{tip}
+A placeholder tip: divide by the magnitude only when it is not zero.
+Tips are unnumbered and are a low-priority help box.
+\end{tip}
+
+\begin{exercise}
+\label{exr:latex-practice}
+Let $\vecb{w} = \langle 6, -2, 3 \rangle$. Find $\norm{\vecb{w}}$ and
+the unit vector in the direction of $\vecb{w}$.
+\begin{solution}
+The magnitude is
+\[
+  \norm{\vecb{w}} = \sqrt{6^2 + (-2)^2 + 3^2} = \sqrt{49} = 7,
+\]
+so the unit vector is $\hat{\vecb{w}} = \langle \tfrac{6}{7}, -\tfrac{2}{7}, \tfrac{3}{7} \rangle$.
+\end{solution}
+\end{exercise}
+
+This exercise is Exercise~\ref{exr:latex-practice}.
+
+\begin{checkpoint}[type=numeric, answer={5}, tol=0.001]
+\label{cp:latex-length}
+Let $\vecb{b} = \langle 0, 3, 4 \rangle$. What is $\norm{\vecb{b}}$?
+\hint{The length is the square root of the sum of the squares of the components.}
+\explanation{$\norm{\vecb{b}} = 5$.}
+\end{checkpoint}
+
+This Quick Check is Quick Check~\ref{cp:latex-length}.
+
+\begin{table}
+\caption{Placeholder lengths}
+\begin{tabular}{lcc}
+Quantity & Symbol & Value \\
+\hline
+A sample length & $\norm{\vecb{a}}$ & $3$ \\
+A second length & $\norm{\vecb{b}}$ & $5$ \\
+\end{tabular}
+\end{table}
+
+\begin{exercise}[tech]
+\label{exr:latex-tech}
+Use a calculator to record $\sqrt{2}$ to three decimal places.
+\end{exercise}

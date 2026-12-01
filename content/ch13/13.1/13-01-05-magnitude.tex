@@ -1,0 +1,122 @@
+%---
+% chapter: 13
+% section: 1
+% subsection: 5
+% title: Magnitude
+%---
+
+Once a vector has components, its length is a short calculation. The
+horizontal and vertical runs of the arrow are the legs of a right triangle, and
+the arrow itself is the hypotenuse. The Pythagorean theorem does the rest.
+
+\section{The length of a vector}\label{sec:131-length}
+
+\begin{definition}[Magnitude]
+\label{def:131-magnitude}
+The \term{magnitude}{magnitude} (or length) of the vector $\vecb{v} = \langle a, b \rangle$
+is
+\begin{equation}
+  \label{eq:131-magnitude}
+  \norm{\vecb{v}} = \sqrt{a^2 + b^2}.
+\end{equation}
+For the vector from $P(x_1, y_1)$ to $Q(x_2, y_2)$, this becomes
+\[
+  \norm{\overrightarrow{PQ}} = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2},
+\]
+which is the distance from $P$ to $Q$.
+\end{definition}
+
+The double bars distinguish the length of a vector from the absolute value
+$\abs{c}$ of a scalar, although the two ideas are cousins: both measure
+size and ignore direction. Some books write $\abs{\vecb{v}}$ for the magnitude;
+in this text we reserve single bars for numbers.
+
+\interactivefigure{fig-13-1-5}{Drag the head of the vector. The right triangle shows its legs, the readout shows the length, and the optional circle shows every vector with the same length. Use the radius slider to explore other circles.}
+
+\begin{example}[Computing lengths]
+\label{ex:131-lengths}
+Find (a) $\norm{\langle -20, 21 \rangle}$ and (b) the length of the vector from
+$R(2, -3)$ to $S(-4, 5)$.
+\begin{solution}
+\begin{enumerate}
+  \item By \eqref{eq:131-magnitude},
+        $\norm{\langle -20, 21 \rangle} = \sqrt{400 + 441} = \sqrt{841} = 29$.
+        The negative component does not make the length negative, because it
+        is squared.
+  \item First find the components:
+        $\overrightarrow{RS} = \langle -4 - 2,\; 5 - (-3) \rangle = \langle -6, 8 \rangle$.
+        Then $\norm{\overrightarrow{RS}} = \sqrt{36 + 64} = \sqrt{100} = 10$.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{checkpoint}[type=numeric, answer={sqrt(29)}, tol=0.001]
+\label{cp:131-magnitude}
+Find the magnitude of $\vecb{w} = \langle 2, -5 \rangle$. (You may enter
+\texttt{sqrt(29)} or a decimal.)
+\explanation{$\norm{\vecb{w}} = \sqrt{2^2 + (-5)^2} = \sqrt{29} \approx 5.385$.}
+\end{checkpoint}
+
+\section{Basic facts about length}\label{sec:131-length-facts}
+
+Because $a^2 + b^2 \geq 0$, every magnitude is a nonnegative number. Moreover,
+$a^2 + b^2 = 0$ only when $a = b = 0$. So
+\[
+  \norm{\vecb{v}} = 0 \quad\text{if and only if}\quad \vecb{v} = \vecb{0}.
+\]
+The zero vector is the only vector with no length at all.
+
+\begin{example}[Solving for a missing component]
+\label{ex:131-missing-component}
+For which values of $t$ does the vector $\langle t, t + 17 \rangle$ have length
+$53$?
+\begin{solution}
+Set the squared length equal to $53^2 = 2809$:
+\[
+  t^2 + (t + 17)^2 = 2809
+  \iff 2t^2 + 34t + 289 = 2809
+  \iff t^2 + 17t - 1260 = 0.
+\]
+This factors as $(t + 45)(t - 28) = 0$, so $t = 28$ or $t = -45$. Check:
+$\langle 28, 45 \rangle$ and $\langle -45, -28 \rangle$ both have length
+$\sqrt{784 + 2025} = \sqrt{2809} = 53$.
+\end{solution}
+\end{example}
+
+\begin{note}
+Squaring both sides, as in Example~\ref{ex:131-missing-component}, is the
+standard move when a length is given: it removes the square root and leaves a
+polynomial equation. Since lengths are never negative, no extraneous solutions
+are introduced as long as the given length is nonnegative.
+\end{note}
+
+\section{Exercises}\label{sec:131-ex-magnitude}
+
+\begin{exercise}
+Find the magnitude of each vector: (a) $\langle 12, -35 \rangle$,
+(b) $\langle -1, -1 \rangle$, (c) $\langle 0, -4 \rangle$.
+\begin{solution}
+(a) $\sqrt{144 + 1225} = \sqrt{1369} = 37$; (b) $\sqrt{2}$; (c) $4$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Find the length of the vector from $(-2, 7)$ to $(4, -1)$.
+\begin{solution}
+The vector is $\langle 6, -8 \rangle$, with length $10$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Find all $k$ such that $\norm{\langle k, 3 \rangle} = 5$.
+\begin{solution}
+$k^2 + 9 = 25$, so $k = 4$ or $k = -4$.
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+Describe the set of heads of all vectors in standard position with length $2$.
+\begin{solution}
+The circle of radius $2$ centered at the origin, $x^2 + y^2 = 4$.
+\end{solution}
+\end{exercise}
