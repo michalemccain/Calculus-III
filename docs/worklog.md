@@ -80,3 +80,84 @@ first commit:
   site is unpublished.
 - Updated `docs/hosting.md` with the live URL and the rule that future
   deploys need Michael's OK each time.
+
+
+The first publish completed on December 1, 2026 at 1:41 AM Pacific:
+
+- Repo: https://github.com/michalemccain/Calculus-III (public)
+- Live URL: https://michalemccain.github.io/Calculus-III/
+- Actions run 46613959994: build and check passed in 28m10s; deploy was approved
+  for this first publish and finished in 12s.
+- Verified live: index, glossary, and all nine 13.1 pages return 200; chapter 0
+  and the other dev-only placeholder pages return 404 and are absent from the
+  nav; CSS, JS, KaTeX, and figure modules under /Calculus-III/ return 200 with
+  no 404s or console errors. Figures on 13.1.1 and 13.1.4 render on desktop
+  (and 13.1.1 on phone) after being scrolled into view.
+- Screenshots (local only, gitignored): `screenshots-review/live-13-1--desktop.png`,
+  `live-13-1--phone.png`, plus full-page and 13.1.4 extras.
+- Future deploys still need Michael's OK each time. This worklog note was not
+  pushed, so it would not trigger a second deploy.
+
+## 2026-12-01 02:25 — rounded corners on Definition and Theorem boxes
+
+Uncommitted local change only. Not committed, pushed, or deployed.
+
+`assets/theme.css`:
+
+- New token `--box-radius-formal: 8px` in the Environment boxes section (existing radii are 0, 3px, and 5px; 8px is a modest step up so the larger formal boxes read as slightly rounded without looking casual).
+- Variant override on `.definition, .theorem` sets `--box-border-radius: var(--box-radius-formal)`. The shared rule in `textbook.css` already applies `border-radius: var(--box-border-radius)` to definition, theorem, procedure, summary, and important, so Procedure stays square. Example, Quick Check, and Note are unchanged.
+- No `overflow: hidden` (Definition 13.1.2 contains term tooltips; clipping would hide them and focus rings). These boxes have no header band or left accent border.
+
+Default rebuild: `./venv/bin/python scripts/build.py` (site lock, no `--dev`) → 9 subsection pages plus index in `site-output`.
+
+`./venv/bin/python scripts/check.py` → exit 0. Log: `/tmp/check-py-7.log`.
+
+- check_figures: OK (256 control tap targets)
+- check_questions: OK
+- Chapter 0 iPad tap targets: 585 measured, 0 below 44×44 CSS px
+- Student iPad tap targets: 1948 measured, 0 below 44×44 CSS px
+- Computed `border-radius` on the built student site: Definition and Theorem 8px; Procedure, Example, and Note 0px
+
+Screenshots (gitignored), cropped to the box, 2×:
+
+- `/workspace/textbook-site/screenshots-review/rounded-boxes/definition-13-1-2--desktop.png`
+- `/workspace/textbook-site/screenshots-review/rounded-boxes/definition-13-1-2--ipad-10-portrait.png`
+- `/workspace/textbook-site/screenshots-review/rounded-boxes/definition-13-1-2--phone.png`
+- `/workspace/textbook-site/screenshots-review/rounded-boxes/theorem-13-1-1--desktop.png`
+- `/workspace/textbook-site/screenshots-review/rounded-boxes/theorem-13-1-1--ipad-10-portrait.png`
+- `/workspace/textbook-site/screenshots-review/rounded-boxes/theorem-13-1-1--phone.png`
+
+Definition 13.1.2 is on `13-01-01-basic-vector-operations.html` (`#def:131-equal`). Theorem shots are Theorem 13.1.1, “Components of the vector between two points,” on `13-01-04-vector-components.html` (`#thm:131-components-pq`). 13.1 already has theorems, so the chapter-0 test page was not used.
+
+Section 13.1 also has Theorem 13.1.2 (13-01-06), 13.1.3 (13-01-07), and 13.1.4 (13-01-08).
+
+## 2026-12-01 03:09 — equation-number stack on narrow screens; both changes ready to publish
+
+Michael approved both of these at 2:32 AM Pacific (Manager question card): rounded corners on Definition and Theorem boxes, and the narrow-screen equation-number fix. This entry records the equation-number work; the 2:25 AM entry records the radius tokens. Neither change had been committed yet. Unrelated local work (`content/glossary.yaml`, `content/ch13/13.2/`, figlib and 13.2 figure files) is left uncommitted.
+
+`assets/theme.css` tokens:
+
+- `--eq-tag-stack-max: 640px` — same mid-width breakpoint already used by the pager. iPad 10 portrait (820px) and desktop stay above it.
+- `--eq-tag-gap: var(--space-2)` — space between the display math and a stacked tag.
+
+`assets/textbook.css`, shared display-equation rule (no per-page edits, no inline styles):
+
+- `@media (max-width: 640px)` — custom properties cannot be used in `@media`, so the query repeats the token value.
+- Selector `.katex-display > .katex > .katex-html > .tag` matches KaTeX's own tag rule in specificity and wins because `textbook.css` loads after `katex.min.css`.
+- On that breakpoint the tag is `position: static`, `width: fit-content`, `margin-left: auto`, so it sits on its own line below the equation, right-aligned, without a full-width background. Desktop is unchanged (tag stays `position: absolute; right: 0`).
+
+13.1 has three numbered display equations: 13.1.1 (`13-01-04-vector-components.html`, Theorem 13.1.1), 13.1.2 (`13-01-05-magnitude.html`), and 13.1.3 (`13-01-07-unit-vectors.html`). Measured after the rebuild:
+
+- Phone (390px): all three tags sit below the math, no overlap.
+- iPad 10 portrait and desktop: all three keep the side tag, no overlap.
+
+Default rebuild: `./venv/bin/python scripts/build.py` (site lock, no `--dev`).
+
+`./venv/bin/python scripts/check.py` → exit 0. Log: `/tmp/check-py-8.log`.
+
+- check_figures: OK
+- check_questions: OK
+- Chapter 0 iPad tap targets: 585 measured, 0 below 44×44 CSS px
+- Student iPad tap targets: 1948 measured, 0 below 44×44 CSS px
+
+Local review crops (gitignored): `screenshots-review/rounded-boxes/theorem-13-1-1-eqtag--{desktop,ipad-10-portrait,phone}.png`.

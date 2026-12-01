@@ -214,6 +214,7 @@
   --box-border-width: var(--border-width);
   --box-border-color: var(--color-frame);
   --box-border-radius: var(--radius-box);
+  --box-radius-formal: 8px;
   --box-padding-y: 0.7rem;
   --box-padding-x: 1rem;
   --box-bg: var(--color-paper);
@@ -222,6 +223,15 @@
   --label-size: var(--font-size-body);
   --label-weight: var(--font-weight-bold);
   --label-font: var(--font-sans);
+
+  /* ===== Numbered display equations ===== */
+  /* Viewport breakpoint at which numbered display-equation tags
+     move below the math (see textbook.css). 640px matches the
+     existing mid-width breakpoint used by the pager; iPad portrait
+     and desktop stay above it. Custom properties cannot be used
+     in @media, so the rule repeats this value. */
+  --eq-tag-stack-max: 640px;
+  --eq-tag-gap: var(--space-2);
 
   /* ===== Navigation look ===== */
   --toolbar-bg: var(--color-toolbar-bg);
@@ -312,6 +322,15 @@
   --ctrl-disabled-opacity: 0.55;
   --ctrl-delimiter-color: var(--color-frame);
   --ctrl-padding: 0.25rem 0.4rem;
+}
+
+/* Formal statement boxes only. Procedure, Example, Quick Check, and Note
+   keep the default --box-border-radius (0). The shared environment-box
+   rule in textbook.css reads this token. Overflow stays visible so term
+   tooltips and focus rings are not clipped; there is no header band. */
+.definition,
+.theorem {
+  --box-border-radius: var(--box-radius-formal);
 }
 
 /* ===== BEGIN tb-controls tokens (appended by the control library; append-only) =====

@@ -598,6 +598,26 @@ video {
   text-indent: 0;
 }
 
+/* On narrow viewports (max-width matches --eq-tag-stack-max;
+   custom properties cannot be used in @media), put the KaTeX
+   equation number on its own line below the math, right-aligned,
+   so the tag cannot cover the end of the equation. The selector
+   matches KaTeX's own .tag rule in specificity and wins because
+   textbook.css loads after katex.min.css. Desktop and iPad
+   portrait (820px+) keep the side-tag layout. */
+@media (max-width: 640px) {
+  .katex-display > .katex > .katex-html > .tag {
+    position: static;
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: var(--eq-tag-gap);
+    margin-left: auto;
+    margin-right: 0;
+    right: auto;
+  }
+}
+
 .article .katex {
   font-size: 1.05em;
 }
