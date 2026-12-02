@@ -169,8 +169,8 @@ video {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: var(--min-target);
-  min-width: var(--min-target);
+  min-height: var(--sidebar-toggle-size);
+  min-width: var(--sidebar-toggle-size);
   padding: var(--space-1) var(--space-3);
   border: var(--border-width) solid var(--toolbar-btn-border);
   border-radius: var(--radius-button);
@@ -370,12 +370,19 @@ video {
     overflow-y: auto;
     transform: var(--drawer-hidden-transform);
     visibility: hidden;
-    transition: transform 0.2s ease, visibility 0.2s;
+    /* Hide only after the slide-out finishes; opening makes it visible at once
+       so a 250ms check (and a tap) never races the duration token. */
+    transition:
+      transform var(--sidebar-transition-duration) var(--sidebar-transition-easing),
+      visibility 0s linear var(--sidebar-transition-duration);
   }
 
   body.toc-open .toc {
     transform: var(--drawer-visible-transform);
     visibility: visible;
+    transition:
+      transform var(--sidebar-transition-duration) var(--sidebar-transition-easing),
+      visibility 0s linear 0s;
   }
 }
 
@@ -399,9 +406,13 @@ video {
     container-name: main;
   }
 
-  .toc-toggle,
   .toc-close,
   .toc-backdrop {
+    display: none;
+  }
+
+  /* The toggle collapses the sidebar here, so it needs script. */
+  html:not(.js) .toc-toggle {
     display: none;
   }
 
@@ -413,6 +424,27 @@ video {
     max-height: calc(100vh - var(--header-height) - var(--space-7));
     overflow: auto;
     padding: var(--space-4) var(--space-1) var(--space-7) 0;
+    transition:
+      margin-left var(--sidebar-transition-duration) var(--sidebar-transition-easing),
+      opacity var(--sidebar-transition-duration) var(--sidebar-transition-easing),
+      visibility 0s linear 0s;
+  }
+
+  /* Collapsed: the sidebar slides out to the left and leaves the row, so the
+     content column grows to its usual maximum and is centered when there is
+     room to spare. Hidden once the slide ends so keyboard focus skips it. */
+  html.toc-collapsed .toc {
+    margin-left: var(--sidebar-collapsed-offset);
+    opacity: var(--sidebar-collapsed-opacity);
+    visibility: hidden;
+    transition:
+      margin-left var(--sidebar-transition-duration) var(--sidebar-transition-easing),
+      opacity var(--sidebar-transition-duration) var(--sidebar-transition-easing),
+      visibility 0s linear var(--sidebar-transition-duration);
+  }
+
+  html.toc-collapsed .main-col {
+    margin-inline: auto;
   }
 
   .layout {
@@ -437,6 +469,10 @@ video {
   .toc {
     flex: 0 0 var(--sidebar-width-mid);
     width: var(--sidebar-width-mid);
+  }
+
+  html.toc-collapsed .toc {
+    margin-left: var(--sidebar-collapsed-offset-mid);
   }
 }
 

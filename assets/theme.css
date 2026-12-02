@@ -206,6 +206,16 @@
   --drawer-width: min(22rem, 92vw);
   --drawer-hidden-transform: translateX(-105%);
   --drawer-visible-transform: none;
+
+  /* ===== Collapsible sidebar (persistent sidebar at 1100px and wider;
+     the phone drawer reuses the same duration and easing) ===== */
+  --sidebar-toggle-size: var(--min-target);
+  --sidebar-transition-duration: 0.2s;
+  --sidebar-transition-easing: ease;
+  /* Left margin that pulls the collapsed sidebar and its gap out of the row. */
+  --sidebar-collapsed-offset: calc(-1 * (var(--sidebar-width) + var(--layout-gap)));
+  --sidebar-collapsed-offset-mid: calc(-1 * (var(--sidebar-width-mid) + var(--layout-gap-mid)));
+  --sidebar-collapsed-opacity: 0;
   --focus-outline-width: 3px;
   --focus-outline-offset: 3px;
   --skip-offset: 0.75rem;
@@ -546,3 +556,10 @@
   }
 }
 /* ===== END tb-figure tokens ===== */
+
+/* Sidebar slide and phone drawer: no motion when the reader asks for none. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sidebar-transition-duration: 0s;
+  }
+}

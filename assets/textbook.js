@@ -1,5 +1,5 @@
 /**
- * Accessible table-of-contents drawer and help tips.
+ * Collapsible table of contents (desktop sidebar and phone drawer) and help tips.
  * Keyboard: Enter/Space toggles, Escape closes, Tab moves focus.
  * Touch: tap to toggle; tap outside to close.
  * Mouse: click to toggle; optional hover is not used (avoids touch conflicts).
@@ -15,8 +15,17 @@
     return Array.from((root || document).querySelectorAll(sel));
   }
 
-  /* ---------- Table of contents (mobile / tablet) ---------- */
+  /* ---------- Table of contents ----------
+   * One toggle button (data-toc-toggle) serves both layouts:
+   *  - 1100px and wider: the sidebar is persistent; the button collapses it
+   *    (slides it left) and restores it. The choice is remembered in
+   *    localStorage; a tiny script in <head> re-applies it before first paint.
+   *  - Narrower: the sidebar is an off-canvas drawer; the button opens it.
+   *    The drawer always starts closed on a new page and is not remembered.
+   */
 
+  const STORAGE_KEY = "tb-toc-collapsed";
+  const root = document.documentElement;
   const toc = $("#toc");
   const tocToggle = $("[data-toc-toggle]");
   const tocClose = $("[data-toc-close]");
@@ -27,12 +36,53 @@
     return desktopQuery.matches;
   }
 
+  function tocIsOpen() {
+    return document.body.classList.contains("toc-open");
+  }
+
+  function tocIsCollapsed() {
+    return root.classList.contains("toc-collapsed");
+  }
+
+  function storedCollapsed() {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY) === "1";
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function storeCollapsed(collapsed) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, collapsed ? "1" : "0");
+    } catch (e) {
+      /* Private mode or storage blocked: the choice just lasts for this page. */
+    }
+  }
+
+  // aria-expanded and the label always describe what the button will do next.
+  function syncTocToggle() {
+    if (!tocToggle) return;
+    const expanded = isDesktop() ? !tocIsCollapsed() : tocIsOpen();
+    tocToggle.setAttribute("aria-expanded", String(expanded));
+    tocToggle.setAttribute("aria-label", expanded ? "Hide navigation" : "Show navigation");
+  }
+
+  function setTocCollapsed(collapsed, persist) {
+    root.classList.toggle("toc-collapsed", collapsed);
+    if (persist) storeCollapsed(collapsed);
+    if (collapsed && toc && tocToggle && toc.contains(document.activeElement)) {
+      tocToggle.focus();
+    }
+    syncTocToggle();
+  }
+
   function setTocOpen(open) {
     if (!toc || !tocToggle) return;
     if (isDesktop()) open = false;
     document.body.classList.toggle("toc-open", open);
-    tocToggle.setAttribute("aria-expanded", String(open));
     if (tocBackdrop) tocBackdrop.hidden = !open;
+    syncTocToggle();
     if (open) {
       (tocClose || toc.querySelector("a")).focus();
     } else if (document.activeElement && toc.contains(document.activeElement)) {
@@ -40,13 +90,10 @@
     }
   }
 
-  function tocIsOpen() {
-    return document.body.classList.contains("toc-open");
-  }
-
   if (tocToggle) {
     tocToggle.addEventListener("click", function () {
-      setTocOpen(!tocIsOpen());
+      if (isDesktop()) setTocCollapsed(!tocIsCollapsed(), true);
+      else setTocOpen(!tocIsOpen());
     });
   }
   if (tocClose) {
@@ -63,8 +110,20 @@
   if (desktopQuery.addEventListener) {
     desktopQuery.addEventListener("change", function () {
       if (isDesktop()) setTocOpen(false);
+      syncTocToggle();
     });
   }
+
+  // Another tab changed the choice, or the page came back from the
+  // back/forward cache: follow the stored state.
+  window.addEventListener("storage", function (event) {
+    if (event.key === STORAGE_KEY) setTocCollapsed(storedCollapsed(), false);
+  });
+  window.addEventListener("pageshow", function (event) {
+    if (event.persisted) setTocCollapsed(storedCollapsed(), false);
+  });
+
+  syncTocToggle();
 
   /* ---------- Help tips ---------- */
 

@@ -161,3 +161,44 @@ Default rebuild: `./venv/bin/python scripts/build.py` (site lock, no `--dev`).
 - Student iPad tap targets: 1948 measured, 0 below 44×44 CSS px
 
 Local review crops (gitignored): `screenshots-review/rounded-boxes/theorem-13-1-1-eqtag--{desktop,ipad-10-portrait,phone}.png`.
+
+## 2026-12-02 — Collapsible left sidebar (requested by Michael via the Manager, Dec 2 1:03 AM)
+
+Local only. Not committed, pushed or deployed. Built and checked from a scratch copy of committed HEAD at `/workspace/sidebar-work` (no 13.2, working-tree `book.yaml` untouched), then the same edits were merged into this working tree.
+
+**What changed (shared files only, no per-page edits)**
+- `templates/page.html`: tiny inline script in `<head>` adds `js` to `<html>` and restores `toc-collapsed` from `localStorage["tb-toc-collapsed"]` before first paint; the existing Contents button (`data-toc-toggle`) now has `aria-label="Show navigation"` by default.
+- `assets/textbook.js`: one toggle for both layouts. At 1100px and wider it collapses/restores the sidebar and saves the choice; below 1100px it opens/closes the existing drawer (unchanged, never remembered). `aria-expanded` and `aria-label` ("Hide navigation" / "Show navigation") are kept in sync; also follows `storage` events and bfcache restores. Focus moves to the button if it was inside a sidebar that collapses.
+- `assets/textbook.css`: the Contents button is now visible at every width (needs the `js` class on desktop); `html.toc-collapsed .toc` slides left via a negative left margin plus fade, is `visibility:hidden` after the slide (keyboard skips it), and `.main-col` gets `margin-inline:auto` so the column widens to its usual maximum (`--figure-wide-max`) and is centered. Drawer transition now uses the same tokens.
+- `assets/theme.css` tokens: `--sidebar-toggle-size`, `--sidebar-transition-duration`, `--sidebar-transition-easing`, `--sidebar-collapsed-offset`, `--sidebar-collapsed-offset-mid`, `--sidebar-collapsed-opacity`; `prefers-reduced-motion` sets the duration to 0s.
+- `scripts/check.py`: `drawer_is_used` is false at 1100px and wider (the button now collapses there); new `check_sidebar_toggle` (per viewport) covers visibility and 44px size, aria, collapse, widening, persistence to the next page, Enter and Space, reduced motion, and the drawer with a remembered collapsed state.
+
+**Phone / iPad portrait:** unchanged drawer. The button opens it, Close contents / backdrop / Escape close it, and it starts closed on every page. A remembered desktop choice is ignored below 1100px.
+
+Screenshots (13.1.3, Playwright): `screenshots-review/sidebar-collapse/`
+- Desktop 1280×800: `desktop--open.png`, `desktop--closed.png`, and `desktop--closed-next-page.png` (collapsed state persisted after navigation).
+- iPad 10 portrait 820×1180: `ipad-10-portrait--closed.png` (drawer closed, content full width) and `ipad-10-portrait--open.png` (drawer open). Originals also kept as `ipad10-portrait--open.png` / `ipad10-portrait--drawer-open.png`.
+- Phone 390×844: `phone--open.png` / `phone--drawer-open.png` (drawer open) and `phone--closed.png` (drawer closed).
+- Extra: iPad 10 landscape (persistent sidebar, same collapse as desktop): `ipad10-landscape--open.png`, `ipad10-landscape--closed.png`, `ipad10-landscape--closed-next-page.png`.
+`scripts/check.py` ran alone against the 13.1-only scratch build; log `/tmp/check-py-sidebar.log`. Results appended when that run finishes.
+
+
+First solo `scripts/check.py` (log `/tmp/check-py-sidebar-1-fail.log`) failed only on portrait iPad drawer/help-tip checks (44 drawer, 24 help-tip). Cause: `--sidebar-transition-duration` was 0.25s and the drawer used that same duration for `visibility`, while the check waits 250ms, so `toc_is_open` (which requires `visibility !== 'hidden'` and `left >= -1`) lost a race; the still-open backdrop then blocked help-tip taps. No tap-target, sidebar-toggle, or 13.1 content failures.
+
+Fix: drawer `visibility` is now immediate on open and delayed only on close (same pattern as the desktop sidebar). Token duration is 0.2s (the previous drawer timing). Drawer/sidebar check waits are 400ms. A 6-trial Playwright repro on iPad mini / 10 / Pro 13 portrait then passed (18/18 drawer + help tip). Rerun logged to `/tmp/check-py-sidebar.log`.
+
+
+### check.py result (solo rerun, PID 841939)
+
+Log: `/tmp/check-py-sidebar.log` (first failing run preserved as `/tmp/check-py-sidebar-1-fail.log`).
+Exit code 0. `All checks passed.` No WebGL errors. No drawer, help-tip, or sidebar-toggle failures.
+
+- Student site: 12 HTML pages (9 subsections + index, glossary, 404). No 13.2 pages, no chapter 0.
+- Dev build used only for chapter 0 tests (15 pages, 3 chapter 0).
+- `check_figures.py`: OK (256 control tap targets).
+- `check_questions.py`: OK.
+- Sidebar toggle: checked at 8 viewports on both the chapter 0 build and the student site (open/close, aria, keyboard Enter/Space, localStorage persistence, reduced motion, drawer with a remembered collapsed state).
+- Tap targets (iPad viewports): 591 (chapter 0) + 1,972 (student site) = 2,563 measured, 0 below 44×44 CSS px.
+
+Nothing committed or pushed. HEAD remains `bb118ff`. Working-tree `book.yaml` and `content/glossary.yaml` were not modified (mtimes still 2026-12-01). The local 13.2 tree was not touched.
+

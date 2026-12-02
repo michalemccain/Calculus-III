@@ -3,6 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Runs before first paint: marks the page as scripted and restores the
+       remembered sidebar state so the sidebar never flashes open. */
+    (function (d) {
+      d.classList.add("js");
+      try { if (localStorage.getItem("tb-toc-collapsed") === "1") d.classList.add("toc-collapsed"); } catch (e) {}
+    })(document.documentElement);
+  </script>
   <title>{% if not_found %}Page not found — {{ book.title }}{% elif is_glossary|default(false) %}Glossary — {{ book.title }}{% elif page %}{{ page.number_label }} {{ page.subsection_title }} — {{ book.title }}{% else %}{{ book.title }} · {{ book.subtitle }}{% endif %}</title>
   <meta name="description" content="{{ book.description | trim }}">
   <meta name="author" content="{{ book.author }}, {{ book.institution }}">
@@ -17,7 +25,7 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc">
+      <button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc" aria-label="Show navigation">
         <span class="toc-toggle__icon" aria-hidden="true"></span>
         Contents
       </button>

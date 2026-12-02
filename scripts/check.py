@@ -295,6 +295,8 @@ def drawer_is_used(page) -> bool:
         """() => {
           const btn = document.querySelector('[data-toc-toggle]');
           if (!btn) return false;
+          // From 1100px the toggle collapses the sidebar instead of opening the drawer.
+          if (window.matchMedia('(min-width: 1100px)').matches) return false;
           const cs = getComputedStyle(btn);
           const r = btn.getBoundingClientRect();
           return cs.display !== 'none' && cs.visibility !== 'hidden'
@@ -499,7 +501,7 @@ def check_drawer(page, rel: str, viewport_name: str) -> list[str]:
             "() => document.body.classList.contains('toc-open')",
             timeout=3000,
         )
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(400)
         if not toc_is_open(page):
             problems.append(f"{prefix}: contents drawer did not open on tap")
             return problems
@@ -510,7 +512,7 @@ def check_drawer(page, rel: str, viewport_name: str) -> list[str]:
             "() => !document.body.classList.contains('toc-open')",
             timeout=3000,
         )
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(400)
         if toc_is_open(page):
             problems.append(f"{prefix}: contents drawer did not close when the close button was tapped")
             return problems
@@ -521,7 +523,7 @@ def check_drawer(page, rel: str, viewport_name: str) -> list[str]:
             "() => document.body.classList.contains('toc-open')",
             timeout=3000,
         )
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(400)
         viewport = page.viewport_size
         page.locator("[data-toc-backdrop]").tap(
             position={"x": viewport["width"] - 12, "y": int(viewport["height"] * 0.5)},
@@ -531,7 +533,7 @@ def check_drawer(page, rel: str, viewport_name: str) -> list[str]:
             "() => !document.body.classList.contains('toc-open')",
             timeout=3000,
         )
-        page.wait_for_timeout(250)
+        page.wait_for_timeout(400)
         if toc_is_open(page):
             problems.append(f"{prefix}: contents drawer did not close when the backdrop was tapped")
     except Exception as exc:
@@ -551,6 +553,144 @@ def tip_panel_open(page) -> bool:
           });
         }"""
     )
+
+
+SIDEBAR_STATE_JS = """() => {
+  const btn = document.querySelector('[data-toc-toggle]');
+  const toc = document.getElementById('toc');
+  const main = document.querySelector('.main-col');
+  const cs = getComputedStyle(toc);
+  const r = toc.getBoundingClientRect();
+  const b = btn.getBoundingClientRect();
+  return {
+    collapsedClass: document.documentElement.classList.contains('toc-collapsed'),
+    expanded: btn.getAttribute('aria-expanded'),
+    label: btn.getAttribute('aria-label'),
+    controls: btn.getAttribute('aria-controls'),
+    stored: (() => { try { return localStorage.getItem('tb-toc-collapsed'); } catch (e) { return 'err'; } })(),
+    tocVisibility: cs.visibility,
+    tocOpacity: parseFloat(cs.opacity),
+    tocRight: r.right,
+    mainWidth: main.getBoundingClientRect().width,
+    btnW: b.width, btnH: b.height,
+    btnVisible: getComputedStyle(btn).display !== 'none' && b.width > 0,
+    overflowX: document.documentElement.scrollWidth > window.innerWidth + 1,
+    drawerOpen: document.body.classList.contains('toc-open'),
+  };
+}"""
+
+
+def check_sidebar_toggle(browser, base: str, rel: str, other_rel: str, name: str, size, is_ipad: bool) -> list[str]:
+    """Collapsible sidebar: toggle, aria, keyboard, persistence across pages, reduced motion."""
+    problems: list[str] = []
+    prefix = f"{rel} @ {name}"
+    desktop = size["width"] >= 1100
+    page = open_page(browser, size, ipad=is_ipad)
+    btn = page.locator("[data-toc-toggle]")
+
+    def press(locator):
+        if is_ipad:
+            locator.tap(timeout=5000)
+        else:
+            locator.click(timeout=5000)
+
+    def state():
+        return page.evaluate(SIDEBAR_STATE_JS)
+
+    try:
+        page.goto(base + rel, wait_until="load", timeout=30000)
+        st = state()
+        if not st["btnVisible"] or st["btnW"] < MIN_TARGET_PX - 0.5 or st["btnH"] < MIN_TARGET_PX - 0.5:
+            problems.append(
+                f"{prefix}: sidebar toggle not visible or under {MIN_TARGET_PX}px "
+                f"({st['btnW']:.0f}×{st['btnH']:.0f})"
+            )
+            return problems
+        if st["controls"] != "toc":
+            problems.append(f"{prefix}: sidebar toggle aria-controls is {st['controls']!r}, expected 'toc'")
+
+        if desktop:
+            if st["collapsedClass"] or st["expanded"] != "true" or st["label"] != "Hide navigation":
+                problems.append(f"{prefix}: default sidebar state wrong: {st}")
+            open_width = st["mainWidth"]
+            press(btn)
+            page.wait_for_timeout(500)
+            st = state()
+            if not st["collapsedClass"] or st["expanded"] != "false" or st["label"] != "Show navigation":
+                problems.append(f"{prefix}: toggle did not collapse the sidebar / update aria: {st}")
+            if st["tocVisibility"] != "hidden" or st["tocRight"] > 1:
+                problems.append(f"{prefix}: collapsed sidebar is still on screen: {st}")
+            if st["mainWidth"] < open_width - 1:
+                problems.append(f"{prefix}: content did not widen ({open_width:.0f} → {st['mainWidth']:.0f})")
+            if st["stored"] != "1":
+                problems.append(f"{prefix}: collapsed state was not saved to localStorage")
+            if st["overflowX"]:
+                problems.append(f"{prefix}: collapsed sidebar causes horizontal scrolling")
+
+            # Persistence: the next page opens collapsed with no flash.
+            page.goto(base + other_rel, wait_until="domcontentloaded", timeout=30000)
+            st = state()
+            if not st["collapsedClass"] or st["expanded"] != "false" or st["tocVisibility"] != "hidden":
+                problems.append(f"{other_rel} @ {name}: collapsed state did not persist to the next page: {st}")
+            page.wait_for_load_state("load")
+
+            # Keyboard: Enter opens, Space closes.
+            btn.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(500)
+            st = state()
+            if st["collapsedClass"] or st["expanded"] != "true" or st["label"] != "Hide navigation" or st["stored"] != "0":
+                problems.append(f"{other_rel} @ {name}: Enter on the toggle did not reopen the sidebar: {st}")
+            page.keyboard.press("Space")
+            page.wait_for_timeout(500)
+            st = state()
+            if not st["collapsedClass"] or st["expanded"] != "false" or st["stored"] != "1":
+                problems.append(f"{other_rel} @ {name}: Space on the toggle did not collapse the sidebar: {st}")
+            if page.evaluate("() => document.activeElement && document.activeElement.hasAttribute('data-toc-toggle')") is not True:
+                problems.append(f"{other_rel} @ {name}: focus left the sidebar toggle after keyboard use")
+            # Leave the sidebar open for anything that follows.
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(500)
+            if state()["collapsedClass"]:
+                problems.append(f"{other_rel} @ {name}: could not reopen the sidebar")
+        else:
+            # Phone / portrait iPad: a remembered desktop choice must not break the drawer.
+            page.evaluate("() => localStorage.setItem('tb-toc-collapsed', '1')")
+            page.goto(base + other_rel, wait_until="load", timeout=30000)
+            st = state()
+            if st["expanded"] != "false" or st["label"] != "Show navigation" or st["drawerOpen"]:
+                problems.append(f"{other_rel} @ {name}: drawer should start closed: {st}")
+            press(btn)
+            page.wait_for_timeout(500)
+            st = state()
+            if not st["drawerOpen"] or st["expanded"] != "true" or st["label"] != "Hide navigation" or st["tocRight"] < 100:
+                problems.append(f"{other_rel} @ {name}: drawer did not open with a remembered collapsed sidebar: {st}")
+            page.keyboard.press("Escape")
+            page.wait_for_timeout(500)
+            st = state()
+            if st["drawerOpen"] or st["expanded"] != "false":
+                problems.append(f"{other_rel} @ {name}: Escape did not close the drawer: {st}")
+    except Exception as exc:
+        problems.append(f"{prefix}: sidebar toggle check failed: {exc}")
+    finally:
+        page.close()
+
+    if desktop and not is_ipad:
+        # prefers-reduced-motion: the slide completes immediately.
+        ctx = browser.new_context(viewport=size, reduced_motion="reduce")
+        rpage = ctx.new_page()
+        try:
+            rpage.goto(base + rel, wait_until="load", timeout=30000)
+            rpage.locator("[data-toc-toggle]").click(timeout=5000)
+            rpage.wait_for_timeout(60)
+            vis = rpage.evaluate("() => getComputedStyle(document.getElementById('toc')).visibility")
+            if vis != "hidden":
+                problems.append(f"{prefix}: sidebar still animating under prefers-reduced-motion ({vis})")
+        except Exception as exc:
+            problems.append(f"{prefix}: reduced-motion sidebar check failed: {exc}")
+        finally:
+            ctx.close()
+    return problems
 
 
 def check_help_tips(page, rel: str, viewport_name: str) -> list[str]:
@@ -1045,7 +1185,7 @@ def run_browser_checks(
                                     "() => document.body.classList.contains('toc-open')",
                                     timeout=3000,
                                 )
-                                page.wait_for_timeout(250)
+                                page.wait_for_timeout(400)
                                 fails, checked, nfail = measure_tap_targets(
                                     page, rel, f"{name} (drawer open)"
                                 )
@@ -1058,12 +1198,22 @@ def run_browser_checks(
                                     "() => !document.body.classList.contains('toc-open')",
                                     timeout=3000,
                                 )
-                                page.wait_for_timeout(250)
+                                page.wait_for_timeout(400)
                                 problems.extend(check_drawer(page, rel, name))
                             problems.extend(check_help_tips(page, rel, name))
                             problems.extend(check_collapsibles(page, rel, name))
 
                         page.close()
+
+                # Collapsible sidebar: once per viewport, on the first two pages.
+                if len(html_pages) >= 2:
+                    for name, size, is_ipad in all_viewports:
+                        problems.extend(
+                            check_sidebar_toggle(
+                                browser, base, html_pages[0], html_pages[1], name, size, is_ipad
+                            )
+                        )
+                    print(f"  sidebar toggle checked at {len(all_viewports)} viewports")
             finally:
                 browser.close()
     except Exception as exc:
