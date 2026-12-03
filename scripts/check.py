@@ -17,6 +17,7 @@ from __future__ import annotations
 import atexit
 import http.server
 import importlib.util
+import argparse
 import shutil
 import tempfile
 import subprocess
@@ -31,6 +32,7 @@ from urllib.parse import urldefrag, urljoin, urlparse
 from pathlib import PurePosixPath
 
 from site_lock import acquire_lock, release_lock
+from _timing import T
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_OUTPUT = ROOT / "site-output"
@@ -660,8 +662,13 @@ def activate_button(btn) -> None:
     btn.page.wait_for_timeout(250)
 
 
-def check_example_toggles(page, rel: str, viewport_name: str) -> list[str]:
-    """Example Show/Hide: aria, 44px target, mouse, keyboard, figures sized after opening."""
+def check_example_toggles(page, rel: str, viewport_name: str, quick: bool = False) -> list[str]:
+    """Example Show/Hide: aria, 44px target, mouse, keyboard, figures sized after opening.
+
+    quick=True (check.py --quick): every box still gets the initial-state checks (collapsed, Show
+    label, aria-controls, 44px); the open/close round trip runs on the first box and on every box
+    that holds a figure (the figure mounts when it opens). All boxes share one click handler.
+    """
     problems: list[str] = []
     prefix = f"{rel} @ {viewport_name}"
     buttons = page.locator("[data-box-toggle]")
@@ -680,6 +687,10 @@ def check_example_toggles(page, rel: str, viewport_name: str) -> list[str]:
                 problems.append(f"{prefix}: {panel_id} should start collapsed with a Show button: {st}")
             if st["btnW"] < MIN_TARGET_PX - 0.5 or st["btnH"] < MIN_TARGET_PX - 0.5:
                 problems.append(f"{prefix}: {panel_id} toggle is {st['btnW']:.0f}×{st['btnH']:.0f}px (need {MIN_TARGET_PX})")
+            if quick and i > 0 and not page.evaluate(
+                "(id) => !!document.getElementById(id).querySelector('[data-tb-figure]')", panel_id
+            ):
+                continue
             # Open.
             activate_button(btn)
             st = page.evaluate(BOX_STATE_JS, panel_id)
@@ -1207,6 +1218,8 @@ def run_browser_checks(
     pages: dict[str, dict],
     *,
     wipe_stale: bool = True,
+    quick: bool = False,
+    screenshots: bool = True,
 ) -> tuple[list[str], set[Path]]:
     problems: list[str] = []
     try:
@@ -1236,9 +1249,15 @@ def run_browser_checks(
                 for rel in html_pages:
                     stem = Path(rel).stem
                     for name, size in all_viewports:
+                        _t_page = time.monotonic()
                         page = open_page(browser, size)
                         url = base + rel
-                        response = page.goto(url, wait_until="networkidle", timeout=30000)
+                        page_errors: list[str] = []
+                        if quick:  # full mode gets these from check_figures/subpath; quick has to catch them here
+                            page.on("console", lambda m, e=page_errors: e.append(m.text) if m.type == "error" else None)
+                            page.on("pageerror", lambda x, e=page_errors: e.append(str(x)))
+                        with T.span("browser: page load (networkidle)"):
+                            response = page.goto(url, wait_until="networkidle", timeout=30000)
                         if response is None or not response.ok:
                             status = response.status if response else "no response"
                             problems.append(
@@ -1247,43 +1266,63 @@ def run_browser_checks(
                             page.close()
                             continue
                         out = SHOT_DIR / f"{stem}--{name}.png"
-                        problems.extend(screenshot_page_with_figures(page, out, rel, name))
-                        written_shots.add(out)
-                        problems.extend(check_katex_mathml_hidden(page, rel, name))
-                        print(
-                            f"  screenshot {out.relative_to(ROOT)}  "
-                            f"({size['width']}x{size['height']}, desktop)"
-                        )
+                        if screenshots:
+                            with T.span("browser: full-page screenshot (waits for every figure)"):
+                                problems.extend(screenshot_page_with_figures(page, out, rel, name))
+                            written_shots.add(out)
+                        else:
+                            with T.span("browser: figure smoke test (mount + paint, one at a time)"):
+                                problems.extend(smoke_figures(page, rel))
+                        with T.span("browser: KaTeX MathML hidden check"):
+                            problems.extend(check_katex_mathml_hidden(page, rel, name))
+                        if screenshots:
+                            print(
+                                f"  screenshot {out.relative_to(ROOT)}  "
+                                f"({size['width']}x{size['height']}, desktop)"
+                            )
+                        else:
+                            print(f"  checked {rel} @ {name} ({size['width']}x{size['height']}, desktop)")
 
                         # Tap-target size in the default state.
-                        fails, checked, nfail = measure_tap_targets(page, rel, name)
+                        with T.span("browser: tap-target sweep (closed examples)"):
+                            fails, checked, nfail = measure_tap_targets(page, rel, name)
                         problems.extend(fails)
                         tap_checked += checked
                         tap_failed += nfail
 
                         # Example Show/Hide, then open every Example so help tips,
                         # figures and Quick Checks inside are tested and measured too.
-                        problems.extend(check_example_toggles(page, rel, name))
+                        with T.span("browser: example/exercise Show-Hide toggle tests"):
+                            problems.extend(check_example_toggles(page, rel, name, quick=quick))
                         if open_example_boxes(page):
-                            fails, checked, nfail = measure_tap_targets(
-                                page, rel, f"{name} (examples open)"
-                            )
+                            if quick:
+                                with T.span("browser: figure smoke test, all examples open"):
+                                    problems.extend(smoke_figures(page, rel))
+                            with T.span("browser: tap-target sweep (examples open)"):
+                                fails, checked, nfail = measure_tap_targets(
+                                    page, rel, f"{name} (examples open)"
+                                )
                             problems.extend(fails)
                             tap_checked += checked
                             tap_failed += nfail
-                        problems.extend(check_help_tips(page, rel, name))
-                        problems.extend(check_collapsibles(page, rel, name))
+                        with T.span("browser: help tips"):
+                            problems.extend(check_help_tips(page, rel, name))
+                        with T.span("browser: collapsible notes/solutions"):
+                            problems.extend(check_collapsibles(page, rel, name))
 
+                        problems.extend(f"{rel} @ {name}: console error: {e}" for e in page_errors)
                         page.close()
+                        T.add(f"browser page total: {rel}", time.monotonic() - _t_page)
 
                 # Collapsible sidebar: on the first two pages.
                 if len(html_pages) >= 2:
                     for name, size in all_viewports:
-                        problems.extend(
-                            check_sidebar_toggle(
-                                browser, base, html_pages[0], html_pages[1], name, size
+                        with T.span("browser: sidebar collapse test"):
+                            problems.extend(
+                                check_sidebar_toggle(
+                                    browser, base, html_pages[0], html_pages[1], name, size
+                                )
                             )
-                        )
                     print(f"  sidebar toggle checked at {len(all_viewports)} viewport(s)")
 
                 # Example toggles with a mouse and keyboard, print and reduced motion:
@@ -1298,14 +1337,16 @@ def run_browser_checks(
                         page = open_page(browser, size)
                         try:
                             page.goto(base + ex_rel, wait_until="load", timeout=30000)
-                            problems.extend(check_example_toggles(page, ex_rel, name))
-                            if name == "desktop":
-                                problems.extend(check_example_print(page, ex_rel))
+                            with T.span("browser: extra example toggle + print test (first page)"):
+                                problems.extend(check_example_toggles(page, ex_rel, name, quick=quick))
+                                if name == "desktop":
+                                    problems.extend(check_example_print(page, ex_rel))
                         finally:
                             page.close()
-                    problems.extend(
-                        check_example_reduced_motion(browser, base, ex_rel, VIEWPORTS["desktop"])
-                    )
+                    with T.span("browser: reduced-motion example test"):
+                        problems.extend(
+                            check_example_reduced_motion(browser, base, ex_rel, VIEWPORTS["desktop"])
+                        )
                     print(f"  example toggles checked on {ex_rel} (mouse, keyboard, print, reduced motion)")
             finally:
                 browser.close()
@@ -1711,6 +1752,71 @@ def run_static_checks(pages: dict[str, dict], *, include_source_links: bool = Fa
     return problems
 
 
+# ---------------------------------------------------------------------------
+# --quick mode helpers.  `python scripts/check.py` (== --full) is unchanged.
+# ---------------------------------------------------------------------------
+
+# Anything here can change how EVERY figure behaves, so a change to it escalates quick mode
+# to the full figure battery (controls-demo, lifecycle, figlib/WebGL, latex page, features, ch13).
+FIGURE_SHARED_PREFIXES = (
+    "figlib/", "assets/controls/", "assets/tb-controls.js", "assets/controls.css",
+    "harness/", "scripts/check_figures.py", "assets/textbook.js", "templates/",
+)
+
+
+def changed_files(base_ref: str) -> list[str] | None:
+    """Files that differ from base_ref (committed, uncommitted and untracked). None if unknown."""
+    override = os.environ.get("TB_CHANGED")  # space-separated paths, for testing
+    if override is not None:
+        return override.split()
+    try:
+        def run(*args: str) -> list[str]:
+            out = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+            return [x for x in out.splitlines() if x]
+        return sorted(set(run("diff", "--name-only", base_ref)) | set(run("ls-files", "--others", "--exclude-standard")))
+    except Exception:  # noqa: BLE001 - no git / unknown ref: caller treats as "unknown"
+        return None
+
+
+def figure_scope(base_ref: str) -> tuple[str, set[str], list[str]]:
+    """('none'|'pages'|'all', page file names to run the full figure tests on, reasons)."""
+    files = changed_files(base_ref)
+    if files is None:
+        return "all", set(), [f"could not diff against {base_ref}; running every figure test"]
+    pages: set[str] = set()
+    reasons: list[str] = []
+    for f in files:
+        if any(f.startswith(pre) for pre in FIGURE_SHARED_PREFIXES):
+            reasons.append(f"shared figure code changed: {f}")
+            return "all", set(), reasons
+    for f in files:
+        path = Path(f)
+        if f.startswith("figures/interactive/") and path.suffix == ".js":
+            hits = [t for t in (ROOT / "content").rglob("*.tex") if "{" + path.stem + "}" in t.read_text(encoding="utf-8")]
+            if not hits:
+                reasons.append(f"{f}: no page uses it yet")
+            for t in hits:
+                pages.add(t.stem + ".html"); reasons.append(f"{f} -> {t.stem}.html")
+        elif f.startswith("content/") and path.suffix == ".tex" and (ROOT / f).is_file():
+            if "\\interactivefigure" in (ROOT / f).read_text(encoding="utf-8"):
+                pages.add(path.stem + ".html"); reasons.append(f"{f} has interactive figures")
+    return ("pages" if pages else "none"), pages, reasons
+
+
+def smoke_figures(page, rel: str) -> list[str]:
+    """Quick-mode figure test: walk the figures one at a time; each must mount (state live) and
+    paint a non-blank SVG/canvas of real size. No control clicking, no screenshots."""
+    n = page.locator("[data-tb-figure]").count()
+    problems: list[str] = []
+    for i in range(n):
+        host = page.locator("[data-tb-figure]").nth(i)
+        if host.evaluate("el => !!el.closest('[hidden]')"):
+            continue  # inside a collapsed solution; the Show/Hide toggle test mounts it
+        host.evaluate("el => el.scrollIntoView({block: 'center'})")
+        problems.extend(f"{rel}: {m}" for m in wait_figures_rendered(page, timeout_ms=20000, near_only=True))
+    return sorted(set(problems))
+
+
 def run_check_figures(site_dir: Path) -> list[str]:
     """Run the figures hook against a site that includes the chapter 0 test page."""
     hook = ROOT / "scripts" / "check_figures.py"
@@ -1760,10 +1866,71 @@ def run_check_questions(site_dir: Path) -> list[str]:
     return []
 
 
-def main() -> int:
+def run_quick_hooks(args: argparse.Namespace, student_site: Path) -> list[str]:
+    """--quick: figure tests only where figure sources changed; Quick Checks on the built pages only."""
+    problems: list[str] = []
+    scope, fig_pages, reasons = figure_scope(args.base_ref)
+    if args.figures == "full":
+        scope, fig_pages, reasons = "all", set(), ["--figures full"]
+    elif args.figures == "smoke":
+        scope, fig_pages, reasons = "none", set(), ["--figures smoke"]
+    print(f"quick: figure tests = {scope}" + (f" {sorted(fig_pages)}" if fig_pages else ""))
+    for r in reasons:
+        print(f"  quick: {r}")
+    saved = {k: os.environ.get(k) for k in ("TB_FIG_SCOPE", "TB_CH13_PAGES", "TB_QUESTIONS_SCOPE")}
     try:
-        ensure_default_build()
-        dev_site = build_dev_site()
+        if scope == "all":
+            with T.span("build: chapter-0 dev site (needed by the full figure battery)"):
+                dev_site = build_dev_site()
+            with T.span("HOOK: check_figures.py (FULL battery: shared figure code changed)"):
+                problems.extend(run_check_figures(dev_site))
+        elif scope == "pages":
+            os.environ["TB_FIG_SCOPE"] = "ch13"
+            os.environ["TB_CH13_PAGES"] = ",".join(sorted(fig_pages))
+            with T.span("HOOK: check_figures.py (changed figure pages only)"):
+                problems.extend(run_check_figures(student_site))
+        os.environ["TB_QUESTIONS_SCOPE"] = "site"
+        with T.span("HOOK: check_questions.py (Quick Checks on built pages)"):
+            problems.extend(run_check_questions(student_site))
+    finally:
+        for k, v in saved.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+    return problems
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    ap = argparse.ArgumentParser(
+        description="Site checks. Default (--full) is the complete gate for releases; --quick is for small changes.",
+    )
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--full", action="store_true", help="everything (default): dev build, all figure tests, screenshots")
+    mode.add_argument("--quick", action="store_true", help=(
+        "small-change check: build, links/404s, KaTeX/math, console errors, box toggles, sidebar, tap targets, "
+        "Quick Checks, and a light figure smoke test (full figure tests only where figure sources changed)"))
+    ap.add_argument("--screenshots", action="store_true", help="--quick only: also write full-page screenshots")
+    ap.add_argument("--base-ref", default="origin/main", help="--quick only: git ref that decides which figure sources changed")
+    ap.add_argument("--figures", choices=("auto", "smoke", "full"), default="auto", help=(
+        "--quick only: auto = full figure tests only where figure sources changed vs --base-ref (default); "
+        "smoke = never; full = always"))
+    return ap.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    quick = args.quick
+    if quick:
+        print("check.py --quick: small-change mode (use plain `python scripts/check.py` for the full release gate)")
+    try:
+        with T.span("build: default student site (only if site-output is missing)"):
+            ensure_default_build()
+        if quick:
+            dev_site = None  # chapter-0 dev build skipped in quick mode
+        else:
+            with T.span("build: chapter-0 dev site (scripts/build.py --dev)"):
+                dev_site = build_dev_site()
         lock = acquire_lock()
         try:
             student_site = snapshot_site(SITE_OUTPUT)
@@ -1778,10 +1945,12 @@ def main() -> int:
     set_output_dir(student_site)
     pages = load_pages()
     print(f"Checking {len(pages)} HTML page(s) in the default (student) site")
-    problems.extend(check_chapter0_hidden(pages))
-    problems.extend(run_static_checks(pages, include_source_links=True))
-    problems.extend(check_hardcoded_colors())
-    abs_problems, owned_hits = check_root_absolute_urls()
+    with T.span("static: chapter-0 hidden + links/math/inline-style/KaTeX (student site)"):
+        problems.extend(check_chapter0_hidden(pages))
+        problems.extend(run_static_checks(pages, include_source_links=True))
+    with T.span("static: hard-coded colors + root-absolute URLs"):
+        problems.extend(check_hardcoded_colors())
+        abs_problems, owned_hits = check_root_absolute_urls()
     if owned_hits:
         print(
             f"  root-absolute scan: {len(owned_hits)} hit(s) in files owned by the controls worker "
@@ -1793,48 +1962,67 @@ def main() -> int:
         print("  root-absolute scan: no /... site URLs in output HTML, CSS, or JS")
     problems.extend(abs_problems)
 
-    set_output_dir(dev_site)
-    dev_pages = load_pages()
-    # Pages that exist only in the dev build (legacy names like 02-02-01-placeholder-...).
-    ch0_pages = {rel: page for rel, page in dev_pages.items() if rel not in pages}
-    if not ch0_pages:
-        problems.append(
-            "dev build produced no chapter 0 pages; cannot run chapter 0 tests."
-        )
-    else:
-        print(
-            f"Checking the dev build ({len(dev_pages)} pages, "
-            f"{len(ch0_pages)} chapter 0) so ch0 links resolve"
-        )
-        problems.extend(run_static_checks(dev_pages))
+    ch0_pages: dict[str, dict] = {}
+    if not quick:
+        set_output_dir(dev_site)
+        dev_pages = load_pages()
+        # Pages that exist only in the dev build (legacy names like 02-02-01-placeholder-...).
+        ch0_pages = {rel: page for rel, page in dev_pages.items() if rel not in pages}
+        if not ch0_pages:
+            problems.append(
+                "dev build produced no chapter 0 pages; cannot run chapter 0 tests."
+            )
+        else:
+            print(
+                f"Checking the dev build ({len(dev_pages)} pages, "
+                f"{len(ch0_pages)} chapter 0) so ch0 links resolve"
+            )
+            with T.span("static: links/math (dev build incl. chapter 0)"):
+                problems.extend(run_static_checks(dev_pages))
 
-    problems.extend(run_check_figures(dev_site))
-    problems.extend(run_check_questions(dev_site))
-    problems.extend(check_harness_katex_mathml())
+    if quick:
+        problems.extend(run_quick_hooks(args, student_site))
+    else:
+        with T.span("HOOK: check_figures.py (interactive figures)"):
+            problems.extend(run_check_figures(dev_site))
+        with T.span("HOOK: check_questions.py (Quick Checks)"):
+            problems.extend(run_check_questions(dev_site))
+        with T.span("harness KaTeX MathML visibility"):
+            problems.extend(check_harness_katex_mathml())
 
     written: set[Path] = set()
     if ch0_pages:
         print("Browser checks: chapter 0 (dev build)")
         set_output_dir(dev_site)
-        ch0_problems, ch0_shots = run_browser_checks(ch0_pages, wipe_stale=False)
+        with T.span("BROWSER SWEEP: chapter-0 pages (dev build)"):
+            ch0_problems, ch0_shots = run_browser_checks(ch0_pages, wipe_stale=False)
         problems.extend(ch0_problems)
         written |= ch0_shots
 
     print("Browser checks: default (student) site")
     set_output_dir(student_site)
-    student_problems, student_shots = run_browser_checks(pages, wipe_stale=False)
+    with T.span("BROWSER SWEEP: student 13.1 pages"):
+        student_problems, student_shots = run_browser_checks(
+            pages, wipe_stale=False, quick=quick, screenshots=(not quick) or args.screenshots
+        )
     problems.extend(student_problems)
     written |= student_shots
-    wipe_stale_page_shots(written)
+    if not quick or args.screenshots:  # a quick run without screenshots must not delete the existing ones
+        wipe_stale_page_shots(written)
 
-    problems.extend(run_subpath_test(pages))
+    with T.span("SUBPATH test (/textbook-test/ console + 404s)"):
+        problems.extend(run_subpath_test(pages))
 
+    T.report()
     if problems:
         print("Checks failed:", file=sys.stderr)
         for item in problems:
             print(f"  - {item}", file=sys.stderr)
         return 1
-    print(f"All checks passed. Screenshots are in {SHOT_DIR}")
+    if quick and not args.screenshots:
+        print("All quick checks passed. (No screenshots written in quick mode; add --screenshots, or run the full check before a release.)")
+    else:
+        print(f"All checks passed. Screenshots are in {SHOT_DIR}")
     return 0
 
 

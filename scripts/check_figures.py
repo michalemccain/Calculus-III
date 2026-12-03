@@ -24,9 +24,13 @@ import os
 import re
 import sys
 import threading
+import time
 import traceback
 from functools import partial
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _timing import T  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "site-output"
@@ -777,6 +781,9 @@ CH13_VIEWPORTS = ("desktop",)
 def check_ch13(browser, problems, notes):
     """The Figures agent's real 13.1 modules on the built pages: load, interact, keyboard, reset, 44px, pill, no errors."""
     pages = sorted(p.name for p in site_snapshot().glob("13-01-*.html") if "data-tb-figure=\"fig-13-" in p.read_text(encoding="utf-8")) if OUTPUT_DIR.is_dir() else []
+    only = {x.strip() for x in os.environ.get("TB_CH13_PAGES", "").split(",") if x.strip()}
+    if only:  # `check.py --quick`: just the pages whose source changed
+        pages = [p for p in pages if p in only]
     if not pages:
         notes.append("no built 13.1 pages with interactive figures; ch13 check skipped")
         return
@@ -794,14 +801,17 @@ def check_ch13(browser, problems, notes):
                 bad: list[str] = []
                 page.on("response", lambda resp, b=bad: b.append(f"{resp.status} {resp.url}") if resp.status >= 400 else None)
                 r = Run(page, f"ch13 {name} {rel}", touch, problems)
+                _t_page = time.monotonic()
                 page.goto(f"{base}/{rel}")
                 page.evaluate(OPEN_EXAMPLES_JS)
                 ids = page.evaluate("[...document.querySelectorAll('[data-tb-figure]')].map(e => e.id || e.dataset.tbFigure)")
                 for fid in ids:
                     sel = f"[id='{fid}']"
+                    _t_fig = time.monotonic()
                     try:
                         page.locator(sel).scroll_into_view_if_needed()
                         page.wait_for_function(f"document.querySelector(\"{sel}\").dataset.tbState === 'live'", timeout=15000)
+                        T.add(f"ch13 {fid}: scroll + wait until live (mount)", time.monotonic() - _t_fig)
                         page.wait_for_timeout(250)
                         nfig += 1
                         init = r.initial(fid)
@@ -837,12 +847,16 @@ def check_ch13(browser, problems, notes):
                                 if not t["ok"]:
                                     r.fail(f"tap target too small: {t}")
                         if name in ("ipad-10-portrait", "phone", "desktop"):
+                            _t_shot = time.monotonic()
                             page.add_style_tag(content=".site-header { position: static !important; }")
                             page.locator(sel).scroll_into_view_if_needed(); page.wait_for_timeout(200)
                             page.locator(sel).screenshot(path=str(shot_dir / f"{fid}--{name}.png"))
+                            T.add("ch13: figure screenshots", time.monotonic() - _t_shot)
                     except Exception as exc:  # noqa: BLE001
+                        T.add(f"ch13 {fid}: CRASHED", 0)
                         st = page.evaluate(f"(document.querySelector(\"{sel}\") || {{dataset: {{}}}}).dataset.tbState")
                         r.fail(f"{fid}: check crashed (state {st!r}): {type(exc).__name__}: {str(exc).splitlines()[0]} @ {traceback.extract_tb(exc.__traceback__)[-1].lineno if False else [f.lineno for f in traceback.extract_tb(exc.__traceback__) if f.filename.endswith('check_figures.py')]}")
+                T.add(f"ch13 page {rel}: goto + all figure checks", time.monotonic() - _t_page)
                 for e in errs:
                     r.fail(f"console error: {e}")
                 for b in bad:
@@ -944,7 +958,8 @@ def main() -> int:
 
     problems: list[str] = []
     notes: list[str] = []
-    check_static(problems)
+    with T.span("figures: static checks"):
+        check_static(problems)
     SHOT_DIR.mkdir(exist_ok=True)
     srv, port = serve(ROOT)
     base = f"http://127.0.0.1:{port}{SUBPATH}"
@@ -952,7 +967,11 @@ def main() -> int:
     per_vp = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
-        for name, w, hgt, touch in VIEWPORTS:
+        # TB_FIG_SCOPE=ch13 (set by `check.py --quick` when figure sources changed): only the
+        # real 13.x figure pages run; the controls-demo / lifecycle / figlib / latex / features
+        # batteries are skipped. Default ("all") is the full battery, unchanged.
+        ch13_only = os.environ.get("TB_FIG_SCOPE") == "ch13"
+        for name, w, hgt, touch in ([] if ch13_only else VIEWPORTS):
             kw = dict(viewport={"width": w, "height": hgt}, device_scale_factor=2 if touch else 1)
             if touch:
                 kw.update(has_touch=True, is_mobile=True, user_agent=IPAD_UA if name.startswith("ipad") else PHONE_UA)
@@ -964,6 +983,7 @@ def main() -> int:
             page.goto(f"{base}/harness/controls-demo.html")
             r = Run(page, name, touch, problems)
             n0 = len(problems)
+            _t_demo = time.monotonic()
             try:
                 targets = check_demo(r, w)
                 total_targets += len(targets)
@@ -976,17 +996,24 @@ def main() -> int:
                 page.locator(f"#{FIG}").screenshot(path=str(SHOT_DIR / f"{FIG}--{name}.png"))
             except Exception as exc:  # noqa: BLE001
                 r.fail(f"check crashed: {type(exc).__name__}: {exc}")
+            T.add("figures: harness controls-demo (fig-0-0-1 battery)", time.monotonic() - _t_demo)
             for e in errs:
                 r.fail(f"console error: {e}")
             print(f"  {name:24s} {w}x{hgt}{' touch' if touch else ''}: {'ok' if len(problems) == n0 else str(len(problems) - n0) + ' problem(s)'}"
                   f"  ({per_vp.get(name, 0)} control targets >= {MIN}px, panels {getattr(r, 'layout_mode', '?')})")
             ctx.close()
-        check_lifecycle_page(browser, base, problems)
-        check_figlib(browser, problems, notes)
-        check_latex_page(browser, problems, notes, per_vp)
-        check_features(browser, base, problems, notes)
+        if not ch13_only:
+            with T.span("figures: lifecycle page (WebGL cap, reduced motion)"):
+                check_lifecycle_page(browser, base, problems)
+            with T.span("figures: figlib 3D/WebGL integration (SwiftShader)"):
+                check_figlib(browser, problems, notes)
+            with T.span("figures: chapter-0 latex test page (fig-0-0-1 battery again)"):
+                check_latex_page(browser, problems, notes, per_vp)
+            with T.span("figures: features harness (locators, overlays, input modes)"):
+                check_features(browser, base, problems, notes)
         if not os.environ.get("TB_SKIP_CH13"):
-            check_ch13(browser, problems, notes)
+            with T.span("figures: ch13 real 13.1 figures (all pages)"):
+                check_ch13(browser, problems, notes)
         total_targets += sum(v for k, v in per_vp.items() if k.startswith("latex "))
         browser.close()
     srv.shutdown()

@@ -45,7 +45,7 @@ These steps were done for the first publish on December 1, 2026:
 3. The `github-pages` environment has Michael as a required reviewer, so a
    deploy job waits for a manual approval and cannot go live on its own.
 4. Merge or push to `main` only when you intend to offer a deploy. The
-   workflow will still run the full build and checks; the deploy job then
+   workflow will still run the build and the quick check; the deploy job then
    waits on the environment approval. Do not approve a deploy unless
    Michael has given his OK for that publish.
 
@@ -59,12 +59,13 @@ On pull requests (and on `main`):
 - Install Pandoc, Python and Node dependencies, and Playwright Chromium
 - Cache pip, npm, and the Playwright browser download
 - Run `python scripts/build.py` (the default, student build; chapter 0 is
-  omitted). `python scripts/check.py` still runs chapter 0 tests through
-  a `--dev` build of its own.
+  omitted).
 - Run `python scripts/test_latex_errors.py`
-- Run `python scripts/check.py` (this hook also runs `scripts/check_figures.py`
-  when that file is present)
-- Upload `screenshots-review/` as a workflow artifact
+- Run `python scripts/check.py --quick --base-ref <base>` (the quick check,
+  described below). The checkout fetches full history so the quick check can
+  diff against the base commit.
+- Upload `screenshots-review/` as a workflow artifact (the quick check writes
+  no screenshots, so this step only warns)
 
 On `main` only, and only after those checks pass:
 
@@ -79,8 +80,50 @@ gate, not a substitute for a green build.
 Michael decided on December 3, 2026 that the site is **desktop only**. The
 checks and review screenshots run at **1280×800** only. The responsive CSS
 and JavaScript (drawer, touch layouts) stay in the site but are not tested.
-Before any push, run `venv/bin/python scripts/check.py` alone on the box and
-confirm it exits 0; CI runs the same desktop-only script.
+
+
+### Quick check in CI, full check before bigger releases
+
+Michael decided on December 3, 2026 (card answer, 10:47 AM PT) that **CI runs
+the quick check** and that he runs the **full check** himself before bigger
+releases.
+
+- **CI:** `python scripts/check.py --quick --base-ref <base>`, where the base
+  is the previous commit on a push, or the target branch on a pull request.
+- **Local, before bigger releases:** `venv/bin/python scripts/check.py` (the
+  same as `--full`), run alone on the box. It must exit 0. It is slower
+  (about 6 minutes locally against about 2 minutes for quick) and it writes
+  the review screenshots.
+- For small changes, `venv/bin/python scripts/check.py --quick` is enough
+  locally too. Add `--screenshots` to also write screenshots, and
+  `--figures full` to force the full figure tests.
+
+What `--quick` runs: the build, links and 404s, KaTeX and math errors,
+hard-coded colors and root-absolute URLs, a console-error load of every page,
+the sidebar, Show/Hide boxes, help tips, collapsibles, tap targets, Quick
+Checks on the built pages, the subpath test, and a light figure smoke test
+(each figure must mount and paint at a real size).
+
+What `--quick` skips:
+
+- The chapter 0 dev build and its test pages, so the Example 0.0.3 fixture
+  (a figure, Quick Check and help tip inside a hidden solution) is not run.
+- The full interactive-figure tests (control clicking, keyboard, reset,
+  44px targets, the controls-demo, lifecycle, figlib/WebGL, latex page and
+  features batteries). They still run **only where figure sources changed**:
+  a changed figure module or a page using interactive figures runs the 13.x
+  figure test on those pages, and a change to shared figure code (`figlib/`,
+  `assets/controls/`, `assets/tb-controls.js`, `assets/textbook.js`,
+  `harness/`, `templates/`, `scripts/check_figures.py`) runs the whole battery.
+  If the diff cannot be read, the whole battery runs.
+- Full-page screenshots (unless `--screenshots`).
+- The Quick Check engine unit tests and the harness questions demo.
+- The Show/Hide open-and-close round trip on boxes that hold no figure (they
+  still get the collapsed-state, label, aria and 44px checks; the round trip
+  runs on the first box of each page and on every box with a figure).
+
+So a green CI run is not a full release check. Run the full check before a
+bigger release.
 
 ## Custom domain
 

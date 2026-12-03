@@ -251,3 +251,20 @@ Michael asked for Exercise boxes in the same style as the Example cards, with a 
 ### Checks
 
 Solo `scripts/check.py` (desktop 1280×800) exited 0, "All checks passed". Started 8:51:26 AM PT, finished 8:59:52 AM PT (8 minutes 26 seconds). Log: `/tmp/check-py-exercise.log`. Tap targets: 179 (chapter 0 dev build) + 522 (student site), 0 below 44×44 CSS px. Student build is 13.1 only, no chapter 0, no 13.2. Review screenshots (git-ignored): `screenshots-review/exercise-cards/exercise-13-1-1-collapsed--desktop.png` and `exercise-13-1-1-expanded--desktop.png`.
+
+
+## 2026-12-03 — Quick check mode; CI runs quick
+
+Michael chose this himself (card answer, Dec 3, 10:47 AM PT): "Use the quick check on GitHub too. I'll still run the full check myself before bigger releases."
+
+- `scripts/check.py` has a mode switch. Plain `python scripts/check.py` (or `--full`) is the full check, unchanged. `--quick` is for small changes; flags `--screenshots`, `--figures auto|smoke|full`, `--base-ref REF`.
+- `scripts/_timing.py` is new: a wall-clock profiler. Every run now prints a table of where the time went.
+- `check_figures.py` and `check_questions.py` read `TB_FIG_SCOPE`, `TB_CH13_PAGES` and `TB_QUESTIONS_SCOPE` so quick can run just the parts it needs. With none set they run exactly as before.
+- CI (`.github/workflows/pages.yml`) now runs `python scripts/check.py --quick --base-ref "$BASE_REF"`. The checkout fetches full history. The pinned actions, the build step, the LaTeX negative tests and the `github-pages` environment gate are unchanged.
+- Quick skips: the chapter 0 dev build, the harness and all-types question tests, screenshots, and the full figure tests unless figure sources changed. The full check, run locally before bigger releases, covers those.
+
+### Results (Dec 3, PT)
+
+- Failure injection (throwaway copy, `check.py --quick`, each fault alone): a figure that throws on mount, a console error on every page, a broken internal link, and a KaTeX error each made quick exit non-zero. The control run with nothing injected exited 0. The KaTeX error stops the build itself, so quick fails before any browser test.
+- Full check (`check.py --full`, run alone): exit 0, 370 s (6.2 min), started 11:01:16 AM PT. Log `/tmp/check-py-full-new.log`.
+- Quick check (`check.py --quick`, run alone, no figure sources changed): exit 0, 125 s (2.1 min), started 11:08:25 AM PT. Log `/tmp/check-py-quick.log`. With shared figure code changed (figure battery plus dev build), quick took 181 s (3.0 min).

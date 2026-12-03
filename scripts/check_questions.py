@@ -26,10 +26,12 @@ import re
 import shutil
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from check_figures import SUBPATH, new_ctx, serve, Run  # noqa: E402  (same owner; shared helpers)
+from _timing import T as TM  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "site-output"
@@ -597,10 +599,16 @@ def main() -> int:
     with sync_playwright() as pw:
         browser = pw.chromium.launch()
         try:
-            check_units(browser, base, problems, notes)
-            for vp in VIEWPORTS:
+            # TB_QUESTIONS_SCOPE=site (set by `check.py --quick`): only the built pages' Quick
+            # Checks. The engine unit tests and the harness (all four question types) are skipped.
+            site_only = os.environ.get("TB_QUESTIONS_SCOPE") == "site"
+            if not site_only:
+                with TM.span("questions: unit tests (parser + checkers)"):
+                    check_units(browser, base, problems, notes)
+            for vp in ([] if site_only else VIEWPORTS):
                 shot_spec = None if shot_page else ("q-vector", f"quick-check--{vp[0]}")
-                n, s, t = run_page(browser, base, "harness/questions-demo.html", vp, problems, shot_spec)
+                with TM.span("questions: harness questions-demo (all 4 types)"):
+                    n, s, t = run_page(browser, base, "harness/questions-demo.html", vp, problems, shot_spec)
                 shots += s
                 print(f"  {vp[0]:<17} harness: {n} Quick Checks, {t} targets checked", flush=True)
             if built:
@@ -616,7 +624,8 @@ def main() -> int:
                             sid = None
                             if rel == shot_page:
                                 sid = (page_first_id(tmp / "site" / rel), f"quick-check--{vp[0]}")
-                            n, s, t = run_page(browser, base2, rel, vp, problems, sid)
+                            with TM.span(f"questions: site page {rel}"):
+                                n, s, t = run_page(browser, base2, rel, vp, problems, sid)
                             shots += s; nb += n; nt += t
                         print(f"  {vp[0]:<17} site-output: {len(built)} pages, {nb} Quick Checks, {nt} targets checked", flush=True)
                 finally:
