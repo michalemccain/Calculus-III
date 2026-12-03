@@ -125,6 +125,62 @@
 
   syncTocToggle();
 
+  /* ---------- Example boxes: Show / Hide the solution ----------
+   * The solution is in the HTML inside a [hidden] panel. The button is a real
+   * <button> with aria-expanded and aria-controls. Opening a panel announces
+   * it to figures (resize + tb:reveal) so any interactive figure inside lays
+   * out at its real size instead of the 0 it had while display:none.
+   */
+
+  function setBoxOpen(btn, panel, open) {
+    panel.hidden = !open;
+    btn.setAttribute("aria-expanded", String(open));
+    const name = btn.getAttribute("data-box-name") || "example";
+    btn.setAttribute("aria-label", (open ? "Hide" : "Show") + " solution for " + name);
+    const text = $(".box__toggle-text", btn);
+    const icon = $(".box__toggle-icon", btn);
+    if (text) text.textContent = open ? "Hide" : "Show";
+    if (icon) icon.textContent = open ? "\u25be" : "\u25b8";
+    const card = btn.closest(".box");
+    if (card) card.classList.toggle("is-open", open);
+    if (open) {
+      panel.dispatchEvent(new CustomEvent("tb:reveal", { bubbles: true }));
+      window.dispatchEvent(new Event("resize"));
+    }
+  }
+
+  function boxPanel(btn) {
+    return document.getElementById(btn.getAttribute("aria-controls"));
+  }
+
+  $$("[data-box-toggle]").forEach(function (btn) {
+    const panel = boxPanel(btn);
+    if (!panel) return;
+    btn.addEventListener("click", function () {
+      setBoxOpen(btn, panel, panel.hidden);
+    });
+  });
+
+  // A link or address-bar #hash that points inside a closed solution opens it.
+  function revealHash() {
+    if (!window.location.hash) return;
+    let target = null;
+    try {
+      target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    } catch (e) {
+      return;
+    }
+    const panel = target && target.closest(".example__more");
+    if (!panel || !panel.hidden) return;
+    const btn = document.querySelector('[data-box-toggle][aria-controls="' + panel.id + '"]');
+    if (btn) {
+      setBoxOpen(btn, panel, true);
+      target.scrollIntoView();
+    }
+  }
+  window.addEventListener("hashchange", revealHash);
+  revealHash();
+
   /* ---------- Help tips ---------- */
 
   function closeTip(tip) {

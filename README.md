@@ -19,12 +19,12 @@ textbook-site/
   scripts/build.py          LaTeX/Markdown + Pandoc + KaTeX → static HTML
   scripts/latex_pipeline.py LaTeX reader, environments, labels, figures
   scripts/test_latex_errors.py  Negative tests (unknown macro, bad ref)
-  scripts/check.py          Link, math, screenshot, and iPad touch checks
+  scripts/check.py          Link, math, screenshot, and desktop interaction checks
   scripts/render_math.js    Server-side KaTeX renderer
   figures/static/           Static SVG/PNG figures, copied into site-output/figures/
   docs/hosting.md           GitHub Pages hosting notes
   site-output/              Generated pages (safe to regenerate)
-  screenshots-review/       Phone / tablet / desktop / iPad screenshots
+  screenshots-review/       Desktop (1280×800) screenshots
 ```
 
 ## Content format
@@ -121,21 +121,9 @@ python -m http.server 8000 --directory site-output
 
 Then open http://127.0.0.1:8000/
 
-`scripts/check.py` takes screenshots at:
+The site is desktop only (Michael, December 3, 2026). `scripts/check.py` takes screenshots at desktop 1280×800 and writes them to `screenshots-review/<page>--desktop.png`. The responsive CSS stays in the site but is not tested.
 
-- phone: 390×844
-- tablet: 820×1180
-- desktop: 1280×800
-- iPad (touch emulation, device scale factor 2):
-  - ipad-mini-portrait: 744×1133
-  - ipad-10-portrait: 820×1180
-  - ipad-10-landscape: 1180×820
-  - ipad-pro-13-portrait: 1032×1376
-  - ipad-pro-13-landscape: 1376×1032
-
-and writes them to `screenshots-review/<page>--<viewport>.png`.
-
-On the iPad sizes the same script also checks that the contents drawer opens and closes by tap (when the sidebar is collapsed), that help tips open and dismiss by tap, and that chrome controls (header, TOC, breadcrumbs, prev/next, help-tip buttons) have a tap target of at least 44×44 CSS pixels. Failures fail the check.
+The same script checks desktop behavior: sidebar collapse, Example Show/Hide (mouse, keyboard, print, reduced motion), help tips and collapsible notes by click, figures, Quick Checks, and that chrome controls (header, TOC, breadcrumbs, prev/next, help-tip buttons) are at least 44×44 CSS pixels. Failures fail the check.
 
 The table of contents is a drawer below 1100px (phones and portrait iPads, including the 13-inch in portrait) and a sticky sidebar from 1100px up (iPad landscape and desktop).
 

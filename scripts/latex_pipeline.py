@@ -70,7 +70,7 @@ class LatexError(Exception):
 # ---------------------------------------------------------------------------
 
 KNOWN_ENVIRONMENTS = {
-    "definition", "theorem", "procedure", "example", "solution", "note", "summary",
+    "definition", "theorem", "procedure", "example", "solution", "approach", "note", "summary",
     "equation", "equation*", "align", "align*", "aligned", "cases", "gather",
     "gather*", "gathered", "split", "alignedat", "alignat", "alignat*",
     "multline", "multline*",
@@ -149,10 +149,8 @@ UNNUMBERED_MATH_ENVS = (
 MATH_ENVS = NUMBERED_MATH_ENVS + UNNUMBERED_MATH_ENVS
 
 ENV_LABEL_CLASS = {
-    "definition": "env-label env-label--definition",
     "theorem": "env-label env-label--theorem",
     "procedure": "env-label env-label--procedure",
-    "example": "example__label",
     "summary": "env-label env-label--summary",
     "exercise": "env-label env-label--exercise",
 }
@@ -1317,18 +1315,36 @@ class TexConverter:
                 box_title = title
                 if env == "exercise":
                     tech, box_title = parse_exercise_options(title)
-                inner = self.replace_envs(strip_labels(body))
-                inner_html = cleanup_html(self.restore_html(run_pandoc(inner, self.path)))
+                # Take this box's number before converting its body: numbers are
+                # listed outer box first, then boxes nested inside it.
+                number = label = None
                 if env in BOX_ENVS:
                     boxes = self.page.get("_box_numbers") or []
                     if self.box_i >= len(boxes):
                         raise LatexError(f"Internal error: missing number for {env}.", self.path, line)
                     _env, number, label = boxes[self.box_i]
                     self.box_i += 1
+                example_parts: tuple[str, str, str] | None = None
+                if env == "example":
+                    example_parts = self.render_example_parts(strip_labels(body))
+                    inner_html = example_parts[0]
+                else:
+                    inner = self.replace_envs(strip_labels(body))
+                    inner_html = cleanup_html(self.restore_html(run_pandoc(inner, self.path)))
+                if env in BOX_ENVS:
                     title_html = self.render_rich_text(box_title) if box_title else ""
-                    pieces.append(self.stash_html(render_box(
-                        env, number, title_html, inner_html, label, tech=tech, title_is_html=True
-                    )))
+                    if example_parts is not None:
+                        pieces.append(self.stash_html(render_example(
+                            number, title_html, inner_html, example_parts[1], example_parts[2], label
+                        )))
+                    elif env == "definition":
+                        pieces.append(self.stash_html(render_card(
+                            env, number, title_html, inner_html, label
+                        )))
+                    else:
+                        pieces.append(self.stash_html(render_box(
+                            env, number, title_html, inner_html, label, tech=tech, title_is_html=True
+                        )))
                 else:
                     pieces.append(self.stash_html(render_collapsible(env, inner_html)))
             elif env in MATH_ENVS:
@@ -1346,6 +1362,36 @@ class TexConverter:
             i = after
         return "".join(pieces)
 
+
+    def render_example_parts(self, body: str) -> tuple[str, str, str]:
+        """Split an example body into (problem, approach, solution) HTML.
+
+        A top-level \\begin{approach}...\\end{approach} marks the "How to Approach"
+        callout. Top-level \\begin{solution}...\\end{solution} blocks become the
+        hidden worked solution. An approach written inside the solution is lifted
+        out so it still renders as the callout above the solution.
+        """
+        problem, approaches, solutions = split_example_parts(body)
+        lifted: list[str] = []
+        kept: list[str] = []
+        for sol in solutions:
+            rest, inner_approaches, _ = split_example_parts(sol, envs=("approach",))
+            lifted.extend(inner_approaches)
+            kept.append(rest)
+        approaches = approaches + lifted
+
+        def render(tex: str) -> str:
+            if not tex.strip():
+                return ""
+            return cleanup_html(
+                self.restore_html(run_pandoc(self.replace_envs(tex), self.path))
+            )
+
+        return (
+            render(problem),
+            "".join(render(a) for a in approaches),
+            "".join(render(k) for k in kept),
+        )
 
     def render_checkpoint(
         self,
@@ -1490,6 +1536,105 @@ def render_tex_fragment(tex: str, macros: dict[str, str], path: Path | None = No
 
 
 
+def split_example_parts(
+    body: str, envs: tuple[str, ...] = ("solution", "approach")
+) -> tuple[str, list[str], list[str]]:
+    """Cut top-level approach/solution environments out of an example body.
+
+    Returns (rest, approaches, solutions) where each list holds the raw TeX
+    inside one environment. Only the listed environments are cut out.
+    """
+    pattern = re.compile(r"\\begin\{(" + "|".join(re.escape(e) for e in envs) + r")\}")
+    rest: list[str] = []
+    approaches: list[str] = []
+    solutions: list[str] = []
+    i = 0
+    while True:
+        match = pattern.search(body, i)
+        if not match:
+            rest.append(body[i:])
+            break
+        rest.append(body[i : match.start()])
+        env = match.group(1)
+        inner_end, after = find_matching_end(body, env, match.end())
+        (approaches if env == "approach" else solutions).append(body[match.end() : inner_end])
+        i = after
+    return "".join(rest), approaches, solutions
+
+
+def _box_head(env: str, number: str, title: str | None) -> tuple[str, str]:
+    """Return (bar_label_html, heading_html) for a card-style box."""
+    display = ENV_DISPLAY_NAME[env]
+    label_text = f"{display} {number}"
+    label = f'<span class="box__label">{label_text}</span>'
+    if title:
+        heading = (
+            f'<h3 class="box__title"><span class="box__sr">{label_text}: </span>{title}</h3>'
+        )
+    else:
+        heading = f'<h3 class="box__sr">{label_text}</h3>'
+    return label, heading
+
+
+def render_card(env: str, number: str, title: str | None, inner: str, label: str | None) -> str:
+    """Definition: header bar, left accent bar, always open (no toggle)."""
+    bar_label, heading = _box_head(env, number, title)
+    anchor = f' id="{htmlmod.escape(sanitize_id(label), quote=True)}"' if label else ""
+    return (
+        f'<section class="{env} box box--{env}"{anchor}>'
+        f'<div class="box__bar">{bar_label}</div>'
+        f'<div class="box__body">{heading}{inner}</div>'
+        f"</section>"
+    )
+
+
+def render_example(
+    number: str,
+    title: str | None,
+    problem: str,
+    approach: str,
+    solution: str,
+    label: str | None,
+) -> str:
+    """Example card. The approach and solution sit in a hidden panel behind a Show/Hide button."""
+    bar_label, heading = _box_head("example", number, title)
+    anchor = f' id="{htmlmod.escape(sanitize_id(label), quote=True)}"' if label else ""
+    more_parts: list[str] = []
+    panel_id = "example-more-" + re.sub(r"[^A-Za-z0-9_-]", "-", number)
+    if approach.strip():
+        more_parts.append(
+            f'<aside class="example__approach" aria-labelledby="{panel_id}-approach">'
+            f'<h4 class="example__approach-heading" id="{panel_id}-approach">How to Approach</h4>'
+            f"{approach}</aside>"
+        )
+    if solution.strip():
+        more_parts.append(
+            f'<div class="example__solution">'
+            f'<h4 class="example__solution-heading">Solution</h4>'
+            f'<div class="solution__body">{solution}</div></div>'
+        )
+    toggle = ""
+    panel = ""
+    if more_parts:
+        box_name = f"Example {number}"
+        toggle = (
+            f'<button type="button" class="box__toggle" data-box-toggle '
+            f'aria-expanded="false" aria-controls="{panel_id}" '
+            f'data-box-name="{htmlmod.escape(box_name, quote=True)}" '
+            f'aria-label="Show solution for {htmlmod.escape(box_name, quote=True)}">'
+            f'<span class="box__toggle-text">Show</span>'
+            f'<span class="box__toggle-icon" aria-hidden="true">\u25b8</span></button>'
+        )
+        panel = f'<div class="example__more" id="{panel_id}" hidden>{"".join(more_parts)}</div>'
+    return (
+        f'<section class="example box box--example"{anchor}>'
+        f'<div class="box__bar">{bar_label}{toggle}</div>'
+        f'<div class="box__body">{heading}{problem}</div>'
+        f"{panel}"
+        f"</section>"
+    )
+
+
 def render_box(
     env: str,
     number: str,
@@ -1501,11 +1646,7 @@ def render_box(
 ) -> str:
     display = ENV_DISPLAY_NAME[env]
     label_class = ENV_LABEL_CLASS[env]
-    heading_class = (
-        ' class="example__heading"' if env == "example"
-        else ' class="exercise__heading"' if env == "exercise"
-        else ""
-    )
+    heading_class = ' class="exercise__heading"' if env == "exercise" else ""
     anchor = f' id="{htmlmod.escape(sanitize_id(label), quote=True)}"' if label else ""
     if title:
         title_inner = title if title_is_html else htmlmod.escape(title)

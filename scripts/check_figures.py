@@ -7,7 +7,7 @@ panel + locator through a 3D projection) and, if built, site-output/00-00-01-lat
 full fig-0-0-1 battery runs again. Pages are served only under a subpath (/tb-subpath-test/), like a
 GitHub Pages project site, so any root-absolute URL fails.
 
-At desktop, phone and the five iPad sizes (touch emulation) it verifies that every control changes
+At desktop (1280x800; the site is desktop only) it verifies that every control changes
 state by tap/drag and by keyboard, reset restores every value, the animator plays/pauses/steps,
 tap-to-interact + Done + tap-outside work, every control target is at least 44x44 CSS px, the panel
 and control layout, dispose/rebuild, theme-change re-render, and that there are no console errors.
@@ -39,19 +39,24 @@ IPAD_UA = ("Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) AppleWebKit/605.1.15 "
 PHONE_UA = ("Mozilla/5.0 (iPhone; CPU iPhone OS 17_6 like Mac OS X) AppleWebKit/605.1.15 "
             "(KHTML, like Gecko) Version/17.6 Mobile/15E148 Safari/604.1")
 
+# The site is desktop only (Michael, Dec 3, 2026): checks and screenshots run at 1280x800.
+# The touch/phone/iPad code paths below are no longer exercised.
 VIEWPORTS_ALL = [
     ("desktop", 1280, 800, False),
-    ("phone", 390, 844, True),
-    ("ipad-mini-portrait", 744, 1133, True),
-    ("ipad-10-portrait", 820, 1180, True),
-    ("ipad-10-landscape", 1180, 820, True),
-    ("ipad-pro-13-portrait", 1032, 1376, True),
-    ("ipad-pro-13-landscape", 1376, 1032, True),
 ]
 VIEWPORTS = [v for v in VIEWPORTS_ALL if not os.environ.get("TB_ONLY") or v[0] in os.environ["TB_ONLY"].split(",")]
 
 TAU = math.pi * 2
 
+
+# Collapsed Examples hold their solution (and any figure in it) under [hidden].
+# Open them through the real button before testing what is inside.
+OPEN_EXAMPLES_JS = """() => {
+  const closed = Array.from(document.querySelectorAll('[data-box-toggle][aria-expanded="false"]'));
+  closed.forEach((b) => b.click());
+  window.scrollTo(0, 0);
+  return closed.length;
+}"""
 
 def curve_point(st, s):
     a, k, d = st["a"], st["k"], st["phase"]
@@ -592,9 +597,9 @@ def check_figlib(browser, problems, notes):
         srv.shutdown()
 
 
-LATEX_VIEWPORTS = ("desktop", "ipad-10-portrait", "phone")
+LATEX_VIEWPORTS = ("desktop",)
 
-FEATURE_VIEWPORTS = ("desktop", "ipad-10-portrait", "phone")
+FEATURE_VIEWPORTS = ("desktop",)
 EXPECTED_ERR = re.compile(r"fig-0-0-3-(broken|fallback): intentional failure")
 
 
@@ -766,115 +771,7 @@ def check_features(browser, base, problems, notes):
         ctx.close()
 
 
-def check_input_mode(browser, base, problems):
-    """Chromebook-style device (fine trackpad + touch screen): mode follows each event's pointerType."""
-    F = "feat"
-    ctx = browser.new_context(viewport={"width": 1366, "height": 768}, has_touch=True, is_mobile=False)
-    page = ctx.new_page(); errs: list[str] = []
-    page.on("console", lambda m, e=errs: e.append(m.text) if m.type == "error" else None)
-    r = Run(page, "input-mode chromebook", False, problems)
-    page.goto(f"{base}/harness/features.html")
-    try:
-        page.wait_for_function(f"document.getElementById('{F}').dataset.tbState === 'live'", timeout=15000)
-        page.wait_for_timeout(200)
-        covers = lambda: page.evaluate(f"[...document.querySelectorAll('#{F} .tb-panel__cover')].filter(c => !c.hidden).length")
-        touchcls = lambda: page.evaluate(f"document.getElementById('{F}').classList.contains('tb-touch')")
-        media = page.evaluate("['(pointer: coarse)', '(any-pointer: fine)', '(any-pointer: coarse)'].filter(q => matchMedia(q).matches).join(' ')")
-        start = page.evaluate("window.__TB.utils.isTouchFirst()")
-        r.expect(start == ("(pointer: coarse)" in media or "(any-pointer: fine)" not in media), f"starting mode {start} does not follow matchMedia ({media})")
-        b = r.box("#outside")
-        page.mouse.move(b["x"] + 10, b["y"] + 5); page.mouse.move(b["x"] + 50, b["y"] + 9); page.wait_for_timeout(150)
-        r.expect(not touchcls() and covers() == 0, f"a trackpad/mouse move should switch to mouse mode (covers={covers()})")
-        page.touchscreen.tap(b["x"] + 20, b["y"] + b["height"] / 2); page.wait_for_timeout(150)
-        r.expect(touchcls() and covers() == 1, f"a touch should switch to touch mode (covers={covers()}, expected 1: only the pill panel keeps a cover)")
-        r.expect(page.is_visible(f"#{F} .tb-panel[data-panel=right] .tb-panel__toggle"),
-                 "tapToInteract:false panel should show its Interact button in touch mode")
-        page.mouse.move(b["x"] + 30, b["y"] + 5); page.mouse.move(b["x"] + 60, b["y"] + 8); page.wait_for_timeout(150)
-        r.expect(not touchcls() and covers() == 0, f"moving the trackpad pointer should switch back to mouse mode (covers={covers()})")
-        page.touchscreen.tap(b["x"] + 20, b["y"] + b["height"] / 2); page.wait_for_timeout(150)
-        lb = r.box(f"#{F} .tb-panel[data-panel=left]")
-        page.wait_for_timeout(400)
-        page.touchscreen.tap(lb["x"] + lb["width"] * 0.3, lb["y"] + lb["height"] * 0.3); page.wait_for_timeout(450)
-        r.expect(page.evaluate(f"document.getElementById('{F}').classList.contains('is-interacting')"), "tap-to-interact did not work after switching to touch")
-    except Exception as exc:  # noqa: BLE001
-        r.fail(f"check crashed: {type(exc).__name__}: {str(exc).splitlines()[0]}")
-    for e in errs:
-        if not EXPECTED_ERR.search(e) and "init failed" not in e:
-            r.fail(f"console error: {e}")
-    print(f"  input-mode chromebook 1366x768 trackpad+touch: {'ok' if not [p for p in problems if 'input-mode' in p] else 'problem(s)'}")
-    ctx.close()
-
-
-def check_panel_cap(browser, base, problems):
-    """iPhone landscape (844x390): stacked panels are capped at ~85% of the viewport and ctx sizes follow."""
-    F = "feat"
-    ctx, page, errs = new_ctx(browser, "phone-landscape", 844, 390, True)
-    r = Run(page, "panel-cap iphone-landscape", True, problems)
-    page.goto(f"{base}/harness/features.html")
-    try:
-        page.locator(f"#{F}").scroll_into_view_if_needed()
-        page.wait_for_function(f"document.getElementById('{F}').dataset.tbState === 'live'", timeout=15000)
-        page.wait_for_timeout(500)
-        g = page.evaluate(f"""() => ({{ vh: innerHeight, mode: document.getElementById('{F}').dataset.tbPanels,
-             panels: [...document.querySelectorAll('#{F} .tb-panel')].map(p => [p.getBoundingClientRect().width, p.getBoundingClientRect().height]),
-             surf: [...document.querySelectorAll('#{F} .tb-panel__surface')].map(p => [Math.round(p.getBoundingClientRect().width), Math.round(p.getBoundingClientRect().height)]),
-             ctx: window.__ctxSizes }})""")
-        cap = g["vh"] * 0.85 + 1
-        for w_, h_ in g["panels"]:
-            r.expect(h_ <= cap, f"panel {w_:.0f}x{h_:.0f} taller than 85% of a {g['vh']}px viewport")
-            r.expect(h_ >= 150, f"panel {w_:.0f}x{h_:.0f} collapsed")
-        c = g["ctx"] or {}
-        r.expect(c.get("left") == g["surf"][0] and c.get("right") == g["surf"][1], f"ctx.panels sizes {c} do not match the capped surfaces {g['surf']}")
-    except Exception as exc:  # noqa: BLE001
-        r.fail(f"check crashed: {type(exc).__name__}: {str(exc).splitlines()[0]}")
-    for e in errs:
-        if not EXPECTED_ERR.search(e) and "init failed" not in e:
-            r.fail(f"console error: {e}")
-    print(f"  panel-cap iphone-landscape 844x390 touch: {'ok' if not [p for p in problems if 'panel-cap' in p] else 'problem(s)'}")
-    ctx.close()
-
-
-def check_webkit(p, problems, notes):
-    """WebKit: no 'ResizeObserver loop' (or other) console errors on the feature harness and two ch13 pages."""
-    try:
-        browser = p.webkit.launch()
-    except Exception as exc:  # noqa: BLE001
-        notes.append(f"WebKit not installable/launchable here ({type(exc).__name__}); ResizeObserver-loop check skipped")
-        return
-    srv, port = serve(ROOT)
-    srv2, port2 = serve(site_snapshot()) if OUTPUT_DIR.is_dir() else (None, None)
-    targets = [f"http://127.0.0.1:{port}{SUBPATH}/harness/features.html", f"http://127.0.0.1:{port}{SUBPATH}/harness/controls-demo.html"]
-    if srv2:
-        targets += [f"http://127.0.0.1:{port2}{SUBPATH}/{n}" for n in ("13-01-03-vector-addition-and-subtraction.html", "13-01-09-applications-of-vectors.html") if (site_snapshot() / n).exists()]
-    n0 = len(problems)
-    try:
-        for vp in ((820, 1180, True), (844, 390, True), (1280, 800, False)):
-            kw = dict(viewport={"width": vp[0], "height": vp[1]})
-            if vp[2]:
-                kw.update(has_touch=True, is_mobile=True)
-            ctx = browser.new_context(**kw)
-            for url in targets:
-                page = ctx.new_page(); errs: list[str] = []
-                page.on("console", lambda m, e=errs: e.append(m.text) if m.type in ("error", "warning") and ("ResizeObserver" in m.text or m.type == "error") else None)
-                page.on("pageerror", lambda e, l=errs: l.append(str(e)))
-                page.goto(url)
-                for fid in page.evaluate("[...document.querySelectorAll('[data-tb-figure]')].map(e => e.id)"):
-                    page.locator(f"[id='{fid}']").scroll_into_view_if_needed(); page.wait_for_timeout(250)
-                page.set_viewport_size({"width": vp[1] if vp[2] else 1000, "height": vp[0] if vp[2] else 700}); page.wait_for_timeout(400)   # rotate / resize
-                page.set_viewport_size({"width": vp[0], "height": vp[1]}); page.wait_for_timeout(400)
-                for e in errs:
-                    if not EXPECTED_ERR.search(e) and "init failed" not in e:
-                        problems.append(f"[webkit {vp[0]}x{vp[1]} {url.rsplit('/', 1)[-1]}] console: {e}")
-                page.close()
-            ctx.close()
-    finally:
-        browser.close(); srv.shutdown()
-        if srv2:
-            srv2.shutdown()
-    print(f"  webkit (RO loop / console) 3 viewports x {len(targets)} pages: {'ok' if len(problems) == n0 else str(len(problems) - n0) + ' problem(s)'}")
-
-
-CH13_VIEWPORTS = ("desktop", "ipad-10-portrait", "phone", "phone-landscape")
+CH13_VIEWPORTS = ("desktop",)
 
 
 def check_ch13(browser, problems, notes):
@@ -887,7 +784,7 @@ def check_ch13(browser, problems, notes):
     base = f"http://127.0.0.1:{port}{SUBPATH}"
     shot_dir = SHOT_DIR / "ch13"; shot_dir.mkdir(parents=True, exist_ok=True)
     try:
-        for name, w, hgt, touch in [v for v in VIEWPORTS_ALL + [("phone-landscape", 844, 390, True)] if v[0] in CH13_VIEWPORTS]:
+        for name, w, hgt, touch in [v for v in VIEWPORTS_ALL if v[0] in CH13_VIEWPORTS]:
             n0 = len(problems); nfig = ntgt = 0
             ctx, page0, _ = new_ctx(browser, name, w, hgt, touch); page0.close()
             for rel in pages:
@@ -898,6 +795,7 @@ def check_ch13(browser, problems, notes):
                 page.on("response", lambda resp, b=bad: b.append(f"{resp.status} {resp.url}") if resp.status >= 400 else None)
                 r = Run(page, f"ch13 {name} {rel}", touch, problems)
                 page.goto(f"{base}/{rel}")
+                page.evaluate(OPEN_EXAMPLES_JS)
                 ids = page.evaluate("[...document.querySelectorAll('[data-tb-figure]')].map(e => e.id || e.dataset.tbFigure)")
                 for fid in ids:
                     sel = f"[id='{fid}']"
@@ -983,6 +881,7 @@ def check_latex_page(browser, problems, notes, counts):
             page.goto(f"http://127.0.0.1:{port}{SUBPATH}/{LATEX_PAGE}")
             try:
                 page.wait_for_function(f"!!document.getElementById('{FIG}')", timeout=10000)
+                page.evaluate(OPEN_EXAMPLES_JS)
                 page.locator(f"#{FIG}").scroll_into_view_if_needed()
                 # an element outside the figure for the tap-outside check
                 page.evaluate(f"""() => {{
@@ -1086,13 +985,10 @@ def main() -> int:
         check_figlib(browser, problems, notes)
         check_latex_page(browser, problems, notes, per_vp)
         check_features(browser, base, problems, notes)
-        check_input_mode(browser, base, problems)
-        check_panel_cap(browser, base, problems)
         if not os.environ.get("TB_SKIP_CH13"):
             check_ch13(browser, problems, notes)
         total_targets += sum(v for k, v in per_vp.items() if k.startswith("latex "))
         browser.close()
-        check_webkit(p, problems, notes)
     srv.shutdown()
 
     for n in notes:

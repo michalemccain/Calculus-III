@@ -74,6 +74,14 @@ On `main` only, and only after those checks pass:
 A failed check blocks the deploy job. Approving the environment is the last
 gate, not a substitute for a green build.
 
+### Desktop only
+
+Michael decided on December 3, 2026 that the site is **desktop only**. The
+checks and review screenshots run at **1280×800** only. The responsive CSS
+and JavaScript (drawer, touch layouts) stay in the site but are not tested.
+Before any push, run `venv/bin/python scripts/check.py` alone on the box and
+confirm it exits 0; CI runs the same desktop-only script.
+
 ## Custom domain
 
 GitHub Pages can serve the site at a custom domain (for example
@@ -114,7 +122,7 @@ python -m http.server 8000 --directory /tmp/ghp
 ```
 
 Then open `http://127.0.0.1:8000/textbook-test/`. `scripts/check.py` already
-runs this kind of subpath test (desktop and iPad 10 portrait) against a copy
+runs this kind of subpath test (desktop, 1280×800) against a copy
 of `site-output`.
 
 ## Hosting choices (from Michael, Nov 30, 2026)

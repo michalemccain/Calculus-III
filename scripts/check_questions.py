@@ -5,8 +5,7 @@
    multiplication, functions, errors, TeX), and the checker of every type (numeric, expression,
    vector, mc) with edge cases; spec normalization; KaTeX macro fallback == content/macros.tex.
 2. End to end on harness/questions-demo.html and on every built site-output page that has a
-   <section class="checkpoint"> (13.1 pages, LaTeX test page), at desktop, iPad 10 portrait (820x1180,
-   touch) and phone (390x844, touch): a correct answer is marked correct, a wrong one wrong,
+   <section class="checkpoint"> (13.1 pages, LaTeX test page), at desktop (1280x800; the site is desktop only): a correct answer is marked correct, a wrong one wrong,
    unreadable input is flagged, Enter submits, hint opens/closes, reveal shows answer + explanation,
    Try again resets. Every target inside a Quick Check is at least 44x44 CSS px. No console errors.
    Pages are served only under a subpath (/tb-subpath-test/) so root-absolute URLs fail.
@@ -36,10 +35,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT_DIR = ROOT / "site-output"
 SHOT_DIR = ROOT / "screenshots-review"
 MIN = 44
+# The site is desktop only (Michael, Dec 3, 2026): Quick Checks are tested at 1280x800.
 VIEWPORTS_ALL = [
     ("desktop", 1280, 800, False),
-    ("ipad-10-portrait", 820, 1180, True),
-    ("phone", 390, 844, True),
 ]
 VIEWPORTS = [v for v in VIEWPORTS_ALL if not os.environ.get("TB_ONLY") or v[0] in os.environ["TB_ONLY"].split(",")]
 ENGINE_FILES = ["assets/tb-questions.js", "assets/questions.css"]
@@ -189,6 +187,15 @@ UNIT_JS = r"""async (cases) => {
 }"""
 
 
+# Collapsed Examples hold their solution (and any figure in it) under [hidden].
+# Open them through the real button before testing what is inside.
+OPEN_EXAMPLES_JS = """() => {
+  const closed = Array.from(document.querySelectorAll('[data-box-toggle][aria-expanded="false"]'));
+  closed.forEach((b) => b.click());
+  window.scrollTo(0, 0);
+  return closed.length;
+}"""
+
 def tex_macros() -> dict:
     src = (ROOT / "content" / "macros.tex").read_text(encoding="utf-8")
     out = {}
@@ -238,6 +245,99 @@ def q_state(page, sel):
     return page.locator(sel).first.get_attribute("data-tb-q-state")
 
 
+def bring_checkpoint_into_view(page, sel) -> dict:
+    """Scroll a Quick Check to the centre of the viewport and remeasure it.
+
+    A just-opened Example can leave the box below the fold, and
+    `html { scroll-behavior: smooth }` can leave a test tap short of the
+    control if the scroll is still running. This forces an immediate
+    window scroll, waits briefly for layout, then re-reads the box and
+    what is under the first control's tap point. Does not click.
+    """
+    page.locator(sel).first.wait_for(state="attached", timeout=5000)
+    # First scroll: bypass smooth scrolling, then wait for figures above
+    # the box to finish any remaining layout.
+    page.evaluate(
+        """(sel) => {
+          const el = document.querySelector(sel);
+          if (!el) return;
+          const html = document.documentElement;
+          const prev = html.style.scrollBehavior;
+          html.style.scrollBehavior = 'auto';
+          if (document.body) document.body.style.scrollBehavior = 'auto';
+          el.scrollIntoView({ behavior: 'auto', block: 'center', inline: 'nearest' });
+          const header = document.querySelector('.site-header');
+          const topGuard = header ? header.getBoundingClientRect().bottom : 0;
+          const vh = window.innerHeight;
+          const r = el.getBoundingClientRect();
+          if (r.top < topGuard + 8 || r.bottom > vh - 8) {
+            window.scrollBy(0, r.top + r.height / 2 - (vh + topGuard) / 2);
+          }
+          html.style.scrollBehavior = prev;
+        }""",
+        sel,
+    )
+    page.wait_for_timeout(150)
+    # Remeasure; if layout shifted the box, scroll once more and read again.
+    return page.evaluate(
+        """(sel) => {
+          const el = document.querySelector(sel);
+          if (!el) return { ok: false, onScreen: false, coveredBy: 'missing', reason: 'missing' };
+          const html = document.documentElement;
+          const header = document.querySelector('.site-header');
+          const topGuard = header ? header.getBoundingClientRect().bottom : 0;
+          const vh = window.innerHeight;
+          let r = el.getBoundingClientRect();
+          if (r.top < topGuard + 8 || r.bottom > vh - 8) {
+            const prev = html.style.scrollBehavior;
+            html.style.scrollBehavior = 'auto';
+            if (document.body) document.body.style.scrollBehavior = 'auto';
+            window.scrollBy(0, r.top + r.height / 2 - (vh + topGuard) / 2);
+            r = el.getBoundingClientRect();
+            // Direct scrollTop if 'auto' was still smoothed or an ancestor ate the scroll.
+            if (r.top < topGuard + 8 || r.bottom > vh - 8) {
+              const y = (window.scrollY || html.scrollTop) + r.top + r.height / 2 - (vh + topGuard) / 2;
+              html.scrollTop = y;
+              if (document.body) document.body.scrollTop = y;
+              window.scrollTo(0, y);
+              r = el.getBoundingClientRect();
+            }
+            html.style.scrollBehavior = prev;
+          }
+          const onScreen = r.bottom > topGuard + 8 && r.top < vh - 8 && r.width > 0 && r.height > 0;
+          const input = el.querySelector('.tb-q__input, .tb-q button, .tb-q__choice');
+          let coveredBy = null;
+          let inputY = null;
+          if (input) {
+            const ir = input.getBoundingClientRect();
+            inputY = ir.top;
+            const cx = ir.left + ir.width / 2;
+            const cy = ir.top + ir.height / 2;
+            const hit = document.elementFromPoint(cx, cy);
+            const okHit = !!(hit && (input === hit || input.contains(hit) || hit.contains(input)
+              || (input.control && input.control === hit)));
+            if (!okHit) {
+              coveredBy = hit ? hit.outerHTML.slice(0, 160) : 'none (off-screen or no element)';
+            }
+          }
+          return {
+            ok: onScreen && !coveredBy,
+            onScreen,
+            coveredBy,
+            top: Math.round(r.top),
+            bottom: Math.round(r.bottom),
+            inputY: inputY == null ? null : Math.round(inputY),
+            vh,
+            topGuard: Math.round(topGuard),
+            scrollY: Math.round(window.scrollY || 0),
+          };
+        }""",
+        sel,
+    )
+
+
+
+
 def targets(page, sel):
     return page.evaluate("""([sel, min]) => {
       const out = [];
@@ -273,6 +373,24 @@ def check_box(r: Run, sel, spec, label, shots=None):
     is_mc = isinstance(good, list)
     r.expect(page.locator(f"{sel} .checkpoint__soon").count() == 0, f"{label}: 'coming soon' note still present")
     r.expect(page.locator(f"{sel} .tb-q__feedback[aria-live='polite']").count() == 1, f"{label}: no aria-live feedback region")
+
+    reached = bring_checkpoint_into_view(page, sel)
+    if not reached.get("ok"):
+        # Do not click a covered or off-screen control. A failure here may be a
+        # real reachability problem (the box will not scroll into view).
+        r.fail(
+            f"{label}: Quick Check could not be brought into view or its first "
+            f"control is covered after scrolling: {reached}"
+        )
+        try:
+            shot(r, sel, f"quick-check-unreachable--{r.name.replace(' ', '-')}.png")
+        except Exception:
+            SHOT_DIR.mkdir(exist_ok=True)
+            page.screenshot(
+                path=str(SHOT_DIR / f"quick-check-unreachable--{r.name.replace(' ', '-')}.png"),
+                full_page=True,
+            )
+        return 0
 
     # correct
     answer(r, sel, good, spec)
@@ -390,6 +508,17 @@ def run_page(browser, base, rel, vp, problems, shots_for=None):
         ctx.close()
         return 0, []
     page.evaluate("() => { try { localStorage.clear(); } catch {} }")
+    if page.evaluate(OPEN_EXAMPLES_JS):
+        # A figure inside a solution mounts when it opens and changes the page
+        # height; let it settle so the Quick Checks below do not move mid-test.
+        try:
+            page.wait_for_function(
+                "() => Array.from(document.querySelectorAll('[data-tb-figure]')).every((f) => f.dataset.tbState === 'live')",
+                timeout=8000,
+            )
+        except Exception:
+            pass
+        page.wait_for_timeout(500)
     boxes = page_boxes(page)
     total = 0
     for b in boxes:

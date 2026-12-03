@@ -4,10 +4,10 @@
 Verifies:
   - no leftover math slots or KaTeX error markup
   - internal links and hash anchors resolve
-  - headless screenshots at phone, tablet, desktop, and iPad sizes
+  - headless screenshots at desktop (1280x800) only; the site is desktop only
   - no style= attributes in the built HTML
   - no hard-coded colors in CSS other than theme.css
-  - iPad touch behavior: contents drawer, help tips, collapsible solutions/notes, 44×44 CSS px tap targets
+  - desktop behavior: sidebar collapse, Example Show/Hide, help tips, collapsible solutions/notes, 44×44 CSS px tap targets, print
 
 Screenshots are saved under screenshots-review/.
 """
@@ -38,25 +38,11 @@ OUTPUT_DIR = SITE_OUTPUT
 SHOT_DIR = ROOT / "screenshots-review"
 MAX_SHOT_HEIGHT = 16384
 
+# The site is desktop only (Michael, Dec 3, 2026): every check and screenshot
+# runs at 1280x800. The responsive CSS/JS stays in the site but is not tested.
 VIEWPORTS = {
-    "phone": {"width": 390, "height": 844},
-    "tablet": {"width": 820, "height": 1180},
     "desktop": {"width": 1280, "height": 800},
 }
-
-IPAD_VIEWPORTS = {
-    "ipad-mini-portrait": {"width": 744, "height": 1133},
-    "ipad-10-portrait": {"width": 820, "height": 1180},
-    "ipad-10-landscape": {"width": 1180, "height": 820},
-    "ipad-pro-13-portrait": {"width": 1032, "height": 1376},
-    "ipad-pro-13-landscape": {"width": 1376, "height": 1032},
-}
-
-IPAD_USER_AGENT = (
-    "Mozilla/5.0 (iPad; CPU OS 17_6 like Mac OS X) "
-    "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 "
-    "Mobile/15E148 Safari/604.1"
-)
 
 MIN_TARGET_PX = 44
 
@@ -77,6 +63,7 @@ TAP_TARGET_SELECTOR_JS = """
     '.help-tip__btn:not(.term__trigger)',
     'details.solution > summary',
     'details.note > summary',
+    '.box__toggle',
     '.interactive-figure .ctrl',
     '.interactive-figure .ctrl-reset'
   ].join(', ')
@@ -231,15 +218,7 @@ def ensure_browsers_path() -> None:
             os.environ["PLAYWRIGHT_BROWSERS_PATH"] = str(default)
 
 
-def open_page(browser, size, *, ipad: bool):
-    if ipad:
-        return browser.new_page(
-            viewport=size,
-            has_touch=True,
-            is_mobile=True,
-            user_agent=IPAD_USER_AGENT,
-            device_scale_factor=2,
-        )
+def open_page(browser, size):
     return browser.new_page(viewport=size, device_scale_factor=1)
 
 
@@ -290,33 +269,18 @@ def measure_tap_targets(page, rel: str, viewport_name: str) -> tuple[list[str], 
     return problems, len(rows), sum(1 for r in rows if not r["ok"])
 
 
-def drawer_is_used(page) -> bool:
-    return page.evaluate(
-        """() => {
-          const btn = document.querySelector('[data-toc-toggle]');
-          if (!btn) return false;
-          // From 1100px the toggle collapses the sidebar instead of opening the drawer.
-          if (window.matchMedia('(min-width: 1100px)').matches) return false;
-          const cs = getComputedStyle(btn);
-          const r = btn.getBoundingClientRect();
-          return cs.display !== 'none' && cs.visibility !== 'hidden'
-            && r.width > 0 && r.height > 0;
-        }"""
-    )
-
-
-def toc_is_open(page) -> bool:
-    return page.evaluate(
-        """() => {
-          const toc = document.getElementById('toc');
-          if (!toc || !document.body.classList.contains('toc-open')) return false;
-          const cs = getComputedStyle(toc);
-          const r = toc.getBoundingClientRect();
-          return cs.visibility !== 'hidden' && r.width > 0 && r.left >= -1;
-        }"""
-    )
-
-
+def measure_tap_targets(page, rel: str, viewport_name: str) -> tuple[list[str], int, int]:
+    """Return (problems, checked_count, failed_count)."""
+    selector = page.evaluate(f"() => {TAP_TARGET_SELECTOR_JS}")
+    rows = page.evaluate(MEASURE_TARGETS_JS, {"selector": selector, "minPx": MIN_TARGET_PX})
+    problems = []
+    for row in rows:
+        if not row["ok"]:
+            problems.append(
+                f"{rel} @ {viewport_name}: tap target {row['width']}×{row['height']}px "
+                f"(need {MIN_TARGET_PX}×{MIN_TARGET_PX}) — {row['label']!r}"
+            )
+    return problems, len(rows), sum(1 for r in rows if not r["ok"])
 
 
 FIGURE_STATE_JS = """
@@ -348,7 +312,9 @@ FIGURE_STATE_JS = """
     const vh = window.innerHeight || 0;
     return r.bottom >= -NEAR && r.top <= vh + NEAR;
   }
-  return Array.from(document.querySelectorAll('[data-tb-figure]')).map((host) => {
+  // A figure inside a collapsed Example solution is not rendered yet; it is
+  // tested after the example is opened (open_example_boxes / check_example_toggles).
+  return Array.from(document.querySelectorAll('[data-tb-figure]')).filter((host) => !host.closest('[hidden]')).map((host) => {
     const mount = host.querySelector('.tb-figure__mount');
     const id = host.getAttribute('data-tb-figure') || host.id || '';
     const state = host.dataset.tbState || '';
@@ -469,11 +435,11 @@ def screenshot_page_with_figures(page, out: Path, rel: str, name: str) -> list[s
     return problems
 
 
-def safe_tap(locator, timeout: int = 5000) -> None:
-    """Tap a control after scrolling it into view and letting nearby figures settle.
+def safe_click(locator, timeout: int = 5000) -> None:
+    """Click a control after scrolling it into view and letting nearby figures settle.
 
     Layout shifts from lazy figure init, and overlapping inline term hit boxes,
-    were the real causes of iPad tap timeouts — this does not raise the timeout.
+    were the real causes of click timeouts — this does not raise the timeout.
     """
     locator.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
     try:
@@ -481,7 +447,7 @@ def safe_tap(locator, timeout: int = 5000) -> None:
     except Exception:
         pass
     try:
-        locator.tap(timeout=timeout)
+        locator.click(timeout=timeout)
     except Exception:
         locator.scroll_into_view_if_needed()
         locator.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
@@ -489,56 +455,7 @@ def safe_tap(locator, timeout: int = 5000) -> None:
             wait_figures_rendered(locator.page, timeout_ms=4000, near_only=True)
         except Exception:
             pass
-        locator.tap(timeout=timeout, force=True)
-
-
-def check_drawer(page, rel: str, viewport_name: str) -> list[str]:
-    problems: list[str] = []
-    prefix = f"{rel} @ {viewport_name}"
-    try:
-        page.locator("[data-toc-toggle]").tap(timeout=5000)
-        page.wait_for_function(
-            "() => document.body.classList.contains('toc-open')",
-            timeout=3000,
-        )
-        page.wait_for_timeout(400)
-        if not toc_is_open(page):
-            problems.append(f"{prefix}: contents drawer did not open on tap")
-            return problems
-
-        # Close with the close button
-        page.locator("[data-toc-close]").tap(timeout=5000)
-        page.wait_for_function(
-            "() => !document.body.classList.contains('toc-open')",
-            timeout=3000,
-        )
-        page.wait_for_timeout(400)
-        if toc_is_open(page):
-            problems.append(f"{prefix}: contents drawer did not close when the close button was tapped")
-            return problems
-
-        # Re-open and dismiss with a tap on the backdrop (right edge, past the drawer)
-        page.locator("[data-toc-toggle]").tap(timeout=5000)
-        page.wait_for_function(
-            "() => document.body.classList.contains('toc-open')",
-            timeout=3000,
-        )
-        page.wait_for_timeout(400)
-        viewport = page.viewport_size
-        page.locator("[data-toc-backdrop]").tap(
-            position={"x": viewport["width"] - 12, "y": int(viewport["height"] * 0.5)},
-            timeout=5000,
-        )
-        page.wait_for_function(
-            "() => !document.body.classList.contains('toc-open')",
-            timeout=3000,
-        )
-        page.wait_for_timeout(400)
-        if toc_is_open(page):
-            problems.append(f"{prefix}: contents drawer did not close when the backdrop was tapped")
-    except Exception as exc:
-        problems.append(f"{prefix}: contents drawer tap check failed: {exc}")
-    return problems
+        locator.click(timeout=timeout, force=True)
 
 
 def tip_panel_open(page) -> bool:
@@ -580,19 +497,16 @@ SIDEBAR_STATE_JS = """() => {
 }"""
 
 
-def check_sidebar_toggle(browser, base: str, rel: str, other_rel: str, name: str, size, is_ipad: bool) -> list[str]:
+def check_sidebar_toggle(browser, base: str, rel: str, other_rel: str, name: str, size) -> list[str]:
     """Collapsible sidebar: toggle, aria, keyboard, persistence across pages, reduced motion."""
     problems: list[str] = []
     prefix = f"{rel} @ {name}"
     desktop = size["width"] >= 1100
-    page = open_page(browser, size, ipad=is_ipad)
+    page = open_page(browser, size)
     btn = page.locator("[data-toc-toggle]")
 
     def press(locator):
-        if is_ipad:
-            locator.tap(timeout=5000)
-        else:
-            locator.click(timeout=5000)
+        locator.click(timeout=5000)
 
     def state():
         return page.evaluate(SIDEBAR_STATE_JS)
@@ -653,29 +567,12 @@ def check_sidebar_toggle(browser, base: str, rel: str, other_rel: str, name: str
             page.wait_for_timeout(500)
             if state()["collapsedClass"]:
                 problems.append(f"{other_rel} @ {name}: could not reopen the sidebar")
-        else:
-            # Phone / portrait iPad: a remembered desktop choice must not break the drawer.
-            page.evaluate("() => localStorage.setItem('tb-toc-collapsed', '1')")
-            page.goto(base + other_rel, wait_until="load", timeout=30000)
-            st = state()
-            if st["expanded"] != "false" or st["label"] != "Show navigation" or st["drawerOpen"]:
-                problems.append(f"{other_rel} @ {name}: drawer should start closed: {st}")
-            press(btn)
-            page.wait_for_timeout(500)
-            st = state()
-            if not st["drawerOpen"] or st["expanded"] != "true" or st["label"] != "Hide navigation" or st["tocRight"] < 100:
-                problems.append(f"{other_rel} @ {name}: drawer did not open with a remembered collapsed sidebar: {st}")
-            page.keyboard.press("Escape")
-            page.wait_for_timeout(500)
-            st = state()
-            if st["drawerOpen"] or st["expanded"] != "false":
-                problems.append(f"{other_rel} @ {name}: Escape did not close the drawer: {st}")
     except Exception as exc:
         problems.append(f"{prefix}: sidebar toggle check failed: {exc}")
     finally:
         page.close()
 
-    if desktop and not is_ipad:
+    if desktop:
         # prefers-reduced-motion: the slide completes immediately.
         ctx = browser.new_context(viewport=size, reduced_motion="reduce")
         rpage = ctx.new_page()
@@ -693,41 +590,247 @@ def check_sidebar_toggle(browser, base: str, rel: str, other_rel: str, name: str
     return problems
 
 
+def open_example_boxes(page) -> int:
+    """Open every collapsed Example (Show button) so what is inside can be tested.
+
+    Uses the real button handler, so figures, Quick Checks and help tips inside
+    start exactly as they do when a reader opens the solution.
+    """
+    count = page.evaluate(
+        """() => {
+          const btns = Array.from(document.querySelectorAll('[data-box-toggle][aria-expanded="false"]'));
+          btns.forEach((b) => b.click());
+          return btns.length;
+        }"""
+    )
+    if count:
+        page.wait_for_timeout(300)
+        try:
+            wait_figures_rendered(page, timeout_ms=4000, near_only=True)
+        except Exception:
+            pass
+    return count
+
+
+BOX_STATE_JS = """(id) => {
+  const btn = document.querySelector('[data-box-toggle][aria-controls="' + id + '"]');
+  const panel = document.getElementById(id);
+  const b = btn.getBoundingClientRect();
+  const p = panel.getBoundingClientRect();
+  return {
+    expanded: btn.getAttribute('aria-expanded'),
+    label: btn.getAttribute('aria-label'),
+    text: (btn.querySelector('.box__toggle-text') || {}).textContent,
+    hidden: panel.hidden,
+    display: getComputedStyle(panel).display,
+    panelH: p.height, panelW: p.width,
+    btnW: b.width, btnH: b.height,
+    isButton: btn.tagName === 'BUTTON',
+  };
+}"""
+
+BOX_FIGURES_JS = """(id) => {
+  const panel = document.getElementById(id);
+  return Array.from(panel.querySelectorAll('[data-tb-figure]')).map((f) => {
+    const surf = Array.from(f.querySelectorAll('.tb-panel__surface')).map((e) => {
+      const r = e.getBoundingClientRect();
+      return [Math.round(r.width), Math.round(r.height)];
+    });
+    const media = Array.from(f.querySelectorAll('.tb-panel__surface canvas, .tb-panel__surface svg')).map((e) => {
+      const r = e.getBoundingClientRect();
+      return [Math.round(r.width), Math.round(r.height)];
+    });
+    const fr = f.getBoundingClientRect();
+    return { id: f.id, state: f.dataset.tbState, w: Math.round(fr.width), surfaces: surf, media: media };
+  });
+}"""
+
+
+def activate_button(btn) -> None:
+    btn.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+    clear_sticky_header(btn)
+    try:
+        wait_figures_rendered(btn.page, timeout_ms=3000, near_only=True)
+    except Exception:
+        pass
+    try:
+        btn.click(timeout=5000)
+    except Exception:
+        btn.evaluate("el => el.click()")
+    btn.page.wait_for_timeout(250)
+
+
+def check_example_toggles(page, rel: str, viewport_name: str) -> list[str]:
+    """Example Show/Hide: aria, 44px target, mouse, keyboard, figures sized after opening."""
+    problems: list[str] = []
+    prefix = f"{rel} @ {viewport_name}"
+    buttons = page.locator("[data-box-toggle]")
+    count = buttons.count()
+    try:
+        for i in range(count):
+            btn = buttons.nth(i)
+            panel_id = btn.get_attribute("aria-controls") or ""
+            if not panel_id or page.locator(f"[id='{panel_id}']").count() != 1:
+                problems.append(f"{prefix}: example toggle {i} has no matching aria-controls panel ({panel_id!r})")
+                continue
+            st = page.evaluate(BOX_STATE_JS, panel_id)
+            if not st["isButton"]:
+                problems.append(f"{prefix}: {panel_id} toggle is not a <button>")
+            if st["expanded"] != "false" or not st["hidden"] or st["text"] != "Show" or not (st["label"] or "").startswith("Show"):
+                problems.append(f"{prefix}: {panel_id} should start collapsed with a Show button: {st}")
+            if st["btnW"] < MIN_TARGET_PX - 0.5 or st["btnH"] < MIN_TARGET_PX - 0.5:
+                problems.append(f"{prefix}: {panel_id} toggle is {st['btnW']:.0f}×{st['btnH']:.0f}px (need {MIN_TARGET_PX})")
+            # Open.
+            activate_button(btn)
+            st = page.evaluate(BOX_STATE_JS, panel_id)
+            if st["expanded"] != "true" or st["hidden"] or st["text"] != "Hide" or not (st["label"] or "").startswith("Hide") or st["panelH"] < 10:
+                problems.append(f"{prefix}: {panel_id} did not open on click: {st}")
+                continue
+            # Figures inside must be laid out at a real size.
+            if page.evaluate("(id) => !!document.getElementById(id).querySelector('[data-tb-figure]')", panel_id):
+                try:
+                    page.wait_for_function(
+                        """(id) => Array.from(document.getElementById(id).querySelectorAll('[data-tb-figure]'))
+                            .every((f) => f.dataset.tbState === 'live')""",
+                        arg=panel_id,
+                        timeout=8000,
+                    )
+                except Exception:
+                    pass
+                page.wait_for_timeout(300)
+                for fig in page.evaluate(BOX_FIGURES_JS, panel_id):
+                    sized = fig["w"] > 0 and fig["surfaces"] and all(w > 0 and h > 0 for w, h in fig["surfaces"]) \
+                        and fig["media"] and all(w > 0 and h > 0 for w, h in fig["media"])
+                    if fig["state"] != "live" or not sized:
+                        problems.append(f"{prefix}: figure {fig['id']} inside {panel_id} is not live and sized after opening: {fig}")
+            # Close again.
+            activate_button(btn)
+            st = page.evaluate(BOX_STATE_JS, panel_id)
+            if st["expanded"] != "false" or not st["hidden"] or st["text"] != "Show":
+                problems.append(f"{prefix}: {panel_id} did not close on click: {st}")
+        # Keyboard on the first toggle: Enter opens, Space closes, focus stays on the button.
+        if count:
+            btn = buttons.first
+            panel_id = btn.get_attribute("aria-controls")
+            btn.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+            clear_sticky_header(btn)
+            btn.focus()
+            page.keyboard.press("Enter")
+            page.wait_for_timeout(250)
+            st = page.evaluate(BOX_STATE_JS, panel_id)
+            if st["expanded"] != "true" or st["hidden"]:
+                problems.append(f"{prefix}: {panel_id} did not open on Enter: {st}")
+            page.keyboard.press("Space")
+            page.wait_for_timeout(250)
+            st = page.evaluate(BOX_STATE_JS, panel_id)
+            if st["expanded"] != "false" or not st["hidden"]:
+                problems.append(f"{prefix}: {panel_id} did not close on Space: {st}")
+            if not page.evaluate("() => document.activeElement && document.activeElement.hasAttribute('data-box-toggle')"):
+                problems.append(f"{prefix}: focus left the example toggle after keyboard use")
+    except Exception as exc:
+        problems.append(f"{prefix}: example toggle check failed: {exc}")
+    return problems
+
+
+def check_example_print(page, rel: str) -> list[str]:
+    """In print, solutions are expanded and the Show/Hide buttons are not printed."""
+    problems: list[str] = []
+    try:
+        page.emulate_media(media="print")
+        rows = page.evaluate(
+            """() => ({
+              panels: Array.from(document.querySelectorAll('.example__more')).map((p) => getComputedStyle(p).display),
+              toggles: Array.from(document.querySelectorAll('[data-box-toggle]')).map((b) => getComputedStyle(b).display),
+            })"""
+        )
+        if any(d == "none" for d in rows["panels"]):
+            problems.append(f"{rel} (print): a collapsed example solution is not expanded in print")
+        if any(d != "none" for d in rows["toggles"]):
+            problems.append(f"{rel} (print): an example Show/Hide button is still visible in print")
+    except Exception as exc:
+        problems.append(f"{rel} (print): print check failed: {exc}")
+    finally:
+        page.emulate_media(media="screen")
+    return problems
+
+
+def check_example_reduced_motion(browser, base: str, rel: str, size) -> list[str]:
+    """prefers-reduced-motion: opening an example does not animate."""
+    ctx = browser.new_context(viewport=size, reduced_motion="reduce")
+    page = ctx.new_page()
+    problems: list[str] = []
+    try:
+        page.goto(base + rel, wait_until="load", timeout=30000)
+        page.evaluate("() => document.querySelector('[data-box-toggle]').click()")
+        page.wait_for_timeout(50)
+        dur = page.evaluate(
+            "() => parseFloat(getComputedStyle(document.querySelector('.example__more:not([hidden])')).animationDuration)"
+        )
+        if dur and dur > 0.001:
+            problems.append(f"{rel}: example reveal still animates under prefers-reduced-motion ({dur}s)")
+    except Exception as exc:
+        problems.append(f"{rel}: reduced-motion example check failed: {exc}")
+    finally:
+        ctx.close()
+    return problems
+
+
 def check_help_tips(page, rel: str, viewport_name: str) -> list[str]:
+    """Help tips on desktop: hover opens an inline term, click toggles a box tip,
+    Enter on the focused trigger opens it, click outside and Escape close it."""
     problems: list[str] = []
     prefix = f"{rel} @ {viewport_name}"
     count = page.locator(".help-tip__btn").count()
     if count == 0:
         return problems
     try:
-        btn = page.locator(".help-tip__btn").first
+        term = page.locator(".help-tip--term > .help-tip__btn")
+        is_term = term.count() > 0
+        btn = term.first if is_term else page.locator(".help-tip__btn").first
         btn.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
-        safe_tap(btn)
+        wait_layout_settled(page)
+        clear_sticky_header(btn)
+
+        if is_term:
+            # Fine pointer: hovering the term opens it; leaving closes it.
+            btn.hover(timeout=5000)
+            page.wait_for_timeout(250)
+            if not tip_panel_open(page):
+                problems.append(f"{prefix}: help tip did not open on hover")
+                return problems
+            page.mouse.move(2, 2)
+            page.wait_for_timeout(250)
+            if tip_panel_open(page):
+                problems.append(f"{prefix}: help tip did not close when the pointer left")
+                return problems
+        else:
+            safe_click(btn)
+            page.wait_for_timeout(200)
+            if not tip_panel_open(page):
+                problems.append(f"{prefix}: help tip did not open on click")
+                return problems
+            safe_click(page.locator("#main h1"))
+            page.wait_for_timeout(200)
+            if tip_panel_open(page):
+                problems.append(f"{prefix}: help tip did not dismiss when clicking outside")
+                return problems
+
+        # Keyboard: Enter on the focused trigger opens it, Escape closes it.
+        btn.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
+        clear_sticky_header(btn)
+        page.mouse.move(2, 2)
+        btn.focus()
+        page.keyboard.press("Enter")
         page.wait_for_timeout(200)
         if not tip_panel_open(page):
-            problems.append(f"{prefix}: help tip did not open on tap")
+            problems.append(f"{prefix}: help tip did not open on Enter")
             return problems
-
-        # Dismiss by tapping a safe spot outside the tip (the page title).
-        safe_tap(page.locator("#main h1"))
+        page.keyboard.press("Escape")
         page.wait_for_timeout(200)
         if tip_panel_open(page):
-            problems.append(f"{prefix}: help tip did not dismiss when tapping outside")
-            return problems
-
-        # Toggle: open then close by tapping the trigger again.
-        btn.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
-        safe_tap(btn)
-        page.wait_for_timeout(200)
-        if not tip_panel_open(page):
-            problems.append(f"{prefix}: help tip did not reopen on a second tap of the trigger")
-            return problems
-        safe_tap(btn)
-        page.wait_for_timeout(200)
-        if tip_panel_open(page):
-            problems.append(f"{prefix}: help tip did not close when the trigger was tapped again")
+            problems.append(f"{prefix}: help tip did not close on Escape")
     except Exception as exc:
-        problems.append(f"{prefix}: help tip tap check failed: {exc}")
+        problems.append(f"{prefix}: help tip check failed: {exc}")
     return problems
 
 
@@ -885,7 +988,7 @@ def check_harness_katex_mathml() -> list[str]:
             try:
                 for path in pages:
                     rel = path.relative_to(ROOT).as_posix()
-                    page = open_page(browser, VIEWPORTS["desktop"], ipad=False)
+                    page = open_page(browser, VIEWPORTS["desktop"])
                     response = page.goto(base + rel, wait_until="load", timeout=30000)
                     if response is None or not response.ok:
                         status = response.status if response else "no response"
@@ -1019,27 +1122,15 @@ def wait_layout_settled(page, timeout_ms: int = 1500) -> None:
 
 
 def activate_summary(summary) -> None:
-    """Open or close a <details> summary on an emulated iPad.
-
-    Playwright's locator.tap() can return success without toggling <details>
-    (the touch hits the summary, but no click is synthesized). A real finger
-    on an iPad does toggle it; locator.click() matches that activation.
-    """
+    """Open or close a <details> summary with a real click."""
     summary.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
     clear_sticky_header(summary)
     wait_layout_settled(summary.page)
-    was_open = summary.evaluate("el => el.parentElement.open")
     try:
-        summary.tap(timeout=5000)
+        summary.click(timeout=5000)
     except Exception:
-        pass
+        summary.evaluate("el => el.click()")
     summary.page.wait_for_timeout(200)
-    if summary.evaluate("el => el.parentElement.open") == was_open:
-        try:
-            summary.click(timeout=5000)
-        except Exception:
-            summary.evaluate("el => el.click()")
-        summary.page.wait_for_timeout(200)
 
 
 def check_collapsibles(page, rel: str, viewport_name: str) -> list[str]:
@@ -1066,7 +1157,7 @@ def check_collapsibles(page, rel: str, viewport_name: str) -> list[str]:
             activate_summary(summary)
             page.wait_for_timeout(200)
             if not item.evaluate("el => el.open"):
-                problems.append(f"{prefix}: {kind} did not open on tap")
+                problems.append(f"{prefix}: {kind} did not open on click")
                 continue
             # Opening a long solution shifts the page and can start nearby figures.
             summary.evaluate("el => el.scrollIntoView({block: 'center', inline: 'nearest'})")
@@ -1088,7 +1179,7 @@ def check_collapsibles(page, rel: str, viewport_name: str) -> list[str]:
                 activate_summary(summary)
                 page.wait_for_timeout(200)
             if item.evaluate("el => el.open"):
-                problems.append(f"{prefix}: {kind} did not close on tap")
+                problems.append(f"{prefix}: {kind} did not close on click")
 
         first = details.first
         summary = first.locator(":scope > summary")
@@ -1108,7 +1199,7 @@ def check_collapsibles(page, rel: str, viewport_name: str) -> list[str]:
             if first.evaluate("el => el.open"):
                 problems.append(f"{prefix}: collapsible did not close on Enter")
     except Exception as exc:
-        problems.append(f"{prefix}: collapsible tap/keyboard check failed: {exc}")
+        problems.append(f"{prefix}: collapsible click/keyboard check failed: {exc}")
     return problems
 
 
@@ -1141,14 +1232,11 @@ def run_browser_checks(
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             try:
-                all_viewports = (
-                    [(name, size, False) for name, size in VIEWPORTS.items()]
-                    + [(name, size, True) for name, size in IPAD_VIEWPORTS.items()]
-                )
+                all_viewports = list(VIEWPORTS.items())
                 for rel in html_pages:
                     stem = Path(rel).stem
-                    for name, size, is_ipad in all_viewports:
-                        page = open_page(browser, size, ipad=is_ipad)
+                    for name, size in all_viewports:
+                        page = open_page(browser, size)
                         url = base + rel
                         response = page.goto(url, wait_until="networkidle", timeout=30000)
                         if response is None or not response.ok:
@@ -1162,58 +1250,63 @@ def run_browser_checks(
                         problems.extend(screenshot_page_with_figures(page, out, rel, name))
                         written_shots.add(out)
                         problems.extend(check_katex_mathml_hidden(page, rel, name))
-                        kind = "iPad touch" if is_ipad else "viewport"
                         print(
                             f"  screenshot {out.relative_to(ROOT)}  "
-                            f"({size['width']}x{size['height']}, {kind})"
+                            f"({size['width']}x{size['height']}, desktop)"
                         )
 
-                        if is_ipad:
-                            # Tap targets in the default (drawer-closed) state.
-                            fails, checked, nfail = measure_tap_targets(page, rel, name)
+                        # Tap-target size in the default state.
+                        fails, checked, nfail = measure_tap_targets(page, rel, name)
+                        problems.extend(fails)
+                        tap_checked += checked
+                        tap_failed += nfail
+
+                        # Example Show/Hide, then open every Example so help tips,
+                        # figures and Quick Checks inside are tested and measured too.
+                        problems.extend(check_example_toggles(page, rel, name))
+                        if open_example_boxes(page):
+                            fails, checked, nfail = measure_tap_targets(
+                                page, rel, f"{name} (examples open)"
+                            )
                             problems.extend(fails)
                             tap_checked += checked
                             tap_failed += nfail
-
-                            if drawer_is_used(page):
-                                # Open the drawer so TOC links and the close button are measurable,
-                                # then run open/close tap tests (the first of which opens it).
-                                # Measure while open first, then run the interaction sequence
-                                # from a known closed state after closing.
-                                page.locator("[data-toc-toggle]").tap(timeout=5000)
-                                page.wait_for_function(
-                                    "() => document.body.classList.contains('toc-open')",
-                                    timeout=3000,
-                                )
-                                page.wait_for_timeout(400)
-                                fails, checked, nfail = measure_tap_targets(
-                                    page, rel, f"{name} (drawer open)"
-                                )
-                                problems.extend(fails)
-                                tap_checked += checked
-                                tap_failed += nfail
-                                # Close so the dedicated drawer test starts from a closed state.
-                                page.locator("[data-toc-close]").tap(timeout=5000)
-                                page.wait_for_function(
-                                    "() => !document.body.classList.contains('toc-open')",
-                                    timeout=3000,
-                                )
-                                page.wait_for_timeout(400)
-                                problems.extend(check_drawer(page, rel, name))
-                            problems.extend(check_help_tips(page, rel, name))
-                            problems.extend(check_collapsibles(page, rel, name))
+                        problems.extend(check_help_tips(page, rel, name))
+                        problems.extend(check_collapsibles(page, rel, name))
 
                         page.close()
 
-                # Collapsible sidebar: once per viewport, on the first two pages.
+                # Collapsible sidebar: on the first two pages.
                 if len(html_pages) >= 2:
-                    for name, size, is_ipad in all_viewports:
+                    for name, size in all_viewports:
                         problems.extend(
                             check_sidebar_toggle(
-                                browser, base, html_pages[0], html_pages[1], name, size, is_ipad
+                                browser, base, html_pages[0], html_pages[1], name, size
                             )
                         )
-                    print(f"  sidebar toggle checked at {len(all_viewports)} viewports")
+                    print(f"  sidebar toggle checked at {len(all_viewports)} viewport(s)")
+
+                # Example toggles with a mouse and keyboard, print and reduced motion:
+                # on the first page that has an Example solution.
+                example_pages = [
+                    rel for rel in html_pages
+                    if "data-box-toggle" in (OUTPUT_DIR / rel).read_text(encoding="utf-8")
+                ]
+                if example_pages:
+                    ex_rel = example_pages[0]
+                    for name, size in VIEWPORTS.items():
+                        page = open_page(browser, size)
+                        try:
+                            page.goto(base + ex_rel, wait_until="load", timeout=30000)
+                            problems.extend(check_example_toggles(page, ex_rel, name))
+                            if name == "desktop":
+                                problems.extend(check_example_print(page, ex_rel))
+                        finally:
+                            page.close()
+                    problems.extend(
+                        check_example_reduced_motion(browser, base, ex_rel, VIEWPORTS["desktop"])
+                    )
+                    print(f"  example toggles checked on {ex_rel} (mouse, keyboard, print, reduced motion)")
             finally:
                 browser.close()
     except Exception as exc:
@@ -1223,7 +1316,7 @@ def run_browser_checks(
         server.server_close()
 
     print(
-        f"  tap targets: {tap_checked} measured across iPad viewports, "
+        f"  tap targets: {tap_checked} measured at desktop, "
         f"{tap_failed} below {MIN_TARGET_PX}×{MIN_TARGET_PX} CSS px"
     )
     if wipe_stale:
@@ -1299,7 +1392,6 @@ def run_subpath_test(pages: dict[str, dict]) -> list[str]:
 
     viewports = [
         ("desktop", VIEWPORTS["desktop"], False),
-        ("ipad-10-portrait", IPAD_VIEWPORTS["ipad-10-portrait"], True),
     ]
     html_pages = sorted(pages)
     server, port = start_server(parent)
@@ -1320,8 +1412,8 @@ def run_subpath_test(pages: dict[str, dict]) -> list[str]:
             browser = p.chromium.launch(headless=True)
             try:
                 for rel in html_pages:
-                    for name, size, is_ipad in viewports:
-                        page = open_page(browser, size, ipad=is_ipad)
+                    for name, size, _unused in viewports:
+                        page = open_page(browser, size)
                         responses: list = []
                         failed: list[str] = []
                         console: list[str] = []

@@ -104,10 +104,10 @@ The primary boxes are:
 
 | Environment | How it displays | Notes |
 | --- | --- | --- |
-| `definition` | Definition C.S.N | Numbered in the section, independently of other box types. |
+| `definition` | Definition C.S.N | Numbered in the section, independently of other box types. Card style (label bar, left accent bar), always open, no Show button. |
 | `theorem` | Theorem C.S.N | Same numbering rule. |
 | `procedure` | Procedure C.S.N | Same numbering rule. |
-| `example` | Example C.S.N | May contain a collapsible `solution`, or a `solution` may follow the example. |
+| `example` | Example C.S.N | Card style. The problem shows; the solution sits behind a **Show / Hide** button (collapsed by default). The `solution` may be inside the example or directly after it. An optional `approach` becomes a green “How to Approach” callout (see below). |
 | `note` | Note | Collapsible, not numbered. |
 | `exercise` | Exercise C.S.N | Numbered in the section. Use for end-of-section exercises. May contain a collapsible `solution`. Mark a technology problem with the optional flag `[tech]`. |
 | `checkpoint` | Quick Check C.S.N | Hydrated by the Quick Check engine. Numbered in the section and labelable as `cp:`. |
@@ -203,7 +203,39 @@ polished:
 - `summary` — a numbered Summary C.S.N box.
 
 `solution` is only a collapsible block (inside or after an example or
-exercise), not a numbered environment of its own.
+exercise), not a numbered environment of its own. In an example it is the
+content behind the Show button; in an exercise it is still a `<details>`.
+
+### Example cards: Show / Hide and “How to Approach”
+
+An example renders as a card: a gray-blue label bar (“Example 13.1.4” on the
+left, a blue **Show ▸** button on the right), the title and problem, and a
+hidden panel that opens to a divider, an optional **How to Approach** callout,
+a **Solution** heading, and the worked solution with its figures. The button
+is a real `<button>` (`aria-expanded`, `aria-controls`, 44 px target). The
+solution is in the HTML, hidden, so figures, Quick Checks and help tips inside
+start when it opens. In print the solution is expanded and the button is
+hidden; without JavaScript it is simply shown.
+
+Write the approach as its own environment inside the example, before or inside
+the solution:
+
+```tex
+\begin{example}[Magnitude]
+Find $\|\mathbf{u}\|$ for $\mathbf{u}=\langle 3,4\rangle$.
+\begin{approach}
+Square each component, add, then take the square root.
+\end{approach}
+\begin{solution}
+$\|\mathbf{u}\|=\sqrt{3^2+4^2}=5$.
+\end{solution}
+\end{example}
+```
+
+No 13.1 example uses `approach` yet, so no callout appears there. An example
+with neither `approach` nor `solution` renders as a plain card with no button.
+All colors, sizes and timing for the cards are the `--color-card-*`,
+`--card-*` and `--color-approach-*` tokens in `assets/theme.css`.
 
 Standard lists and text environments (`enumerate`, `itemize`, `center`,
 `quote`, `verbatim`, `table`, `tabular`, and the usual paragraph commands)

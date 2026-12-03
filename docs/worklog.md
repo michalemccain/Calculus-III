@@ -202,3 +202,36 @@ Exit code 0. `All checks passed.` No WebGL errors. No drawer, help-tip, or sideb
 
 Nothing committed or pushed. HEAD remains `bb118ff`. Working-tree `book.yaml` and `content/glossary.yaml` were not modified (mtimes still 2026-12-01). The local 13.2 tree was not touched.
 
+
+
+## 2026-12-03 — Box restyle (Example and Definition cards) and desktop-only checks
+
+Michael asked for the Example and Definition boxes to look like his reference screenshots, with a Show button on Examples (his card: "Examples get Show, Definitions get the same look without Show"). He approved publishing the style as it looked, with bold capital labels and an orange Hide ("Yes, publish it", Dec 3, 2:25 AM PT). At 7:30 AM PT he decided the site is **desktop only** ("Drop iPad and phone completely, desktop only"). His reference screenshots were not available to me; the style follows the written description.
+
+### Style
+
+- **Example**: gray-blue label bar ("EXAMPLE 13.1.1", bold, capital, muted gray) with a blue **Show ▸** button; thick gray left bar, thin border, 8px corners, white body. Collapsed by default. The panel holds the divider, an optional green **How to Approach** callout, a **Solution** heading, and the worked solution. Open state: orange **Hide ▾**.
+- **Definition**: same card, always open, no button.
+- Theorem, Procedure, Summary, Note, Exercise and Quick Check styling is unchanged. The only other change: the 8px "formal" radius rule now names `.theorem` alone (Definition has its own card radius).
+- All colors, sizes and timing are tokens in `assets/theme.css`: `--color-card-*`, `--color-approach-*`, `--card-*`, `--color-card-toggle-open*`.
+
+### How it is built
+
+- `scripts/latex_pipeline.py` renders the card in HTML (no per-page edits, no inline styles). The solution is in the HTML inside `<div class="example__more" hidden>`. The button is a real `<button data-box-toggle>` with `aria-expanded`, `aria-controls` and a 44px target. An example with no solution or approach gets no button.
+- **How to Approach** is detected only from a new `\begin{approach}…\end{approach}` environment (inside the example, or inside its solution). No 13.1 example uses it yet, so no callout appears on 13.1 pages. Documented in `docs/authoring.md`.
+- `assets/textbook.js`: toggles `hidden`, `aria-expanded`, the label and icon, and dispatches `tb:reveal` plus a window `resize` so figures inside start at the right size. A URL hash that points inside a closed panel opens it.
+- Print: panels are expanded and the buttons are hidden. No JavaScript: panels show, buttons hide. `prefers-reduced-motion`: no reveal animation.
+- Box numbers are now taken before the box body is converted, which fixes nested-box numbering (a checkpoint inside an example used to take the example's number). 13.1 numbers and ids are unchanged versus `c33dfd2`.
+- Dev-only fixture: Example 0.0.3 on the chapter 0 latex test page (approach, figure, help tip and Quick Check in a hidden solution), with a static fallback `figures/static/ch0/fig-0-0-3.png`.
+
+### Checks (desktop only, 1280×800)
+
+`scripts/check.py`, `check_figures.py` and `check_questions.py` now test and screenshot only at desktop 1280×800. Removed: phone, tablet and the five iPad viewports, the drawer and touch tests, the Chromebook input-mode, iPhone-landscape panel-cap and mobile WebKit checks. Responsive CSS and JS stay in the site, untested. Help tips are tested for desktop (hover opens a term, click toggles a box tip, Enter and Escape).
+
+New tests: Example Show/Hide (aria, 44px, click, Enter, Space, figures non-zero size after opening), print expanded and buttons hidden, reduced motion. `check_questions.py` and `check_figures.py` open collapsed Examples first and scroll each Quick Check into view before tapping it; they do not click a covered control.
+
+`docs/hosting.md` and `README.md` say the site is desktop only. The local solo `python scripts/check.py` run is the gate before any push. `.github/workflows/pages.yml` is unchanged (Michael: leave the checks in).
+
+### Result
+
+Solo `scripts/check.py`: exit 0, "All checks passed". Started 7:48:51 AM PT, finished 8:02 AM PT (about 13.5 minutes). Tap targets: 179 (chapter 0 dev build) + 522 (student site) measured at desktop, 0 below 44×44 CSS px. Student build is 13.1 only, no chapter 0, no 13.2. Review screenshots (not committed; the folder is git-ignored): `screenshots-review/box-restyle/` (`example-collapsed--desktop.png`, `example-expanded--desktop.png`, `definition--desktop.png`).

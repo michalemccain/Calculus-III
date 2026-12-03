@@ -234,6 +234,44 @@
   --label-weight: var(--font-weight-bold);
   --label-font: var(--font-sans);
 
+  /* ===== Card boxes (Example and Definition) =====
+     Header bar with the box label (and the Show/Hide toggle on Examples),
+     a thick left accent bar, a thin border, rounded corners, and a white body. */
+  --color-card-bar-bg: #e8edf4;
+  --color-card-label: #5b6673;
+  --color-card-accent: #9aa4b0;
+  --color-card-border: #d5dbe3;
+  --color-card-bg: var(--color-paper);
+  --color-card-divider: #dde2e9;
+  --color-card-toggle: #1b5fbf;
+  --color-card-toggle-hover: var(--color-hover);
+  --color-card-toggle-open: #b04f00;           /* orange "Hide" (darkened for contrast on the bar) */
+  --color-card-toggle-open-hover: #8a3e00;
+  --color-approach-bg: #e7f5ea;
+  --color-approach-border: #b4dcbc;
+  --color-approach-heading: #25623a;
+  --card-radius: 8px;
+  --card-border-width: 1px;
+  --card-accent-width: 6px;
+  --card-margin-y: var(--space-5);
+  --card-bar-height: var(--min-target);
+  --card-bar-pad-x: var(--space-4);
+  --card-body-pad-y: var(--space-3);
+  --card-body-pad-x: var(--space-4);
+  --card-font: var(--font-sans);
+  --card-body-size: 1.05rem;
+  --card-label-size: var(--font-size-small);
+  --card-label-weight: var(--font-weight-bold);
+  --card-label-tracking: var(--letter-spacing-wide);
+  --card-title-size: 1.15rem;
+  --card-toggle-size: var(--min-target);
+  --card-toggle-gap: var(--space-1);
+  --card-approach-pad-y: var(--space-3);
+  --card-approach-pad-x: var(--space-4);
+  --card-reveal-duration: 0.2s;
+  --card-reveal-easing: ease;
+  --sr-only-size: 1px;
+
   /* ===== Numbered display equations ===== */
   /* Viewport breakpoint at which numbered display-equation tags
      move below the math (see textbook.css). 640px matches the
@@ -334,11 +372,12 @@
   --ctrl-padding: 0.25rem 0.4rem;
 }
 
-/* Formal statement boxes only. Procedure, Example, Quick Check, and Note
-   keep the default --box-border-radius (0). The shared environment-box
-   rule in textbook.css reads this token. Overflow stays visible so term
-   tooltips and focus rings are not clipped; there is no header band. */
-.definition,
+/* Theorem keeps the plain environment box with rounded corners.
+   Procedure, Quick Check, and Note keep the default --box-border-radius (0).
+   Definition and Example are card boxes (see the card tokens above) and
+   take --card-radius instead. The shared environment-box rule in
+   textbook.css reads this token. Overflow stays visible so term tooltips
+   and focus rings are not clipped. */
 .theorem {
   --box-border-radius: var(--box-radius-formal);
 }
@@ -561,5 +600,6 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --sidebar-transition-duration: 0s;
+    --card-reveal-duration: 0s;
   }
 }
