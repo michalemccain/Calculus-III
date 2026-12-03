@@ -729,6 +729,12 @@ video {
   font-size: var(--card-body-size);
 }
 
+.box--definition {
+  --color-card-bar-bg: var(--color-definition-card-bar-bg);
+  --color-card-label: var(--color-definition-card-label);
+  --color-card-accent: var(--color-definition-card-accent);
+}
+
 .box--exercise {
   --color-card-bar-bg: var(--color-exercise-card-bar-bg);
   --color-card-label: var(--color-exercise-card-label);
@@ -750,6 +756,11 @@ video {
   padding: 0 var(--card-bar-pad-x);
   background: var(--color-card-bar-bg);
   border-radius: 0 calc(var(--card-radius) - var(--card-border-width)) 0 0;
+}
+
+/* Line under the bar on Definitions only; Examples and Exercises stay unchanged. */
+.box--definition .box__bar {
+  border-bottom: var(--card-border-width) solid var(--color-definition-card-bar-border);
 }
 
 .box__bar .tech-badge {

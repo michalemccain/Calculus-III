@@ -284,6 +284,13 @@
   --color-exercise-card-border: #cfd5ee;
   --color-exercise-card-divider: #d8ddef;
 
+  /* Definition cards: light brown header (Michael's approved mockup, Dec 3, 2026).
+     Examples keep the gray card tokens above; Exercises keep the blue family. */
+  --color-definition-card-bar-bg: #efe3d0;
+  --color-definition-card-bar-border: #e2d2b8;
+  --color-definition-card-label: #6b4a2b;
+  --color-definition-card-accent: #b08a5e;
+
   /* ===== Numbered display equations ===== */
   /* Viewport breakpoint at which numbered display-equation tags
      move below the math (see textbook.css). 640px matches the

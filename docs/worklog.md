@@ -268,3 +268,10 @@ Michael chose this himself (card answer, Dec 3, 10:47 AM PT): "Use the quick che
 - Failure injection (throwaway copy, `check.py --quick`, each fault alone): a figure that throws on mount, a console error on every page, a broken internal link, and a KaTeX error each made quick exit non-zero. The control run with nothing injected exited 0. The KaTeX error stops the build itself, so quick fails before any browser test.
 - Full check (`check.py --full`, run alone): exit 0, 370 s (6.2 min), started 11:01:16 AM PT. Log `/tmp/check-py-full-new.log`.
 - Quick check (`check.py --quick`, run alone, no figure sources changed): exit 0, 125 s (2.1 min), started 11:08:25 AM PT. Log `/tmp/check-py-quick.log`. With shared figure code changed (figure battery plus dev build), quick took 181 s (3.0 min).
+
+
+## 2026-12-03 — Definition boxes: light brown headers
+
+Michael approved a mockup of Definition 13.1.1 with a light tan/brown header, dark brown label, muted-brown left accent, and a thin line under the bar. Definitions stay always open (no toggle). Examples and Exercises are unchanged.
+
+Tokens in `assets/theme.css`: `--color-definition-card-bar-bg` `#efe3d0`, `--color-definition-card-bar-border` `#e2d2b8`, `--color-definition-card-label` `#6b4a2b`, `--color-definition-card-accent` `#b08a5e`. `assets/textbook.css` remaps those on `.box--definition` and adds the bar bottom border only on Definitions.
