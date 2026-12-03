@@ -716,7 +716,7 @@ video {
   text-transform: none;
 }
 
-/* ----- Card boxes: Example and Definition ----- */
+/* ----- Card boxes: Example, Definition, and Exercise ----- */
 
 .box {
   position: relative;
@@ -729,6 +729,18 @@ video {
   font-size: var(--card-body-size);
 }
 
+.box--exercise {
+  --color-card-bar-bg: var(--color-exercise-card-bar-bg);
+  --color-card-label: var(--color-exercise-card-label);
+  --color-card-accent: var(--color-exercise-card-accent);
+  --color-card-border: var(--color-exercise-card-border);
+  --color-card-divider: var(--color-exercise-card-divider);
+  --color-card-toggle: var(--color-exercise-card-toggle);
+  --color-card-toggle-hover: var(--color-exercise-card-toggle-hover);
+  --color-card-toggle-open: var(--color-exercise-card-toggle-open);
+  --color-card-toggle-open-hover: var(--color-exercise-card-toggle-open-hover);
+}
+
 .box__bar {
   display: flex;
   align-items: center;
@@ -738,6 +750,10 @@ video {
   padding: 0 var(--card-bar-pad-x);
   background: var(--color-card-bar-bg);
   border-radius: 0 calc(var(--card-radius) - var(--card-border-width)) 0 0;
+}
+
+.box__bar .tech-badge {
+  flex: 0 0 auto;
 }
 
 .box__label {
@@ -812,7 +828,9 @@ video {
   border: 0;
 }
 
-.example__more {
+.example__more,
+.exercise__more,
+.box__more {
   padding: var(--card-body-pad-y) var(--card-body-pad-x) var(--card-body-pad-x);
   border-top: var(--card-border-width) solid var(--color-card-divider);
   animation: box-reveal var(--card-reveal-duration) var(--card-reveal-easing);
@@ -866,7 +884,9 @@ video {
 }
 
 /* Without script the toggle cannot work, so the solution is simply shown. */
-html:not(.js) .example__more[hidden] {
+html:not(.js) .example__more[hidden],
+html:not(.js) .exercise__more[hidden],
+html:not(.js) .box__more[hidden] {
   display: block;
 }
 
@@ -1226,12 +1246,14 @@ a.pager__link:active {
 
 
 /* ----- Exercises ----- */
+/* Exercises that are cards (.box--exercise) use the card rules above.
+   These leftovers apply only if a non-card exercise ever appears. */
 
-.exercise {
+.exercise:not(.box) {
   margin: var(--space-6) 0;
 }
 
-.exercise__heading {
+.exercise:not(.box) .exercise__heading {
   margin: 0 0 var(--box-gap);
   font-family: var(--font-heading);
   font-weight: var(--font-weight-bold);
@@ -1240,7 +1262,7 @@ a.pager__link:active {
   color: var(--color-ink);
 }
 
-.env-label--exercise {
+.exercise:not(.box) .env-label--exercise {
   color: var(--color-exercise-label);
   letter-spacing: var(--letter-spacing-normal);
 }
@@ -1650,7 +1672,9 @@ a.tb-ref {
 /* Print */
 @media print {
   /* Worked solutions print expanded; the Show/Hide buttons are not printed. */
-  .example__more[hidden] {
+  .example__more[hidden],
+  .exercise__more[hidden],
+  .box__more[hidden] {
     display: block !important;
   }
 
@@ -1658,7 +1682,9 @@ a.tb-ref {
     display: none !important;
   }
 
-  .example__more {
+  .example__more,
+  .exercise__more,
+  .box__more {
     animation: none;
   }
 

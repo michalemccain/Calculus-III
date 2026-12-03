@@ -1325,7 +1325,7 @@ class TexConverter:
                     _env, number, label = boxes[self.box_i]
                     self.box_i += 1
                 example_parts: tuple[str, str, str] | None = None
-                if env == "example":
+                if env in ("example", "exercise"):
                     example_parts = self.render_example_parts(strip_labels(body))
                     inner_html = example_parts[0]
                 else:
@@ -1335,7 +1335,8 @@ class TexConverter:
                     title_html = self.render_rich_text(box_title) if box_title else ""
                     if example_parts is not None:
                         pieces.append(self.stash_html(render_example(
-                            number, title_html, inner_html, example_parts[1], example_parts[2], label
+                            env, number, title_html, inner_html, example_parts[1], example_parts[2], label,
+                            tech=tech,
                         )))
                     elif env == "definition":
                         pieces.append(self.stash_html(render_card(
@@ -1589,18 +1590,28 @@ def render_card(env: str, number: str, title: str | None, inner: str, label: str
 
 
 def render_example(
+    env: str,
     number: str,
     title: str | None,
     problem: str,
     approach: str,
     solution: str,
     label: str | None,
+    tech: bool = False,
 ) -> str:
-    """Example card. The approach and solution sit in a hidden panel behind a Show/Hide button."""
-    bar_label, heading = _box_head("example", number, title)
+    """Example or Exercise card. The answer/solution sits in a hidden panel behind Show/Hide.
+
+    Exercises use the heading "Answer" (Michael's mockup). Examples keep "Solution".
+    An exercise with no answer or solution gets the same header and no toggle.
+    """
+    bar_label, heading = _box_head(env, number, title)
+    if tech:
+        bar_label = (
+            '<span class="tech-badge" title="Technology problem">T</span>' + bar_label
+        )
     anchor = f' id="{htmlmod.escape(sanitize_id(label), quote=True)}"' if label else ""
     more_parts: list[str] = []
-    panel_id = "example-more-" + re.sub(r"[^A-Za-z0-9_-]", "-", number)
+    panel_id = env + "-more-" + re.sub(r"[^A-Za-z0-9_-]", "-", number)
     if approach.strip():
         more_parts.append(
             f'<aside class="example__approach" aria-labelledby="{panel_id}-approach">'
@@ -1608,15 +1619,18 @@ def render_example(
             f"{approach}</aside>"
         )
     if solution.strip():
+        # Exercises: "Answer" (the approved mockup). Examples: "Solution".
+        answer_heading = "Answer" if env == "exercise" else "Solution"
         more_parts.append(
             f'<div class="example__solution">'
-            f'<h4 class="example__solution-heading">Solution</h4>'
+            f'<h4 class="example__solution-heading">{answer_heading}</h4>'
             f'<div class="solution__body">{solution}</div></div>'
         )
     toggle = ""
     panel = ""
     if more_parts:
-        box_name = f"Example {number}"
+        display = ENV_DISPLAY_NAME[env]
+        box_name = f"{display} {number}"
         toggle = (
             f'<button type="button" class="box__toggle" data-box-toggle '
             f'aria-expanded="false" aria-controls="{panel_id}" '
@@ -1625,14 +1639,18 @@ def render_example(
             f'<span class="box__toggle-text">Show</span>'
             f'<span class="box__toggle-icon" aria-hidden="true">\u25b8</span></button>'
         )
-        panel = f'<div class="example__more" id="{panel_id}" hidden>{"".join(more_parts)}</div>'
+        panel = (
+            f'<div class="{env}__more box__more" id="{panel_id}" hidden>'
+            f'{"".join(more_parts)}</div>'
+        )
     return (
-        f'<section class="example box box--example"{anchor}>'
+        f'<section class="{env} box box--{env}"{anchor}>'
         f'<div class="box__bar">{bar_label}{toggle}</div>'
         f'<div class="box__body">{heading}{problem}</div>'
         f"{panel}"
         f"</section>"
     )
+
 
 
 def render_box(

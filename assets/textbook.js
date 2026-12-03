@@ -125,7 +125,7 @@
 
   syncTocToggle();
 
-  /* ---------- Example boxes: Show / Hide the solution ----------
+  /* ---------- Example and Exercise boxes: Show / Hide the solution ----------
    * The solution is in the HTML inside a [hidden] panel. The button is a real
    * <button> with aria-expanded and aria-controls. Opening a panel announces
    * it to figures (resize + tb:reveal) so any interactive figure inside lays
@@ -170,7 +170,7 @@
     } catch (e) {
       return;
     }
-    const panel = target && target.closest(".example__more");
+    const panel = target && target.closest(".example__more, .exercise__more, .box__more");
     if (!panel || !panel.hidden) return;
     const btn = document.querySelector('[data-box-toggle][aria-controls="' + panel.id + '"]');
     if (btn) {

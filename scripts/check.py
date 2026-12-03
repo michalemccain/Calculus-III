@@ -739,7 +739,7 @@ def check_example_print(page, rel: str) -> list[str]:
         page.emulate_media(media="print")
         rows = page.evaluate(
             """() => ({
-              panels: Array.from(document.querySelectorAll('.example__more')).map((p) => getComputedStyle(p).display),
+              panels: Array.from(document.querySelectorAll('.example__more, .exercise__more, .box__more')).map((p) => getComputedStyle(p).display),
               toggles: Array.from(document.querySelectorAll('[data-box-toggle]')).map((b) => getComputedStyle(b).display),
             })"""
         )
@@ -764,7 +764,7 @@ def check_example_reduced_motion(browser, base: str, rel: str, size) -> list[str
         page.evaluate("() => document.querySelector('[data-box-toggle]').click()")
         page.wait_for_timeout(50)
         dur = page.evaluate(
-            "() => parseFloat(getComputedStyle(document.querySelector('.example__more:not([hidden])')).animationDuration)"
+            "() => parseFloat(getComputedStyle(document.querySelector('.example__more:not([hidden]), .exercise__more:not([hidden]), .box__more:not([hidden])')).animationDuration)"
         )
         if dur and dur > 0.001:
             problems.append(f"{rel}: example reveal still animates under prefers-reduced-motion ({dur}s)")

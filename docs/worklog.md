@@ -235,3 +235,19 @@ New tests: Example Show/Hide (aria, 44px, click, Enter, Space, figures non-zero 
 ### Result
 
 Solo `scripts/check.py`: exit 0, "All checks passed". Started 7:48:51 AM PT, finished 8:02 AM PT (about 13.5 minutes). Tap targets: 179 (chapter 0 dev build) + 522 (student site) measured at desktop, 0 below 44×44 CSS px. Student build is 13.1 only, no chapter 0, no 13.2. Review screenshots (not committed; the folder is git-ignored): `screenshots-review/box-restyle/` (`example-collapsed--desktop.png`, `example-expanded--desktop.png`, `definition--desktop.png`).
+
+
+## 2026-12-03 — Exercise boxes as cards (same structure as Example, blue family)
+
+Michael asked for Exercise boxes in the same style as the Example cards, with a different color, and with Show/Hide. He approved a specific mockup, then approved publishing ("Yes, publish the Exercise boxes", Dec 3, 9:05 AM PT).
+
+### Style
+
+- Same card markup as Example: `box`, `box__bar`, `box__toggle`, a thick left accent bar, a thin light border, 8px corners, and a white body. The problem stays visible. The answer is collapsed by default behind **Show ▸** / **Hide ▾**.
+- Blue family, distinct from Example's gray: left accent `#5b6fd6`, header bar `#e8ecfb`, label and toggle text `#3c4a9e` (Show and Hide stay this blue; Hide does not turn orange). Extra tokens: `--color-exercise-card-toggle-hover` / `--color-exercise-card-toggle-open-hover` `#2e3a80`, `--color-exercise-card-border` `#cfd5ee`, `--color-exercise-card-divider` `#d8ddef`.
+- The revealed heading is **Answer** (as in the mockup), even when the LaTeX environment is `solution`. There is no colored callout.
+- All 41 of the 13.1 exercises have a `solution`. An exercise with no answer or approach would get the same header and no toggle (same rule as Example). A `[tech]` badge stays in the bar.
+
+### Checks
+
+Solo `scripts/check.py` (desktop 1280×800) exited 0, "All checks passed". Started 8:51:26 AM PT, finished 8:59:52 AM PT (8 minutes 26 seconds). Log: `/tmp/check-py-exercise.log`. Tap targets: 179 (chapter 0 dev build) + 522 (student site), 0 below 44×44 CSS px. Student build is 13.1 only, no chapter 0, no 13.2. Review screenshots (git-ignored): `screenshots-review/exercise-cards/exercise-13-1-1-collapsed--desktop.png` and `exercise-13-1-1-expanded--desktop.png`.

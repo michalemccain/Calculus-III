@@ -272,6 +272,18 @@
   --card-reveal-easing: ease;
   --sr-only-size: 1px;
 
+  /* Exercise cards: same structure as Example, a distinct blue family
+     (Michael's approved mockup, Dec 3, 2026). */
+  --color-exercise-card-accent: #5b6fd6;
+  --color-exercise-card-bar-bg: #e8ecfb;
+  --color-exercise-card-label: #3c4a9e;
+  --color-exercise-card-toggle: #3c4a9e;
+  --color-exercise-card-toggle-hover: #2e3a80;
+  --color-exercise-card-toggle-open: #3c4a9e;         /* Hide stays the same blue as Show */
+  --color-exercise-card-toggle-open-hover: #2e3a80;
+  --color-exercise-card-border: #cfd5ee;
+  --color-exercise-card-divider: #d8ddef;
+
   /* ===== Numbered display equations ===== */
   /* Viewport breakpoint at which numbered display-equation tags
      move below the math (see textbook.css). 640px matches the
