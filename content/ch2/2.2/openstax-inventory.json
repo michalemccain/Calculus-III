@@ -1,0 +1,494 @@
+{
+  "figures": [
+    "2.23",
+    "2.24",
+    "2.25",
+    "2.26",
+    "2.27",
+    "2.28",
+    "2.29",
+    "2.30",
+    "2.31",
+    "2.32",
+    "2.33",
+    "2.34",
+    "2.35",
+    "2.36",
+    "2.37",
+    "2.38",
+    "2.39",
+    "2.40",
+    "2.41",
+    "2.42",
+    "2.43"
+  ],
+  "definitions": 2,
+  "rules": [
+    "Equations of Planes Parallel to Coordinate Planes",
+    "Equation of a Sphere",
+    "Properties of Vectors in Space"
+  ],
+  "theorems": [
+    "2.2"
+  ],
+  "examples": [
+    {
+      "number": "2.11",
+      "title": "Locating Points in Space",
+      "has_solution": true
+    },
+    {
+      "number": "2.12",
+      "title": "Distance in Space",
+      "has_solution": true
+    },
+    {
+      "number": "2.13",
+      "title": "Writing Equations of Planes Parallel to Coordinate Planes",
+      "has_solution": true
+    },
+    {
+      "number": "2.14",
+      "title": "Finding an Equation of a Sphere",
+      "has_solution": true
+    },
+    {
+      "number": "2.15",
+      "title": "Finding the Equation of a Sphere",
+      "has_solution": true
+    },
+    {
+      "number": "2.16",
+      "title": "Graphing Other Equations in Three Dimensions",
+      "has_solution": true
+    },
+    {
+      "number": "2.17",
+      "title": "Graphing Other Equations in Three Dimensions",
+      "has_solution": true
+    },
+    {
+      "number": "2.18",
+      "title": "Vector Representations",
+      "has_solution": true
+    },
+    {
+      "number": "2.19",
+      "title": "Vector Operations in Three Dimensions",
+      "has_solution": true
+    },
+    {
+      "number": "2.20",
+      "title": "Throwing a Forward Pass",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17",
+    "2.18",
+    "2.19",
+    "2.20"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "111",
+    "112",
+    "113",
+    "114",
+    "115",
+    "116",
+    "117",
+    "118",
+    "119",
+    "120",
+    "121",
+    "122"
+  ],
+  "exercises_with_answer": [
+    "61",
+    "63",
+    "65",
+    "67",
+    "69",
+    "71",
+    "73",
+    "75",
+    "77",
+    "79",
+    "81",
+    "83",
+    "85",
+    "87",
+    "89",
+    "91",
+    "93",
+    "95",
+    "97",
+    "99",
+    "101",
+    "103",
+    "105",
+    "111",
+    "113",
+    "115",
+    "117",
+    "119",
+    "121"
+  ],
+  "exercises_without_answer": [
+    "62",
+    "64",
+    "66",
+    "68",
+    "70",
+    "72",
+    "74",
+    "76",
+    "78",
+    "80",
+    "82",
+    "84",
+    "86",
+    "88",
+    "90",
+    "92",
+    "94",
+    "96",
+    "98",
+    "100",
+    "102",
+    "104",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "112",
+    "114",
+    "116",
+    "118",
+    "120",
+    "122"
+  ],
+  "equations": 23,
+  "inline_math": 496,
+  "images_unnumbered": [
+    "image-2-2-1.jpg",
+    "image-2-2-2.jpg",
+    "image-2-2-3.jpg",
+    "image-2-2-4.jpg",
+    "image-2-2-5.jpg",
+    "image-2-2-6.jpg",
+    "image-2-2-7.jpg",
+    "image-2-2-8.jpg",
+    "image-2-2-9.jpg",
+    "image-2-2-10.jpg",
+    "image-2-2-11.jpg",
+    "image-2-2-12.jpg",
+    "image-2-2-13.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Three-Dimensional Coordinate Systems",
+    "Writing Equations in ℝ³",
+    "Working with Vectors in ℝ³"
+  ],
+  "images": [
+    {
+      "file": "fig-2-23.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/57085e8cc7b387997af4b632c8576e7bf71b98be",
+      "alt": "This figure has two images. The first is a 3-dimensional coordinate system. The x-axis is forward, the y-axis is horizontal to the left and right, and the z-axis is vertical. The second image is the 3-dimensional coordinate system axes with a right hand. The thumb is pointing towards positive z-axis, with the fingers wrapping around the z-axis from the positive x-axis to the positive y-axis.",
+      "openstax_width": "704",
+      "openstax_height": "386"
+    },
+    {
+      "file": "fig-2-24.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/eb5b57599a33e179ed607b5e5c34d8f198c88021",
+      "alt": "This figure is the positive octant of the 3-dimensional coordinate system. In the first octant there is a rectangular solid drawn with broken lines. One corner is labeled (x, y, z). The height of the box is labeled “z units,” the width is labeled “x units” and the length is labeled “y units.”",
+      "openstax_width": "271",
+      "openstax_height": "211"
+    },
+    {
+      "file": "fig-2-25.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d8f6d5297ead1607868b64e48fc4ec2f7923c976",
+      "alt": "This figure is the 3-dimensional coordinate system. In the fourth octant there is a rectangular solid drawn. One corner is labeled (1, -2, 3).",
+      "openstax_width": "305",
+      "openstax_height": "359"
+    },
+    {
+      "file": "image-2-2-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/576f12a827c0050d8cb6d4633951feb411abca2a",
+      "alt": "This figure is the 3-dimensional coordinate system. In the first octant there is a rectangular solid drawn. One corner is labeled (-2, 3, -1).",
+      "openstax_width": "376",
+      "openstax_height": "359"
+    },
+    {
+      "file": "fig-2-26.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a998bfc5ccbd06e349c20d56b5d1d1421c05cb84",
+      "alt": "This figure is the first octant of a 3-dimensional coordinate system. Also, there are the x y-plane represented with a rectangle with the x and y axes on the plane. There is also the x z-plane on the x and z axes and the y z-plane on the y and z axes.",
+      "openstax_width": "286",
+      "openstax_height": "291"
+    },
+    {
+      "file": "fig-2-27.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d58513a86c201060f5dd69ff4198addbfe9ab2dd",
+      "alt": "This figure is the 3-dimensional coordinate system with the first octant labeled with a roman numeral I, I, II, III, IV, V, VI, VII, and VIII. Also, for each quadrant there are the signs of the values of x, y, and z. They are: I (+, +, +); 2nd (-, +, +); 3rd (-, -, +); 4th (+, -, +); 5th (+, +, -); 6th (-, +, -); 7th (-, -, -); and 8th (+, -, -).",
+      "openstax_width": "409",
+      "openstax_height": "415"
+    },
+    {
+      "file": "fig-2-28.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0c6194950b9f2359540b83dfb0568e48f4c61784",
+      "alt": "This figure is a rectangular prism. The lower, left back corner is labeled “P sub 1=(x sub 1,y sub 1,z sub 1). The lower front right corner is labeled “(x sub 2, y sub 2, z sub 1)”. There is a line between P sub 1 and P sub 2 and is labeled “d sub 1”. The upper front right corner is labeled “P sub 2=(x sub 2,y sub 2,z sub 2).” There is a line from P sub 1 to P sub 2 and is labeled “d (P sub 1,P sub 2).” The front right vertical side is labeled “|z sub 2-z sub 1|”.",
+      "openstax_width": "481",
+      "openstax_height": "224"
+    },
+    {
+      "file": "fig-2-29.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a4274b05ee3a45b48769f529c31c45b532d6aee0",
+      "alt": "This figure is the 3-dimensional coordinate system. There are two points. The first is labeled “P sub 1(3, -1, 5)” and the second is labeled “P sub 2(2, 1, -1)”. There is a line segment between the two points.",
+      "openstax_width": "452",
+      "openstax_height": "470"
+    },
+    {
+      "file": "fig-2-30.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f40ec9ed7d6e01a983305a99899e2d20f5c50ce3",
+      "alt": "This figure is the 3-dimensional coordinate system. There is a line drawn at z = 3. It is parallel to the x y-plane. There is also a line drawn at y = 2. It is parallel to the x-axis.",
+      "openstax_width": "484",
+      "openstax_height": "494"
+    },
+    {
+      "file": "fig-2-31.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f182b20bc25923631cbff36830be12a09d26e54f",
+      "alt": "This figure is the 3-dimensional coordinate system. There are two cirlces drawn. The first circle is centered around the z-axis, at z = 1. The second circle has the positive x-axis as its diameter. It intersects the x-axis at x = 0 and x = 6. It is vertical.",
+      "openstax_width": "488",
+      "openstax_height": "511"
+    },
+    {
+      "file": "fig-2-32.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2dc6055d7678547aef301dacb1ac84fdd3c7abf7",
+      "alt": "This figure has three images. The first is a horizontal axis with a point drawn at 0. The second is the two dimensional Cartesian coordinate plane. The third is the 3-dimensional coordinate system. It is inside of a box and has a grid drawn at the y z-plane.",
+      "openstax_width": "975",
+      "openstax_height": "386"
+    },
+    {
+      "file": "fig-2-33.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2de6dbc4fc317802cf61fec589ce5c31236f8efa",
+      "alt": "This figure has two images. The first is the 3-dimensional coordinate system. It is inside of a box and has a grid drawn at the x y-plane. The second is the 3-dimensional coordinate system. It is inside of a box and has a grid drawn at the x z-plane.",
+      "openstax_width": "732",
+      "openstax_height": "404"
+    },
+    {
+      "file": "fig-2-34.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/94e6097b600762e4b340d596810453205b64f81f",
+      "alt": "This image is a sphere. It has center at (a, b, c) and has a radius represented with a broken line from the center point (a, b, c) to the edge of the sphere at (x, y, z). The radius is labeled “r.”",
+      "openstax_width": "284",
+      "openstax_height": "252"
+    },
+    {
+      "file": "fig-2-35.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/758428fae34598912d4f0ec5e7606fa555cbc4cf",
+      "alt": "This figure is a sphere centered on the point (10, 7, 4) of a 3-dimensional coordinate system. It has radius equal to the square root of 173 and passes through the point (-1, 3, -2).",
+      "openstax_width": "473",
+      "openstax_height": "480"
+    },
+    {
+      "file": "fig-2-36.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5f41d9aa1b6740758fda64bfec7e30f645fa60e6",
+      "alt": "This figure is the 3-dimensional coordinate system. There are two points labeled. The first point is P = (-5, 2, 3). The second point is Q = (3, 4, -1). There is a line segment drawn between the two points.",
+      "openstax_width": "550",
+      "openstax_height": "471"
+    },
+    {
+      "file": "fig-2-37.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d89f2519fa29c525f9f7dda60b1714fde81f76e0",
+      "alt": "This figure is the 3-dimensional coordinate system. It has two intersecting planes drawn. The first is the x y-plane. The second is the y z-plane. They are perpendicular to each other.",
+      "openstax_width": "660",
+      "openstax_height": "604"
+    },
+    {
+      "file": "image-2-2-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cc574b483d8a9cd6df932a36287f6c24083b56bf",
+      "alt": "This figure is the 3-dimensional coordinate system. It has two intersecting planes drawn. The first is the x z-plane. The second is parallel to the y z-plane at the value of z = 3. They are perpendicular to each other.",
+      "openstax_width": "733",
+      "openstax_height": "586"
+    },
+    {
+      "file": "fig-2-38.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a921ef1cdd9f7d13e21168444aabec9f7907b3ef",
+      "alt": "This figure is the 3-dimensional coordinate system. It has a vertical cylinder parallel to the z-axis and centered around line parallel to the z-axis with x = 2 and y = 1.",
+      "openstax_width": "501",
+      "openstax_height": "623"
+    },
+    {
+      "file": "image-2-2-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bff49374a5f936a9dfdc3fb6d920e2c31a5b7928",
+      "alt": "This figure is the 3-dimensional coordinate system. It has a cylinder parallel to the y-axis and centered around the y-axis.",
+      "openstax_width": "523",
+      "openstax_height": "475"
+    },
+    {
+      "file": "fig-2-39.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c93334d3cd67471a7961fd1d7f76c12c6e53ec8d",
+      "alt": "This figure is the 3-dimensional coordinate system. It has a vector drawn. The initial point of the vector is the origin. The terminal point of the vector is (2, 4, 1). The vector is labeled “v = <2, 4, 1>.”",
+      "openstax_width": "409",
+      "openstax_height": "470"
+    },
+    {
+      "file": "fig-2-40.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/733f91867fe27fb46df42ae68de6e834067ecf1a",
+      "alt": "This figure is the 3-dimensional coordinate system. It has two points labeled. The first point is P = (3, 12, 6). The second point is Q = (-4, -3, 2). There is a vector from P to Q.",
+      "openstax_width": "460",
+      "openstax_height": "470"
+    },
+    {
+      "file": "fig-2-41.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2b390c0cda831961bc311d13f2a5246a560099af",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. It has has three vectors in standard position. The first vector is labeled “A.” The second vector is labeled “B.” The third vector is labeled “A + B.” This vector is in between vectors A and B.",
+      "openstax_width": "263",
+      "openstax_height": "203"
+    },
+    {
+      "file": "fig-2-42.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a96a54d06d9daa65d66be6ca0638ff2690544fc9",
+      "alt": "This figure is the 3-dimensional coordinate system. It has two vectors in standard position. The first vector is labeled “v = <-2, 9, 5>.” The second vector is labeled “w = <1, -1, 0>.”",
+      "openstax_width": "472",
+      "openstax_height": "470"
+    },
+    {
+      "file": "image-2-2-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7cabe838ff7945c53ac6b45fdb772460338fa71b",
+      "alt": "This figure is an image of two football players with the first one throwing the football to the second one. There is a line segment from each player to the bottom of the image. The distance from the first player to the bottom of the image is 20 yards. The distance from the second player to the same point on the bottom of the image is 15 yards. The two line segments are perpendicular. There is a broken line segment from the first player to the second player. There is a vector from the first player. The angle between the broken line and the vector is 30 degrees.",
+      "openstax_width": "717",
+      "openstax_height": "259"
+    },
+    {
+      "file": "image-2-2-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c23972f4ac0ee9c50be72d47cbc1d586f69ad38a",
+      "alt": "This figure is the image of two football players with the first player throwing the football to the second player. The distance between the two players is represented with a broken line segment. There is a vector from the first player. The angle between the vector and the broken line segment is 30 degrees. There is a vertical broken line segment from the second player. Also, there is a right triangle formed from the two broken line segments and the vector from the first player is labeled “w” and is the hypotenuse.",
+      "openstax_width": "727",
+      "openstax_height": "338"
+    },
+    {
+      "file": "image-2-2-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0d389e3defa5da9fa7a31ade82fd17164efb55c9",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. It has a point labeled “A(2, 3, 5)” drawn.",
+      "openstax_width": "289",
+      "openstax_height": "321"
+    },
+    {
+      "file": "image-2-2-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6de8327398dbfaef66fea316e064464bc822352b",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. It has a point drawn at (2, 1, 1). The point is labeled “P.”",
+      "openstax_width": "326",
+      "openstax_height": "300"
+    },
+    {
+      "file": "image-2-2-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/795f6f0b01ed207f965ac86bb20a399da90ab4d4",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. It has two planes drawn. The first plane is parallel to the x y-plane and is at z = 6. The second plane is parallel to the x z-plane and is at y = 5. The planes are perpendicular.",
+      "openstax_width": "317",
+      "openstax_height": "333"
+    },
+    {
+      "file": "image-2-2-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3f768ffdd5c2c32db43e4480ee3bd814fb2a1970",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. It has a cylinder drawn. The axis of the cylinder is parallel to the x-axis.",
+      "openstax_width": "323",
+      "openstax_height": "322"
+    },
+    {
+      "file": "fig-2-43.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e6805bc108dc86b0c029187ed63592f8a5958aaf",
+      "alt": "This figure shows a disco ball suspended from a ceiling.",
+      "openstax_width": "325",
+      "openstax_height": "411"
+    },
+    {
+      "file": "image-2-2-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9383ca500257894390eb7ebcd7b8b6fa6ead6181",
+      "alt": "This figure shows a light fixture hung from a ceiling, supported by 4 chains from the same point on the ceiling to four points spread evenly around the light fixture.",
+      "openstax_width": "226",
+      "openstax_height": "384"
+    },
+    {
+      "file": "image-2-2-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3f4e3547c617ba91686c79d4a43a45a2912cd6d4",
+      "alt": "This figure is the 3-dimensional coordinate system. It has 4 points drawn. The first point is labeled “P(-2, 0, 0).” The second point is labeled “R(1, -squareroot of 3, 0).” The third point is labeled “S(0, 0, -2squareroots of 3).” The fourth point is labeled “Q(1, squareroot of 3, 0).” There are line segments from P to S, from R to S, and from Q to S. At point S there is a box labeled “30 k g.”",
+      "openstax_width": "362",
+      "openstax_height": "479"
+    },
+    {
+      "file": "image-2-2-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d43347e940a214f36dde0257e25f683da5e9d3be",
+      "alt": "This figure is the image of two soccer players. The first soccer player is at point A. The second player is at point C. There is a line segment from A to C. Ther is a vector from player C upwards labeled “v.” There is a vector from player A to the bottom of the image. The point at the bottom is labeled “B.” This vector is labeled “10m.” There is a vector from C to B labeled “10m.”",
+      "openstax_width": "317",
+      "openstax_height": "164"
+    },
+    {
+      "file": "image-2-2-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/15e81200257412ccee6a809fd570cb411c3d8d11",
+      "alt": "This figure is of the 3-dimensional coordinate system above the xy-plane. It has a spiral drawn resembling a spring. The spiral is around the z-axis. The spiral starts on the x-axis at x = 1.",
+      "openstax_width": "192",
+      "openstax_height": "291"
+    }
+  ],
+  "answers_found": 39,
+  "unmapped_mathml": []
+}

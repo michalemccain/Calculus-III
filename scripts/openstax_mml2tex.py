@@ -234,7 +234,7 @@ def conv(n, ctx, script=False):
             inner = conv_children(kids, inner_ctx, script)
         return wrap_variant(inner, n.get('mathvariant')) if n.get('mathvariant') else inner
     if t == 'mn':
-        return n.get_text().strip().replace('−', '-').replace('\u2212', '-')
+        return n.get_text().strip().replace('−', '-').replace('\u2212', '-').replace('–', '-')
     if t == 'mi':
         return mi_tex(n.get_text(), variant_of(n))
     if t == 'mo':
@@ -248,6 +248,8 @@ def conv(n, ctx, script=False):
             return '\\' + core + ' '
         if core in ('−', '-', '–'):
             return '-'
+        if core in ('′', '″', '‴'):
+            return MO[core]
         if core in ('/', ',', '.', ':', ';', '=', '+', '!', '?'):
             return core
         if not core:

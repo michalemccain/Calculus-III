@@ -1,0 +1,201 @@
+%---
+% chapter: 2
+% section: 2
+% subsection: 3
+% title: Working with Vectors in ℝ³
+%---
+% Source: OpenStax Calculus Volume 3, section 2.2, https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Just like two-dimensional vectors, three-dimensional vectors are quantities with both magnitude and direction, and they are represented by directed line segments (arrows). With a three-dimensional vector, we use a three-dimensional arrow.
+
+Three-dimensional vectors can also be represented in component form. The notation $\mathbf{\text{v}}=\langle x,y,z\rangle$ is a natural extension of the two-dimensional case, representing a vector with the initial point at the origin, $(0,0,0),$ and terminal point $(x,y,z).$ The zero vector is $\mathbf{0}=\langle 0,0,0\rangle .$ So, for example, the three dimensional vector $\mathbf{\text{v}}=\langle 2,4,1\rangle$ is represented by a directed line segment from point $(0,0,0)$ to point $(2,4,1)$ (Figure \ref{fig-2-39}).
+
+\rasterfigure{fig-2-39}{fig-2-39.jpg}{Vector $\mathbf{\text{v}}=\langle 2,4,1\rangle$ is represented by a directed line segment from point $(0,0,0)$ to point $(2,4,1).$}{This figure is the 3-dimensional coordinate system. It has a vector drawn. The initial point of the vector is the origin. The terminal point of the vector is (2, 4, 1). The vector is labeled “v = <2, 4, 1>.”}
+
+Vector addition and scalar multiplication are defined analogously to the two-dimensional case. If $\mathbf{\text{v}}=\langle x_{1},y_{1},z_{1}\rangle$ and $\mathbf{\text{w}}=\langle x_{2},y_{2},z_{2}\rangle$ are vectors, and $k$ is a scalar, then
+
+\[
+\mathbf{\text{v}}+\mathbf{\text{w}}=\langle x_{1}+x_{2},y_{1}+y_{2},z_{1}+z_{2}\rangle \, \text{and}\, k\mathbf{\text{v}}=\langle kx_{1},ky_{1},kz_{1}\rangle .
+\]
+
+If $k=-1,$ then $k\mathbf{\text{v}}=(-1)\mathbf{\text{v}}$ is written as $-\mathbf{\text{v}},$ and vector subtraction is defined by $\mathbf{\text{v}}-\mathbf{w=v+}(-\mathbf{\text{w}})\mathbf{=v+}(-1)\mathbf{\text{w}}.$
+
+The standard unit vectors extend easily into three dimensions as well—$\mathbf{\text{i}}=\langle 1,0,0\rangle ,$ $\mathbf{\text{j}}=\langle 0,1,0\rangle ,$ and $\mathbf{\text{k}}=\langle 0,0,1\rangle$—and we use them in the same way we used the standard unit vectors in two dimensions. Thus, we can represent a vector in $\mathbb{R}^{3}$ in the following ways:
+
+\[
+\mathbf{\text{v}}=\langle x,y,z\rangle =x\mathbf{\text{i}}+y\mathbf{\text{j}}+z\mathbf{\text{k}}.
+\]
+
+\begin{example}[Vector Representations]
+\boxnumber{2.18}
+\label{ex-2-18}
+Let $\overrightarrow{PQ}$ be the vector with initial point $P=(3,12,6)$ and terminal point $Q=(-4,-3,2)$ as shown in Figure \ref{fig-2-40}. Express $\overrightarrow{PQ}$ in both component form and using standard unit vectors.
+
+\rasterfigure{fig-2-40}{fig-2-40.jpg}{The vector with initial point $P=(3,12,6)$ and terminal point $Q=(-4,-3,2).$}{This figure is the 3-dimensional coordinate system. It has two points labeled. The first point is P = (3, 12, 6). The second point is Q = (-4, -3, 2). There is a vector from P to Q.}
+\begin{solution}
+In component form,
+
+\[
+\begin{array}{rl} \overrightarrow{PQ} & =\langle x_{2}-x_{1},y_{2}-y_{1},z_{2}-z_{1}\rangle \\ & =\langle -4-3,-3-12,2-6\rangle =\langle -7,-15,-4\rangle . \end{array}
+\]
+
+In standard unit form,
+
+\[
+\overrightarrow{PQ}=-7\mathbf{\text{i}}-15\mathbf{\text{j}}-4\mathbf{\text{k}}.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.18}
+\label{cp-2-18}
+Let $S=(3,8,2)$ and $T=(2,-1,3).$ Express $\overrightarrow{ST}$ in component form and in standard unit form.
+\begin{solution}
+$\overrightarrow{ST}=\langle -1,-9,1\rangle =-\mathbf{\text{i}}-9\mathbf{\text{j}}+\mathbf{\text{k}}$
+\end{solution}
+\end{exercise}
+
+As described earlier, vectors in three dimensions behave in the same way as vectors in a plane. The geometric interpretation of vector addition, for example, is the same in both two- and three-dimensional space (Figure \ref{fig-2-41}).
+
+\rasterfigure{fig-2-41}{fig-2-41.jpg}{To add vectors in three dimensions, we follow the same procedures we learned for two dimensions.}{This figure is the first octant of the 3-dimensional coordinate system. It has has three vectors in standard position. The first vector is labeled “A.” The second vector is labeled “B.” The third vector is labeled “A + B.” This vector is in between vectors A and B.}
+
+We have already seen how some of the algebraic properties of vectors, such as vector addition and scalar multiplication, can be extended to three dimensions. Other properties can be extended in similar fashion. They are summarized here for our reference.
+
+\begin{theorem}[Properties of Vectors in Space]
+\boxname{Rule:}
+\boxnumber{}
+Let $\mathbf{\text{v}}=\langle x_{1},y_{1},z_{1}\rangle$ and $\mathbf{\text{w}}=\langle x_{2},y_{2},z_{2}\rangle$ be vectors, and let $k$ be a scalar.
+
+\textbf{Scalar multiplication:} $k\mathbf{\text{v}}=\langle kx_{1},ky_{1},kz_{1}\rangle$
+
+\textbf{Vector addition:} $\mathbf{\text{v}}+\mathbf{\text{w}}=\langle x_{1},y_{1},z_{1}\rangle +\langle x_{2},y_{2},z_{2}\rangle =\langle x_{1}+x_{2},y_{1}+y_{2},z_{1}+z_{2}\rangle$
+
+\textbf{Vector subtraction:} $\mathbf{\text{v}}-\mathbf{\text{w}}=\langle x_{1},y_{1},z_{1}\rangle -\langle x_{2},y_{2},z_{2}\rangle =\langle x_{1}-x_{2},y_{1}-y_{2},z_{1}-z_{2}\rangle$
+
+\textbf{Vector magnitude:} $\| \mathbf{\text{v}}\| =\sqrt{x_{1}{}^{2}+y_{1}{}^{2}+z_{1}{}^{2}}$
+
+\textbf{Unit vector in the direction of v:} $\frac{1}{\| \mathbf{\text{v}}\|}\mathbf{\text{v}}=\frac{1}{\| \mathbf{\text{v}}\|}\langle x_{1},y_{1},z_{1}\rangle =\left\langle \frac{x_{1}}{\| \mathbf{\text{v}}\|},\frac{y_{1}}{\| \mathbf{\text{v}}\|},\frac{z_{1}}{\| \mathbf{\text{v}}\|} \right\rangle ,$ if $\mathbf{\text{v}}\ne \mathbf{0}$
+\end{theorem}
+
+We have seen that vector addition in two dimensions satisfies the commutative, associative, and additive inverse properties. These properties of vector operations are valid for three-dimensional vectors as well. Scalar multiplication of vectors satisfies the distributive property, and the zero vector acts as an additive identity. The proofs to verify these properties in three dimensions are straightforward extensions of the proofs in two dimensions.
+
+\begin{example}[Vector Operations in Three Dimensions]
+\boxnumber{2.19}
+\label{ex-2-19}
+Let $\mathbf{\text{v}}=\langle -2,9,5\rangle$ and $\mathbf{\text{w}}=\langle 1,-1,0\rangle$ (Figure \ref{fig-2-42}). Find the following vectors.
+
+\begin{enumerate}[a.]
+\item $3\mathbf{\text{v}}-2\mathbf{\text{w}}$
+\item $5\| \mathbf{\text{w}}\|$
+\item $\| 5\mathbf{\text{w}}\|$
+\item A unit vector in the direction of $\mathbf{\text{v}}$ \newline
+
+\rasterfigure{fig-2-42}{fig-2-42.jpg}{The vectors $\mathbf{\text{v}}=\langle -2,9,5\rangle$ and $\mathbf{\text{w}}=\langle 1,-1,0\rangle .$}{This figure is the 3-dimensional coordinate system. It has two vectors in standard position. The first vector is labeled “v = <-2, 9, 5>.” The second vector is labeled “w = <1, -1, 0>.”}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item First, use scalar multiplication of each vector, then subtract: \newline
+
+\[
+\begin{array}{rl} 3\mathbf{\text{v}}-2\mathbf{\text{w}} & =3\langle -2,9,5\rangle -2\langle 1,-1,0\rangle \\ & =\langle -6,27,15\rangle -\langle 2,-2,0\rangle \\ & =\langle -6-2,27-(-2),15-0\rangle \\ & =\langle -8,29,15\rangle . \end{array}
+\]
+\item Write the equation for the magnitude of the vector, then use scalar multiplication: \newline
+
+\[
+5\| \mathbf{\text{w}}\| =5\sqrt{1^{2}+{(-1)}^{2}+0^{2}}=5\sqrt{2}.
+\]
+\item First, use scalar multiplication, then find the magnitude of the new vector. Note that the result is the same as for part b.: \newline
+
+\[
+\| 5\mathbf{\text{w}}\| =\| \langle 5,-5,0\rangle \| =\sqrt{5^{2}+{(-5)}^{2}+0^{2}}=\sqrt{50}=5\sqrt{2}.
+\]
+\item Recall that to find a unit vector in two dimensions, we divide a vector by its magnitude. The procedure is the same in three dimensions: \newline
+
+\[
+\begin{array}{rl} \dfrac{\mathbf{\text{v}}}{\| \mathbf{\text{v}}\|} & =\dfrac{1}{\| \mathbf{\text{v}}\|}\langle -2,9,5\rangle \\ & =\dfrac{1}{\sqrt{{(-2)}^{2}+9^{2}+5^{2}}}\langle -2,9,5\rangle \\ & =\dfrac{1}{\sqrt{110}}\langle -2,9,5\rangle \\ & =\left\langle \dfrac{-2}{\sqrt{110}},\dfrac{9}{\sqrt{110}},\dfrac{5}{\sqrt{110}} \right\rangle . \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.19}
+\label{cp-2-19}
+Let $\mathbf{\text{v}}=\langle -1,-1,1\rangle$ and $\mathbf{\text{w}}=\langle 2,0,1\rangle .$ Find a unit vector in the direction of $5\mathbf{\text{v}}+3\mathbf{\text{w}}.$
+\begin{solution}
+$\left\langle \frac{1}{3\sqrt{10}},-\frac{5}{3\sqrt{10}},\frac{8}{3\sqrt{10}} \right\rangle$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Throwing a Forward Pass]
+\boxnumber{2.20}
+\label{ex-2-20}
+A quarterback is standing on the football field preparing to throw a pass. His receiver is standing 20 yd down the field and 15 yd to the quarterback’s left. The quarterback throws the ball at a velocity of 60 mph toward the receiver at an upward angle of $30\text{°}$ (see the following figure). Write the initial velocity vector of the ball, $\mathbf{\text{v}},$ in component form.
+
+\rasterimage{image-2-2-4.jpg}{This figure is an image of two football players with the first one throwing the football to the second one. There is a line segment from each player to the bottom of the image. The distance from the first player to the bottom of the image is 20 yards. The distance from the second player to the same point on the bottom of the image is 15 yards. The two line segments are perpendicular. There is a broken line segment from the first player to the second player. There is a vector from the first player. The angle between the broken line and the vector is 30 degrees.}
+\begin{solution}
+The first thing we want to do is find a vector in the same direction as the velocity vector of the ball. We then scale the vector appropriately so that it has the right magnitude. Consider the vector $\mathbf{\text{w}}$ extending from the quarterback’s arm to a point directly above the receiver’s head at an angle of $30\text{°}$ (see the following figure). This vector would have the same direction as $\mathbf{\text{v}},$ but it may not have the right magnitude.
+
+\rasterimage{image-2-2-5.jpg}{This figure is the image of two football players with the first player throwing the football to the second player. The distance between the two players is represented with a broken line segment. There is a vector from the first player. The angle between the vector and the broken line segment is 30 degrees. There is a vertical broken line segment from the second player. Also, there is a right triangle formed from the two broken line segments and the vector from the first player is labeled “w” and is the hypotenuse.}
+
+The receiver is 20 yd down the field and 15 yd to the quarterback’s left. Therefore, the straight-line distance from the quarterback to the receiver is
+
+\[
+\text{Dist from QB to receiver}=\sqrt{{15}^{2}+{20}^{2}}=\sqrt{225+400}=\sqrt{625}=25\, \text{yd}.
+\]
+
+We have $\frac{25}{\| \mathbf{\text{w}}\|}=\cos \, 30\text{°}.$ Then the magnitude of $\mathbf{\text{w}}$ is given by
+
+\[
+\| \mathbf{\text{w}}\| =\dfrac{25}{\cos \, 30\text{°}}=\dfrac{25\cdot 2}{\sqrt{3}}=\dfrac{50}{\sqrt{3}}\, \text{yd}
+\]
+
+and the vertical distance from the receiver to the terminal point of $\mathbf{\text{w}}$ is
+
+\[
+\text{Vert dist from receiver to terminal point of}\, \mathbf{\text{w}}=\| \mathbf{\text{w}}\| \sin \, 30\text{°}=\dfrac{50}{\sqrt{3}}\cdot \dfrac{1}{2}=\dfrac{25}{\sqrt{3}}\, \text{yd}.
+\]
+
+Then $\mathbf{\text{w}}=\left\langle 20,15,\frac{25}{\sqrt{3}} \right\rangle ,$ and has the same direction as $\mathbf{\text{v}}.$
+
+Recall, though, that we calculated the magnitude of $\mathbf{\text{w}}$ to be $\| \mathbf{\text{w}}\| =\frac{50}{\sqrt{3}},$ and $\mathbf{\text{v}}$ has magnitude $60$ mph. So, we need to multiply vector $\mathbf{\text{w}}$ by an appropriate constant, $k.$ We want to find a value of $k$ so that $\| k\mathbf{\text{w}}\| =60$ mph. We have
+
+\[
+\| k\mathbf{\text{w}}\| =k\| \mathbf{\text{w}}\| =k\dfrac{50}{\sqrt{3}}\, \text{mph,}
+\]
+
+so we want
+
+\[
+\begin{array}{rll} k\dfrac{50}{\sqrt{3}} & = & 60 \\ k & = & \dfrac{60\sqrt{3}}{50} \\ k & = & \dfrac{6\sqrt{3}}{5}. \end{array}
+\]
+
+Then
+
+\[
+\mathbf{\text{v}}=k\mathbf{\text{w}}=k\left\langle 20,15,\dfrac{25}{\sqrt{3}} \right\rangle =\dfrac{6\sqrt{3}}{5}\left\langle 20,15,\dfrac{25}{\sqrt{3}} \right\rangle =\left\langle 24\sqrt{3},18\sqrt{3},30 \right\rangle .
+\]
+
+Let’s double-check that $\| \mathbf{\text{v}}\| =60.$ We have
+
+\[
+\| \mathbf{\text{v}}\| =\sqrt{{\left( 24\sqrt{3} \right) }^{2}+{\left( 18\sqrt{3} \right) }^{2}+{(30)}^{2}}=\sqrt{1728+972+900}=\sqrt{3600}=60\, \text{mph}.
+\]
+
+So, we have found the correct components for $\mathbf{\text{v}}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.20}
+\label{cp-2-20}
+Assume the quarterback and the receiver are in the same place as in the previous example. This time, however, the quarterback throws the ball at velocity of $40$ mph and an angle of $45\text{°}.$ Write the initial velocity vector of the ball, $\mathbf{\text{v}},$ in component form.
+\begin{solution}
+$\mathbf{\text{v}}=\left\langle 16\sqrt{2},12\sqrt{2},20\sqrt{2} \right\rangle$
+\end{solution}
+\end{exercise}

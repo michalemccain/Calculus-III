@@ -68,3 +68,30 @@ toc:
           - file: ch2/2.1/02-01-06-section-exercises.tex
             subsection: 6
             title: Section 2.1 Exercises
+      - section: 2
+        title: Vectors in Three Dimensions
+        # OpenStax: content from Calculus Volume 3 (OpenStax), CC BY-NC-SA 4.0.
+        source:
+          book: Calculus Volume 3
+          authors: Gilbert Strang and Edwin “Jed” Herman
+          publisher: OpenStax
+          url: https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions
+          license: CC BY-NC-SA 4.0
+          license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
+        subsections:
+          - file: ch2/2.2/02-02-00-introduction.tex
+            subsection: 0
+            title: Introduction
+            intro: true
+          - file: ch2/2.2/02-02-01-three-dimensional-coordinate-systems.tex
+            subsection: 1
+            title: Three-Dimensional Coordinate Systems
+          - file: ch2/2.2/02-02-02-writing-equations-in-r3.tex
+            subsection: 2
+            title: Writing Equations in ℝ³
+          - file: ch2/2.2/02-02-03-working-with-vectors-in-r3.tex
+            subsection: 3
+            title: Working with Vectors in ℝ³
+          - file: ch2/2.2/02-02-04-section-exercises.tex
+            subsection: 4
+            title: Section 2.2 Exercises

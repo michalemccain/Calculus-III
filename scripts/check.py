@@ -1608,9 +1608,13 @@ def run_subpath_test(pages: dict[str, dict]) -> list[str]:
 
 
 def is_chapter0_page(rel: str) -> bool:
-    """Chapter 0 pages may keep legacy names (e.g. 02-02-01-placeholder-...)."""
+    """Chapter 0 pages may keep legacy names (e.g. 02-02-01-placeholder-...).
+
+    The legacy chapter-0 placeholders all have "placeholder" in their names, so
+    real section 2.2 pages (02-02-0N-...) are not treated as chapter 0.
+    """
     name = Path(rel).name
-    return name.startswith("00-") or "placeholder" in name or name.startswith("02-02-")
+    return name.startswith("00-") or "placeholder" in name
 
 
 def wipe_stale_page_shots(written_shots: set[Path]) -> None:

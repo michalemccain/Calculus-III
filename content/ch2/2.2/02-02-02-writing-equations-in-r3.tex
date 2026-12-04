@@ -1,0 +1,186 @@
+%---
+% chapter: 2
+% section: 2
+% subsection: 2
+% title: Writing Equations in ℝ³
+%---
+% Source: OpenStax Calculus Volume 3, section 2.2, https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Now that we can represent points in space and find the distance between them, we can learn how to write equations of geometric objects such as lines, planes, and curved surfaces in $\mathbb{R}^{3}.$ First, we start with a simple equation. Compare the graphs of the equation $x=0$ in $\mathbb{R},\mathbb{R}^{2},\, \text{and}\, \mathbb{R}^{3}$ (Figure \ref{fig-2-32}). From these graphs, we can see the same equation can describe a point, a line, or a plane.
+
+\rasterfigure{fig-2-32}{fig-2-32.jpg}{(a) In $\mathbb{R},$ the equation $x=0$ describes a single point. (b) In $\mathbb{R}^{2},$ the equation $x=0$ describes a line, the \emph{y}-axis. (c) In $\mathbb{R}^{3},$ the equation $x=0$ describes a plane, the \emph{yz}-plane.}{This figure has three images. The first is a horizontal axis with a point drawn at 0. The second is the two dimensional Cartesian coordinate plane. The third is the 3-dimensional coordinate system. It is inside of a box and has a grid drawn at the y z-plane.}
+
+In space, the equation $x=0$ describes all points $(0,y,z).$ This equation defines the \emph{yz}-plane. Similarly, the \emph{xy}-plane contains all points of the form $(x,y,0).$ The equation $z=0$ defines the \emph{xy}-plane and the equation $y=0$ describes the \emph{xz}-plane (Figure \ref{fig-2-33}).
+
+\rasterfigure{fig-2-33}{fig-2-33.jpg}{(a) In space, the equation $z=0$ describes the \emph{xy}-plane. (b) All points in the \emph{xz}-plane satisfy the equation $y=0.$}{This figure has two images. The first is the 3-dimensional coordinate system. It is inside of a box and has a grid drawn at the x y-plane. The second is the 3-dimensional coordinate system. It is inside of a box and has a grid drawn at the x z-plane.}
+
+Understanding the equations of the coordinate planes allows us to write an equation for any plane that is parallel to one of the coordinate planes. When a plane is parallel to the \emph{xy}-plane, for example, the \emph{z}-coordinate of each point in the plane has the same constant value. Only the \emph{x}- and \emph{y}-coordinates of points in that plane vary from point to point.
+
+\begin{theorem}[Equations of Planes Parallel to Coordinate Planes]
+\boxname{Rule:}
+\boxnumber{}
+\begin{enumerate}
+\item The plane in space that is parallel to the \emph{xy}-plane and contains point $(a,b,c)$ can be represented by the equation $z=c.$
+\item The plane in space that is parallel to the \emph{xz}-plane and contains point $(a,b,c)$ can be represented by the equation $y=b.$
+\item The plane in space that is parallel to the \emph{yz}-plane and contains point $(a,b,c)$ can be represented by the equation $x=a.$
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Writing Equations of Planes Parallel to Coordinate Planes]
+\boxnumber{2.13}
+\label{ex-2-13}
+\begin{enumerate}[a.]
+\item Write an equation of the plane passing through point $(3,11,7)$ that is parallel to the \emph{yz}-plane.
+\item Find an equation of the plane passing through points $(6,-2,9),$ $(0,-2,4),$ and $(1,-2,-3).$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item When a plane is parallel to the \emph{yz}-plane, only the \emph{y}- and \emph{z}-coordinates may vary. The \emph{x}-coordinate has the same constant value for all points in this plane, so this plane can be represented by the equation $x=3.$
+\item Each of the points $(6,-2,9),$ $(0,-2,4),$ and $(1,-2,-3)$ has the same \emph{y}-coordinate. This plane can be represented by the equation $y=-2.$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.13}
+\label{cp-2-13}
+Write an equation of the plane passing through point $(1,-6,-4)$ that is parallel to the \emph{xy}-plane.
+\begin{solution}
+$z=-4$
+\end{solution}
+\end{exercise}
+
+As we have seen, in $\mathbb{R}^{2}$ the equation $x=5$ describes the vertical line passing through point $(5,0).$ This line is parallel to the \emph{y}-axis. In a natural extension, the equation $x=5$ in $\mathbb{R}^{3}$ describes the plane passing through point $(5,0,0),$ which is parallel to the \emph{yz}-plane. Another natural extension of a familiar equation is found in the equation of a sphere.
+
+\begin{definition}
+\boxnumber{}
+A \textbf{sphere} is the set of all points in space equidistant from a fixed point, the center of the sphere (Figure \ref{fig-2-34}), just as the set of all points in a plane that are equidistant from the center represents a circle. In a sphere, as in a circle, the distance from the center to a point on the sphere is called the \emph{radius}.
+\end{definition}
+
+\rasterfigure{fig-2-34}{fig-2-34.jpg}{Each point $(x,y,z)$ on the surface of a sphere is $r$ units away from the center $(a,b,c).$}{This image is a sphere. It has center at (a, b, c) and has a radius represented with a broken line from the center point (a, b, c) to the edge of the sphere at (x, y, z). The radius is labeled “r.”}
+
+The equation of a circle is derived using the distance formula in two dimensions. In the same way, the equation of a sphere is based on the three-dimensional formula for distance.
+
+\begin{theorem}[Equation of a Sphere]
+\boxname{Rule:}
+\boxnumber{}
+The sphere with center $(a,b,c)$ and radius $r$ can be represented by the equation
+
+\[
+{(x-a)}^{2}+{(y-b)}^{2}+{(z-c)}^{2}=r^{2}.
+\]
+
+This equation is known as the \textbf{standard equation of a sphere}.
+\end{theorem}
+
+\begin{example}[Finding an Equation of a Sphere]
+\boxnumber{2.14}
+\label{ex-2-14}
+Find the standard equation of the sphere with center $(10,7,4)$ and point $(-1,3,-2),$ as shown in Figure \ref{fig-2-35}.
+
+\rasterfigure{fig-2-35}{fig-2-35.jpg}{The sphere centered at $(10,7,4)$ containing point $(-1,3,-2).$}{This figure is a sphere centered on the point (10, 7, 4) of a 3-dimensional coordinate system. It has radius equal to the square root of 173 and passes through the point (-1, 3, -2).}
+\begin{solution}
+Use the distance formula to find the radius $r$ of the sphere:
+
+\[
+\begin{array}{rl} r & =\sqrt{{(-1-10)}^{2}+{(3-7)}^{2}+{(-2-4)}^{2}} \\ & =\sqrt{{(-11)}^{2}+{(-4)}^{2}+{(-6)}^{2}} \\ & =\sqrt{173}. \end{array}
+\]
+
+The standard equation of the sphere is
+
+\[
+{(x-10)}^{2}+{(y-7)}^{2}+{(z-4)}^{2}=173.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.14}
+\label{cp-2-14}
+Find the standard equation of the sphere with center $(-2,4,-5)$ containing point $(4,4,-1).$
+\begin{solution}
+${(x+2)}^{2}+{(y-4)}^{2}+{(z+5)}^{2}=52$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Finding the Equation of a Sphere]
+\boxnumber{2.15}
+\label{ex-2-15}
+Let $P=(-5,2,3)$ and $Q=(3,4,-1),$ and suppose line segment $PQ$ forms the diameter of a sphere (Figure \ref{fig-2-36}). Find an equation of the sphere.
+
+\rasterfigure{fig-2-36}{fig-2-36.jpg}{Line segment $PQ.$}{This figure is the 3-dimensional coordinate system. There are two points labeled. The first point is P = (-5, 2, 3). The second point is Q = (3, 4, -1). There is a line segment drawn between the two points.}
+\begin{solution}
+Since $PQ$ is a diameter of the sphere, we know the center of the sphere is the midpoint of $PQ.$ Then,
+
+\[
+\begin{array}{rl} C & =\left( \dfrac{-5+3}{2},\dfrac{2+4}{2},\dfrac{3+(-1)}{2} \right) \\ & =(-1,3,1). \end{array}
+\]
+
+Furthermore, we know the radius of the sphere is half the length of the diameter. This gives
+
+\[
+\begin{array}{rl} r & =\dfrac{1}{2}\sqrt{{(-5-3)}^{2}+{(2-4)}^{2}+{(3-(-1))}^{2}} \\ & =\dfrac{1}{2}\sqrt{64+4+16} \\ & =\sqrt{21}. \end{array}
+\]
+
+Then, the equation of the sphere is ${(x+1)}^{2}+{(y-3)}^{2}+{(z-1)}^{2}=21.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.15}
+\label{cp-2-15}
+Find an equation of the sphere with diameter $PQ,$ where $P=(2,-1,-3)$ and $Q=(-2,5,-1).$
+\begin{solution}
+$x^{2}+{(y-2)}^{2}+{(z+2)}^{2}=14$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Graphing Other Equations in Three Dimensions]
+\boxnumber{2.16}
+\label{ex-2-16}
+Describe the set of points that satisfies $(x-4)(z-2)=0,$ and graph the set.
+\begin{solution}
+We must have either $x-4=0$ or $z-2=0,$ so the set of points forms the two planes $x=4$ and $z=2$ (Figure \ref{fig-2-37}).
+
+\rasterfigure{fig-2-37}{fig-2-37.jpg}{The set of points satisfying $(x-4)(z-2)=0$ forms the two planes $x=4$ and $z=2.$}{This figure is the 3-dimensional coordinate system. It has two intersecting planes drawn. The first is the x y-plane. The second is the y z-plane. They are perpendicular to each other.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.16}
+\label{cp-2-16}
+Describe the set of points that satisfies $(y+2)(z-3)=0,$ and graph the set.
+\begin{solution}
+The set of points forms the two planes $y=-2$ and $z=3.$
+
+\rasterimage{image-2-2-2.jpg}{This figure is the 3-dimensional coordinate system. It has two intersecting planes drawn. The first is the x z-plane. The second is parallel to the y z-plane at the value of z = 3. They are perpendicular to each other.}
+\end{solution}
+\end{exercise}
+
+\begin{example}[Graphing Other Equations in Three Dimensions]
+\boxnumber{2.17}
+\label{ex-2-17}
+Describe the set of points in three-dimensional space that satisfies ${(x-2)}^{2}+{(y-1)}^{2}=4,$ and graph the set.
+\begin{solution}
+The \emph{x}- and \emph{y}-coordinates form a circle in the \emph{xy}-plane of radius $2,$ centered at $(2,1).$ Since there is no restriction on the \emph{z}-coordinate, the three-dimensional result is a circular cylinder of radius $2$ centered on the line with $x=2\, \text{and}\, y=1.$ The cylinder extends indefinitely in the \emph{z}-direction (Figure \ref{fig-2-38}).
+
+\rasterfigure{fig-2-38}{fig-2-38.jpg}{The set of points satisfying ${(x-2)}^{2}+{(y-1)}^{2}=4.$ This is a cylinder of radius $2$ centered on the line with $x=2\, \text{and}\, y=1.$}{This figure is the 3-dimensional coordinate system. It has a vertical cylinder parallel to the z-axis and centered around line parallel to the z-axis with x = 2 and y = 1.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.17}
+\label{cp-2-17}
+Describe the set of points in three dimensional space that satisfies $x^{2}+{(z-2)}^{2}=16,$ and graph the surface.
+\begin{solution}
+A cylinder of radius 4 centered on the line with $x=0\, \text{and}\, z=2.$
+
+\rasterimage{image-2-2-3.jpg}{This figure is the 3-dimensional coordinate system. It has a cylinder parallel to the y-axis and centered around the y-axis.}
+\end{solution}
+\end{exercise}

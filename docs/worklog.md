@@ -298,3 +298,12 @@ The live Contents now shows only Chapter 2, section 2.1 “Vectors in the Plane,
 
 The original 13.1 source files and figures are removed from the tree so they are not built or copied into the site; they remain in git history. Pipeline support for OpenStax numbering and raster figures lives in `scripts/latex_pipeline.py`. The trial copy of `scripts/check.py` allows the attribution footer’s https links to openstax.org and creativecommons.org in the subpath test.
 The chapter 0 features-harness figure `fig-0-0-3-fallback` now uses `figures/static/ch0/fig-0-0-1.png` instead of a borrowed 13.1 PNG, so the figure tests no longer depend on the removed files.
+
+
+## 2026-12-04 — OpenStax section 2.2 (preview branch)
+
+Michael asked to build section 2.2 the same way as 2.1 (“Go ahead and build 2.2 as well pulling in the textbook material from openstax.”, Dec 4, 1:54 AM PT). Built on branch `section/openstax-2-2`; not pushed or published.
+
+Section 2.2 “Vectors in Three Dimensions” follows 2.1 in the Contents: a landing page (learning objectives and intro), 2.2.1 Three-Dimensional Coordinate Systems, 2.2.2 Writing Equations in ℝ³, 2.2.3 Working with Vectors in ℝ³, and 2.2.4 for the end-of-section exercises (61–122). Text, math, figures (2.23–2.43 plus unnumbered images), examples, definitions, checkpoints, and exercises come word for word from OpenStax Calculus Volume 3, section 2.2, under CC BY-NC-SA 4.0, with the same attribution footer as 2.1 linking to the 2.2 source page. Answers sit behind Show Solution only where OpenStax publishes them (all checkpoints; odd exercises except 107 and 109, which have no published answer).
+
+`scripts/openstax_import.py` now takes `--section` (default 2.1, whose output is unchanged); per-section settings live in its `SECTIONS` table. `scripts/openstax_mml2tex.py` maps an en dash inside `<mn>` and a prime inside `<mtext>` to `-` and `'` so KaTeX strict mode accepts them (2.1 output unchanged). `scripts/check.py` no longer treats every `02-02-*` page as a chapter-0 placeholder; the legacy placeholders are still caught by “placeholder” in their names.

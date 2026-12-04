@@ -1,0 +1,113 @@
+%---
+% chapter: 2
+% section: 2
+% subsection: 1
+% title: Three-Dimensional Coordinate Systems
+%---
+% Source: OpenStax Calculus Volume 3, section 2.2, https://openstax.org/books/calculus-volume-3/pages/2-2-vectors-in-three-dimensions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+As we have learned, the two-dimensional rectangular coordinate system contains two perpendicular axes: the horizontal \emph{x}-axis and the vertical \emph{y}-axis. We can add a third dimension, the \emph{z}-axis, which is perpendicular to both the \emph{x}-axis and the \emph{y}-axis. We call this system the three-dimensional rectangular coordinate system. It represents the three dimensions we encounter in real life.
+
+\begin{definition}
+\boxnumber{}
+The \textbf{three-dimensional rectangular coordinate system} consists of three perpendicular axes: the \emph{x}-axis, the \emph{y}-axis, the \emph{z}-axis, and an origin at the point of intersection (0) of the axes. Because each axis is a number line representing all real numbers in $\mathbb{R},$ the three-dimensional system is often denoted by $\mathbb{R}^{3}.$
+\end{definition}
+
+In Figure \ref{fig-2-23}(a), the positive \emph{z}-axis is shown above the plane containing the \emph{x}- and \emph{y}-axes. The positive \emph{x}-axis appears to the left and the positive \emph{y}-axis is to the right. A natural question to ask is: How was arrangement determined? The system displayed follows the \textbf{right-hand rule}. If we take our right hand and align the fingers with the positive \emph{x}-axis, then curl the fingers so they point in the direction of the positive \emph{y}-axis, our thumb points in the direction of the positive \emph{z}-axis. In this text, we always work with coordinate systems set up in accordance with the right-hand rule. Some systems do follow a left-hand rule, but the right-hand rule is considered the standard representation.
+
+\rasterfigure{fig-2-23}{fig-2-23.jpg}{(a) We can extend the two-dimensional rectangular coordinate system by adding a third axis, the \emph{z}-axis, that is perpendicular to both the \emph{x}-axis and the \emph{y}-axis. (b) The right-hand rule is used to determine the placement of the coordinate axes in the standard Cartesian plane.}{This figure has two images. The first is a 3-dimensional coordinate system. The x-axis is forward, the y-axis is horizontal to the left and right, and the z-axis is vertical. The second image is the 3-dimensional coordinate system axes with a right hand. The thumb is pointing towards positive z-axis, with the fingers wrapping around the z-axis from the positive x-axis to the positive y-axis.}
+
+In two dimensions, we describe a point in the plane with the coordinates $(x,y).$ Each coordinate describes how the point aligns with the corresponding axis. In three dimensions, a new coordinate, $z,$ is appended to indicate alignment with the \emph{z}-axis: $(x,y,z).$ A point in space is identified by all three coordinates (Figure \ref{fig-2-24}). To plot the point $(x,y,z),$ go \emph{x} units along the \emph{x}-axis, then $y$ units in the direction of the \emph{y}-axis, then $z$ units in the direction of the \emph{z}-axis.
+
+\rasterfigure{fig-2-24}{fig-2-24.jpg}{To plot the point $(x,y,z)$ go $x$ units along the \emph{x}-axis, then $y$ units in the direction of the \emph{y}-axis, then $z$ units in the direction of the \emph{z}-axis.}{This figure is the positive octant of the 3-dimensional coordinate system. In the first octant there is a rectangular solid drawn with broken lines. One corner is labeled (x, y, z). The height of the box is labeled “z units,” the width is labeled “x units” and the length is labeled “y units.”}
+
+\begin{example}[Locating Points in Space]
+\boxnumber{2.11}
+\label{ex-2-11}
+Sketch the point $(1,-2,3)$ in three-dimensional space.
+\begin{solution}
+To sketch a point, start by sketching three sides of a rectangular prism along the coordinate axes: one unit in the positive $x$ direction, $2$ units in the negative $y$ direction, and $3$ units in the positive $z$ direction. Complete the prism to plot the point (Figure \ref{fig-2-25}).
+
+\rasterfigure{fig-2-25}{fig-2-25.jpg}{Sketching the point $(1,-2,3).$}{This figure is the 3-dimensional coordinate system. In the fourth octant there is a rectangular solid drawn. One corner is labeled (1, -2, 3).}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.11}
+\label{cp-2-11}
+Sketch the point $(-2,3,-1)$ in three-dimensional space.
+\begin{solution}
+\rasterimage{image-2-2-1.jpg}{This figure is the 3-dimensional coordinate system. In the first octant there is a rectangular solid drawn. One corner is labeled (-2, 3, -1).}
+\end{solution}
+\end{exercise}
+
+In two-dimensional space, the coordinate plane is defined by a pair of perpendicular axes. These axes allow us to name any location within the plane. In three dimensions, we define \textbf{coordinate planes} by the coordinate axes, just as in two dimensions. There are three axes now, so there are three intersecting pairs of axes. Each pair of axes forms a coordinate plane: the \emph{xy}-plane, the \emph{xz}-plane, and the \emph{yz}-plane (Figure \ref{fig-2-26}). We define the \emph{xy}-plane formally as the following set: $\{(x,y,0):x,y\in \mathbb{R}\}.$ Similarly, the \emph{xz}-plane and the \emph{yz}-plane are defined as $\{(x,0,z):x,z\in \mathbb{R}\}$ and $\{(0,y,z):y,z\in \mathbb{R}\},$ respectively.
+
+To visualize this, imagine you’re building a house and are standing in a room with only two of the four walls finished. (Assume the two finished walls are adjacent to each other.) If you stand with your back to the corner where the two finished walls meet, facing out into the room, the floor is the \emph{xy}-plane, the wall to your right is the \emph{xz}-plane, and the wall to your left is the \emph{yz}-plane.
+
+\rasterfigure{fig-2-26}{fig-2-26.jpg}{The plane containing the \emph{x}- and \emph{y}-axes is called the \emph{xy}-plane. The plane containing the \emph{x}- and \emph{z}-axes is called the \emph{xz}-plane, and the \emph{y}- and \emph{z}-axes define the \emph{yz}-plane.}{This figure is the first octant of a 3-dimensional coordinate system. Also, there are the x y-plane represented with a rectangle with the x and y axes on the plane. There is also the x z-plane on the x and z axes and the y z-plane on the y and z axes.}
+
+In two dimensions, the coordinate axes partition the plane into four quadrants. Similarly, the coordinate planes divide space between them into eight regions about the origin, called \textbf{octants}. The octants fill $\mathbb{R}^{3}$ in the same way that quadrants fill $\mathbb{R}^{2},$ as shown in Figure \ref{fig-2-27}.
+
+\rasterfigure{fig-2-27}{fig-2-27.jpg}{Points that lie in octants have three nonzero coordinates.}{This figure is the 3-dimensional coordinate system with the first octant labeled with a roman numeral I, I, II, III, IV, V, VI, VII, and VIII. Also, for each quadrant there are the signs of the values of x, y, and z. They are: I (+, +, +); 2nd (-, +, +); 3rd (-, -, +); 4th (+, -, +); 5th (+, +, -); 6th (-, +, -); 7th (-, -, -); and 8th (+, -, -).}
+
+Most work in three-dimensional space is a comfortable extension of the corresponding concepts in two dimensions. In this section, we use our knowledge of circles to describe spheres, then we expand our understanding of vectors to three dimensions. To accomplish these goals, we begin by adapting the distance formula to three-dimensional space.
+
+If two points lie in the same coordinate plane, then it is straightforward to calculate the distance between them. We know that the distance $d$ between two points $(x_{1},y_{1})$ and $(x_{2},y_{2})$ in the \emph{xy}-coordinate plane is given by the formula
+
+\[
+d=\sqrt{{(x_{2}-x_{1})}^{2}+{(y_{2}-y_{1})}^{2}}.
+\]
+
+The formula for the distance between two points in space is a natural extension of this formula.
+
+\begin{theorem}[The Distance between Two Points in Space]
+\boxnumber{2.2}
+\label{thm-2-2}
+The distance $d$ between points $(x_{1},y_{1},z_{1})$ and $(x_{2},y_{2},z_{2})$ is given by the formula
+
+\[
+d=\sqrt{{(x_{2}-x_{1})}^{2}+{(y_{2}-y_{1})}^{2}+{(z_{2}-z_{1})}^{2}}.
+\]
+\end{theorem}
+
+The proof of this theorem is left as an exercise. (\emph{Hint:} First find the distance $d_{1}$ between the points $(x_{1},y_{1},z_{1})$ and $(x_{2},y_{2},z_{1})$ as shown in Figure \ref{fig-2-28}.)
+
+\rasterfigure{fig-2-28}{fig-2-28.jpg}{The distance between $P_{1}$ and $P_{2}$ is the length of the diagonal of the rectangular prism having $P_{1}$ and $P_{2}$ as opposite corners.}{This figure is a rectangular prism. The lower, left back corner is labeled “P sub 1=(x sub 1,y sub 1,z sub 1). The lower front right corner is labeled “(x sub 2, y sub 2, z sub 1)”. There is a line between P sub 1 and P sub 2 and is labeled “d sub 1”. The upper front right corner is labeled “P sub 2=(x sub 2,y sub 2,z sub 2).” There is a line from P sub 1 to P sub 2 and is labeled “d (P sub 1,P sub 2).” The front right vertical side is labeled “|z sub 2-z sub 1|”.}
+
+\begin{example}[Distance in Space]
+\boxnumber{2.12}
+\label{ex-2-12}
+Find the distance between points $P_{1}=(3,-1,5)$ and $P_{2}=(2,1,-1).$
+
+\rasterfigure{fig-2-29}{fig-2-29.jpg}{Find the distance between the two points.}{This figure is the 3-dimensional coordinate system. There are two points. The first is labeled “P sub 1(3, -1, 5)” and the second is labeled “P sub 2(2, 1, -1)”. There is a line segment between the two points.}
+\begin{solution}
+Substitute values directly into the distance formula:
+
+\[
+\begin{array}{rl} d(P_{1},P_{2}) & =\sqrt{{(x_{2}-x_{1})}^{2}+{(y_{2}-y_{1})}^{2}+{(z_{2}-z_{1})}^{2}} \\ & =\sqrt{{(2-3)}^{2}+{(1-(-1))}^{2}+{(-1-5)}^{2}} \\ & =\sqrt{(-1)^{2}+2^{2}+{(-6)}^{2}} \\ & =\sqrt{41}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.12}
+\label{cp-2-12}
+Find the distance between points $P_{1}=(1,-5,4)$ and $P_{2}=(4,-1,-1).$
+\begin{solution}
+$5\sqrt{2}$
+\end{solution}
+\end{exercise}
+
+Before moving on to the next section, let’s get a feel for how $\mathbb{R}^{3}$ differs from $\mathbb{R}^{2}.$ For example, in $\mathbb{R}^{2},$ lines that are not parallel must always intersect. This is not the case in $\mathbb{R}^{3}.$ For example, consider the line shown in Figure \ref{fig-2-30}. These two lines are not parallel, nor do they intersect.
+
+\rasterfigure{fig-2-30}{fig-2-30.jpg}{These two lines are not parallel, but still do not intersect.}{This figure is the 3-dimensional coordinate system. There is a line drawn at z = 3. It is parallel to the x y-plane. There is also a line drawn at y = 2. It is parallel to the x-axis.}
+
+You can also have circles that are interconnected but have no points in common, as in Figure \ref{fig-2-31}.
+
+\rasterfigure{fig-2-31}{fig-2-31.jpg}{These circles are interconnected, but have no points in common.}{This figure is the 3-dimensional coordinate system. There are two cirlces drawn. The first circle is centered around the z-axis, at z = 1. The second circle has the positive x-axis as its diameter. It intersects the x-axis at x = 0 and x = 6. It is vertical.}
+
+We have a lot more flexibility working in three dimensions than we do if we stick with only two dimensions.
