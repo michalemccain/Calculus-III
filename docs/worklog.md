@@ -282,3 +282,9 @@ Tokens in `assets/theme.css`: `--color-definition-card-bar-bg` `#efe3d0`, `--col
 Michael asked to change the Exercise box toggle from Show/Hide to **Show Solution ▸** / **Hide Solution ▾** (Dec 4, 12:44 AM PT) and approved the preview ("looks good. do it fast.", 12:47 AM PT). Published on the fast path (no local `check.py`; CI quick check still runs).
 
 Examples keep **Show ▸** / **Hide ▾**. The initial label is set in `scripts/latex_pipeline.py`; `assets/textbook.js` `setBoxOpen` branches on `.box--exercise`. `scripts/check.py` accepts Show Solution / Hide Solution on Exercises and still requires Show / Hide on Examples. Tap targets stay at least 44px (existing `min-height` / `min-width` tokens). Review screenshots (git-ignored): `screenshots-review/exercise-solution-label/`.
+
+## 2026-12-04 — Site title: Interactive Lessons
+
+Michael asked to replace "Interactive Textbook" with "Interactive Lessons" and approved the nav preview ("yes build it as fast.", Dec 4, 1:10 AM PT). Published on the fast path (no local `check.py`; CI quick check still runs).
+
+`book.yaml` title and meta description now say Interactive Lessons. The nav, browser tab, breadcrumb, footer, and home heading pick that up automatically. Hardcoded reader-facing sentences were updated in `templates/page.html` (404 and home intro) and `scripts/build.py` (glossary lede). Code comments and developer docs were left unchanged. Review screenshot (git-ignored): `screenshots-review/site-title-lessons/`.

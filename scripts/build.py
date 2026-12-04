@@ -593,7 +593,7 @@ def write_glossary(book, toc, glossary, macros, occurrences, template, class_map
 
     # Build the glossary body without inline styles.
     parts = [
-        '<p class="lede">Key terms used in the Interactive Textbook. Open a term in the text to see the same definition in a popup.</p>',
+        '<p class="lede">Key terms used in the Interactive Lessons. Open a term in the text to see the same definition in a popup.</p>',
         '<dl class="glossary">',
     ]
     import html as htmlmod
