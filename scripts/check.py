@@ -1557,6 +1557,13 @@ def run_subpath_test(pages: dict[str, dict]) -> list[str]:
                             abs_url = urljoin(url, raw)
                             parsed = urlparse(abs_url)
                             path = parsed.path or "/"
+                            # OpenStax trial: the CC BY-NC-SA attribution links
+                            # to the source book and the license. Only these two
+                            # off-site hosts are allowed, and only over https.
+                            if raw.startswith("https://") and parsed.netloc in (
+                                "openstax.org", "creativecommons.org",
+                            ):
+                                continue
                             if not path.startswith("/textbook-test/"):
                                 problems.append(
                                     f"subpath {rel} @ {name}: {ref['attr']}={raw!r} resolved outside the subpath ({abs_url})"

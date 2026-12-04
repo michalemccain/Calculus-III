@@ -1,0 +1,275 @@
+%---
+% chapter: 2
+% section: 1
+% subsection: 3
+% title: Vector Components
+%---
+% Source: OpenStax Calculus Volume 3, section 2.1, https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Working with vectors in a plane is easier when we are working in a coordinate system. When the initial points and terminal points of vectors are given in Cartesian coordinates, computations become straightforward.
+
+\begin{example}[Comparing Vectors]
+\boxnumber{2.3}
+\label{ex-2-3}
+Are $\mathbf{\text{v}}$ and $\mathbf{\text{w}}$ equivalent vectors?
+
+\begin{enumerate}[a.]
+\item $\mathbf{\text{v}}$ has initial point $(3,2)$ and terminal point $(7,2)$ \newline $\mathbf{\text{w}}$ has initial point $(1,-4)$ and terminal point $(1,0)$
+\item $\mathbf{\text{v}}$ has initial point $(0,0)$ and terminal point $(1,1)$ \newline $\mathbf{\text{w}}$ has initial point $(-2,2)$ and terminal point $(-1,3)$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item The vectors are each $4$ units long, but they are oriented in different directions. So $\mathbf{\text{v}}$ and $\mathbf{\text{w}}$ are not equivalent (Figure \ref{fig-2-10}). \newline
+
+\rasterfigure{fig-2-10}{fig-2-10.jpg}{These vectors are not equivalent.}{This figure is a Cartesian coordinate system with two vectors. The first vector labeled “v” has initial point at (3, 2) and terminal point (7, 2). It is parallel to the x-axis. The second vector is labeled “w” and has initial point (1, -4) and terminal point (1, 0). It is parallel to the y-axis.}
+\item Based on Figure \ref{fig-2-11}, and using a bit of geometry, it is clear these vectors have the same length and the same direction, so $\mathbf{\text{v}}$ and $\mathbf{\text{w}}$ are equivalent. \newline
+
+\rasterfigure{fig-2-11}{fig-2-11.jpg}{These vectors are equivalent.}{This figure is a Cartesian coordinate system with two vectors. The first vector labeled “v” has initial point at (0, 0) and terminal point (1, 1). The second vector is labeled “w” and has initial point (-2, 2) and terminal point (-1, 3).}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.3}
+\label{cp-2-3}
+Which of the following vectors are equivalent?
+
+\rasterimage{image-2-1-4.jpg}{This figure is a coordinate system with 6 vectors, each labeled a through f. Three of the vectors, “a,” “b,” and “e” have the same length and are pointing in the same direction.}
+\begin{solution}
+Vectors $\mathbf{\text{a}},$ $\mathbf{\text{b}},$ and $\mathbf{\text{e}}$ are equivalent.
+\end{solution}
+\end{exercise}
+
+We have seen how to plot a vector when we are given an initial point and a terminal point. However, because a vector can be placed anywhere in a plane, it may be easier to perform calculations with a vector when its initial point coincides with the origin. We call a vector with its initial point at the origin a \textbf{standard-position vector}. Because the initial point of any vector in standard position is known to be $(0,0),$ we can describe the vector by looking at the coordinates of its terminal point. Thus, if vector \textbf{v} has its initial point at the origin and its terminal point at $(x,y),$ we write the vector in component form as
+
+\[
+\mathbf{\text{v}}=\langle x,y\rangle .
+\]
+
+When a vector is written in component form like this, the scalars \emph{x} and \emph{y} are called the \textbf{components} of $\mathbf{\text{v}}.$
+
+\begin{definition}
+\boxnumber{}
+The vector with initial point $(0,0)$ and terminal point $(x,y)$ can be written in component form as
+
+\[
+\mathbf{\text{v}}=\langle x,y\rangle .
+\]
+
+The scalars $x$ and $y$ are called the components of $\mathbf{\text{v}}.$
+\end{definition}
+
+Recall that vectors are named with lowercase letters in bold type or by drawing an arrow over their name. We have also learned that we can name a vector by its component form, with the coordinates of its terminal point in angle brackets. However, when writing the component form of a vector, it is important to distinguish between $\langle x,y\rangle$ and $(x,y).$ The first ordered pair uses angle brackets to describe a vector, whereas the second uses parentheses to describe a point in a plane. The initial point of $\langle x,y\rangle$ is $(0,0);$ the terminal point of $\langle x,y\rangle$ is $(x,y).$
+
+When we have a vector not already in standard position, we can determine its component form in one of two ways. We can use a geometric approach, in which we sketch the vector in the coordinate plane, and then sketch an equivalent standard-position vector. Alternatively, we can find it algebraically, using the coordinates of the initial point and the terminal point. To find it algebraically, we subtract the \emph{x}-coordinate of the initial point from the \emph{x}-coordinate of the terminal point to get the \emph{x} component, and we subtract the \emph{y}-coordinate of the initial point from the \emph{y}-coordinate of the terminal point to get the \emph{y} component.
+
+\begin{theorem}[Component Form of a Vector]
+\boxname{Rule:}
+\boxnumber{}
+Let \textbf{v} be a vector with initial point $(x_{i},y_{i})$ and terminal point $(x_{t},y_{t}).$ Then we can express \textbf{v} in component form as $\mathbf{\text{v}}=\langle x_{t}-x_{i},y_{t}-y_{i}\rangle .$
+\end{theorem}
+
+\begin{example}[Expressing Vectors in Component Form]
+\boxnumber{2.4}
+\label{ex-2-4}
+Express vector $\mathbf{\text{v}}$ with initial point $(-3,4)$ and terminal point $(1,2)$ in component form.
+\begin{solution}
+\begin{enumerate}[a.]
+\item Geometric
+
+\begin{enumerate}
+\item Sketch the vector in the coordinate plane (Figure \ref{fig-2-12}).
+\item The terminal point is 4 units to the right and 2 units down from the initial point.
+\item Find the point that is 4 units to the right and 2 units down from the origin.
+\item In standard position, this vector has initial point $(0,0)$ and terminal point $(4,-2):$ \newline
+
+\[
+\mathbf{\text{v}}=\langle 4,-2\rangle .
+\]
+
+\rasterfigure{fig-2-12}{fig-2-12.jpg}{These vectors are equivalent.}{This figure is a coordinate system. There are two vectors on the graph. The first vector has initial point at the origin and terminal point at (4, -2). The horizontal distance from the initial to the terminal point for the vector is labeled as “4 units.” The vertical distance from the initial to the terminal point is labeled as “2 units.” The second vector has initial point at (-3, 4) and terminal point at (1, 2). The horizontal distance from the initial to the terminal point for the vector is labeled as “4 units.” The vertical distance from the initial to the terminal point is labeled as “2 units.”}
+\end{enumerate}
+\item Algebraic \newline  In the first solution, we used a sketch of the vector to see that the terminal point lies 4 units to the right. We can accomplish this algebraically by finding the difference of the \emph{x}-coordinates: \newline
+
+\[
+x_{t}-x_{i}=1-(-3)=4.
+\]
+
+\newline  Similarly, the difference of the \emph{y}-coordinates shows the vertical length of the vector. \newline
+
+\[
+y_{t}-y_{i}=2-4=-2.
+\]
+
+\newline  So, in component form, \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{v}} & =\langle x_{t}-x_{i},y_{t}-y_{i}\rangle \\ & =\langle 1-(-3),2-4\rangle \\ & =\langle 4,-2\rangle . \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.4}
+\label{cp-2-4}
+Vector $\mathbf{\text{w}}$ has initial point $(-4,-5)$ and terminal point $(-1,2).$ Express $\mathbf{\text{w}}$ in component form.
+\begin{solution}
+$\langle 3,7\rangle$
+\end{solution}
+\end{exercise}
+
+To find the magnitude of a vector, we calculate the distance between its initial point and its terminal point. The magnitude of vector $\mathbf{\text{v}}=\langle x,y\rangle$ is denoted $\| \mathbf{\text{v}}\| ,$ or $|\mathbf{\text{v}}|,$ and can be computed using the formula
+
+\[
+\| \mathbf{\text{v}}\| =\sqrt{x^{2}+y^{2}}.
+\]
+
+Note that because this vector is written in component form, it is equivalent to a vector in standard position, with its initial point at the origin and terminal point $(x,y).$ Thus, it suffices to calculate the magnitude of the vector in standard position. Using the distance formula to calculate the distance between initial point $(0,0)$ and terminal point $(x,y),$ we have
+
+\[
+\begin{array}{rl} \| \mathbf{\text{v}}\| & =\sqrt{{(x-0)}^{2}+{(y-0)}^{2}} \\ & =\sqrt{x^{2}+y^{2}}. \end{array}
+\]
+
+Based on this formula, it is clear that for any vector $\mathbf{\text{v}},$ $\| \mathbf{\text{v}}\| \ge 0,$ and $\| \mathbf{\text{v}}\| =0$ if and only if $\mathbf{v=0}.$
+
+The magnitude of a vector can also be derived using the Pythagorean theorem, as in the following figure.
+
+\rasterfigure{fig-2-13}{fig-2-13.jpg}{If you use the components of a vector to define a right triangle, the magnitude of the vector is the length of the triangle’s hypotenuse.}{This figure is a right triangle. The two sides are labeled “x” and “y.” The hypotenuse is represented as a vector and is labeled “square root (x\^{}2 + y\^{}2).”}
+
+We have defined scalar multiplication and vector addition geometrically. Expressing vectors in component form allows us to perform these same operations algebraically.
+
+\begin{definition}
+\boxnumber{}
+Let $\mathbf{\text{v}}=\langle x_{1},y_{1}\rangle$ and $\mathbf{\text{w}}=\langle x_{2},y_{2}\rangle$ be vectors, and let $k$ be a scalar.
+
+\textbf{Scalar multiplication:}$k\mathbf{\text{v}}=\langle kx_{1},ky_{1}\rangle$
+
+\textbf{Vector addition:}$\mathbf{\text{v}}+\mathbf{\text{w}}=\langle x_{1},y_{1}\rangle +\langle x_{2},y_{2}\rangle =\langle x_{1}+x_{2},y_{1}+y_{2}\rangle$
+\end{definition}
+
+\begin{example}[Performing Operations in Component Form]
+\boxnumber{2.5}
+\label{ex-2-5}
+Let $\mathbf{\text{v}}$ be the vector with initial point $(2,5)$ and terminal point $(8,13),$ and let $\mathbf{\text{w}}=\langle -2,4\rangle .$
+
+\begin{enumerate}[a.]
+\item Express $\mathbf{\text{v}}$ in component form and find $\| \mathbf{\text{v}}\| .$ Then, using algebra, find
+\item $\mathbf{\text{v}}+\mathbf{\text{w}},$
+\item $3\mathbf{\text{v}},$ and
+\item $\mathbf{\text{v}}-2\mathbf{\text{w}}.$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item To place the initial point of $\mathbf{\text{v}}$ at the origin, we must translate the vector $2$ units to the left and $5$ units down (Figure \ref{fig-2-15}). Using the algebraic method, we can express $\mathbf{\text{v}}$ as $\mathbf{\text{v}}=\langle 8-2,13-5\rangle =\langle 6,8\rangle :$ \newline
+
+\[
+\| \mathbf{\text{v}}\| =\sqrt{6^{2}+8^{2}}=\sqrt{36+64}=\sqrt{100}=10.
+\]
+
+\newline
+
+\rasterfigure{fig-2-14}{fig-2-14.jpg}{In component form, $\mathbf{\text{v}}=\langle 6,8\rangle .$}{This figure is the first quadrant of a coordinate system. It has two vectors. The first vector has initial point at (2, 5) and terminal point (8, 13). The second vector has initial point at the origin and terminal point at (6, 8).}
+\item To find $\mathbf{\text{v}}+\mathbf{\text{w}},$ add the \emph{x}-components and the \emph{y}-components separately: \newline
+
+\[
+\mathbf{\text{v}}+\mathbf{\text{w}}=\langle 6,8\rangle +\langle -2,4\rangle =\langle 4,12\rangle .
+\]
+\item To find $3\mathbf{\text{v}},$ multiply $\mathbf{\text{v}}$ by the scalar $k=3:$ \newline
+
+\[
+3\mathbf{\text{v}}=3\cdot \langle 6,8\rangle =\langle 3\cdot 6,3\cdot 8\rangle =\langle 18,24\rangle .
+\]
+\item To find $\mathbf{\text{v}}-2\mathbf{\text{w}},$ find $-2\mathbf{\text{w}}$ and add it to $\mathbf{\text{v}}:$ \newline
+
+\[
+\mathbf{\text{v}}-2\mathbf{\text{w}}=\langle 6,8\rangle -2\cdot \langle -2,4\rangle =\langle 6,8\rangle +\langle 4,-8\rangle =\langle 10,0\rangle .
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.5}
+\label{cp-2-5}
+Let $\mathbf{\text{a}}=\langle 7,1\rangle$ and let $\mathbf{\text{b}}$ be the vector with initial point $(3,2)$ and terminal point $(-1,-1).$
+
+\begin{enumerate}[a.]
+\item Find $\| \mathbf{\text{a}}\| .$
+\item Express $\mathbf{\text{b}}$ in component form.
+\item Find $3\mathbf{\text{a}}-4\mathbf{\text{b}}.$
+\end{enumerate}
+\begin{solution}
+a. $\| \mathbf{\text{a}}\| =5\sqrt{2},$ b. $\mathbf{\text{b}}=\langle -4,-3\rangle ,$ c. $3\mathbf{\text{a}}-4\mathbf{\text{b}}=\langle 37,15\rangle$
+\end{solution}
+\end{exercise}
+
+Now that we have established the basic rules of vector arithmetic, we can state the properties of vector operations. We will prove two of these properties. The others can be proved in a similar manner.
+
+\begin{theorem}[Properties of Vector Operations]
+\boxnumber{2.1}
+\label{thm-2-1}
+Let $\mathbf{\text{u}},\mathbf{\text{v}},\, \text{and}\, \mathbf{\text{w}}$ be vectors in a plane. Let $\text{r and s}$ be scalars.
+
+\[
+\begin{array}{ccccccccc} \text{i.} & & & \mathbf{u}+\mathbf{v} & = & \mathbf{v}+\mathbf{u} & & & \text{Commutative property} \\ \text{ii.} & & & (\mathbf{u}+\mathbf{v})+\mathbf{w} & = & \mathbf{u}+(\mathbf{v}+\mathbf{w}) & & & \text{Associative property} \\ \text{iii.} & & & \mathbf{u}+0 & = & \mathbf{\text{u}} & & & \text{Additive identity property} \\ \text{iv.} & & & \mathbf{u}+(-\mathbf{u}) & = & 0 & & & \text{Additive inverse property} \\ \text{v.} & & & r(s\mathbf{u}) & = & (rs)\mathbf{u} & & & \text{Associativity of scalar multiplication} \\ \text{vi.} & & & (r+s)\mathbf{u} & = & r\mathbf{u}+s\mathbf{u} & & & \text{Distributive property} \\ \text{vii.} & & & r(\mathbf{u}+\mathbf{v}) & = & r\mathbf{u}+r\mathbf{v} & & & \text{Distributive property} \\ \text{viii.} & & & 1\mathbf{u} & = & \mathbf{u},0\mathbf{u}=0 & & & \text{Identity and zero properties} \end{array}
+\]
+\end{theorem}
+
+\subsection*{Proof of Commutative Property}
+
+Let $\mathbf{\text{u}}=\langle x_{1},y_{1}\rangle$ and $\mathbf{\text{v}}=\langle x_{2},y_{2}\rangle .$ Apply the commutative property for real numbers:
+
+\[
+\mathbf{\text{u}}+\mathbf{\text{v}}=\langle x_{1}+x_{2},y_{1}+y_{2}\rangle =\langle x_{2}+x_{1},y_{2}+y_{1}\rangle =\mathbf{\text{v}}+\mathbf{\text{u}}.
+\]
+
+□
+
+\subsection*{Proof of Distributive Property}
+
+Apply the distributive property for real numbers:
+
+\[
+\begin{array}{rl} r(\mathbf{\text{u}}+\mathbf{\text{v}}) & =r\cdot \langle x_{1}+x_{2},y_{1}+y_{2}\rangle \\ & =\langle r(x_{1}+x_{2}),r(y_{1}+y_{2})\rangle \\ & =\langle rx_{1}+rx_{2},ry_{1}+ry_{2}\rangle \\ & =\langle rx_{1},ry_{1}\rangle +\langle rx_{2},ry_{2}\rangle \\ & =r\mathbf{\text{u}}+r\mathbf{\text{v}}. \end{array}
+\]
+
+□
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.6}
+\label{cp-2-6}
+Prove the additive inverse property.
+\end{exercise}
+
+We have found the components of a vector given its initial and terminal points. In some cases, we may only have the magnitude and direction of a vector, not the points. For these vectors, we can identify the horizontal and vertical components using trigonometry (Figure \ref{fig-2-15}).
+
+\rasterfigure{fig-2-15}{fig-2-15.jpg}{The components of a vector form the legs of a right triangle, with the vector as the hypotenuse.}{This figure is a right triangle. There is an angle labeled theta. The two sides are labeled “magnitude of v times cosine theta” and “magnitude of v times sine theta.” The hypotenuse is labeled “magnitude of v.”}
+
+Consider the angle $\theta$ formed by the vector \textbf{v} and the positive \emph{x}-axis. We can see from the triangle that the components of vector $\mathbf{\text{v}}$ are $\langle \| \mathbf{\text{v}}\| \cos \, \theta ,\| \mathbf{\text{v}}\| \sin \, \theta \rangle .$ Therefore, given an angle and the magnitude of a vector, we can use the cosine and sine of the angle to find the components of the vector.
+
+\begin{example}[Finding the Component Form of a Vector Using Trigonometry]
+\boxnumber{2.6}
+\label{ex-2-6}
+Find the component form of a vector with magnitude 4 that forms an angle of $-45\text{°}$ with the \emph{x}-axis.
+\begin{solution}
+Let $x$ and $y$ represent the components of the vector (Figure \ref{fig-2-16}). Then $x=4\, \cos (-45\text{°})=2\sqrt{2}$ and $y=4\, \sin (-45\text{°})=-2\sqrt{2}.$ The component form of the vector is $\left\langle 2\sqrt{2},-2\sqrt{2} \right\rangle .$
+
+\rasterfigure{fig-2-16}{fig-2-16.jpg}{Use trigonometric ratios, $x=\| \mathbf{\text{v}}\| \cos \, \theta$ and $y=\| \mathbf{\text{v}}\| \sin \, \theta ,$ to identify the components of the vector.}{This figure is a right triangle. The two sides are labeled “x” and “y.” The hypotenuse is labeled “4.” There is also an angle labeled “45 degrees.” The hypotenuse is represented as a vector.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.7}
+\label{cp-2-7}
+Find the component form of vector $\mathbf{\text{v}}$ with magnitude $10$ that forms an angle of $120\text{°}$ with the positive \emph{x}-axis.
+\begin{solution}
+$\mathbf{\text{v}}=\left\langle -5,5\sqrt{3} \right\rangle$
+\end{solution}
+\end{exercise}

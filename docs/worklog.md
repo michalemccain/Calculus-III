@@ -288,3 +288,13 @@ Examples keep **Show ▸** / **Hide ▾**. The initial label is set in `scripts/
 Michael asked to replace "Interactive Textbook" with "Interactive Lessons" and approved the nav preview ("yes build it as fast.", Dec 4, 1:10 AM PT). Published on the fast path (no local `check.py`; CI quick check still runs).
 
 `book.yaml` title and meta description now say Interactive Lessons. The nav, browser tab, breadcrumb, footer, and home heading pick that up automatically. Hardcoded reader-facing sentences were updated in `templates/page.html` (404 and home intro) and `scripts/build.py` (glossary lede). Code comments and developer docs were left unchanged. Review screenshot (git-ignored): `screenshots-review/site-title-lessons/`.
+
+
+## 2026-12-04 — OpenStax section 2.1 replaces 13.1
+
+Michael approved the private OpenStax 2.1 trial and asked to drop the original 13.1 pages and publish this section instead (Dec 4, 1:53 AM PT).
+
+The live Contents now shows only Chapter 2, section 2.1 “Vectors in the Plane,” with a landing page (learning objectives and intro) plus 2.1.1–2.1.5 for the OpenStax subsections and 2.1.6 for the end-of-section exercises. The main text, figures, examples, definitions, checkpoints, and exercises come word for word from OpenStax Calculus Volume 3, section 2.1, under CC BY-NC-SA 4.0. Our box styles stay: brown Definition cards, gray Example cards with Show/Hide, and blue Exercise cards with Show Solution (used for both Checkpoints and section exercises). OpenStax’s own numbers are kept (Figure 2.3, Example 2.1, Checkpoint 2.1). Each 2.1 page has an attribution footer with links to the source section and the license.
+
+The original 13.1 source files and figures are removed from the tree so they are not built or copied into the site; they remain in git history. Pipeline support for OpenStax numbering and raster figures lives in `scripts/latex_pipeline.py`. The trial copy of `scripts/check.py` allows the attribution footer’s https links to openstax.org and creativecommons.org in the subpath test.
+The chapter 0 features-harness figure `fig-0-0-3-fallback` now uses `figures/static/ch0/fig-0-0-1.png` instead of a borrowed 13.1 PNG, so the figure tests no longer depend on the removed files.

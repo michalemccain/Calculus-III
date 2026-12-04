@@ -1,0 +1,78 @@
+%---
+% chapter: 2
+% section: 1
+% subsection: 5
+% title: Applications of Vectors
+%---
+% Source: OpenStax Calculus Volume 3, section 2.1, https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Because vectors have both direction and magnitude, they are valuable tools for solving problems involving such applications as motion and force. Recall the boat example and the quarterback example we described earlier. Here we look at two other examples in detail.
+
+\begin{example}[Finding Resultant Force]
+\boxnumber{2.9}
+\label{ex-2-9}
+Jane’s car is stuck in the mud. Lisa and Jed come along in a truck to help pull her out. They attach one end of a tow strap to the front of the car and the other end to the truck’s trailer hitch, and the truck starts to pull. Meanwhile, Jane and Jed get behind the car and push. The truck generates a horizontal force of $300$ lb on the car. Jane and Jed are pushing at a slight upward angle and generate a force of $150$ lb on the car. These forces can be represented by vectors, as shown in Figure \ref{fig-2-21}. The angle between these vectors is $15\text{°}.$ Find the resultant force (the vector sum) and give its magnitude to the nearest tenth of a pound and its direction angle from the positive \emph{x}-axis.
+
+\rasterfigure{fig-2-21}{fig-2-21.jpg}{Two forces acting on a car in different directions.}{This image is the side view of an automobile. From the front of the automobile there is a horizontal vector labeled “300 pounds.” Also, from the front of the automobile there is another vector labeled “150 pounds.” The angle between the two vectors is 15 degrees.}
+\begin{solution}
+To find the effect of combining the two forces, add their representative vectors. First, express each vector in component form or in terms of the standard unit vectors. For this purpose, it is easiest if we align one of the vectors with the positive \emph{x}-axis. The horizontal vector, then, has initial point $(0,0)$ and terminal point $(300,0).$ It can be expressed as $\langle 300,0\rangle$ or $300\mathbf{\text{i}}.$
+
+The second vector has magnitude $150$ and makes an angle of $15\text{°}$ with the first, so we can express it as $\langle 150\, \cos (15\text{°}),150\, \sin (15\text{°})\rangle ,$ or $150\, \cos (15\text{°})\mathbf{\text{i}}+150\, \sin (15\text{°})\mathbf{\text{j}}.$ Then, the sum of the vectors, or resultant vector, is $\mathbf{\text{r}}=\langle 300,0\rangle +\langle 150\, \cos (15\text{°}),150\, \sin (15\text{°})\rangle ,$ and we have
+
+\[
+\begin{array}{rl} \| \mathbf{\text{r}}\| & =\sqrt{{(300+150\, \cos (15\text{°}))}^{2}+{(150\, \sin (15\text{°}))}^{2}} \\ & \approx 446.6. \end{array}
+\]
+
+The angle $\theta$ made by $\mathbf{\text{r}}$ and the positive \emph{x}-axis has $\tan \, \theta =\frac{150\, \sin \, 15\text{°}}{(300+150\, \cos \, 15\text{°})}\approx 0.09,$ so $\theta \approx tan^{-1}(0.09)\approx 5\text{°},$ which means the resultant force $\mathbf{\text{r}}$ has an angle of $5\text{°}$ above the horizontal axis.
+\end{solution}
+\end{example}
+
+\begin{example}[Finding Resultant Velocity]
+\boxnumber{2.10}
+\label{ex-2-10}
+An airplane flies due west at an airspeed of $425$ mph. The wind is blowing from the northeast at $40$ mph. What is the ground speed of the airplane? What is the bearing of the airplane?
+\begin{solution}
+Let’s start by sketching the situation described (Figure \ref{fig-2-22}).
+
+\rasterfigure{fig-2-22}{fig-2-22.jpg}{Initially, the plane travels due west. The wind is from the northeast, so it is blowing to the southwest. The angle between the plane’s course and the wind is $45\text{°}.$ (Figure not drawn to scale.)}{This figure is the image of an airplane. Coming out of the front of the airplane are two vectors. The first vector is labeled “425” and the second vector is labeled “40.” The angle between the vectors is 45 degrees.}
+
+Set up a sketch so that the initial points of the vectors lie at the origin. Then, the plane’s velocity vector is $\mathbf{\text{p}}=-425\mathbf{\text{i}}.$ The vector describing the wind makes an angle of $225\text{°}$ with the positive \emph{x}-axis:
+
+\[
+\mathbf{\text{w}}=\langle 40\, \cos (225\text{°}),40\, \sin (225\text{°})\rangle =\left\langle -\dfrac{40}{\sqrt{2}},-\dfrac{40}{\sqrt{2}} \right\rangle =-\dfrac{40}{\sqrt{2}}\mathbf{\text{i}}-\dfrac{40}{\sqrt{2}}\mathbf{\text{j}}.
+\]
+
+When the airspeed and the wind act together on the plane, we can add their vectors to find the resultant force:
+
+\[
+\mathbf{p+w}=-425\mathbf{\text{i}}+\left( -\dfrac{40}{\sqrt{2}}\mathbf{\text{i}}-\dfrac{40}{\sqrt{2}}\mathbf{\text{j}} \right) =\left( -425-\dfrac{40}{\sqrt{2}} \right) \mathbf{\text{i}}-\dfrac{40}{\sqrt{2}}\mathbf{\text{j}}.
+\]
+
+The magnitude of the resultant vector shows the effect of the wind on the ground speed of the airplane:
+
+\[
+\| \mathbf{p+w}\| =\sqrt{{\left( -425-\dfrac{40}{\sqrt{2}} \right) }^{2}+{\left( -\dfrac{40}{\sqrt{2}} \right) }^{2}}\approx 454.17\, \text{mph}
+\]
+
+As a result of the wind, the plane is traveling at approximately $454$ mph relative to the ground.
+
+To determine the bearing of the airplane, we want to find the direction of the vector $\mathbf{p+w}:$
+
+\[
+\begin{array}{rll} \tan \, \theta & = & \dfrac{-\dfrac{40}{\sqrt{2}}}{\left( -425-\dfrac{40}{\sqrt{2}} \right)}\approx 0.06 \\ \theta & \approx & 3.57\text{°}. \end{array}
+\]
+
+The overall direction of the plane is $3.57\text{°}$ south of west.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.10}
+\label{cp-2-10}
+An airplane flies due north at an airspeed of $550$ mph. The wind is blowing from the northwest at $50$ mph. What is the ground speed of the airplane?
+\begin{solution}
+Approximately $516$ mph
+\end{solution}
+\end{exercise}

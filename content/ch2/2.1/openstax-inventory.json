@@ -1,0 +1,492 @@
+{
+  "figures": [
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10",
+    "2.11",
+    "2.12",
+    "2.13",
+    "2.14",
+    "2.15",
+    "2.16",
+    "2.17",
+    "2.18",
+    "2.19",
+    "2.20",
+    "2.21",
+    "2.22"
+  ],
+  "definitions": 6,
+  "rules": [
+    "Component Form of a Vector"
+  ],
+  "theorems": [
+    "2.1"
+  ],
+  "examples": [
+    {
+      "number": "2.1",
+      "title": "Sketching Vectors",
+      "has_solution": true
+    },
+    {
+      "number": "2.2",
+      "title": "Combining Vectors",
+      "has_solution": true
+    },
+    {
+      "number": "2.3",
+      "title": "Comparing Vectors",
+      "has_solution": true
+    },
+    {
+      "number": "2.4",
+      "title": "Expressing Vectors in Component Form",
+      "has_solution": true
+    },
+    {
+      "number": "2.5",
+      "title": "Performing Operations in Component Form",
+      "has_solution": true
+    },
+    {
+      "number": "2.6",
+      "title": "Finding the Component Form of a Vector Using Trigonometry",
+      "has_solution": true
+    },
+    {
+      "number": "2.7",
+      "title": "Finding a Unit Vector",
+      "has_solution": true
+    },
+    {
+      "number": "2.8",
+      "title": "Using Standard Unit Vectors",
+      "has_solution": true
+    },
+    {
+      "number": "2.9",
+      "title": "Finding Resultant Force",
+      "has_solution": true
+    },
+    {
+      "number": "2.10",
+      "title": "Finding Resultant Velocity",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "2.1",
+    "2.2",
+    "2.3",
+    "2.4",
+    "2.5",
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10"
+  ],
+  "checkpoints_without_answer": [
+    "2.6"
+  ],
+  "exercises": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60"
+  ],
+  "exercises_with_answer": [
+    "1",
+    "3",
+    "5",
+    "7",
+    "9",
+    "11",
+    "13",
+    "15",
+    "17",
+    "19",
+    "21",
+    "23",
+    "25",
+    "27",
+    "29",
+    "31",
+    "33",
+    "35",
+    "37",
+    "39",
+    "43",
+    "45",
+    "47",
+    "49",
+    "51",
+    "53",
+    "55",
+    "57",
+    "59"
+  ],
+  "exercises_without_answer": [
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18",
+    "20",
+    "22",
+    "24",
+    "26",
+    "28",
+    "30",
+    "32",
+    "34",
+    "36",
+    "38",
+    "40",
+    "41",
+    "42",
+    "44",
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56",
+    "58",
+    "60"
+  ],
+  "equations": 30,
+  "inline_math": 604,
+  "images_unnumbered": [
+    "image-2-1-1.jpg",
+    "image-2-1-2.jpg",
+    "image-2-1-3.jpg",
+    "image-2-1-4.jpg",
+    "image-2-1-5.jpg",
+    "image-2-1-6.jpg",
+    "image-2-1-7.jpg",
+    "image-2-1-8.jpg",
+    "image-2-1-9.jpg",
+    "image-2-1-10.jpg",
+    "image-2-1-11.jpg",
+    "image-2-1-12.jpg",
+    "image-2-1-13.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Vector Representation",
+    "Combining Vectors",
+    "Vector Components",
+    "Unit Vectors",
+    "Applications of Vectors"
+  ],
+  "images": [
+    {
+      "file": "fig-2-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b29f5ef01a9ddf94abb5baf9960b9f789a382f84",
+      "alt": "This figure has two images. The first is labeled “a” and has a line segment representing vector v. The line segment begins at the initial point and goes to the terminal point. There is an arrowhead at the terminal point. The second image is labeled “b” and is five vectors, each labeled v sub 1, v sub 2, v sub 3, v sub 4, v sub 5. They all are pointing in the same direction and have the same length.",
+      "openstax_width": "622",
+      "openstax_height": "247"
+    },
+    {
+      "file": "fig-2-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/23d1f7c2441a9a6d89aadf3d1d4e96532a8fcdaa",
+      "alt": "This figure is a graph of the first quadrant. There is a line segment beginning at the ordered pair (1, 1). Also, this point is labeled “P.” The line segment ends at the ordered pair (8, 5) and is labeled “Q.” The line segment is labeled “PQ.”",
+      "openstax_width": "417",
+      "openstax_height": "309"
+    },
+    {
+      "file": "image-2-1-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/278500a9711b87e5a87c7ac88f0e00410a7841be",
+      "alt": "This figure is a graph of the coordinate system. There is a line segment beginning at the ordered pair (3, -1). Also, this point is labeled “S.” The line segment ends at the ordered pair (-2, 3) and is labeled “T.” There is an arrowhead at point “T,” representing a vector. The line segment is labeled “ST.”",
+      "openstax_width": "417",
+      "openstax_height": "347"
+    },
+    {
+      "file": "fig-2-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/53c63f8ec8f7e466892e97f0df20557d6130796c",
+      "alt": "This graphic has 4 figures. The first figure is a vector labeled “v.” The second figure is a vector twice as long as the first vector and is labeled “2 v.” The third figure is half as long as the first and is labeled “1/2 v.” The fourth figure is a vector in the opposite direction as the first. It is labeled “-v.”",
+      "openstax_width": "435",
+      "openstax_height": "175"
+    },
+    {
+      "file": "fig-2-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8c95eeee388ee88ecb81b6026404d02273fbcb84",
+      "alt": "This image has two figures. The first has two vectors, v and w with the same initial point. A parallelogram is formed by sketching broken lines parallel to the two vectors. A diagonal line is drawn from the same initial point to the opposite corner. It is labeled “v + w.” The second has two vectors, v and w. Vector v begins at the terminal point of vector w. A parallelogram is formed by sketching broken lines parallel to the two vectors. A diagonal line is drawn from the same initial point as vector w to the opposite corner. It is labeled “v + w.”",
+      "openstax_width": "409",
+      "openstax_height": "199"
+    },
+    {
+      "file": "fig-2-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/00c6f6e116980f724e16815e411684a906ddbff3",
+      "alt": "This image has two figures. The first figure has two vectors, one labeled “v” and the other labeled “w.” Both vectors have the same initial point. A third vector is drawn between the terminal points of v and w. It is labeled “v – w.” The second figure has two vectors, one labeled “v” and the other labeled “-w.” The vector “-w” has its initial point at the terminal point of “v.” A parallelogram is created with broken lines where “v” is the diagonal and “w” is the top side.",
+      "openstax_width": "487",
+      "openstax_height": "185"
+    },
+    {
+      "file": "fig-2-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/74393929caeba2e7db6e6d4d92e0d2e3077d6143",
+      "alt": "This figure has two vectors. They are vector v and vector w. They are not connected.",
+      "openstax_width": "227",
+      "openstax_height": "197"
+    },
+    {
+      "file": "image-2-1-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e2bc7e1fbb8ae8bcf0cfde181e813b3aed252a54",
+      "alt": "This figure has two vectors. The first is labeled “w.” The second one is parallel to “w” and is labeled “3w.” It is three times as long as w in the same direction.",
+      "openstax_width": "337",
+      "openstax_height": "194"
+    },
+    {
+      "file": "fig-2-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3e557ecfa69f26443792f8789a612c2f80030ab6",
+      "alt": "This image has two figures. The first has two vectors, labeled “v” and “w.” They both have the same initial point. A third vector is drawn, labeled “v + w.” It is the diagonal of the parallelogram formed by having sides parallel to vectors v and w. The second figure is a triangle formed by having vector v on one side and vector w adjacent to v. The terminal point of v is the initial point of w. The third side is labeled “v + w.”",
+      "openstax_width": "486",
+      "openstax_height": "249"
+    },
+    {
+      "file": "fig-2-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/856491ed264d65abd908e07760f1add825285fbf",
+      "alt": "This figure is a triangle formed by having vector 2v on one side and vector -w adjacent to 2v. The terminal point of 2v is the initial point of -w. The third side is labeled “2v - w.”",
+      "openstax_width": "195",
+      "openstax_height": "430"
+    },
+    {
+      "file": "image-2-1-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cef24ca4dcf68ee56a1e59e10dd8ba8f9d24dc52",
+      "alt": "This figure is a triangle formed by having vector 2w on one side and vector -v adjacent to 2w. The terminal point of 2w is the initial point of -v. The third side is labeled “2w – v.”",
+      "openstax_width": "270",
+      "openstax_height": "271"
+    },
+    {
+      "file": "fig-2-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/05784c213ea9e1a8fe3355f9b1a191ea15eeb175",
+      "alt": "This figure is a Cartesian coordinate system with two vectors. The first vector labeled “v” has initial point at (3, 2) and terminal point (7, 2). It is parallel to the x-axis. The second vector is labeled “w” and has initial point (1, -4) and terminal point (1, 0). It is parallel to the y-axis.",
+      "openstax_width": "342",
+      "openstax_height": "384"
+    },
+    {
+      "file": "fig-2-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8a47b6bcb066fd60ee5aa64411c575f946f55f26",
+      "alt": "This figure is a Cartesian coordinate system with two vectors. The first vector labeled “v” has initial point at (0, 0) and terminal point (1, 1). The second vector is labeled “w” and has initial point (-2, 2) and terminal point (-1, 3).",
+      "openstax_width": "267",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-2-1-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/36f702d87617376123723bb05acdb89d3a866137",
+      "alt": "This figure is a coordinate system with 6 vectors, each labeled a through f. Three of the vectors, “a,” “b,” and “e” have the same length and are pointing in the same direction.",
+      "openstax_width": "642",
+      "openstax_height": "384"
+    },
+    {
+      "file": "fig-2-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/71eb284c416afafdb81d5d5f2101ce3c9a2d5469",
+      "alt": "This figure is a coordinate system. There are two vectors on the graph. The first vector has initial point at the origin and terminal point at (4, -2). The horizontal distance from the initial to the terminal point for the vector is labeled as “4 units.” The vertical distance from the initial to the terminal point is labeled as “2 units.” The second vector has initial point at (-3, 4) and terminal point at (1, 2). The horizontal distance from the initial to the terminal point for the vector is labeled as “4 units.” The vertical distance from the initial to the terminal point is labeled as “2 units.”",
+      "openstax_width": "417",
+      "openstax_height": "384"
+    },
+    {
+      "file": "fig-2-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/13226e41b60a4f05d87d4e85a44fccb0b24a790b",
+      "alt": "This figure is a right triangle. The two sides are labeled “x” and “y.” The hypotenuse is represented as a vector and is labeled “square root (x^2 + y^2).”",
+      "openstax_width": "282",
+      "openstax_height": "119"
+    },
+    {
+      "file": "fig-2-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/dffdab0826949fe57892313d9a8e919c626d7706",
+      "alt": "This figure is the first quadrant of a coordinate system. It has two vectors. The first vector has initial point at (2, 5) and terminal point (8, 13). The second vector has initial point at the origin and terminal point at (6, 8).",
+      "openstax_width": "267",
+      "openstax_height": "347"
+    },
+    {
+      "file": "fig-2-15.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e2685a68f078d508a164f78da28c7d709beda8ad",
+      "alt": "This figure is a right triangle. There is an angle labeled theta. The two sides are labeled “magnitude of v times cosine theta” and “magnitude of v times sine theta.” The hypotenuse is labeled “magnitude of v.”",
+      "openstax_width": "262",
+      "openstax_height": "258"
+    },
+    {
+      "file": "fig-2-16.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/55ca37195118f9f526dc75ba62e509e57a59e6d3",
+      "alt": "This figure is a right triangle. The two sides are labeled “x” and “y.” The hypotenuse is labeled “4.” There is also an angle labeled “45 degrees.” The hypotenuse is represented as a vector.",
+      "openstax_width": "186",
+      "openstax_height": "190"
+    },
+    {
+      "file": "fig-2-17.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5a820712982cbceabe169c734986802d1d1b32d2",
+      "alt": "This image has two figures. The first is a vector labeled “v.” The second figure is a vector in the same direction labeled “u.” This vector has a length of 1 unit.",
+      "openstax_width": "285",
+      "openstax_height": "97"
+    },
+    {
+      "file": "fig-2-18.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/90588e43c3ccf8f8cad02d1aa8b944237a86d91a",
+      "alt": "This figure has the x and y axes of a coordinate system in the first quadrant. On the x-axis there is a vector labeled “i,” which equals <1,0>. The second vector is on the y-axis and is labeled “j” which equals <0,1>.",
+      "openstax_width": "365",
+      "openstax_height": "202"
+    },
+    {
+      "file": "fig-2-19.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4ca496355ba27a0079ac9a7a0011cd24af77239e",
+      "alt": "This figure is a right triangle. The horizontal side is labeled “xi.” The vertical side is labeled “yj.” The hypotenuse is a vector labeled “v.”",
+      "openstax_width": "174",
+      "openstax_height": "122"
+    },
+    {
+      "file": "fig-2-20.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e4f1dd1dbee00a6f1d062c7a48e52c47beba30fb",
+      "alt": "This figure is a unit circle. It is a circle centered at the origin. It has a vector with initial point at the origin and terminal point on the circle. The terminal point is labeled (cos(theta), sin(theta)). The length of the vector is 1 unit. There is also a right triangle formed with the vector as the hypotenuse. The horizontal side is labeled “cos(theta)” and the vertical side is labeled “sin(theta).”",
+      "openstax_width": "342",
+      "openstax_height": "342"
+    },
+    {
+      "file": "fig-2-21.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/02755bd51eade6d1c5b101a3d317afd88b138f45",
+      "alt": "This image is the side view of an automobile. From the front of the automobile there is a horizontal vector labeled “300 pounds.” Also, from the front of the automobile there is another vector labeled “150 pounds.” The angle between the two vectors is 15 degrees.",
+      "openstax_width": "671",
+      "openstax_height": "167"
+    },
+    {
+      "file": "fig-2-22.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f365ca6658aa80797026670b6826e71c9539747e",
+      "alt": "This figure is the image of an airplane. Coming out of the front of the airplane are two vectors. The first vector is labeled “425” and the second vector is labeled “40.” The angle between the vectors is 45 degrees.",
+      "openstax_width": "487",
+      "openstax_height": "312"
+    },
+    {
+      "file": "image-2-1-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3ded032382e1a2eaaf55e8df83d04685be6415f7",
+      "alt": "This figure shows a football being thrown. The path of the football is represented by an arcing curve. At the beginning of the curve is a vector indicating the initial velocity.",
+      "openstax_width": "324",
+      "openstax_height": "122"
+    },
+    {
+      "file": "image-2-1-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/10ec9903235e266b9871bd1d3f29d77b810dd9c3",
+      "alt": "This figure is the first quadrant of a coordinate system. There is a vector from the origin that is labeled “v sub 0 = 1500 feet per second.” The angle between the x-axis and the vector is 60 degrees.",
+      "openstax_width": "279",
+      "openstax_height": "234"
+    },
+    {
+      "file": "image-2-1-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/61cb31c5129bf2853814ec60aa267aeb98ffbf6a",
+      "alt": "This figure has two vectors with the same initial point. The first vector is labeled “52 lb” and the second vector is labeled “45 lb.” The angle between the vectors is 25 degrees.",
+      "openstax_width": "262",
+      "openstax_height": "134"
+    },
+    {
+      "file": "image-2-1-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7e545cf731228ecef93dbf38756a546e0dd8ad8f",
+      "alt": "This figure is the first quadrant of a coordinate system. There are three vectors, all with the origin as the initial point. The first vector is labeled “60 lb” and makes an angle of 30 degrees with the x-axis. The second vector is labeled “80 lb” and makes an angle of 45 degrees with the x-axis. The third vector is labeled “120 lb” and makes a 60 degree angle with the x-axis.",
+      "openstax_width": "267",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-2-1-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f88d3e6d9a32045d7558bdfd019250783a3cec7e",
+      "alt": "This figure is the first quadrant of a coordinate system. There are two vectors both of which have the origin as the initial point. The first vector is labeled “550 miles per hour” and has an angle of 43 degrees from the y-axis. There is also an image of an airplane at the end of the vector. The second vector is labeled “25 miles per hour” and has an angle of 15 degrees from the y-axis.",
+      "openstax_width": "266",
+      "openstax_height": "234"
+    },
+    {
+      "file": "image-2-1-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/700ee752fa5c1d51a218626cd79d3572f632b2e4",
+      "alt": "This figure is the first quadrant of a coordinate system. There are two vectors both of which have the origin as the initial point. The first vector is labeled “15” and has an angle of 45 degrees from the y-axis. The second vector is labeled “30” and has an angle of 20 degrees from the y-axis. There is also an image of a boat at the end of the vector.",
+      "openstax_width": "266",
+      "openstax_height": "255"
+    },
+    {
+      "file": "image-2-1-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d9fe604e8759bfe97231f6fd5f0534878ec84ae8",
+      "alt": "This figure is a horizontal line with two vectors below the line formina a triangle with the line. The vectors point toward the ends of the line. The angle between the horizontal line and the first vector is 40 degrees. The angle between the horizontal line and the second vector is 53 degrees. At the point where the two vectors meet is a rectangle labeled “50 lb.”",
+      "openstax_width": "399",
+      "openstax_height": "248"
+    },
+    {
+      "file": "image-2-1-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/08ef1dafa6bfde7460b7a5d7416128ad6e67d50b",
+      "alt": "This figure shows a right triangle. The angle between the horizontal base and the hypotenuse is 30 degrees. On the hypotenuse is the image of a boat. From center of the boat there are three vectors. Two of the vectors are orthogonal with one in the direction of the boat and the other below the boat. The third vector is down, perpendicular to the vertical side.",
+      "openstax_width": "284",
+      "openstax_height": "164"
+    },
+    {
+      "file": "image-2-1-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/490cc8cbfedd4e1ad13489ff849ce2af0da62e01",
+      "alt": "This figure is a tower with a guy wire from the top to the ground. The tower, guy wire, and the ground form a right triangle. The base is labeled “50 feet” and is horizontal. The other side is labeled “75 feet” and is vertical. This side is the tower.",
+      "openstax_width": "431",
+      "openstax_height": "509"
+    }
+  ],
+  "answers_found": 38,
+  "unmapped_mathml": []
+}

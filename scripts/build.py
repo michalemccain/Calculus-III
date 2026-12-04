@@ -347,8 +347,13 @@ def load_pages(book: dict, dev: bool = False) -> tuple[list[dict], list[dict], l
                     ),
                     "slug": slug,
                     "href": href_for(slug),
-                    "number_label": number_label(chapter_num, section_num, subsection),
+                    "number_label": (
+                        "" if sub.get("intro") else number_label(chapter_num, section_num, subsection)
+                    ),
                     "section_label": section_label(chapter_num, section_num),
+                    "intro": bool(sub.get("intro", False)),
+                    # OpenStax trial: attribution for imported sections.
+                    "attribution": sec.get("source"),
                 }
                 pages.append(page)
                 section_entry["subsections"].append(page)

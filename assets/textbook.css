@@ -1632,6 +1632,27 @@ details.note > summary {
   height: auto;
 }
 
+/* OpenStax trial: exact raster figures from the source book, shown at their
+   native size (never upscaled), centered, with the book's caption below. */
+.tb-figure--raster {
+  text-align: center;
+}
+
+.tb-figure--raster .tb-figure__img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.tb-figure__label {
+  font-weight: var(--font-weight-bold);
+}
+
+.site-footer__attribution a {
+  color: inherit;
+}
+
 .tb-figure figcaption {
   margin: var(--space-2) 0 0;
   font-family: var(--fig-caption-font);

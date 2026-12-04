@@ -1,0 +1,91 @@
+%---
+% chapter: 2
+% section: 1
+% subsection: 2
+% title: Combining Vectors
+%---
+% Source: OpenStax Calculus Volume 3, section 2.1, https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Vectors have many real-life applications, including situations involving force or velocity. For example, consider the forces acting on a boat crossing a river. The boat’s motor generates a force in one direction, and the current of the river generates a force in another direction. Both forces are vectors. We must take both the magnitude and direction of each force into account if we want to know where the boat will go.
+
+A second example that involves vectors is a quarterback throwing a football. The quarterback does not throw the ball parallel to the ground; instead, he aims up into the air. The velocity of his throw can be represented by a vector. If we know how hard he throws the ball (magnitude—in this case, speed), and the angle (direction), we can tell how far the ball will travel down the field.
+
+A real number is often called a \textbf{scalar} in mathematics and physics. Unlike vectors, scalars are generally considered to have a magnitude only, but no direction. Multiplying a vector by a scalar changes the vector’s magnitude. This is called scalar multiplication. Note that changing the magnitude of a vector does not indicate a change in its direction. For example, wind blowing from north to south might increase or decrease in speed while maintaining its direction from north to south.
+
+\begin{definition}
+\boxnumber{}
+The product $k\mathbf{\text{v}}$ of a vector \textbf{v} and a scalar \emph{k} is a vector with a magnitude that is $|k|$ times the magnitude of $\mathbf{\text{v}},$ and with a direction that is the same as the direction of $\mathbf{\text{v}}$ if $k>0,$ and opposite the direction of $\mathbf{\text{v}}$ if $k<0.$ This is called \textbf{scalar multiplication}. If $k=0$ or $\mathbf{v=0},$ then $k\mathbf{\text{v}}=\mathbf{0}.$
+\end{definition}
+
+As you might expect, if $k=-1,$ we denote the product $k\mathbf{\text{v}}$ as
+
+\[
+k\mathbf{\text{v}}=(-1)\mathbf{\text{v}}=-\mathbf{\text{v}}.
+\]
+
+Note that $-\mathbf{\text{v}}$ has the same magnitude as $\mathbf{\text{v}},$ but has the opposite direction (Figure \ref{fig-2-4}).
+
+\rasterfigure{fig-2-4}{fig-2-4.jpg}{(a) The original vector \textbf{v} has length \emph{n} units. (b) The length of $2\mathbf{\text{v}}$ equals $2n$ units. (c) The length of $\mathbf{\text{v}}/2$ is $n/2$ units. (d) The vectors $\mathbf{\text{v}}$ and $-\mathbf{\text{v}}$ have the same length but opposite directions.}{This graphic has 4 figures. The first figure is a vector labeled “v.” The second figure is a vector twice as long as the first vector and is labeled “2 v.” The third figure is half as long as the first and is labeled “1/2 v.” The fourth figure is a vector in the opposite direction as the first. It is labeled “-v.”}
+
+Another operation we can perform on vectors is to add them together in vector addition, but because each vector may have its own direction, the process is different from adding two numbers. The most common graphical method for adding two vectors is to place the initial point of the second vector at the terminal point of the first, as in Figure \ref{fig-2-5}(a). To see why this makes sense, suppose, for example, that both vectors represent displacement. If an object moves first from the initial point to the terminal point of vector $\mathbf{\text{v}},$ then from the initial point to the terminal point of vector $\mathbf{\text{w}},$ the overall displacement is the same as if the object had made just one movement from the initial point to the terminal point of the vector $\mathbf{v+w}.$ For obvious reasons, this approach is called the \textbf{triangle method}. Notice that if we had switched the order, so that $\mathbf{\text{w}}$ was our first vector and \textbf{v} was our second vector, we would have ended up in the same place. (Again, see Figure \ref{fig-2-5}(a).) Thus, $\mathbf{v+w=w+v}.$
+
+A second method for adding vectors is called the \textbf{parallelogram method}. With this method, we place the two vectors so they have the same initial point, and then we draw a parallelogram with the vectors as two adjacent sides, as in Figure \ref{fig-2-5}(b). The length of the diagonal of the parallelogram is the sum. Comparing Figure \ref{fig-2-5}(b) and Figure \ref{fig-2-5}(a), we can see that we get the same answer using either method. The vector $\mathbf{v+w}$ is called the \textbf{vector sum}.
+
+\begin{definition}
+\boxnumber{}
+The sum of two vectors $\mathbf{\text{v}}$ and $\mathbf{\text{w}}$ can be constructed graphically by placing the initial point of $\mathbf{\text{w}}$ at the terminal point of $\mathbf{\text{v}}.$ Then, the vector sum, $\mathbf{v+w},$ is the vector with an initial point that coincides with the initial point of $\mathbf{\text{v}}$ and has a terminal point that coincides with the terminal point of $\mathbf{\text{w}}.$ This operation is known as \textbf{vector addition}.
+\end{definition}
+
+\rasterfigure{fig-2-5}{fig-2-5.jpg}{(a) When adding vectors by the triangle method, the initial point of $\mathbf{\text{w}}$ is the terminal point of $\mathbf{\text{v}}.$ (b) When adding vectors by the parallelogram method, the vectors $\mathbf{\text{v}}$ and $\mathbf{\text{w}}$ have the same initial point.}{This image has two figures. The first has two vectors, v and w with the same initial point. A parallelogram is formed by sketching broken lines parallel to the two vectors. A diagonal line is drawn from the same initial point to the opposite corner. It is labeled “v + w.” The second has two vectors, v and w. Vector v begins at the terminal point of vector w. A parallelogram is formed by sketching broken lines parallel to the two vectors. A diagonal line is drawn from the same initial point as vector w to the opposite corner. It is labeled “v + w.”}
+
+It is also appropriate here to discuss vector subtraction. We define $\mathbf{\text{v}}-\mathbf{\text{w}}$ as $\mathbf{v+}(-\mathbf{\text{w}})=\mathbf{v+}(-1)\mathbf{\text{w}}.$ The vector $\mathbf{\text{v}}-\mathbf{\text{w}}$ is called the \textbf{vector difference}. Graphically, the vector $\mathbf{\text{v}}-\mathbf{\text{w}}$ is depicted by drawing a vector from the terminal point of $\mathbf{\text{w}}$ to the terminal point of $\mathbf{\text{v}}$ (Figure \ref{fig-2-6}).
+
+\rasterfigure{fig-2-6}{fig-2-6.jpg}{(a) The vector difference $\mathbf{\text{v}}-\mathbf{\text{w}}$ is depicted by drawing a vector from the terminal point of $\mathbf{\text{w}}$ to the terminal point of $\mathbf{\text{v}}.$ (b) The vector $\mathbf{\text{v}}-\mathbf{\text{w}}$ is equivalent to the vector $\mathbf{\text{v}}+(-\mathbf{\text{w}}).$}{This image has two figures. The first figure has two vectors, one labeled “v” and the other labeled “w.” Both vectors have the same initial point. A third vector is drawn between the terminal points of v and w. It is labeled “v – w.” The second figure has two vectors, one labeled “v” and the other labeled “-w.” The vector “-w” has its initial point at the terminal point of “v.” A parallelogram is created with broken lines where “v” is the diagonal and “w” is the top side.}
+
+In Figure \ref{fig-2-5}(a), the initial point of $\mathbf{\text{v}}+\mathbf{\text{w}}$ is the initial point of $\mathbf{\text{v}}.$ The terminal point of $\mathbf{\text{v}}+\mathbf{\text{w}}$ is the terminal point of $\mathbf{\text{w}}.$ These three vectors form the sides of a triangle. It follows that the length of any one side is less than the sum of the lengths of the remaining sides. So we have
+
+\[
+\| \mathbf{\text{v}}+\mathbf{\text{w}}\| \le \| \mathbf{\text{v}}\| +\| \mathbf{\text{w}}\| .
+\]
+
+This is known more generally as the \textbf{triangle inequality}. There is one case, however, when the resultant vector $\mathbf{\text{u}}+\mathbf{\text{v}}$ has the same magnitude as the sum of the magnitudes of $\mathbf{\text{u}}$ and $\mathbf{\text{v}}.$ This happens only when $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ have the same direction.
+
+\begin{example}[Combining Vectors]
+\boxnumber{2.2}
+\label{ex-2-2}
+Given the vectors $\mathbf{\text{v}}$ and $\mathbf{\text{w}}$ shown in Figure \ref{fig-2-7}, sketch the vectors
+
+\begin{enumerate}[a.]
+\item $3\mathbf{w}$
+\item $\mathbf{\text{v}}+\mathbf{\text{w}}$
+\item $2\mathbf{\text{v}}-\mathbf{\text{w}}$ \newline
+
+\rasterfigure{fig-2-7}{fig-2-7.jpg}{Vectors $\mathbf{\text{v}}$ and $\mathbf{\text{w}}$ lie in the same plane.}{This figure has two vectors. They are vector v and vector w. They are not connected.}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item The vector $3\mathbf{\text{w}}$ has the same direction as $\mathbf{\text{w}};$ it is three times as long as $\mathbf{\text{w}}.$ \newline 
+
+\rasterimage{image-2-1-2.jpg}{This figure has two vectors. The first is labeled “w.” The second one is parallel to “w” and is labeled “3w.” It is three times as long as w in the same direction.}
+
+ \newline Vector $3\mathbf{\text{w}}$ has the same direction as $\mathbf{\text{w}}$ and is three times as long.
+\item Use either addition method to find $\mathbf{\text{v}}+\mathbf{\text{w}}.$ \newline
+
+\rasterfigure{fig-2-8}{fig-2-8.jpg}{To find $\mathbf{\text{v}}+\mathbf{\text{w}},$ align the vectors at their initial points or place the initial point of one vector at the terminal point of the other. (a) The vector $\mathbf{\text{v}}+\mathbf{\text{w}}$ is the diagonal of the parallelogram with sides $\mathbf{\text{v}}$ and $\mathbf{\text{w}}$ (b) The vector $\mathbf{\text{v}}+\mathbf{\text{w}}$ is the third side of a triangle formed with $\mathbf{\text{w}}$ placed at the terminal point of $\mathbf{\text{v}}.$}{This image has two figures. The first has two vectors, labeled “v” and “w.” They both have the same initial point. A third vector is drawn, labeled “v + w.” It is the diagonal of the parallelogram formed by having sides parallel to vectors v and w. The second figure is a triangle formed by having vector v on one side and vector w adjacent to v. The terminal point of v is the initial point of w. The third side is labeled “v + w.”}
+\item To find $2\mathbf{\text{v}}-\mathbf{\text{w}},$ we can first rewrite the expression as $2\mathbf{\text{v}}+(-\mathbf{\text{w}}).$ Then we can draw the vector $-\mathbf{\text{w}},$ then add it to the vector $2\mathbf{\text{v}}.$ \newline
+
+\rasterfigure{fig-2-9}{fig-2-9.jpg}{To find $2\mathbf{\text{v}}-\mathbf{\text{w}},$ simply add $2\mathbf{\text{v}}+(-\mathbf{\text{w}}).$}{This figure is a triangle formed by having vector 2v on one side and vector -w adjacent to 2v. The terminal point of 2v is the initial point of -w. The third side is labeled “2v - w.”}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.2}
+\label{cp-2-2}
+Using vectors $\mathbf{\text{v}}$ and $\mathbf{\text{w}}$ from Example \ref{ex-2-2}, sketch the vector $2\mathbf{\text{w}}-\mathbf{\text{v}}.$
+\begin{solution}
+\rasterimage{image-2-1-3.jpg}{This figure is a triangle formed by having vector 2w on one side and vector -v adjacent to 2w. The terminal point of 2w is the initial point of -v. The third side is labeled “2w – v.”}
+\end{solution}
+\end{exercise}

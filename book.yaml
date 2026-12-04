@@ -7,9 +7,9 @@ description: >
 
 # Single table of contents. The build uses this list to generate the
 # sidebar, breadcrumbs, and previous/next links. Chapter 0 is reserved
-# for test and demo pages. Chapters 13–17 follow the Briggs section
-# numbers; titles are placeholders until the Writer supplies them.
-# Order comes only from this file.
+# for test and demo pages. Published content is OpenStax Calculus
+# Volume 3, starting with section 2.1 (CC BY-NC-SA 4.0). Order comes
+# only from this file.
 toc:
   - chapter: 0
     title: Tests and Demos
@@ -32,147 +32,39 @@ toc:
             subsection: 2
             title: The Dot Product
             placeholder: true
-  - chapter: 13
-    title: Vectors and the Geometry of Space
+  - chapter: 2
+    title: Vectors in Space
     sections:
       - section: 1
         title: Vectors in the Plane
+        # OpenStax trial: content from Calculus Volume 3 (OpenStax), CC BY-NC-SA 4.0.
+        source:
+          book: Calculus Volume 3
+          authors: Gilbert Strang and Edwin “Jed” Herman
+          publisher: OpenStax
+          url: https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane
+          license: CC BY-NC-SA 4.0
+          license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/
         subsections:
-          - file: ch13/13.1/13-01-01-basic-vector-operations.tex
+          - file: ch2/2.1/02-01-00-introduction.tex
+            subsection: 0
+            title: Introduction
+            intro: true
+          - file: ch2/2.1/02-01-01-vector-representation.tex
             subsection: 1
-            title: Basic Vector Operations
-          - file: ch13/13.1/13-01-02-scalar-multiplication.tex
+            title: Vector Representation
+          - file: ch2/2.1/02-01-02-combining-vectors.tex
             subsection: 2
-            title: Scalar Multiplication
-          - file: ch13/13.1/13-01-03-vector-addition-and-subtraction.tex
+            title: Combining Vectors
+          - file: ch2/2.1/02-01-03-vector-components.tex
             subsection: 3
-            title: Vector Addition and Subtraction
-          - file: ch13/13.1/13-01-04-vector-components.tex
-            subsection: 4
             title: Vector Components
-          - file: ch13/13.1/13-01-05-magnitude.tex
-            subsection: 5
-            title: Magnitude
-          - file: ch13/13.1/13-01-06-vector-operations-in-components.tex
-            subsection: 6
-            title: Vector Operations in Terms of Components
-          - file: ch13/13.1/13-01-07-unit-vectors.tex
-            subsection: 7
+          - file: ch2/2.1/02-01-04-unit-vectors.tex
+            subsection: 4
             title: Unit Vectors
-          - file: ch13/13.1/13-01-08-properties-of-vector-operations.tex
-            subsection: 8
-            title: Properties of Vector Operations
-          - file: ch13/13.1/13-01-09-applications-of-vectors.tex
-            subsection: 9
+          - file: ch2/2.1/02-01-05-applications-of-vectors.tex
+            subsection: 5
             title: Applications of Vectors
-      - section: 2
-        title: Section 13.2 (title TBD)
-        subsections: []
-      - section: 3
-        title: Section 13.3 (title TBD)
-        subsections: []
-      - section: 4
-        title: Section 13.4 (title TBD)
-        subsections: []
-      - section: 5
-        title: Section 13.5 (title TBD)
-        subsections: []
-      - section: 6
-        title: Section 13.6 (title TBD)
-        subsections: []
-  - chapter: 14
-    title: Chapter 14 (title TBD)
-    sections:
-      - section: 1
-        title: Section 14.1 (title TBD)
-        subsections: []
-      - section: 2
-        title: Section 14.2 (title TBD)
-        subsections: []
-      - section: 3
-        title: Section 14.3 (title TBD)
-        subsections: []
-      - section: 4
-        title: Section 14.4 (title TBD)
-        subsections: []
-      - section: 5
-        title: Section 14.5 (title TBD)
-        subsections: []
-  - chapter: 15
-    title: Chapter 15 (title TBD)
-    sections:
-      - section: 1
-        title: Section 15.1 (title TBD)
-        subsections: []
-      - section: 2
-        title: Section 15.2 (title TBD)
-        subsections: []
-      - section: 3
-        title: Section 15.3 (title TBD)
-        subsections: []
-      - section: 4
-        title: Section 15.4 (title TBD)
-        subsections: []
-      - section: 5
-        title: Section 15.5 (title TBD)
-        subsections: []
-      - section: 6
-        title: Section 15.6 (title TBD)
-        subsections: []
-      - section: 7
-        title: Section 15.7 (title TBD)
-        subsections: []
-      - section: 8
-        title: Section 15.8 (title TBD)
-        subsections: []
-  - chapter: 16
-    title: Chapter 16 (title TBD)
-    sections:
-      - section: 1
-        title: Section 16.1 (title TBD)
-        subsections: []
-      - section: 2
-        title: Section 16.2 (title TBD)
-        subsections: []
-      - section: 3
-        title: Section 16.3 (title TBD)
-        subsections: []
-      - section: 4
-        title: Section 16.4 (title TBD)
-        subsections: []
-      - section: 5
-        title: Section 16.5 (title TBD)
-        subsections: []
-      - section: 6
-        title: Section 16.6 (title TBD)
-        subsections: []
-      - section: 7
-        title: Section 16.7 (title TBD)
-        subsections: []
-  - chapter: 17
-    title: Chapter 17 (title TBD)
-    sections:
-      - section: 1
-        title: Section 17.1 (title TBD)
-        subsections: []
-      - section: 2
-        title: Section 17.2 (title TBD)
-        subsections: []
-      - section: 3
-        title: Section 17.3 (title TBD)
-        subsections: []
-      - section: 4
-        title: Section 17.4 (title TBD)
-        subsections: []
-      - section: 5
-        title: Section 17.5 (title TBD)
-        subsections: []
-      - section: 6
-        title: Section 17.6 (title TBD)
-        subsections: []
-      - section: 7
-        title: Section 17.7 (title TBD)
-        subsections: []
-      - section: 8
-        title: Section 17.8 (title TBD)
-        subsections: []
+          - file: ch2/2.1/02-01-06-section-exercises.tex
+            subsection: 6
+            title: Section 2.1 Exercises

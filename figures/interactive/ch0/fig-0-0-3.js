@@ -56,7 +56,7 @@ TB.defineFigure('fig-0-0-3-broken', {
 
 TB.defineFigure('fig-0-0-3-fallback', {
   alt: 'Test figure whose interactive version always fails; its fallback PNG exists.',
-  fallback: { src: new URL('../../static/ch13/fig-13-1-1.png', import.meta.url).href, alt: 'Static fallback image (borrowed from 13.1).', exists: true },
+  fallback: { src: new URL('../../static/ch0/fig-0-0-1.png', import.meta.url).href, alt: 'Static fallback image (chapter 0 test figure).', exists: true },
   panels: [{ name: 'main', kind: 'svg' }],
   controls: [],
   init() { throw new Error('fig-0-0-3-fallback: intentional failure (test)'); },

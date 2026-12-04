@@ -136,14 +136,14 @@
           </p>
           {% endif %}
           <p class="article__section-title">{{ page.section_label }} {{ page.section_title }}</p>
-          <h1>{{ page.number_label }} {{ page.subsection_title }}</h1>
+          <h1>{% if page.number_label %}{{ page.number_label }} {% endif %}{{ page.subsection_title }}</h1>
           {{ content | safe }}
         </article>
         {% else %}
         <article class="article article--home">
           <h1>{{ book.title }}</h1>
           <p class="lede">{{ book.subtitle }} by {{ book.author }}, {{ book.institution }}.</p>
-          <p>This is the Interactive Lessons for Calculus III (MATH V21C) at Ventura College. Section 13.1, Vectors in the Plane, is available below. Later sections will appear as they are written.</p>
+          <p>This is the Interactive Lessons for Calculus III (MATH V21C) at Ventura College. Section 2.1, Vectors in the Plane, is available below. Later sections will appear as they are written.</p>
           <nav class="home-toc" aria-label="Book contents">
             {% for chapter in toc %}
             <section class="home-toc__chapter">
@@ -235,6 +235,9 @@
     <div class="site-footer__inner">
       <p>{{ book.title }} · {{ book.subtitle }} · {{ book.author }}, {{ book.institution }}</p>
       <p>A work in progress. Later sections will be added as they are written.</p>
+      {% if page and page.attribution %}
+      <p class="site-footer__attribution">Content from <a href="{{ page.attribution.url }}">{{ page.attribution.book }}</a> by {{ page.attribution.authors }}, {{ page.attribution.publisher }}, licensed under <a href="{{ page.attribution.license_url }}" rel="license">{{ page.attribution.license }}</a>. Access for free at <a href="https://openstax.org">openstax.org</a>.</p>
+      {% endif %}
     </div>
   </footer>
 

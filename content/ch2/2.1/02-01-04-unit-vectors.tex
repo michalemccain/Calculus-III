@@ -1,0 +1,110 @@
+%---
+% chapter: 2
+% section: 1
+% subsection: 4
+% title: Unit Vectors
+%---
+% Source: OpenStax Calculus Volume 3, section 2.1, https://openstax.org/books/calculus-volume-3/pages/2-1-vectors-in-the-plane
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+A \textbf{unit vector} is a vector with magnitude $1.$ For any nonzero vector $\mathbf{\text{v}},$ we can use scalar multiplication to find a unit vector $\mathbf{\text{u}}$ that has the same direction as $\mathbf{\text{v}}.$ To do this, we multiply the vector by the reciprocal of its magnitude:
+
+\[
+\mathbf{\text{u}}=\dfrac{1}{\| \mathbf{\text{v}}\|}\mathbf{\text{v}}.
+\]
+
+Recall that when we defined scalar multiplication, we noted that $\| k\mathbf{\text{v}}\| =|k|\cdot \| \mathbf{\text{v}}\| .$ For $\mathbf{\text{u}}=\frac{1}{\| \mathbf{\text{v}}\|}\mathbf{\text{v}},$ it follows that $\| \mathbf{\text{u}}\| =\frac{1}{\| \mathbf{\text{v}}\|}(\| \mathbf{\text{v}}\| )=1.$ We say that $\mathbf{\text{u}}$ is the \emph{unit vector in the direction of}$\mathbf{\text{v}}$ (Figure \ref{fig-2-17}). The process of using scalar multiplication to find a unit vector with a given direction is called \textbf{normalization}.
+
+\rasterfigure{fig-2-17}{fig-2-17.jpg}{The vector $\mathbf{\text{v}}$ and associated unit vector $\mathbf{\text{u}}=\frac{1}{\| \mathbf{\text{v}}\|}\mathbf{\text{v}}.$ In this case, $\| \mathbf{\text{v}}\| >1.$}{This image has two figures. The first is a vector labeled “v.” The second figure is a vector in the same direction labeled “u.” This vector has a length of 1 unit.}
+
+\begin{example}[Finding a Unit Vector]
+\boxnumber{2.7}
+\label{ex-2-7}
+Let $\mathbf{\text{v}}=\langle 1,2\rangle .$
+
+\begin{enumerate}[a.]
+\item Find a unit vector with the same direction as $\mathbf{\text{v}}.$
+\item Find a vector $\mathbf{\text{w}}$ with the same direction as $\mathbf{\text{v}}$ such that $\| \mathbf{\text{w}}\| =7.$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item First, find the magnitude of $\mathbf{\text{v}},$ then divide the components of $\mathbf{\text{v}}$ by the magnitude: \newline
+
+\[
+\| \mathbf{\text{v}}\| =\sqrt{1^{2}+2^{2}}=\sqrt{1+4}=\sqrt{5}
+\]
+
+\newline
+
+\[
+\mathbf{\text{u}}=\dfrac{1}{\| \mathbf{\text{v}}\|}\mathbf{\text{v}}=\dfrac{1}{\sqrt{5}}\langle 1,2\rangle =\left\langle \dfrac{1}{\sqrt{5}},\dfrac{2}{\sqrt{5}} \right\rangle .
+\]
+\item The vector $\mathbf{\text{u}}$ is in the same direction as $\mathbf{\text{v}}$ and $\| \mathbf{\text{u}}\| =1.$ Use scalar multiplication to increase the length of $\mathbf{\text{u}}$ without changing direction: \newline
+
+\[
+\mathbf{\text{w}}=7\mathbf{\text{u}}=7\left\langle \dfrac{1}{\sqrt{5}},\dfrac{2}{\sqrt{5}} \right\rangle =\left\langle \dfrac{7}{\sqrt{5}},\dfrac{14}{\sqrt{5}} \right\rangle .
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.8}
+\label{cp-2-8}
+Let $\mathbf{\text{v}}=\langle 9,2\rangle .$ Find a vector with magnitude $5$ in the opposite direction as $\mathbf{\text{v}}.$
+\begin{solution}
+$\left\langle -\frac{45}{\sqrt{85}},-\frac{10}{\sqrt{85}} \right\rangle$
+\end{solution}
+\end{exercise}
+
+We have seen how convenient it can be to write a vector in component form. Sometimes, though, it is more convenient to write a vector as a sum of a horizontal vector and a vertical vector. To make this easier, let’s look at standard unit vectors. The \textbf{standard unit vectors} are the vectors $\mathbf{\text{i}}=\langle 1,0\rangle$ and $\mathbf{\text{j}}=\langle 0,1\rangle$ (Figure \ref{fig-2-18}).
+
+\rasterfigure{fig-2-18}{fig-2-18.jpg}{The standard unit vectors $\mathbf{\text{i}}$ and $\mathbf{\text{j}}.$}{This figure has the x and y axes of a coordinate system in the first quadrant. On the x-axis there is a vector labeled “i,” which equals <1,0>. The second vector is on the y-axis and is labeled “j” which equals <0,1>.}
+
+By applying the properties of vectors, it is possible to express any vector in terms of $\mathbf{\text{i}}$ and $\mathbf{\text{j}}$ in what we call a \emph{linear combination}:
+
+\[
+\mathbf{\text{v}}=\langle x,y\rangle =\langle x,0\rangle +\langle 0,y\rangle =x\langle 1,0\rangle +y\langle 0,1\rangle =x\mathbf{\text{i}}+y\mathbf{\text{j}}.
+\]
+
+Thus, $\mathbf{\text{v}}$ is the sum of a horizontal vector with magnitude $x,$ and a vertical vector with magnitude $y,$ as in the following figure.
+
+\rasterfigure{fig-2-19}{fig-2-19.jpg}{The vector $\mathbf{\text{v}}$ is the sum of $x\mathbf{\text{i}}$ and $y\mathbf{\text{j}}.$}{This figure is a right triangle. The horizontal side is labeled “xi.” The vertical side is labeled “yj.” The hypotenuse is a vector labeled “v.”}
+
+\begin{example}[Using Standard Unit Vectors]
+\boxnumber{2.8}
+\label{ex-2-8}
+\begin{enumerate}[a.]
+\item Express the vector $\mathbf{\text{w}}=\langle 3,-4\rangle$ in terms of standard unit vectors.
+\item Vector $\mathbf{\text{u}}$ is a unit vector that forms an angle of $60\text{°}$ with the positive \emph{x}-axis. Use standard unit vectors to describe $\mathbf{\text{u}}.$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Resolve vector $\mathbf{\text{w}}$ into a vector with a zero \emph{y}-component and a vector with a zero \emph{x}-component: \newline
+
+\[
+\mathbf{\text{w}}=\langle 3,-4\rangle =3\mathbf{\text{i}}-4\mathbf{\text{j}}.
+\]
+\item Because $\mathbf{\text{u}}$ is a unit vector, the terminal point lies on the unit circle when the vector is placed in standard position (Figure \ref{fig-2-20}). \newline
+
+\[
+\begin{array}{rl} u & =\langle \cos \, 60\text{°},\sin \, 60\text{°}\rangle \\ & =\left\langle \dfrac{1}{2},\dfrac{\sqrt{3}}{2} \right\rangle \\ & =\dfrac{1}{2}\mathbf{\text{i}}+\dfrac{\sqrt{3}}{2}\mathbf{\text{j}}. \end{array}
+\]
+
+\newline
+
+\rasterfigure{fig-2-20}{fig-2-20.jpg}{The terminal point of $\mathbf{\text{u}}$ lies on the unit circle $(\cos \, \theta ,\sin \, \theta ).$}{This figure is a unit circle. It is a circle centered at the origin. It has a vector with initial point at the origin and terminal point on the circle. The terminal point is labeled (cos(theta), sin(theta)). The length of the vector is 1 unit. There is also a right triangle formed with the vector as the hypotenuse. The horizontal side is labeled “cos(theta)” and the vertical side is labeled “sin(theta).”}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.9}
+\label{cp-2-9}
+Let $\mathbf{\text{a}}=\langle 16,-11\rangle$ and let $\mathbf{\text{b}}$ be a unit vector that forms an angle of $225\text{°}$ with the positive \emph{x}-axis. Express $\mathbf{\text{a}}$ and $\mathbf{\text{b}}$ in terms of the standard unit vectors.
+\begin{solution}
+$\mathbf{\text{a}}=16\mathbf{\text{i}}-11\mathbf{\text{j}},$ $\mathbf{\text{b}}=-\frac{\sqrt{2}}{2}\mathbf{\text{i}}-\frac{\sqrt{2}}{2}\mathbf{\text{j}}$
+\end{solution}
+\end{exercise}

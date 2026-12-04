@@ -86,7 +86,8 @@ KNOWN_MACROS = {
     "begin", "end", "item",
     "section", "subsection", "subsubsection", "paragraph", "subparagraph",
     "label", "ref", "eqref", "tag", "nonumber", "notag",
-    "interactivefigure", "staticfigure", "tbmeta", "term", "input", "include",
+    "interactivefigure", "staticfigure", "rasterfigure", "rasterimage",
+    "boxnumber", "boxname", "tbmeta", "term", "input", "include",
     "hint", "explanation", "choice",
     "newcommand", "renewcommand", "providecommand",
     "textbf", "textit", "emph", "texttt", "textrm", "textsf", "textsc",
@@ -112,7 +113,7 @@ KNOWN_MACROS = {
     "langle", "rangle", "lvert", "rvert", "lVert", "rVert",
     "cdot", "times", "div", "pm", "mp", "oplus", "otimes", "circ", "bullet",
     "ast", "star", "dagger", "ddagger",
-    "leq", "geq", "neq", "ne", "approx", "equiv", "sim", "simeq", "cong",
+    "leq", "geq", "le", "ge", "neq", "ne", "approx", "equiv", "sim", "simeq", "cong",
     "propto", "prec", "succ", "preceq", "succeq", "ll", "gg",
     "in", "notin", "subset", "supset", "subseteq", "supseteq", "cup", "cap",
     "emptyset", "varnothing", "forall", "exists", "nexists", "ni",
@@ -183,6 +184,71 @@ MACRO_RE = re.compile(r"\\([A-Za-z@]+)")
 INTERACTIVE_RE = re.compile(r"\\interactivefigure\{([^}]+)\}\{([^}]*)\}")
 STATIC_RE = re.compile(r"\\staticfigure\{([^}]+)\}\{([^}]*)\}\{([^}]*)\}")
 REF_RE = re.compile(r"\\(eqref|ref)\{([^}]*)\}")
+RASTER_RE = re.compile(r"\\rasterfigure\{([^}]+)\}")
+BOXNUMBER_RE = re.compile(r"\\boxnumber\{([^}]*)\}")
+BOXNAME_RE = re.compile(r"\\boxname\{([^}]*)\}")
+OPENSTAX_DIR_NAME = "openstax"
+
+
+class BoxNum(str):
+    """A box number that may carry its own display name (OpenStax trial).
+
+    ``BoxNum("2.1", display="Checkpoint")`` prints as ``2.1`` in \\ref and
+    labels the box "Checkpoint 2.1". An empty number gives an unnumbered box
+    ("Definition").
+    """
+
+    display: str | None = None
+
+    def __new__(cls, value: str, display: str | None = None):
+        obj = super().__new__(cls, value)
+        obj.display = display
+        return obj
+
+
+def box_label_text(env: str, number: str) -> str:
+    display = getattr(number, "display", None) or ENV_DISPLAY_NAME[env]
+    return f"{display} {number}".strip()
+
+
+def strip_box_meta(text: str) -> str:
+    text = BOXNUMBER_RE.sub("", text, count=1)
+    return BOXNAME_RE.sub("", text, count=1)
+
+
+def image_size(path: Path) -> tuple[int, int] | None:
+    """Width and height of a PNG or JPEG file, without Pillow."""
+    import struct
+    data = path.read_bytes()
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        w, h = struct.unpack(">II", data[16:24])
+        return w, h
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i < len(data):
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            marker = data[i + 1]
+            if marker in (0xD8, 0x01) or 0xD0 <= marker <= 0xD7:
+                i += 2
+                continue
+            seg = struct.unpack(">H", data[i + 2:i + 4])[0]
+            if marker in (0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF):
+                h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                return w, h
+            i += 2 + seg
+    return None
+
+
+def parse_raster_id(fig_id: str) -> tuple[int, int] | None:
+    match = re.fullmatch(r"fig-(\d+)-(\d+)", fig_id)
+    return (int(match.group(1)), int(match.group(2))) if match else None
+
+
+def unescape_plain(text: str) -> str:
+    return re.sub(r"\\([%$&#_{}])", r"\1", text)
+
 
 
 def line_at(text: str, index: int) -> int:
@@ -626,6 +692,17 @@ def collect_page_labels(page: dict, index: LabelIndex) -> None:
         _register_figure(match.group(1).strip(), index, page, match, text)
     for match in STATIC_RE.finditer(text):
         _register_figure(match.group(1).strip(), index, page, match, text)
+    for match in RASTER_RE.finditer(text):
+        fig_id = match.group(1).strip()
+        parsed = parse_raster_id(fig_id)
+        if parsed:
+            index.add(
+                LabelTarget(
+                    name=fig_id, kind="figure", number=f"{parsed[0]}.{parsed[1]}",
+                    href=f"{page['href']}#{fig_id}", page_href=page["href"],
+                    source=str(page["source"]), line=line_at(text, match.start()),
+                )
+            )
 
     _scan_for_labels(text, page, index, href, source)
 
@@ -674,7 +751,17 @@ def _scan_for_labels(text: str, page: dict, index: LabelIndex, href: str, source
             body = text[body_start:inner_end]
             line = line_at(text, obj.start())
             if env in BOX_ENVS or env == "checkpoint":
-                number = index.next_number(chapter, section, env)
+                head = body.lstrip()
+                num_m = re.match(r"(?:\\(?:boxnumber|boxname)\{[^}]*\}\s*)+", head)
+                meta = num_m.group(0) if num_m else ""
+                fixed = BOXNUMBER_RE.search(meta)
+                named = BOXNAME_RE.search(meta)
+                if fixed:
+                    number = BoxNum(fixed.group(1).strip(), named.group(1).strip() if named else None)
+                else:
+                    number = index.next_number(chapter, section, env)
+                    if named:
+                        number = BoxNum(number, named.group(1).strip())
                 label = first_label(body)
                 if label:
                     index.add(
@@ -1056,6 +1143,37 @@ class TexConverter:
             )
             return self.stash_html(html)
 
+        def raster(fig_id: str, filename: str, caption: str, alt: str, start: int) -> str:
+            """OpenStax trial: an exact raster image from the source book."""
+            fig_id = fig_id.strip()
+            filename = filename.strip()
+            alt = unescape_plain(alt.strip())
+            parsed = parse_raster_id(fig_id)
+            chapter = parsed[0] if parsed else self.page["chapter"]
+            img_path = FIGURES_DIR / OPENSTAX_DIR_NAME / f"ch{chapter}" / filename
+            if not img_path.is_file():
+                raise LatexError(f"Missing figure image {img_path}.", self.path, line_at(text, start))
+            src = rel_href(self.page["href"], f"figures/{OPENSTAX_DIR_NAME}/ch{chapter}/{filename}")
+            size = image_size(img_path)
+            dims = f' width="{size[0]}" height="{size[1]}"' if size else ""
+            img = (
+                f'<img class="tb-figure__img" src="{htmlmod.escape(src, quote=True)}"{dims} '
+                f'alt="{htmlmod.escape(alt, quote=True)}" loading="lazy">'
+            )
+            if parsed:
+                label = f"Figure {parsed[0]}.{parsed[1]}"
+                cap_html = self.render_rich_text(caption.strip())
+                figcap = (
+                    f'<figcaption><span class="tb-figure__label">{label}</span> {cap_html}</figcaption>'
+                )
+                anchor = f' id="{htmlmod.escape(fig_id, quote=True)}"'
+            else:
+                figcap = ""
+                anchor = ""
+            return self.stash_html(
+                f'<figure class="tb-figure tb-figure--raster"{anchor}>{img}{figcap}</figure>'
+            )
+
         out: list[str] = []
         i = 0
         while i < len(text):
@@ -1063,6 +1181,8 @@ class TexConverter:
             for cmd, n_args, kind in (
                 ("\\interactivefigure", 2, "interactive"),
                 ("\\staticfigure", 3, "static"),
+                ("\\rasterfigure", 4, "raster"),
+                ("\\rasterimage", 2, "rimage"),
             ):
                 start = text.find(cmd, i)
                 if start >= 0 and not is_escaped(text, start):
@@ -1073,7 +1193,11 @@ class TexConverter:
             start, cmd, n_args, kind = min(positions, key=lambda t: t[0])
             out.append(text[i:start])
             args, after = take_args(start, n_args, cmd)
-            if kind == "interactive":
+            if kind == "raster":
+                out.append(raster(args[0], args[1], args[2], args[3], start))
+            elif kind == "rimage":
+                out.append(raster("img", args[0], "", args[1], start))
+            elif kind == "interactive":
                 out.append(interactive(args[0], args[1], start))
             else:
                 out.append(static(args[0], args[1], args[2], start))
@@ -1267,6 +1391,8 @@ class TexConverter:
                 raise LatexError(str(exc), self.path, line_at(text, begin.start())) from exc
             body = text[body_start:inner_end]
             line = line_at(text, begin.start())
+            if env in BOX_ENVS:
+                body = strip_box_meta(body)
 
             if env == "tip":
                 inner = self.replace_envs(strip_labels(body))
@@ -1359,7 +1485,8 @@ class TexConverter:
             else:
                 # Leave itemize etc. for Pandoc, but convert nested boxes/math first.
                 converted = self.replace_envs(body)
-                pieces.append(f"\\begin{{{env}}}{converted}\\end{{{env}}}")
+                opt = f"[{_title}]" if _title is not None else ""
+                pieces.append(f"\\begin{{{env}}}{opt}{converted}\\end{{{env}}}")
             i = after
         return "".join(pieces)
 
@@ -1565,8 +1692,7 @@ def split_example_parts(
 
 def _box_head(env: str, number: str, title: str | None) -> tuple[str, str]:
     """Return (bar_label_html, heading_html) for a card-style box."""
-    display = ENV_DISPLAY_NAME[env]
-    label_text = f"{display} {number}"
+    label_text = box_label_text(env, number)
     label = f'<span class="box__label">{label_text}</span>'
     if title:
         heading = (
@@ -1611,7 +1737,9 @@ def render_example(
         )
     anchor = f' id="{htmlmod.escape(sanitize_id(label), quote=True)}"' if label else ""
     more_parts: list[str] = []
-    panel_id = env + "-more-" + re.sub(r"[^A-Za-z0-9_-]", "-", number)
+    panel_id = env + "-more-" + re.sub(r"[^A-Za-z0-9_-]", "-", box_label_text(env, number).lower())
+    if label:
+        panel_id = env + "-more-" + re.sub(r"[^A-Za-z0-9_-]", "-", label)
     if approach.strip():
         more_parts.append(
             f'<aside class="example__approach" aria-labelledby="{panel_id}-approach">'
@@ -1629,8 +1757,7 @@ def render_example(
     toggle = ""
     panel = ""
     if more_parts:
-        display = ENV_DISPLAY_NAME[env]
-        box_name = f"{display} {number}"
+        box_name = box_label_text(env, number)
         toggle_text = "Show Solution" if env == "exercise" else "Show"
         toggle = (
             f'<button type="button" class="box__toggle" data-box-toggle '
@@ -1677,7 +1804,7 @@ def render_box(
     )
     return (
         f'<section class="{env}"{anchor}>'
-        f"<h3{heading_class}>{badge}<span class=\"{label_class}\">{display} {number}</span>"
+        f"<h3{heading_class}>{badge}<span class=\"{label_class}\">{box_label_text(env, number)}</span>"
         f"{title_html}</h3>{inner}</section>"
     )
 
