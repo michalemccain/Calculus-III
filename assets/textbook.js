@@ -130,18 +130,21 @@
    * <button> with aria-expanded and aria-controls. Opening a panel announces
    * it to figures (resize + tb:reveal) so any interactive figure inside lays
    * out at its real size instead of the 0 it had while display:none.
+   * Exercises use "Show Solution" / "Hide Solution"; Examples keep "Show" / "Hide".
    */
 
   function setBoxOpen(btn, panel, open) {
     panel.hidden = !open;
     btn.setAttribute("aria-expanded", String(open));
     const name = btn.getAttribute("data-box-name") || "example";
-    btn.setAttribute("aria-label", (open ? "Hide" : "Show") + " solution for " + name);
+    const verb = open ? "Hide" : "Show";
+    btn.setAttribute("aria-label", verb + " solution for " + name);
     const text = $(".box__toggle-text", btn);
     const icon = $(".box__toggle-icon", btn);
-    if (text) text.textContent = open ? "Hide" : "Show";
-    if (icon) icon.textContent = open ? "\u25be" : "\u25b8";
     const card = btn.closest(".box");
+    const isExercise = !!(card && card.classList.contains("box--exercise"));
+    if (text) text.textContent = isExercise ? verb + " Solution" : verb;
+    if (icon) icon.textContent = open ? "\u25be" : "\u25b8";
     if (card) card.classList.toggle("is-open", open);
     if (open) {
       panel.dispatchEvent(new CustomEvent("tb:reveal", { bubbles: true }));

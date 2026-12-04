@@ -109,7 +109,7 @@ The primary boxes are:
 | `procedure` | Procedure C.S.N | Same numbering rule. |
 | `example` | Example C.S.N | Card style. The problem shows; the solution sits behind a **Show / Hide** button (collapsed by default). The `solution` may be inside the example or directly after it. An optional `approach` becomes a green “How to Approach” callout (see below). |
 | `note` | Note | Collapsible, not numbered. |
-| `exercise` | Exercise C.S.N | Card style (blue family, distinct from Example). The problem shows; a `solution` sits behind a **Show / Hide** button and is headed **Answer**. With no solution, the same header appears and there is no button. Mark a technology problem with the optional flag `[tech]`. |
+| `exercise` | Exercise C.S.N | Card style (blue family, distinct from Example). The problem shows; a `solution` sits behind a **Show Solution / Hide Solution** button and is headed **Answer**. With no solution, the same header appears and there is no button. Mark a technology problem with the optional flag `[tech]`. |
 | `checkpoint` | Quick Check C.S.N | Hydrated by the Quick Check engine. Numbered in the section and labelable as `cp:`. |
 
 Each numbered box may take an optional title in brackets and a `\label`.
@@ -204,7 +204,7 @@ polished:
 
 `solution` is only a collapsible block (inside or after an example or
 exercise), not a numbered environment of its own. In an example it is the
-content behind the Show button; in an exercise it is still a `<details>`.
+content behind the Show button; in an exercise it is the content behind the Show Solution button.
 
 ### Example cards: Show / Hide and “How to Approach”
 

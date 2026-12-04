@@ -662,8 +662,15 @@ def activate_button(btn) -> None:
     btn.page.wait_for_timeout(250)
 
 
+def box_toggle_text(btn, open: bool) -> str:
+    """Visible toggle label: Exercises use Show/Hide Solution; Examples use Show/Hide."""
+    is_exercise = btn.evaluate("el => !!(el.closest && el.closest('.box--exercise'))")
+    verb = "Hide" if open else "Show"
+    return f"{verb} Solution" if is_exercise else verb
+
+
 def check_example_toggles(page, rel: str, viewport_name: str, quick: bool = False) -> list[str]:
-    """Example Show/Hide: aria, 44px target, mouse, keyboard, figures sized after opening.
+    """Example/Exercise Show/Hide: aria, 44px target, mouse, keyboard, figures sized after opening.
 
     quick=True (check.py --quick): every box still gets the initial-state checks (collapsed, Show
     label, aria-controls, 44px); the open/close round trip runs on the first box and on every box
@@ -683,7 +690,8 @@ def check_example_toggles(page, rel: str, viewport_name: str, quick: bool = Fals
             st = page.evaluate(BOX_STATE_JS, panel_id)
             if not st["isButton"]:
                 problems.append(f"{prefix}: {panel_id} toggle is not a <button>")
-            if st["expanded"] != "false" or not st["hidden"] or st["text"] != "Show" or not (st["label"] or "").startswith("Show"):
+            want = box_toggle_text(btn, False)
+            if st["expanded"] != "false" or not st["hidden"] or st["text"] != want or not (st["label"] or "").startswith("Show"):
                 problems.append(f"{prefix}: {panel_id} should start collapsed with a Show button: {st}")
             if st["btnW"] < MIN_TARGET_PX - 0.5 or st["btnH"] < MIN_TARGET_PX - 0.5:
                 problems.append(f"{prefix}: {panel_id} toggle is {st['btnW']:.0f}×{st['btnH']:.0f}px (need {MIN_TARGET_PX})")
@@ -694,7 +702,8 @@ def check_example_toggles(page, rel: str, viewport_name: str, quick: bool = Fals
             # Open.
             activate_button(btn)
             st = page.evaluate(BOX_STATE_JS, panel_id)
-            if st["expanded"] != "true" or st["hidden"] or st["text"] != "Hide" or not (st["label"] or "").startswith("Hide") or st["panelH"] < 10:
+            want = box_toggle_text(btn, True)
+            if st["expanded"] != "true" or st["hidden"] or st["text"] != want or not (st["label"] or "").startswith("Hide") or st["panelH"] < 10:
                 problems.append(f"{prefix}: {panel_id} did not open on click: {st}")
                 continue
             # Figures inside must be laid out at a real size.
@@ -717,7 +726,7 @@ def check_example_toggles(page, rel: str, viewport_name: str, quick: bool = Fals
             # Close again.
             activate_button(btn)
             st = page.evaluate(BOX_STATE_JS, panel_id)
-            if st["expanded"] != "false" or not st["hidden"] or st["text"] != "Show":
+            if st["expanded"] != "false" or not st["hidden"] or st["text"] != box_toggle_text(btn, False):
                 problems.append(f"{prefix}: {panel_id} did not close on click: {st}")
         # Keyboard on the first toggle: Enter opens, Space closes, focus stays on the button.
         if count:

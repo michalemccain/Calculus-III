@@ -1631,12 +1631,13 @@ def render_example(
     if more_parts:
         display = ENV_DISPLAY_NAME[env]
         box_name = f"{display} {number}"
+        toggle_text = "Show Solution" if env == "exercise" else "Show"
         toggle = (
             f'<button type="button" class="box__toggle" data-box-toggle '
             f'aria-expanded="false" aria-controls="{panel_id}" '
             f'data-box-name="{htmlmod.escape(box_name, quote=True)}" '
             f'aria-label="Show solution for {htmlmod.escape(box_name, quote=True)}">'
-            f'<span class="box__toggle-text">Show</span>'
+            f'<span class="box__toggle-text">{toggle_text}</span>'
             f'<span class="box__toggle-icon" aria-hidden="true">\u25b8</span></button>'
         )
         panel = (
