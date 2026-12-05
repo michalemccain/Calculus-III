@@ -301,12 +301,12 @@ video {
   margin: 0;
 }
 
-/* Section row: fixed arrow column, number column sized to 1.1, wrapping title. */
+/* Section row: numbers flush with the chapter title; chevron on the right. */
 .toc__section-toggle,
 .toc__section-fallback {
   display: grid;
-  grid-template-columns: var(--toc-arrow-col) var(--toc-num-width) minmax(0, 1fr) auto;
-  grid-template-areas: "arrow num title draft";
+  grid-template-columns: var(--toc-num-width) minmax(0, 1fr) auto var(--toc-arrow-col);
+  grid-template-areas: "num title draft arrow";
   column-gap: var(--toc-num-gap);
   align-items: start;
   width: 100%;
@@ -341,17 +341,36 @@ video {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: var(--toc-section-arrow-size);
-  color: var(--color-toc-kicker);
+  color: var(--toc-chevron-color);
   line-height: 1;
+  padding-top: 0.2em;
 }
 
-.toc__section-arrow::before {
-  content: "\25b8";
+.toc__section-chevron {
+  display: block;
+  width: var(--toc-chevron-size);
+  height: var(--toc-chevron-size);
+  flex: 0 0 var(--toc-chevron-size);
+  transform: rotate(0deg);
+  transform-origin: 50% 50%;
+  transition: transform var(--toc-chevron-duration) ease;
 }
 
-.toc__section.is-open .toc__section-arrow::before {
-  content: "\25be";
+.toc__section-chevron path {
+  stroke: currentColor;
+  stroke-width: var(--toc-chevron-stroke);
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.toc__section.is-open .toc__section-chevron {
+  transform: rotate(90deg);
+}
+
+/* Chevron darkens on row hover; do not inherit the orange title color. */
+.toc__section-toggle:hover .toc__section-arrow {
+  color: var(--toc-chevron-hover);
 }
 
 .toc__section-num {
@@ -381,7 +400,7 @@ video {
   grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
-  margin-left: calc(var(--space-2) + var(--toc-arrow-col) + var(--toc-num-gap));
+  margin-left: var(--space-2);
   padding-left: var(--toc-indent-step);
 }
 
@@ -1777,7 +1796,6 @@ a.pager__link:active {
     background: var(--color-badge);
   }
 
-  .toc__chapter-link:hover .toc__name,
   .toc__section > a:hover,
   .toc__subsections a:hover,
   .breadcrumb a:hover {
@@ -2058,9 +2076,47 @@ a.tb-ref {
   background: var(--color-table-stripe);
 }
 
-/* Chapter names in the Contents are labels, not links. */
-.toc__chapter-label { display: block; cursor: default; }
-.toc__chapter-label:hover .toc__name { text-decoration: none; }
+/* Chapter names in the Contents are labels, not links.
+   They look the same at rest and on hover or focus: no color change,
+   underline, or background, and a default cursor. */
+.toc__chapter-label,
+.toc__chapter-link {
+  cursor: default;
+}
+.toc__chapter-label {
+  display: block;
+}
+.toc__chapter-label:hover,
+.toc__chapter-label:focus,
+.toc__chapter-label:focus-visible,
+.toc__chapter-link:hover,
+.toc__chapter-link:focus,
+.toc__chapter-link:focus-visible {
+  cursor: default;
+  background: transparent;
+  box-shadow: none;
+  text-decoration: none;
+}
+.toc__chapter-label:hover .toc__name,
+.toc__chapter-label:focus .toc__name,
+.toc__chapter-label:focus-visible .toc__name,
+.toc__chapter-link:hover .toc__name,
+.toc__chapter-link:focus .toc__name,
+.toc__chapter-link:focus-visible .toc__name {
+  color: var(--color-ink);
+  text-decoration: none;
+  background: transparent;
+}
+.toc__chapter-label:hover .toc__kicker,
+.toc__chapter-label:focus .toc__kicker,
+.toc__chapter-label:focus-visible .toc__kicker,
+.toc__chapter-link:hover .toc__kicker,
+.toc__chapter-link:focus .toc__kicker,
+.toc__chapter-link:focus-visible .toc__kicker {
+  color: var(--color-toc-kicker);
+  text-decoration: none;
+  background: transparent;
+}
 
 /* No underlines on navigation links (Contents and breadcrumb), at rest or on hover. */
 .toc a,

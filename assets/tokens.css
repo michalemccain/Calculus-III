@@ -140,14 +140,18 @@
   /* ===== CONTENTS SECTION TOGGLES (click to show/hide subsections) ===== */
   --set-toc-section-toggle-duration:       0.2s;  /* Open/close animation of a section's subsections */
   --set-toc-section-toggle-easing:         ease;  /* Open/close easing */
-  --set-toc-section-arrow-size:            0.85em;  /* ▸ closed / ▾ open arrow size */
+  --set-toc-chevron-size:                  10px;  /* Open/close chevron on the right of the section row */
+  --set-toc-chevron-stroke:                1.5px;  /* Chevron stroke */
+  --set-toc-chevron-color:                 #b0b0b0;  /* Chevron at rest */
+  --set-toc-chevron-hover:                 #6a6a6a;  /* Chevron when the section row is hovered */
+  --set-toc-chevron-duration:              0.15s;  /* Rotate 90° when a section opens; 0s if reduced motion */
 
   /* ===== CONTENTS HIERARCHY (variant B: Grouped cards: each chapter is a group with a divider and heading; subsections sit under a thin vertical guide line, like a file tree.) ===== */
   --set-toc-indent-step:                   0.85rem;  /* One indent step per nesting level */
   --set-toc-num-width:                     2.6ch;  /* Section number column, sized to 1.1 */
   --set-toc-sub-num-width:                 4ch;  /* Subsection number column, sized to 1.1.1 */
-  --set-toc-arrow-col:                     1rem;  /* Fixed column for the open/close arrow */
-  --set-toc-col-gap:                       0.4rem;  /* Gap between the arrow and the number */
+  --set-toc-arrow-col:                     1rem;  /* Fixed column for the open/close chevron (right side) */
+  --set-toc-col-gap:                       0.4rem;  /* Unused leftover from the left-arrow layout */
   --set-toc-num-gap:                       0.45em;  /* Gap between the number and the title */
   --set-toc-chapter-weight:                600;  /* Chapter title weight (the only emphasis) */
   --set-toc-row-weight:                    400;  /* Section and subsection weight */

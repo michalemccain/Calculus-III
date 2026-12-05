@@ -84,10 +84,14 @@
               <li class="toc__section{% if section_current %} is-current-section is-open{% endif %}"{% if section.subsections %} data-toc-section="{{ section.number_label }}"{% endif %}>
                 {% if section.subsections %}
                 <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="{% if section_current %}true{% else %}false{% endif %}" aria-controls="toc-subs-{{ chapter.number }}-{{ section.number }}">
-                  <span class="toc__section-arrow" aria-hidden="true"></span>
                   <span class="toc__section-num">{{ section.number_label }}</span>
                   <span class="toc__section-label">{{ section.title }}</span>
                   {% if section.draft %}<span class="tag tag--draft">Draft</span>{% endif %}
+                  <span class="toc__section-arrow" aria-hidden="true">
+                    <svg class="toc__section-chevron" viewBox="0 0 10 10" focusable="false">
+                      <path d="M3.25 1.75 L7.5 5 L3.25 8.25"/>
+                    </svg>
+                  </span>
                 </button>
                 <div class="toc__subsections-wrap" id="toc-subs-{{ chapter.number }}-{{ section.number }}"{% if not section_current %} inert{% endif %}>
                   <ol class="toc__subsections">
