@@ -35,8 +35,8 @@
   --set-color-header-rule:                 #d9d9d9;  /* Top bar bottom line */
   --set-color-footer-bg:                   #f7f7f7;  /* Footer and callout background */
   --set-color-nav-current:                 #ededed;  /* Highlight behind the current page in Contents */
-  --set-nav-width:                         16rem;  /* Contents sidebar width */
-  --set-nav-width-mid:                     16rem;  /* Sidebar width on mid-size screens */
+  --set-nav-width:                         18rem;  /* Contents sidebar width */
+  --set-nav-width-mid:                     18rem;  /* Sidebar width on mid-size screens */
   --set-content-width:                     42rem;  /* Max width of the reading column */
   --set-header-height:                     3.6rem;  /* Top bar height */
 
@@ -141,4 +141,18 @@
   --set-toc-section-toggle-duration:       0.2s;  /* Open/close animation of a section's subsections */
   --set-toc-section-toggle-easing:         ease;  /* Open/close easing */
   --set-toc-section-arrow-size:            0.85em;  /* ▸ closed / ▾ open arrow size */
+
+  /* ===== CONTENTS HIERARCHY (variant B: Grouped cards: each chapter is a group with a divider and heading; subsections sit under a thin vertical guide line, like a file tree.) ===== */
+  --set-toc-indent-step:                   0.85rem;  /* One indent step per nesting level */
+  --set-toc-num-width:                     3.15rem;  /* Fixed column for 1.1 / 1.1.1 */
+  --set-toc-arrow-col:                     1rem;  /* Fixed column for the open/close arrow */
+  --set-toc-col-gap:                       0.4rem;  /* Gap between arrow, number, and title */
+  --set-toc-chapter-weight:                600;  /* Chapter title weight (the only emphasis) */
+  --set-toc-row-weight:                    400;  /* Section and subsection weight */
+  --set-toc-sub-color:                     #555555;  /* Subsection title color */
+  --set-toc-current-bg:                    #f2f4f6;  /* Tint behind the current page */
+  --set-toc-current-accent:                #005773;  /* Left accent bar on the current page */
+  --set-toc-current-accent-width:          3px;  /* Accent bar thickness */
+  --set-toc-guide-color:                   #c4c4c4;  /* File-tree guide line (variant B) */
 }
+

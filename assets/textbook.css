@@ -218,6 +218,8 @@ video {
   font-family: var(--font-ui);
   font-size: var(--toc-font-size);
   line-height: var(--line-height-ui);
+  font-weight: var(--toc-row-weight);
+  font-variant-numeric: tabular-nums;
 }
 
 .toc__head {
@@ -231,7 +233,7 @@ video {
 .toc__heading {
   margin: 0;
   font-size: var(--toc-heading-size);
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--toc-row-weight);
   letter-spacing: var(--toc-heading-tracking);
   text-transform: uppercase;
   color: var(--color-toc-kicker);
@@ -279,37 +281,45 @@ video {
 .toc__kicker {
   display: block;
   font-size: var(--font-size-kicker);
+  font-weight: var(--toc-row-weight);
   letter-spacing: var(--letter-spacing-kicker);
   text-transform: uppercase;
   color: var(--color-toc-kicker);
 }
 
 .toc__name {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--toc-chapter-weight);
+  color: var(--color-ink);
 }
 
 .toc__sections {
-  border-left: var(--border-width-thick) solid var(--color-rule);
-  padding-left: var(--toc-indent);
+  border-left: 0;
+  padding-left: 0;
 }
 
 .toc__section {
-  margin: var(--space-1) 0;
+  margin: 0;
 }
 
-.toc__section-toggle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
+/* Section row: fixed arrow column, fixed number column, wrapping title. */
+.toc__section-toggle,
+.toc__section-fallback {
+  display: grid;
+  grid-template-columns: var(--toc-arrow-col) var(--toc-num-width) minmax(0, 1fr) auto;
+  grid-template-areas: "arrow num title draft";
+  column-gap: var(--toc-col-gap);
+  align-items: start;
   width: 100%;
   margin: 0;
   border: 0;
   background: transparent;
   font-family: inherit;
   font-size: inherit;
+  font-weight: var(--toc-row-weight);
   line-height: inherit;
   text-align: left;
-  color: var(--color-link);
+  color: var(--color-ink);
+  text-decoration: none;
   cursor: pointer;
   min-height: var(--min-target);
   min-width: var(--min-target);
@@ -317,12 +327,17 @@ video {
   border-radius: var(--radius-button);
 }
 
-.toc__section-toggle:hover {
+.toc__section-toggle:hover,
+.toc__section-fallback:hover,
+.toc__sub-link:hover {
   color: var(--color-link-hover);
 }
 
 .toc__section-arrow {
-  flex: 0 0 1em;
+  grid-area: arrow;
+  box-sizing: border-box;
+  width: var(--toc-arrow-col);
+  min-height: 1.3em;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -339,28 +354,35 @@ video {
   content: "\25be";
 }
 
+.toc__section-num {
+  grid-area: num;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: 0.05em;
+}
+
 .toc__section-label {
-  flex: 1 1 auto;
+  grid-area: title;
+  min-width: 0;
 }
 
-.toc__section > a,
-.toc__subsections a {
-  display: flex;
-  align-items: center;
-  color: var(--color-link);
-  text-decoration: none;
-  min-height: var(--min-target);
-  min-width: var(--min-target);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-button);
+.toc__section-toggle > .tag--draft,
+.toc__section > .tag--draft {
+  grid-area: draft;
+  margin-left: 0;
+  align-self: start;
+  font-weight: var(--toc-row-weight);
+  margin-top: 0.15em;
 }
 
-/* Click-to-toggle subsections: slide open/closed. No hover expand. */
+/* Subsections: one more indent step; same number column so 1.1 and 1.1.1 line up. */
 .toc__subsections-wrap {
   display: grid;
   grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
+  margin-left: calc(var(--space-2) + var(--toc-arrow-col) + var(--toc-col-gap));
+  padding-left: var(--toc-indent-step);
 }
 
 .toc__subsections-wrap > .toc__subsections {
@@ -386,26 +408,93 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
 }
 
 .toc__subsections {
-  margin: var(--space-1) 0 var(--space-2);
-  padding-left: var(--toc-indent);
+  margin: 0 0 var(--space-2);
+  padding-left: 0;
 }
 
 .toc__subsections li {
   margin: 0;
 }
 
-.toc li.is-current > a,
+.toc__sub-link {
+  display: grid;
+  grid-template-columns: var(--toc-num-width) minmax(0, 1fr);
+  column-gap: var(--toc-col-gap);
+  align-items: start;
+  color: var(--toc-sub-color);
+  text-decoration: none;
+  font-weight: var(--toc-row-weight);
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+  padding: var(--space-1) var(--space-2) var(--space-1) 0;
+  border-radius: var(--radius-button);
+}
+
+.toc__sub-num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  padding-top: 0.05em;
+}
+
+.toc__sub-title {
+  min-width: 0;
+}
+
+/* Current page: one highlight (accent bar + tint). Not bold. */
+.toc li.is-current > .toc__sub-link,
+.toc li.is-current > a {
+  font-weight: var(--toc-row-weight);
+  color: var(--color-ink);
+  background: var(--toc-current-bg);
+  box-shadow: inset var(--toc-current-accent-width) 0 0 0 var(--toc-current-accent);
+  border-radius: 0 var(--radius-button) var(--radius-button) 0;
+}
+
 .toc li.is-current-section > .toc__section-toggle,
 .toc li.is-current-section > a {
-  font-weight: var(--font-weight-bold);
+  font-weight: var(--toc-row-weight);
   color: var(--color-ink);
 }
 
-.toc li.is-current > a {
-  background: var(--color-current-bg);
+/* ----- Variant A: Clean outline ----- */
+.toc--a .toc__kicker {
+  letter-spacing: 0.1em;
 }
 
-/* Learning Objectives: always bullets, never numbered (numbers look like subsections). */
+/* ----- Variant B: Grouped cards with a file-tree guide ----- */
+.toc--b .toc__chapter {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3) 0 var(--space-2);
+  border-top: var(--border-width) solid var(--color-rule);
+}
+
+.toc--b .toc__chapter:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.toc--b .toc__subsections-wrap {
+  border-left: 2px solid var(--toc-guide-color);
+}
+
+/* ----- Variant C: Minimal numbers, chevron on the right ----- */
+.toc--c .toc__section-toggle,
+.toc--c .toc__section-fallback {
+  grid-template-columns: var(--toc-num-width) minmax(0, 1fr) auto var(--toc-arrow-col);
+  grid-template-areas: "num title draft arrow";
+}
+
+.toc--c .toc__subsections-wrap {
+  margin-left: var(--space-2);
+  padding-left: 0;
+}
+
+.toc--c .toc__sub-num {
+  color: var(--color-toc-kicker);
+}
+
+/* Learning Objectives: always bullets
+, never numbered (numbers look like subsections). */
 .article h2 + ul {
   list-style-type: disc;
 }
@@ -1505,7 +1594,7 @@ a.pager__link:active {
 
 .toc__footer {
   margin: 0;
-  padding: var(--space-3) var(--header-pad-x) var(--space-5);
+  padding: var(--space-3) var(--space-2) var(--space-5);
 }
 
 .toc__footer-link {
@@ -1513,6 +1602,14 @@ a.pager__link:active {
   align-items: center;
   min-height: var(--min-target);
   min-width: var(--min-target);
+  color: var(--color-ink);
+  text-decoration: none;
+  padding: var(--space-1) 0;
+  font-weight: var(--toc-row-weight);
+}
+
+.toc__footer-link:hover {
+  color: var(--color-link-hover);
 }
 
 .coming-soon {

@@ -55,8 +55,8 @@ Example: to make Example boxes pale green, change line 50
 | 35 | `--set-color-header-rule` | `#d9d9d9` | Top bar bottom line |
 | 36 | `--set-color-footer-bg` | `#f7f7f7` | Footer and callout background |
 | 37 | `--set-color-nav-current` | `#ededed` | Highlight behind the current page in Contents |
-| 38 | `--set-nav-width` | `16rem` | Contents sidebar width |
-| 39 | `--set-nav-width-mid` | `16rem` | Sidebar width on mid-size screens |
+| 38 | `--set-nav-width` | `18rem` | Contents sidebar width |
+| 39 | `--set-nav-width-mid` | `18rem` | Sidebar width on mid-size screens |
 | 40 | `--set-content-width` | `42rem` | Max width of the reading column |
 | 41 | `--set-header-height` | `3.6rem` | Top bar height |
 
@@ -242,3 +242,22 @@ Click a section in the Contents to show or hide its subsections (Introduction fi
 | 141 | `--set-toc-section-toggle-duration` | `0.2s` | Open/close animation of a section's subsections |
 | 142 | `--set-toc-section-toggle-easing` | `ease` | Open/close easing |
 | 143 | `--set-toc-section-arrow-size` | `0.85em` | ▸ closed / ▾ open arrow size |
+
+## Contents Hierarchy (preview variant B)
+
+Grouped cards: each chapter is a group with a divider and heading; subsections sit under a thin vertical guide line, like a file tree.
+Bold is used only for chapter titles. The current page is marked with a left accent bar and a light tint, not bold. Section numbers sit in a fixed column with tabular figures so 1.1 and 1.1.1 line up. Long titles wrap with a hanging indent.
+
+| Line | Setting | Current value | What it changes |
+|---:|---|---|---|
+| 146 | `--set-toc-indent-step` | `0.85rem;` | One indent step per nesting level |
+| 147 | `--set-toc-num-width` | `3.15rem;` | Fixed column for 1.1 / 1.1.1 |
+| 148 | `--set-toc-arrow-col` | `1rem;` | Fixed column for the open/close arrow |
+| 149 | `--set-toc-col-gap` | `0.4rem;` | Gap between arrow, number, and title |
+| 150 | `--set-toc-chapter-weight` | `600;` | Chapter title weight (the only emphasis) |
+| 151 | `--set-toc-row-weight` | `400;` | Section and subsection weight |
+| 152 | `--set-toc-sub-color` | `#555555;` | Subsection title color |
+| 153 | `--set-toc-current-bg` | `#f2f4f6;` | Tint behind the current page |
+| 154 | `--set-toc-current-accent` | `#005773;` | Left accent bar on the current page |
+| 155 | `--set-toc-current-accent-width` | `3px;` | Accent bar thickness |
+| 156 | `--set-toc-guide-color` | `#c4c4c4;` | File-tree guide line (variant B) |

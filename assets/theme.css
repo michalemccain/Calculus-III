@@ -341,6 +341,17 @@
   --toc-section-toggle-duration: var(--set-toc-section-toggle-duration);
   --toc-section-toggle-easing: var(--set-toc-section-toggle-easing);
   --toc-section-arrow-size: var(--set-toc-section-arrow-size);
+  --toc-indent-step: var(--set-toc-indent-step);
+  --toc-num-width: var(--set-toc-num-width);
+  --toc-arrow-col: var(--set-toc-arrow-col);
+  --toc-col-gap: var(--set-toc-col-gap);
+  --toc-chapter-weight: var(--set-toc-chapter-weight);
+  --toc-row-weight: var(--set-toc-row-weight);
+  --toc-sub-color: var(--set-toc-sub-color);
+  --toc-current-bg: var(--set-toc-current-bg);
+  --toc-current-accent: var(--set-toc-current-accent);
+  --toc-current-accent-width: var(--set-toc-current-accent-width);
+  --toc-guide-color: var(--set-toc-guide-color);
   --breadcrumb-size: 0.8rem;
   --breadcrumb-sep: "/";
   --pager-radius: var(--radius-button);

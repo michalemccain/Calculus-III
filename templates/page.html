@@ -63,7 +63,7 @@
   <div class="toc-backdrop" data-toc-backdrop hidden></div>
 
   <div class="layout">
-    <aside id="toc" class="toc" aria-label="Table of contents">
+    <aside id="toc" class="toc toc--b" aria-label="Table of contents">
       <div class="toc__head">
         <h2 class="toc__heading">Contents</h2>
         <button type="button" class="toc-close" data-toc-close>
@@ -92,19 +92,24 @@
                 {% if section.subsections %}
                 <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="{% if section_current %}true{% else %}false{% endif %}" aria-controls="toc-subs-{{ chapter.number }}-{{ section.number }}">
                   <span class="toc__section-arrow" aria-hidden="true"></span>
-                  <span class="toc__section-label">{{ section.number_label }} {{ section.title }}</span>{% if section.draft %} <span class="tag tag--draft">Draft</span>{% endif %}
+                  <span class="toc__section-num">{{ section.number_label }}</span>
+                  <span class="toc__section-label">{{ section.title }}</span>
+                  {% if section.draft %}<span class="tag tag--draft">Draft</span>{% endif %}
                 </button>
                 <div class="toc__subsections-wrap" id="toc-subs-{{ chapter.number }}-{{ section.number }}"{% if not section_current %} inert{% endif %}>
                   <ol class="toc__subsections">
                     {% for sub in section.subsections %}
                     <li{% if page and page.slug == sub.slug %} class="is-current"{% endif %}>
-                      <a href="{{ rel(sub.href) }}"{% if page and page.slug == sub.slug %} aria-current="page"{% endif %}>{% if sub.number_label %}{{ sub.number_label }} {% endif %}{{ sub.subsection_title }}</a>
+                      <a class="toc__sub-link" href="{{ rel(sub.href) }}"{% if page and page.slug == sub.slug %} aria-current="page"{% endif %}>
+                        <span class="toc__sub-num">{% if sub.number_label %}{{ sub.number_label }}{% endif %}</span>
+                        <span class="toc__sub-title">{{ sub.subsection_title }}</span>
+                      </a>
                     </li>
                     {% endfor %}
                   </ol>
                 </div>
                 {% elif section.href %}
-                <a href="{{ rel(section.href) }}">{{ section.number_label }} {{ section.title }}</a>{% if section.draft %} <span class="tag tag--draft">Draft</span>{% endif %}
+                <a class="toc__section-fallback" href="{{ rel(section.href) }}"><span class="toc__section-num">{{ section.number_label }}</span> <span class="toc__section-label">{{ section.title }}</span></a>{% if section.draft %} <span class="tag tag--draft">Draft</span>{% endif %}
                 {% else %}
                 <span class="toc__coming-soon">{{ section.number_label }} {{ section.title }}</span>
                 {% endif %}
