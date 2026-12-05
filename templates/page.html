@@ -123,29 +123,93 @@
     </aside>
     <script>
       /* Apply remembered open/closed Contents sections before first paint.
-         The current section always starts open. No hover expand. */
+         The current section always starts open. No hover expand.
+         Then restore the sidebar scroll so it does not jump back to the top. */
       (function () {
         var open = null;
         try {
           var raw = localStorage.getItem("tb-toc-sections-open");
           open = raw ? JSON.parse(raw) : null;
         } catch (e) { open = null; }
-        if (!open || !Array.isArray(open)) return;
-        var set = Object.create(null);
-        for (var i = 0; i < open.length; i++) set[open[i]] = true;
-        var sections = document.querySelectorAll("#toc .toc__section[data-toc-section]");
-        for (var j = 0; j < sections.length; j++) {
-          var el = sections[j];
-          var shouldOpen = !!set[el.getAttribute("data-toc-section")] || el.classList.contains("is-current-section");
-          el.classList.toggle("is-open", shouldOpen);
-          var btn = el.querySelector("[data-toc-section-toggle]");
-          if (btn) btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
-          var panel = el.querySelector(".toc__subsections-wrap");
-          if (panel) {
-            if (shouldOpen) panel.removeAttribute("inert");
-            else panel.setAttribute("inert", "");
+        if (open && Array.isArray(open)) {
+          var set = Object.create(null);
+          for (var i = 0; i < open.length; i++) set[open[i]] = true;
+          var sections = document.querySelectorAll("#toc .toc__section[data-toc-section]");
+          for (var j = 0; j < sections.length; j++) {
+            var el = sections[j];
+            var shouldOpen = !!set[el.getAttribute("data-toc-section")] || el.classList.contains("is-current-section");
+            el.classList.toggle("is-open", shouldOpen);
+            var btn = el.querySelector("[data-toc-section-toggle]");
+            if (btn) btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+            var panel = el.querySelector(".toc__subsections-wrap");
+            if (panel) {
+              if (shouldOpen) panel.removeAttribute("inert");
+              else panel.setAttribute("inert", "");
+            }
           }
         }
+
+        var toc = document.getElementById("toc");
+        if (!toc) return;
+        var SCROLL_KEY = "tb-toc-scroll";
+
+        function tocScroller() {
+          function canScroll(node) {
+            if (!node) return false;
+            var oy = window.getComputedStyle(node).overflowY;
+            return (oy === "auto" || oy === "scroll" || oy === "overlay") &&
+              node.scrollHeight > node.clientHeight + 1;
+          }
+          if (canScroll(toc)) return toc;
+          var nodes = toc.querySelectorAll("*");
+          for (var k = 0; k < nodes.length; k++) {
+            if (canScroll(nodes[k])) return nodes[k];
+          }
+          return toc;
+        }
+
+        function saveTocScroll() {
+          var box = tocScroller();
+          if (!box) return;
+          try {
+            sessionStorage.setItem(SCROLL_KEY, JSON.stringify({
+              top: box.scrollTop,
+              id: box.id || "toc"
+            }));
+          } catch (e) {}
+        }
+
+        function restoreTocScroll() {
+          var box = tocScroller();
+          if (!box) return;
+          var saved = null;
+          try {
+            var sraw = sessionStorage.getItem(SCROLL_KEY);
+            saved = sraw ? JSON.parse(sraw) : null;
+          } catch (e) { saved = null; }
+          if (saved && typeof saved.top === "number") {
+            box.scrollTop = saved.top;
+            return;
+          }
+          /* First visit or arrived from outside: only if the current item
+             would be off-screen. Adjust the sidebar scroller only — never
+             the main page (do not use Element.scrollIntoView). */
+          var current = toc.querySelector("[aria-current='page']") ||
+            toc.querySelector("li.is-current") ||
+            toc.querySelector("li.is-current-section");
+          if (!current) return;
+          var s = box.getBoundingClientRect();
+          var r = current.getBoundingClientRect();
+          if (r.top < s.top) box.scrollTop += r.top - s.top;
+          else if (r.bottom > s.bottom) box.scrollTop += r.bottom - s.bottom;
+        }
+
+        restoreTocScroll();
+        toc.addEventListener("click", function (ev) {
+          var a = ev.target && ev.target.closest ? ev.target.closest("a[href]") : null;
+          if (a && toc.contains(a)) saveTocScroll();
+        }, true);
+        window.addEventListener("pagehide", saveTocScroll);
       })();
     </script>
 
@@ -153,9 +217,9 @@
       {% if page %}
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
-          <li><a href="{{ rel('index.html') }}">{{ book.title }}</a></li>
-          <li><span>Chapter {{ page.chapter }} · {{ page.chapter_title }}</span></li>
-          <li><a href="{{ rel(page.section_href) }}">{{ page.section_label }} {{ page.section_title }}</a></li>
+          <li>{{ book.title }}</li>
+          <li>Chapter {{ page.chapter }} · {{ page.chapter_title }}</li>
+          <li>{{ page.section_label }} {{ page.section_title }}</li>
           <li aria-current="page">{{ page.label }}</li>
         </ol>
       </nav>

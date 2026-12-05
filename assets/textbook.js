@@ -191,6 +191,18 @@
 
   initSectionToggles();
 
+  /* Re-apply the sidebar scroll after section open state is final, in case
+     heights changed slightly after the early inline restore. */
+  (function restoreTocScrollLate() {
+    var toc = document.getElementById("toc");
+    if (!toc) return;
+    try {
+      var raw = sessionStorage.getItem("tb-toc-scroll");
+      var saved = raw ? JSON.parse(raw) : null;
+      if (saved && typeof saved.top === "number") toc.scrollTop = saved.top;
+    } catch (e) {}
+  })();
+
   window.addEventListener("storage", function (event) {
     if (event.key !== SECTION_STORAGE_KEY) return;
     const stored = loadOpenSections();
