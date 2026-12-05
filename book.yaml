@@ -6,7 +6,7 @@ description: >
   Interactive Lessons for Calculus III (MATH V21C) at Ventura College.
 # Home page paragraph (one place to update when a section is added).
 home_intro: >
-  This is the Interactive Lessons for Calculus III (MATH V21C) at Ventura College. Sections 2.1, Vectors in the Plane, and 2.2, Vectors in Three Dimensions, are available below. Later sections will appear as they are written.
+  This is the Interactive Lessons for Calculus III (MATH V21C) at Ventura College. Sections are being prepared.
 
 # Pages built only by a preview build (scripts/build.py --preview), never in
 # the contents and never on the live site.
@@ -17,10 +17,10 @@ preview_pages:
 # Single table of contents. The build uses this list to generate the
 # sidebar, breadcrumbs, and previous/next links. Chapter 0 is reserved
 # for test and demo pages. Published content is OpenStax Calculus
-# Volume 3, starting with section 2.1 (CC BY-NC-SA 4.0). Order comes
-# only from this file. Sections marked draft: true were bulk-imported
-# (Dec 4, 2026) and appear only in preview builds; the live build skips
-# them. Remove draft: true only after Michael approves that section.
+# Volume 3 (CC BY-NC-SA 4.0). Order comes only from this file. Sections
+# marked draft: true (including 2.1 and 2.2, re-imported Dec 4, 2026)
+# appear only in preview builds; the live build skips them. Remove
+# draft: true only after Michael approves that section.
 toc:
   - chapter: 0
     title: Tests and Demos
@@ -203,7 +203,8 @@ toc:
     sections:
       - section: 1
         title: Vectors in the Plane
-        # OpenStax trial: content from Calculus Volume 3 (OpenStax), CC BY-NC-SA 4.0.
+        draft: true   # imported, not approved: preview only, never on the live book
+        # OpenStax: content from Calculus Volume 3 (OpenStax), CC BY-NC-SA 4.0.
         source:
           book: Calculus Volume 3
           authors: Gilbert Strang and Edwin “Jed” Herman
@@ -236,6 +237,7 @@ toc:
             title: Section 2.1 Exercises
       - section: 2
         title: Vectors in Three Dimensions
+        draft: true   # imported, not approved: preview only, never on the live book
         # OpenStax: content from Calculus Volume 3 (OpenStax), CC BY-NC-SA 4.0.
         source:
           book: Calculus Volume 3

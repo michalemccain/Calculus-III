@@ -397,7 +397,15 @@ def load_pages(book: dict, dev: bool = False, drafts: bool = False) -> tuple[lis
             + ", ".join(extras)
         )
     if not pages:
-        raise BuildError("book.yaml toc produced no pages.")
+        # A live build can have zero published sections when every section is
+        # still a draft. Write the site shell (home, 404, glossary) with an
+        # empty Contents. Dev and preview builds should still have pages.
+        if dev or drafts:
+            raise BuildError("book.yaml toc produced no pages.")
+        warnings.append(
+            "No published sections in book.yaml; writing the site shell only."
+        )
+        return pages, toc, warnings
     return pages, toc, warnings
 
 

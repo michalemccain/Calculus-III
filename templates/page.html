@@ -191,6 +191,7 @@
           <h1>{{ book.title }}</h1>
           <p class="lede">{{ book.subtitle }} by {{ book.author }}, {{ book.institution }}.</p>
           <p>{{ book.home_intro | default('') | trim }}</p>
+          {% if toc %}
           <nav class="home-toc" aria-label="Book contents">
             {% for chapter in toc %}
             <section class="home-toc__chapter">
@@ -213,6 +214,7 @@
             </section>
             {% endfor %}
           </nav>
+          {% endif %}
         </article>
         {% endif %}
       </main>
