@@ -440,6 +440,11 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
   min-width: 0;
 }
 
+/* Exercises have no number: title sits flush with the number column, no empty gap. */
+.toc__sub-link--exercises {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 /* Current page: accent text at medium weight, light tint. No bold, no inset bar. */
 .toc li.is-current > .toc__sub-link,
 .toc li.is-current > a {
@@ -2058,4 +2063,23 @@ a.tb-ref {
 .toc__chapter-label:hover .toc__name { text-decoration: none; }
 
 /* No underlines on navigation links (Contents and breadcrumb), at rest or on hover. */
-.toc a, .toc a:hover, .toc a:focus, .breadcrumb a, .breadcrumb a:hover { text-decoration: none; }
+.toc a,
+.toc a:link,
+.toc a:visited,
+.toc a:hover,
+.toc a:focus,
+.toc a:focus-visible,
+.toc a:active,
+.toc button,
+.toc button:hover,
+.toc button:focus,
+.toc button:focus-visible,
+.breadcrumb a,
+.breadcrumb a:link,
+.breadcrumb a:visited,
+.breadcrumb a:hover,
+.breadcrumb a:focus,
+.breadcrumb a:focus-visible,
+.breadcrumb a:active {
+  text-decoration: none;
+}

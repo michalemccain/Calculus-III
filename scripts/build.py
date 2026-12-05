@@ -104,6 +104,28 @@ def section_label(chapter: int, section: int) -> str:
     return f"{chapter}.{section}"
 
 
+def is_exercises_entry(sub: dict) -> bool:
+    """True for the section exercises page (yaml flag or canonical filename)."""
+    if sub.get("exercises"):
+        return True
+    return str(sub.get("file", "")).endswith("section-exercises.tex")
+
+
+def exercises_title(chapter: int, section: int, title: str) -> str:
+    """Always 'Section X.Y Exercises', even if a source title was shortened to 'Exercises'."""
+    expected = f"Section {section_label(chapter, section)} Exercises"
+    stripped = title.strip()
+    if stripped in {"Exercises", "Section Exercises"} or not stripped:
+        return expected
+    return stripped
+
+
+def nav_label(number: str, title: str) -> str:
+    """Visible name for headings, breadcrumbs, the pager, and <title>."""
+    number = (number or "").strip()
+    return f"{number} {title}".strip() if number else title
+
+
 def href_for(slug: str) -> str:
     return f"{slug}.html"
 
@@ -339,7 +361,10 @@ def load_pages(book: dict, dev: bool = False, drafts: bool = False) -> tuple[lis
                             f"{filename}: metadata {key}={meta[key]} "
                             f"does not match book.yaml toc ({expected})."
                         )
+                exercises = is_exercises_entry(sub)
                 title = str(sub["title"])
+                if exercises:
+                    title = exercises_title(chapter_num, section_num, title)
                 slug = path.stem
                 if slug in seen_slugs:
                     raise BuildError(
@@ -362,14 +387,17 @@ def load_pages(book: dict, dev: bool = False, drafts: bool = False) -> tuple[lis
                     "slug": slug,
                     "href": href_for(slug),
                     "number_label": (
-                        "" if sub.get("intro") else number_label(chapter_num, section_num, subsection)
+                        "" if (sub.get("intro") or exercises)
+                        else number_label(chapter_num, section_num, subsection)
                     ),
                     "section_label": section_label(chapter_num, section_num),
                     "intro": bool(sub.get("intro", False)),
+                    "exercises": exercises,
                     # OpenStax trial: attribution for imported sections.
                     "attribution": sec.get("source"),
                     "draft": bool(sec.get("draft", False)),
                 }
+                page["label"] = nav_label(page["number_label"], page["subsection_title"])
                 pages.append(page)
                 section_entry["subsections"].append(page)
                 if section_entry["href"] is None:
@@ -792,9 +820,10 @@ def write_preview_pages(book, toc, template, class_map, macros, index, glossary,
             "section_title": "Preview only", "subsection": 0,
             "subsection_title": str(entry["title"]), "placeholder": False,
             "slug": slug, "href": href_for(slug), "number_label": "",
-            "section_label": "", "intro": True, "attribution": None,
+            "section_label": "", "intro": True, "exercises": False, "attribution": None,
             "prev": None, "next": None, "prev_section": None, "next_section": None,
         }
+        page["label"] = nav_label(page["number_label"], page["subsection_title"])
         page["chapter_href"] = page["section_href"] = page["href"]
         try:
             collect_page_labels(page, index)

@@ -11,7 +11,7 @@
       try { if (localStorage.getItem("tb-toc-collapsed") === "1") d.classList.add("toc-collapsed"); } catch (e) {}
     })(document.documentElement);
   </script>
-  <title>{% if not_found %}Page not found — {{ book.title }}{% elif is_glossary|default(false) %}Glossary — {{ book.title }}{% elif page %}{{ page.number_label }} {{ page.subsection_title }} — {{ book.title }}{% else %}{{ book.title }} · {{ book.subtitle }}{% endif %}</title>
+  <title>{% if not_found %}Page not found — {{ book.title }}{% elif is_glossary|default(false) %}Glossary — {{ book.title }}{% elif page %}{{ page.label }} — {{ book.title }}{% else %}{{ book.title }} · {{ book.subtitle }}{% endif %}</title>
   <meta name="description" content="{{ book.description | trim }}">
   <meta name="author" content="{{ book.author }}, {{ book.institution }}">
   {% if preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
@@ -46,12 +46,12 @@
       {% if page %}
       <nav class="toolbar-nav" aria-label="Previous and next subsection">
         {% if page.prev %}
-        <a class="toolbar-nav__btn" href="{{ rel(page.prev.href) }}" aria-label="Previous subsection: {{ page.prev.number_label }} {{ page.prev.subsection_title }}">‹</a>
+        <a class="toolbar-nav__btn" href="{{ rel(page.prev.href) }}" aria-label="Previous subsection: {{ page.prev.label }}">‹</a>
         {% else %}
         <span class="toolbar-nav__btn is-disabled" aria-disabled="true" title="No previous subsection">‹</span>
         {% endif %}
         {% if page.next %}
-        <a class="toolbar-nav__btn" href="{{ rel(page.next.href) }}" aria-label="Next subsection: {{ page.next.number_label }} {{ page.next.subsection_title }}">›</a>
+        <a class="toolbar-nav__btn" href="{{ rel(page.next.href) }}" aria-label="Next subsection: {{ page.next.label }}">›</a>
         {% else %}
         <span class="toolbar-nav__btn is-disabled" aria-disabled="true" title="No next subsection">›</span>
         {% endif %}
@@ -93,8 +93,8 @@
                   <ol class="toc__subsections">
                     {% for sub in section.subsections %}
                     <li{% if page and page.slug == sub.slug %} class="is-current"{% endif %}>
-                      <a class="toc__sub-link" href="{{ rel(sub.href) }}"{% if page and page.slug == sub.slug %} aria-current="page"{% endif %}>
-                        <span class="toc__sub-num">{% if sub.number_label %}{{ sub.number_label }}{% endif %}</span>
+                      <a class="toc__sub-link{% if sub.exercises %} toc__sub-link--exercises{% endif %}" href="{{ rel(sub.href) }}"{% if page and page.slug == sub.slug %} aria-current="page"{% endif %}>
+                        {% if not sub.exercises %}<span class="toc__sub-num">{% if sub.number_label %}{{ sub.number_label }}{% endif %}</span>{% endif %}
                         <span class="toc__sub-title">{{ sub.subsection_title }}</span>
                       </a>
                     </li>
@@ -152,7 +152,7 @@
           <li><a href="{{ rel('index.html') }}">{{ book.title }}</a></li>
           <li><span>Chapter {{ page.chapter }} · {{ page.chapter_title }}</span></li>
           <li><a href="{{ rel(page.section_href) }}">{{ page.section_label }} {{ page.section_title }}</a></li>
-          <li aria-current="page">{{ page.number_label }} {{ page.subsection_title }}</li>
+          <li aria-current="page">{{ page.label }}</li>
         </ol>
       </nav>
       {% endif %}
@@ -181,7 +181,7 @@
           </p>
           {% endif %}
           <p class="article__section-title">{{ page.section_label }} {{ page.section_title }}</p>
-          <h1>{% if page.number_label %}{{ page.number_label }} {% endif %}{{ page.subsection_title }}</h1>
+          <h1>{{ page.label }}</h1>
           {{ content | safe }}
         </article>
         {% else %}
@@ -200,7 +200,7 @@
               <ol>
                 {% for sub in section.subsections %}
                 <li>
-                  <a href="{{ rel(sub.href) }}">{{ sub.number_label }} {{ sub.subsection_title }}</a>
+                  <a href="{{ rel(sub.href) }}">{{ sub.label }}</a>
                   {% if sub.placeholder %}<span class="tag">Placeholder</span>{% endif %}
                 </li>
                 {% endfor %}
@@ -225,7 +225,7 @@
             {% if page.prev %}
             <a class="pager__link pager__link--prev" href="{{ rel(page.prev.href) }}">
               <span class="pager__dir">Previous subsection</span>
-              <span class="pager__title">{{ page.prev.number_label }} {{ page.prev.subsection_title }}</span>
+              <span class="pager__title">{{ page.prev.label }}</span>
             </a>
             {% else %}
             <span class="pager__link pager__link--prev is-disabled">
@@ -236,7 +236,7 @@
             {% if page.next %}
             <a class="pager__link pager__link--next" href="{{ rel(page.next.href) }}">
               <span class="pager__dir">Next subsection</span>
-              <span class="pager__title">{{ page.next.number_label }} {{ page.next.subsection_title }}</span>
+              <span class="pager__title">{{ page.next.label }}</span>
             </a>
             {% else %}
             <span class="pager__link pager__link--next is-disabled">

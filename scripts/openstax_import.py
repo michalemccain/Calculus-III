@@ -166,7 +166,8 @@ def toc_snippet(titles: list[str]) -> str:
         lines += [f"          - file: {rel}/{fname}", f"            subsection: {n}", f"            title: {t}"]
     n = len(SUBSECTIONS) + 1
     lines += [f"          - file: {rel}/{EXERCISES_FILE}", f"            subsection: {n}",
-              f"            title: Section {SECTION} Exercises"]
+              f"            title: Section {SECTION} Exercises",
+              "            exercises: true"]
     return "\n".join(lines)
 
 
