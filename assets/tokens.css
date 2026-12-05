@@ -144,15 +144,18 @@
 
   /* ===== CONTENTS HIERARCHY (variant B: Grouped cards: each chapter is a group with a divider and heading; subsections sit under a thin vertical guide line, like a file tree.) ===== */
   --set-toc-indent-step:                   0.85rem;  /* One indent step per nesting level */
-  --set-toc-num-width:                     3.15rem;  /* Fixed column for 1.1 / 1.1.1 */
+  --set-toc-num-width:                     2.6ch;  /* Section number column, sized to 1.1 */
+  --set-toc-sub-num-width:                 4ch;  /* Subsection number column, sized to 1.1.1 */
   --set-toc-arrow-col:                     1rem;  /* Fixed column for the open/close arrow */
-  --set-toc-col-gap:                       0.4rem;  /* Gap between arrow, number, and title */
+  --set-toc-col-gap:                       0.4rem;  /* Gap between the arrow and the number */
+  --set-toc-num-gap:                       0.45em;  /* Gap between the number and the title */
   --set-toc-chapter-weight:                600;  /* Chapter title weight (the only emphasis) */
   --set-toc-row-weight:                    400;  /* Section and subsection weight */
+  --set-toc-current-weight:                500;  /* Current page title weight (medium, not bold) */
   --set-toc-sub-color:                     #555555;  /* Subsection title color */
-  --set-toc-current-bg:                    #f2f4f6;  /* Tint behind the current page */
-  --set-toc-current-accent:                #005773;  /* Left accent bar on the current page */
-  --set-toc-current-accent-width:          3px;  /* Accent bar thickness */
+  --set-toc-current-bg:                    #ebf2f4;  /* Very light accent tint behind the current page */
+  --set-toc-current-accent:                #005773;  /* Current page text, and the bar on the tree guide */
+  --set-toc-current-accent-width:          2px;  /* Accent bar thickness, matches the guide */
   --set-toc-guide-color:                   #c4c4c4;  /* File-tree guide line (variant B) */
 }
 

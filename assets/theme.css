@@ -343,10 +343,13 @@
   --toc-section-arrow-size: var(--set-toc-section-arrow-size);
   --toc-indent-step: var(--set-toc-indent-step);
   --toc-num-width: var(--set-toc-num-width);
+  --toc-sub-num-width: var(--set-toc-sub-num-width);
   --toc-arrow-col: var(--set-toc-arrow-col);
   --toc-col-gap: var(--set-toc-col-gap);
+  --toc-num-gap: var(--set-toc-num-gap);
   --toc-chapter-weight: var(--set-toc-chapter-weight);
   --toc-row-weight: var(--set-toc-row-weight);
+  --toc-current-weight: var(--set-toc-current-weight);
   --toc-sub-color: var(--set-toc-sub-color);
   --toc-current-bg: var(--set-toc-current-bg);
   --toc-current-accent: var(--set-toc-current-accent);

@@ -301,13 +301,13 @@ video {
   margin: 0;
 }
 
-/* Section row: fixed arrow column, fixed number column, wrapping title. */
+/* Section row: fixed arrow column, number column sized to 1.1, wrapping title. */
 .toc__section-toggle,
 .toc__section-fallback {
   display: grid;
   grid-template-columns: var(--toc-arrow-col) var(--toc-num-width) minmax(0, 1fr) auto;
   grid-template-areas: "arrow num title draft";
-  column-gap: var(--toc-col-gap);
+  column-gap: var(--toc-num-gap);
   align-items: start;
   width: 100%;
   margin: 0;
@@ -375,13 +375,13 @@ video {
   margin-top: 0.15em;
 }
 
-/* Subsections: one more indent step; same number column so 1.1 and 1.1.1 line up. */
+/* Subsections: one more indent step; number column sized to 1.1.1. */
 .toc__subsections-wrap {
   display: grid;
   grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
-  margin-left: calc(var(--space-2) + var(--toc-arrow-col) + var(--toc-col-gap));
+  margin-left: calc(var(--space-2) + var(--toc-arrow-col) + var(--toc-num-gap));
   padding-left: var(--toc-indent-step);
 }
 
@@ -418,8 +418,8 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
 
 .toc__sub-link {
   display: grid;
-  grid-template-columns: var(--toc-num-width) minmax(0, 1fr);
-  column-gap: var(--toc-col-gap);
+  grid-template-columns: var(--toc-sub-num-width) minmax(0, 1fr);
+  column-gap: var(--toc-num-gap);
   align-items: start;
   color: var(--toc-sub-color);
   text-decoration: none;
@@ -427,7 +427,7 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
   min-height: var(--min-target);
   min-width: var(--min-target);
   padding: var(--space-1) var(--space-2) var(--space-1) 0;
-  border-radius: var(--radius-button);
+  border-radius: 0;
 }
 
 .toc__sub-num {
@@ -440,14 +440,19 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
   min-width: 0;
 }
 
-/* Current page: one highlight (accent bar + tint). Not bold. */
+/* Current page: accent text at medium weight, light tint. No bold, no inset bar. */
 .toc li.is-current > .toc__sub-link,
 .toc li.is-current > a {
-  font-weight: var(--toc-row-weight);
-  color: var(--color-ink);
+  font-weight: var(--toc-current-weight);
+  color: var(--toc-current-accent);
   background: var(--toc-current-bg);
-  box-shadow: inset var(--toc-current-accent-width) 0 0 0 var(--toc-current-accent);
-  border-radius: 0 var(--radius-button) var(--radius-button) 0;
+  box-shadow: none;
+  border-radius: 0 2px 2px 0;
+}
+
+.toc li.is-current > .toc__sub-link:hover,
+.toc li.is-current > a:hover {
+  color: var(--toc-current-accent);
 }
 
 .toc li.is-current-section > .toc__section-toggle,
@@ -475,6 +480,27 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
 
 .toc--b .toc__subsections-wrap {
   border-left: 2px solid var(--toc-guide-color);
+  padding-left: 0;
+}
+
+/* Indent lives on the list so the current-row bar can sit on the guide
+   without leaving the overflow box (and without covering the number). */
+.toc--b .toc__subsections-wrap > .toc__subsections {
+  padding-left: var(--toc-indent-step);
+}
+
+.toc--b .toc__subsections li.is-current {
+  margin-left: calc(-1 * var(--toc-indent-step));
+  padding-left: var(--toc-indent-step);
+  background: var(--toc-current-bg);
+  border-radius: 0 2px 2px 0;
+  box-shadow: inset var(--toc-current-accent-width) 0 0 0 var(--toc-current-accent);
+}
+
+.toc--b li.is-current > .toc__sub-link,
+.toc--b li.is-current > a {
+  background: transparent;
+  border-radius: 0;
 }
 
 /* ----- Variant C: Minimal numbers, chevron on the right ----- */
