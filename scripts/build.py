@@ -838,6 +838,31 @@ def write_preview_pages(book, toc, template, class_map, macros, index, glossary,
     (OUTPUT_DIR / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
 
 
+def format_whats_new(raw: str) -> str:
+    """Turn commit subjects (or a preformatted line) into the banner's what's-new text."""
+    text = (raw or "").strip()
+    if not text or text == "Same as the live book.":
+        return "Same as the live book."
+    if text.startswith("What's new:") or text.startswith("Same as the live book"):
+        return text
+    items = [line.strip() for line in text.splitlines() if line.strip()]
+    if len(items) == 1 and " · " in items[0]:
+        items = [part.strip() for part in items[0].split(" · ") if part.strip()]
+    extra = len(items) > 3
+    line = " · ".join(items[:3])
+    if extra:
+        line += " · …"
+    return f"What's new: {line}"
+
+
+def preview_whats_new(git) -> str:
+    raw = os.environ.get("TB_PREVIEW_WHATS_NEW")
+    if raw is not None and raw.strip():
+        return format_whats_new(raw)
+    log = git("log", "origin/main..HEAD", "--format=%s")
+    return format_whats_new(log)
+
+
 def preview_info(args: argparse.Namespace, book: dict) -> dict | None:
     if not (args.preview or os.environ.get("TB_PREVIEW", "").strip().lower() in {"1", "true", "yes", "on"}):
         return None
@@ -849,10 +874,14 @@ def preview_info(args: argparse.Namespace, book: dict) -> dict | None:
     from datetime import datetime
     from zoneinfo import ZoneInfo
     gallery = next((e for e in book.get("preview_pages") or []), None)
+    built = (os.environ.get("TB_PREVIEW_BUILT") or "").strip() or (
+        datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%a %b %-d, %-I:%M %p PT")
+    )
     return {
         "branch": os.environ.get("TB_PREVIEW_BRANCH") or git("rev-parse", "--abbrev-ref", "HEAD") or "local",
         "sha": (os.environ.get("TB_PREVIEW_SHA") or git("rev-parse", "HEAD"))[:7],
-        "built": datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%b %-d, %Y %-I:%M %p PT"),
+        "built": built,
+        "whats_new": preview_whats_new(git),
         "gallery": href_for(Path(gallery["file"]).stem) if gallery else None,
         "live_url": "https://michalemccain.github.io/Calculus-III/",
     }
@@ -894,7 +923,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument(
         "--preview",
         action="store_true",
-        help="Preview build: PREVIEW banner, noindex, robots.txt, and the "
+        help="Preview build: Latest preview banner, noindex, robots.txt, and the "
         "preview_pages from book.yaml (figure gallery). Also TB_PREVIEW=1. "
         "Never deploy a preview build to the live site.",
     )

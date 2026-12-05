@@ -1,10 +1,11 @@
 # Preview: every push to a branch other than main builds the site in preview mode
-# (PREVIEW banner, noindex, drafts and the figure gallery included) and publishes it to
-# the separate repo michalemccain/Calculus-III-preview (GitHub Pages, gh-pages branch):
-#   latest push of any branch:  https://michalemccain.github.io/Calculus-III-preview/
-#   each branch:                https://michalemccain.github.io/Calculus-III-preview/b/<branch>/
-# It never touches the live book. The live site deploys only from main, behind the
-# github-pages approval environment in pages.yml.
+# (Latest preview banner, noindex, drafts and the figure gallery included) and
+# publishes it to the separate repo michalemccain/Calculus-III-preview (GitHub Pages,
+# gh-pages branch) at one permanent address:
+#   https://michalemccain.github.io/Calculus-III-preview/latest/
+# The preview root redirects to /latest/. Old /b/<branch>/ snapshots are removed
+# on each publish. It never touches the live book. The live site deploys only
+# from main, behind the github-pages approval environment in pages.yml.
 name: Preview
 
 on:
@@ -26,6 +27,35 @@ jobs:
     steps:
       - name: Check out
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+
+      - name: Fetch main for what's-new
+        run: git fetch --no-tags origin main:refs/remotes/origin/main
+
+      - name: Collect preview metadata
+        run: |
+          built=$(TZ=America/Los_Angeles date '+%a %b %-d, %-I:%M %p PT')
+          mapfile -t subjects < <(git log origin/main..HEAD --format=%s)
+          n=${#subjects[@]}
+          if [ "$n" -eq 0 ]; then
+            whats='Same as the live book.'
+          else
+            joined=""
+            for i in 0 1 2; do
+              [ "$i" -lt "$n" ] || break
+              [ -n "$joined" ] && joined="$joined · "
+              joined="$joined${subjects[$i]}"
+            done
+            [ "$n" -gt 3 ] && joined="$joined · …"
+            whats="What's new: $joined"
+          fi
+          echo "TB_PREVIEW_BUILT=$built" >> "$GITHUB_ENV"
+          {
+            echo "TB_PREVIEW_WHATS_NEW<<PREVIEW_WHATS_EOF"
+            printf '%s\n' "$whats"
+            echo "PREVIEW_WHATS_EOF"
+          } >> "$GITHUB_ENV"
 
       - name: Set up Python
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
@@ -62,7 +92,6 @@ jobs:
 
       - name: Preview links
         run: |
-          slug=$(echo "${{ github.ref_name }}" | tr '/' '-' | tr -cd 'A-Za-z0-9._-')
           echo "### Preview" >> "$GITHUB_STEP_SUMMARY"
-          echo "- Latest: https://michalemccain.github.io/Calculus-III-preview/" >> "$GITHUB_STEP_SUMMARY"
-          echo "- This branch: https://michalemccain.github.io/Calculus-III-preview/b/$slug/" >> "$GITHUB_STEP_SUMMARY"
+          echo "- Latest preview: https://michalemccain.github.io/Calculus-III-preview/latest/" >> "$GITHUB_STEP_SUMMARY"
+          echo "- SHA: ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"

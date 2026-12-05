@@ -2086,6 +2086,9 @@ a.tb-ref {
   color: inherit;
   font-weight: var(--font-weight-bold);
 }
+.preview-banner__whats-new {
+  flex: 1 0 100%;
+}
 
 /* ----- Tables: one shared look (settings in tokens.css, TABLES) ----- */
 

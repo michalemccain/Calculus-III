@@ -3,7 +3,7 @@
 Edit **`assets/tokens.css`**. Every page (and every interactive figure) reads these values,
 so one change restyles the entire book. Then either:
 
-- **push the branch** → a preview is live at https://michalemccain.github.io/Calculus-III-preview/
+- **push the branch** → a preview is live at https://michalemccain.github.io/Calculus-III-preview/latest/
   in about 2 minutes (workflow `Preview`), or
 - on the box: `scripts/preview.sh` (builds locally and publishes the same preview), or
 - locally only: `venv/bin/python scripts/build.py && python -m http.server 8000 --directory site-output`.

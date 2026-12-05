@@ -196,13 +196,16 @@ of `site-output`.
 
 - **Preview repo:** https://github.com/michalemccain/Calculus-III-preview (public, GitHub Pages
   from its `gh-pages` branch, noindex + robots.txt Disallow).
-- **Latest preview:** https://michalemccain.github.io/Calculus-III-preview/ — whatever branch was
-  pushed last. **Per branch:** `https://michalemccain.github.io/Calculus-III-preview/b/<branch>/`
-  (slashes become dashes, e.g. `b/infra-fast-sitewide/`).
+- **Latest preview:** https://michalemccain.github.io/Calculus-III-preview/latest/ — one permanent
+  address, replaced on every push to a branch other than `main`. The preview root
+  (`https://michalemccain.github.io/Calculus-III-preview/`) redirects there. Old per-branch
+  `/b/<branch>/` snapshots are removed on each publish.
 - **How:** `.github/workflows/preview.yml` runs on every push to a branch other than `main`:
-  `build.py --preview` (PREVIEW banner, noindex, draft sections and the figure gallery included),
-  then `scripts/publish_preview.sh` force-pushes one orphan commit to the preview repo with the
+  `build.py --preview` (Latest preview banner with Pacific build time and what's new versus
+  `main`, noindex, draft sections and the figure gallery included), then
+  `scripts/publish_preview.sh` force-pushes one orphan commit to the preview repo with the
   SSH deploy key stored as the `PREVIEW_DEPLOY_KEY` secret (write access to the preview repo only).
+  One concurrency group (`preview-publish`) keeps publishes from racing.
 - **Box fallback:** `scripts/preview.sh` builds locally and publishes with the box's GitHub login.
 - Branch pushes also run the normal build + quick check in `pages.yml`; only `main` can deploy,
   and only after Michael approves the `github-pages` environment.

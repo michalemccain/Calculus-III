@@ -25,10 +25,11 @@
   <a class="skip-link" href="#main">Skip to content</a>
   {% if preview %}
   <div class="preview-banner" role="note">
-    <strong class="preview-banner__tag">PREVIEW, not the live book</strong>
-    <span>Branch <code>{{ preview.branch }}</code> · {{ preview.sha }} · built {{ preview.built }}</span>
+    <strong class="preview-banner__tag">Latest preview</strong>
+    <span>built {{ preview.built }} · {{ preview.sha }}</span>
     {% if preview.gallery %}<a href="{{ rel(preview.gallery) }}">Figure gallery</a>{% endif %}
     <a href="{{ preview.live_url }}">Live book</a>
+    <span class="preview-banner__whats-new">{{ preview.whats_new }}</span>
   </div>
   {% endif %}
 

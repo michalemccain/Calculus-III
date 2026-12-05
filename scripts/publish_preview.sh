@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Publish a built preview site to michalemccain/Calculus-III-preview (gh-pages).
 #   scripts/publish_preview.sh <site-dir> <branch> <sha>
-# The site goes to the root (latest preview) and to b/<branch-slug>/ (kept per branch).
+# The site is published only at latest/ (one permanent address). The preview
+# root redirects to latest/. Any leftover /b/* snapshots are removed.
 # Auth: DEPLOY_KEY (CI secret, SSH deploy key on the preview repo) or, on the box,
 # the logged-in gh/git HTTPS credentials. Never pushes to the live repo.
 set -euo pipefail
 SITE=$(cd "$1" && pwd); BRANCH=$2; SHA=${3:-unknown}
-SLUG=$(echo "$BRANCH" | tr '/' '-' | tr -cd 'A-Za-z0-9._-')
-[ -n "$SLUG" ] || { echo "empty branch slug" >&2; exit 1; }
+[ -n "$BRANCH" ] || { echo "empty branch name" >&2; exit 1; }
 [ "$BRANCH" != "main" ] || { echo "refusing to publish main as a preview" >&2; exit 1; }
 grep -q 'name="robots" content="noindex' "$SITE/index.html" || { echo "not a preview build (no noindex); run build.py --preview" >&2; exit 1; }
 REPO=michalemccain/Calculus-III-preview
@@ -22,16 +22,30 @@ fi
 WORK=$(mktemp -d)
 git clone -q --depth 1 --branch gh-pages "$URL" "$WORK"
 cd "$WORK"
-# keep the per-branch folders, replace the root with this build
-find . -mindepth 1 -maxdepth 1 ! -name .git ! -name b -exec rm -rf {} +
-cp -a "$SITE"/. .
-mkdir -p b; rm -rf "b/$SLUG"; mkdir -p "b/$SLUG"; cp -a "$SITE"/. "b/$SLUG/"
-printf 'User-agent: *\nDisallow: /\n' > robots.txt; touch .nojekyll
-printf '{"branch":"%s","sha":"%s","published":"%s"}\n' "$BRANCH" "$SHA" "$(date -u +%FT%TZ)" > preview.json
+# Replace the whole tree (except .git): drop old /b/* snapshots and the previous latest/.
+find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+mkdir -p latest
+cp -a "$SITE"/. latest/
+cat > index.html <<'HTML'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="refresh" content="0; url=latest/">
+  <title>Latest preview</title>
+</head>
+<body>
+  <p>The latest preview is at <a href="latest/">https://michalemccain.github.io/Calculus-III-preview/latest/</a>.</p>
+</body>
+</html>
+HTML
+printf 'User-agent: *\nDisallow: /\n' > robots.txt
+touch .nojekyll
+printf '{"branch":"%s","sha":"%s","published":"%s"}\n' "$BRANCH" "$SHA" "$(date -u +%FT%TZ)" > latest/preview.json
 # one orphan commit, force-pushed: the preview repo never accumulates history
 git checkout -q --orphan fresh && git add -A
 git -c user.name="Preview bot" -c user.email="michalemccain@users.noreply.github.com" commit -qm "Preview: $BRANCH @ ${SHA:0:7}"
 git push -q -f origin fresh:gh-pages
 echo "Published $BRANCH @ ${SHA:0:7}"
-echo "  latest:      https://michalemccain.github.io/Calculus-III-preview/"
-echo "  this branch: https://michalemccain.github.io/Calculus-III-preview/b/$SLUG/"
+echo "  latest: https://michalemccain.github.io/Calculus-III-preview/latest/"
