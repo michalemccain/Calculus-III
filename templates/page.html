@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="{{ rel('assets/textbook.css') }}">
   <link rel="stylesheet" href="{{ rel('assets/generated-layout.css') }}">
   <link rel="stylesheet" href="{{ rel('assets/questions.css') }}">
+  <link rel="stylesheet" href="{{ rel('assets/search.css') }}">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -51,6 +52,9 @@
       </div>
       <div class="site-header__end">
       <p class="site-byline">{{ book.author }}, {{ book.institution }}</p>
+      <button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-controls="search" aria-label="Search" title="Search (press /)">
+        <svg class="search-toggle__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.7 12.7 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
       <div class="text-size" data-text-size>
         <button type="button" class="text-size__toggle" data-text-size-toggle aria-expanded="false" aria-controls="text-size-popover" aria-haspopup="dialog" aria-label="Text size">
           <span class="text-size__aa" aria-hidden="true">Aa</span>
@@ -383,8 +387,38 @@
     </div>
   </footer>
 
+  <div class="search" id="search" data-search hidden>
+    <div class="search__backdrop" data-search-close></div>
+    <div class="search__dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <div class="search__head">
+        <h2 class="search__title" id="search-title">Search</h2>
+        <button type="button" class="search__close" data-search-close>Close<span class="search__kbd" aria-hidden="true">Esc</span></button>
+      </div>
+      <div class="search__field">
+        <svg class="search__icon" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12.7 12.7 18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <input class="search__input" id="search-input" data-search-input type="search" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="search-results" aria-activedescendant="" aria-label="Search terms, theorems, and examples" placeholder="Search terms, theorems, examples…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+      </div>
+      <p class="search__status" id="search-status" role="status" aria-live="polite" data-search-status></p>
+      <div class="search__body" data-search-body tabindex="-1">
+        <div class="search__hint" data-search-hint>
+          <p class="search__hint-text">Jump to any term, theorem, or example. Try:</p>
+          <p class="search__chips">
+            <button type="button" class="search__chip" data-search-chip="cross product">cross product</button>
+            <button type="button" class="search__chip" data-search-chip="curl">curl</button>
+            <button type="button" class="search__chip" data-search-chip="parametric">parametric</button>
+            <button type="button" class="search__chip" data-search-chip="arc length">arc length</button>
+            <button type="button" class="search__chip" data-search-chip="divergence theorem">divergence theorem</button>
+          </p>
+        </div>
+        <div class="search__results" id="search-results" role="listbox" aria-label="Search results" data-search-results></div>
+      </div>
+      <p class="search__foot" aria-hidden="true"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span> <span><kbd>Enter</kbd> open</span> <span><kbd>Esc</kbd> close</span> <span class="search__foot-key"><kbd>/</kbd> opens search</span></p>
+    </div>
+  </div>
+
   <script type="application/json" id="tb-tex-macros">{{ tex_macros_json | default('{}') | safe }}</script>
   <script src="{{ rel('assets/textbook.js') }}"></script>
+  <script src="{{ rel('assets/search.js') }}" defer data-index="{{ rel('search-index.json') }}" data-katex="{{ rel('assets/questions/vendor/katex.mjs') }}"></script>
   <script type="module" src="{{ rel('assets/tb-controls.js') }}"></script>
   <script type="module" src="{{ rel('assets/tb-questions.js') }}"></script>
 </body>

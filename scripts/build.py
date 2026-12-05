@@ -20,6 +20,7 @@ import tempfile
 from pathlib import Path
 
 from site_lock import acquire_lock, publish_staging, release_lock
+from search_index import dump_index, extract_page, glossary_records
 
 import markdown
 import yaml
@@ -482,6 +483,8 @@ def copy_assets() -> None:
     shutil.copy2(ASSET_DIR / "theme.css", dest / "theme.css")
     shutil.copy2(ASSET_DIR / "textbook.css", dest / "textbook.css")
     shutil.copy2(ASSET_DIR / "textbook.js", dest / "textbook.js")
+    shutil.copy2(ASSET_DIR / "search.css", dest / "search.css")   # search dialog
+    shutil.copy2(ASSET_DIR / "search.js", dest / "search.js")
 
     # Local KaTeX CSS + fonts (relative url(fonts/...)), used by the
     # template and by harness/*.html. Fall back to node_modules if needed.
@@ -726,6 +729,7 @@ def render_pages(book: dict, pages: list[dict], toc: list[dict], preview: dict |
     warnings: list[str] = []
     index = LabelIndex()
     all_terms: list[dict] = []
+    search_records: list[dict] = []   # search-index.json (one per page + blocks + terms)
     draft_problems: list[dict] = []   # preview builds: a broken draft page is reported, not fatal
     for page in pages:
         try:
@@ -757,6 +761,9 @@ def render_pages(book: dict, pages: list[dict], toc: list[dict], preview: dict |
                 f"<pre>{_h.escape(str(exc))}</pre>"
             )
             n_math = "error"
+        # Search index: records for this page, and ids on blocks that had none.
+        page_records, html_body = extract_page(html_body, page)
+        search_records.extend(page_records)
         chapter_first = next(p for p in pages if p["chapter"] == page["chapter"])
         section_first = next(
             p
@@ -801,9 +808,26 @@ def render_pages(book: dict, pages: list[dict], toc: list[dict], preview: dict |
     print("  wrote site-output/404.html")
 
     write_glossary(book, toc, glossary, macros, all_terms, template, class_map, tex_macros_json)
+    write_search_index(search_records, glossary, all_terms, include_drafts=bool(preview))
     if preview:
         write_preview_pages(book, toc, template, class_map, macros, index, glossary, tex_macros_json)
     return class_map
+
+
+def write_search_index(records: list[dict], glossary: dict, occurrences: list[dict], include_drafts: bool) -> None:
+    """Write site-output/search-index.json.
+
+    The live build indexes only published pages: draft records are dropped here
+    even though load_pages already leaves draft pages out of a live build.
+    Glossary terms are indexed in a live build only when a published page uses
+    them. A --preview build includes everything (records from drafts carry d=1).
+    """
+    if not include_drafts:
+        records = [r for r in records if not r.get("d")]
+    records = records + glossary_records(glossary, occurrences, published_only=not include_drafts)
+    text = dump_index(records)
+    (OUTPUT_DIR / "search-index.json").write_text(text, encoding="utf-8")
+    print(f"  wrote site-output/search-index.json  ({len(records)} records, {len(text.encode('utf-8')) // 1024} KB)")
 
 
 def write_preview_pages(book, toc, template, class_map, macros, index, glossary, tex_macros_json) -> None:

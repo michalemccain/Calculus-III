@@ -1,0 +1,369 @@
+/* Search: header button and the centered dialog (a full-screen sheet on narrow screens).
+   Sizes and colors come from the --set-search-* lines in tokens.css. */
+
+.search-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+  padding: 0;
+  border: var(--border-width) solid var(--toolbar-btn-border);
+  border-radius: var(--radius-button);
+  background: var(--toolbar-btn-bg);
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.search-toggle__icon {
+  display: block;
+}
+
+@media (hover: hover) {
+  .search-toggle:hover {
+    background: var(--color-badge);
+  }
+}
+
+html.search-open {
+  overflow: hidden;
+}
+
+.search[hidden] {
+  display: none;
+}
+
+.search {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-search);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: var(--set-search-dialog-top) var(--space-4) var(--space-4);
+}
+
+.search__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--set-search-backdrop);
+}
+
+.search__dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, var(--set-search-dialog-width));
+  max-height: var(--set-search-dialog-max-height);
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border: var(--border-width) solid var(--color-frame);
+  border-radius: var(--radius-button);
+  box-shadow: var(--term-popup-shadow);
+  font-family: var(--font-ui);
+  overflow: hidden;
+}
+
+.search__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3) 0 var(--space-4);
+}
+
+.search__title {
+  margin: 0;
+  font-size: var(--font-size-kicker);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.search__close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+  padding: 0 var(--space-3);
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.search__kbd,
+.search__foot kbd {
+  display: inline-block;
+  padding: 0 var(--space-1);
+  border: var(--border-width) solid var(--color-frame);
+  border-radius: 3px;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-kicker);
+  line-height: 1.5;
+  color: var(--color-muted);
+}
+
+.search__field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0 var(--space-4);
+  border-bottom: var(--border-width) solid var(--color-frame);
+}
+
+.search__icon {
+  flex: 0 0 auto;
+  color: var(--color-muted);
+}
+
+.search__input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: var(--min-target);
+  padding: var(--space-2) var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--set-search-input-size);
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search__input::-webkit-search-cancel-button,
+.search__input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search__input:focus,
+.search__input:focus-visible {
+  outline: none;
+}
+
+.search__field:focus-within {
+  border-bottom-color: var(--color-focus);
+  box-shadow: 0 1px 0 0 var(--color-focus);
+}
+
+.search__status {
+  margin: 0;
+  padding: var(--space-2) var(--space-4) 0;
+  min-height: 1.6em;
+  font-size: var(--font-size-small);
+  color: var(--color-muted);
+}
+
+.search__body {
+  flex: 1 1 auto;
+  min-height: 6rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-2) var(--space-2);
+}
+
+.search__hint[hidden],
+.search__results[hidden] {
+  display: none;
+}
+
+.search__hint {
+  padding: var(--space-2) var(--space-2) var(--space-3);
+  color: var(--color-muted);
+  font-size: var(--font-size-small);
+}
+
+.search__hint-text {
+  margin: 0 0 var(--space-2);
+}
+
+.search__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.search__chip {
+  min-height: var(--min-target);
+  padding: 0 var(--space-3);
+  border: var(--border-width) solid var(--color-frame);
+  border-radius: 999px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .search__chip:hover,
+  .search__close:hover {
+    background: var(--color-badge);
+    color: var(--color-ink);
+  }
+}
+
+.search__group-label {
+  margin: 0;
+  padding: var(--space-3) var(--space-3) var(--space-1);
+  font-size: var(--font-size-kicker);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.search__item {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-button);
+  color: var(--color-ink);
+  text-decoration: none;
+  scroll-margin: var(--space-6) 0;
+}
+
+.search__item[aria-selected="true"] {
+  background: var(--set-search-active-bg);
+  box-shadow: inset 3px 0 0 var(--color-focus);
+}
+
+.search__result-title {
+  display: block;
+  font-size: var(--set-search-result-size);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+}
+
+.search__crumb,
+.search__snippet {
+  display: block;
+  font-size: var(--set-search-snippet-size);
+  line-height: 1.35;
+  color: var(--color-muted);
+}
+
+.search__snippet {
+  margin-top: 2px;
+  color: var(--color-ink);
+}
+
+.search__draft {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-1);
+  border: var(--border-width) solid var(--color-frame);
+  border-radius: 3px;
+  font-size: var(--font-size-kicker);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+.search mark {
+  padding: 0 1px;
+  border-radius: 2px;
+  background: var(--set-search-mark-bg);
+  color: inherit;
+}
+
+.search__eqs {
+  display: block;
+}
+
+.search__eq {
+  display: block;
+  margin-top: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  max-height: var(--set-search-eq-max-height);
+  overflow: auto;
+  background: var(--color-callout-bg);
+  border-radius: 3px;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  min-height: 1.8em;
+}
+
+.search__eq .katex-display {
+  margin: 0;
+}
+
+.search__eq code {
+  font-size: var(--font-size-small);
+  white-space: pre-wrap;
+}
+
+.search__foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-2) var(--space-4);
+  border-top: var(--border-width) solid var(--color-frame);
+  background: var(--color-callout-bg);
+  font-size: var(--font-size-kicker);
+  color: var(--color-muted);
+}
+
+/* The block you jumped to from a result flashes briefly. */
+.search-hit {
+  animation: search-hit var(--set-search-hit-duration) ease-out 1;
+}
+
+@keyframes search-hit {
+  0%, 35% { background-color: var(--set-search-hit-bg); box-shadow: 0 0 0 6px var(--set-search-hit-bg); }
+  100%    { background-color: transparent; box-shadow: 0 0 0 6px transparent; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-hit {
+    animation: none;
+    background-color: var(--set-search-hit-bg);
+    box-shadow: 0 0 0 6px var(--set-search-hit-bg);
+  }
+}
+
+/* Things the search can jump to clear the sticky header. */
+.box[id],
+.theorem[id],
+.tb-figure[id],
+.article h2[id] {
+  scroll-margin-top: calc(var(--header-height) + var(--space-5));
+}
+
+/* Narrow screens (breakpoint documented as --set-search-breakpoint-sheet, 720px): full-screen sheet. */
+@media (max-width: 719px) {
+  .search {
+    padding: 0;
+  }
+
+  .search__dialog {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .search__foot,
+  .search__kbd {
+    display: none;
+  }
+
+  .search__input {
+    font-size: max(var(--set-search-input-size), 16px); /* 16px+ stops iOS zooming into the field */
+  }
+}
+
+@media print {
+  .search,
+  .search-toggle {
+    display: none !important;
+  }
+}

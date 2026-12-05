@@ -300,3 +300,32 @@ An **Aa** button in the header (just before the previous/next arrows) opens a co
 | 179 | `--set-reader-scale-3` | `1.12` | Step 3: 112% |
 | 180 | `--set-reader-scale-4` | `1.25` | Step 4: 125% |
 | 181 | `--set-reader-scale-5` | `1.4` | Step 5: 140% |
+
+
+## Search
+
+A magnifying-glass button in the header (next to Aa), the `/` key (when you are not typing in a field), or Ctrl/Cmd-K opens a search dialog. It is a full-screen sheet below 720px and a centered dialog above. Everything runs in the browser: no server and no third-party code. Arrow keys move through the results, Enter opens one, Esc closes. Opening a result jumps to its block (opening a collapsed Example first) and flashes it briefly.
+
+**What is searched.** `scripts/build.py` writes `search-index.json` at the site root (served gzipped by Pages; it loads the first time the dialog opens). It has one record per subsection page, plus a record for each Definition, Theorem (and Rule/Corollary-style boxes), Example, note box, figure caption, h2 heading, and glossary term. Exercises and Checkpoints are not indexed. Each record has a title, a breadcrumb such as `Section 2.4 · The Cross Product › 2.4.1`, a URL with `#anchor`, a type code (S section, D definition, T theorem, E example, F figure, N note, M term), short plain text, and the LaTeX of one or two display equations (drawn with KaTeX when that result scrolls into view). Blocks that had no id (Definitions) get one (`sx-d-1`) in the built HTML so a result can link to them. Matching covers whole words, word starts, small typos, and plurals.
+
+**Live vs preview.** A live build indexes only published pages: draft sections are never in the index (today the live index is empty). A `--preview` build includes drafts and marks them `Draft` in the results. `scripts/check.py` fails if a live build's index has a draft record, an unresolvable URL or anchor, or pages from outside the published sections.
+
+| Line | Setting | Current value | What it changes |
+|---:|---|---|---|
+| 185 | `--set-search-dialog-width` | `44rem` | Dialog width on desktop |
+| 186 | `--set-search-dialog-top` | `8vh` | Gap above the dialog on desktop |
+| 187 | `--set-search-dialog-max-height` | `80vh` | Tallest the dialog gets before results scroll |
+| 188 | `--set-search-breakpoint-sheet` | `720px` | Narrower than this the dialog fills the screen (the `@media (max-width: 719px)` in `search.css` matches it) |
+| 189 | `--set-search-backdrop` | `rgba(0, 0, 0, 0.45)` | Dim layer behind the dialog |
+| 190 | `--set-search-input-size` | `1.15rem` | Text size in the search box |
+| 191 | `--set-search-result-size` | `0.95rem` | Result title size |
+| 192 | `--set-search-snippet-size` | `0.84rem` | Result snippet and breadcrumb size |
+| 193 | `--set-search-active-bg` | `#e8eef3` | Result under the arrow keys or pointer |
+| 194 | `--set-search-mark-bg` | `#ffe58a` | Highlight on matched words |
+| 195 | `--set-search-hit-bg` | `#fff1b8` | Flash on the block you jumped to |
+| 196 | `--set-search-hit-duration` | `2.4s` | How long the flash lasts (no animation with reduced motion; the color just shows) |
+| 197 | `--set-search-debounce` | `120` | Milliseconds to wait after typing before searching |
+| 198 | `--set-search-max-results` | `40` | Most results shown at once |
+| 199 | `--set-search-eq-max-height` | `7rem` | Tallest an equation in a result gets (then it scrolls) |
+
+Index size limits (characters of text per record) are at the top of `scripts/search_index.py`.

@@ -179,6 +179,24 @@
   --set-reader-scale-3:                    1.12;  /* Step 3: 112% */
   --set-reader-scale-4:                    1.25;  /* Step 4: 125% */
   --set-reader-scale-5:                    1.4;   /* Step 5: 140% */
+
+  /* ===== SEARCH (magnifying glass in the header, "/" or Ctrl/Cmd-K) =====
+     Sizes and colors of the search dialog. Debounce and result limits are read by search.js. */
+  --set-search-dialog-width:               44rem;     /* Dialog width on desktop (a full-screen sheet below the breakpoint) */
+  --set-search-dialog-top:                 8vh;       /* Gap above the dialog on desktop */
+  --set-search-dialog-max-height:          80vh;      /* Tallest the dialog gets before the results scroll */
+  --set-search-breakpoint-sheet:           720px;     /* Narrower than this the dialog fills the screen */
+  --set-search-backdrop:                   rgba(0, 0, 0, 0.45);  /* Dim layer behind the dialog */
+  --set-search-input-size:                 1.15rem;   /* Text size in the search box */
+  --set-search-result-size:                0.95rem;   /* Result title size */
+  --set-search-snippet-size:               0.84rem;   /* Result snippet and breadcrumb size */
+  --set-search-active-bg:                  #e8eef3;   /* Result under the arrow keys / pointer */
+  --set-search-mark-bg:                    #ffe58a;   /* Highlight on matched words */
+  --set-search-hit-bg:                     #fff1b8;   /* Flash on the block you jumped to */
+  --set-search-hit-duration:               2.4s;      /* How long the flash lasts */
+  --set-search-debounce:                   120;       /* Milliseconds to wait after typing before searching */
+  --set-search-max-results:                40;        /* Most results shown at once */
+  --set-search-eq-max-height:              7rem;      /* Tallest an equation in a result gets (then it scrolls) */
 }
 
 

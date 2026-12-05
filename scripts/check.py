@@ -15,6 +15,7 @@ Screenshots are saved under screenshots-review/.
 from __future__ import annotations
 
 import atexit
+import json
 import http.server
 import importlib.util
 import argparse
@@ -36,6 +37,7 @@ from _timing import T
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE_OUTPUT = ROOT / "site-output"
+BOOK_PATH = ROOT / "book.yaml"
 OUTPUT_DIR = SITE_OUTPUT
 SHOT_DIR = ROOT / "screenshots-review"
 MAX_SHOT_HEIGHT = 16384
@@ -1752,6 +1754,135 @@ def build_dev_site() -> Path:
     return dest
 
 
+SEARCH_TYPES = set("SDTEFNM")
+PAGE_FILE_RE = re.compile(r"^\d\d-\d\d-\d\d-.*\.html$")
+
+
+def check_search_index(site: Path, *, preview: bool, label: str) -> list[str]:
+    """search-index.json: well formed, every URL and #anchor resolves, and (live build) no drafts."""
+    problems: list[str] = []
+    path = site / "search-index.json"
+    if not path.is_file():
+        return [f"{label}: search-index.json is missing"]
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        records = data["r"]
+    except Exception as exc:  # noqa: BLE001
+        return [f"{label}: search-index.json is not valid ({exc})"]
+    if data.get("v") != 1 or data.get("n") != len(records):
+        problems.append(f"{label}: search-index.json header does not match its records")
+    ids_cache: dict[str, set[str]] = {}
+
+    def page_ids(rel: str) -> set[str] | None:
+        if rel not in ids_cache:
+            f = site / rel
+            ids_cache[rel] = set(re.findall(r'\bid="([^"]+)"', f.read_text(encoding="utf-8"))) if f.is_file() else None
+        return ids_cache[rel]
+
+    page_urls: set[str] = set()
+    for i, r in enumerate(records):
+        where = f"{label}: search record {i} ({r.get('t', '?')!r})"
+        if not all(isinstance(r.get(k), str) and r.get(k) for k in ("t", "u", "y")) or not isinstance(r.get("x", ""), str):
+            problems.append(f"{where} is missing a title, url, or type")
+            continue
+        if r["y"] not in SEARCH_TYPES:
+            problems.append(f"{where} has unknown type {r['y']!r}")
+        e = r.get("e", [])
+        if not isinstance(e, list) or len(e) > 2 or not all(isinstance(x, str) and x for x in e):
+            problems.append(f"{where} has a bad equation list")
+        rel, _, frag = r["u"].partition("#")
+        ids = page_ids(rel)
+        if ids is None:
+            problems.append(f"{where} points at {rel}, which is not in the site")
+            continue
+        if frag and frag not in ids:
+            problems.append(f"{where} points at #{frag}, which is not in {rel}")
+        if not frag:
+            page_urls.add(rel)
+        if not preview and r.get("d"):
+            problems.append(f"{where} is a draft record in a live build")
+    if preview:
+        missing = [f.name for f in site.iterdir() if PAGE_FILE_RE.match(f.name) and f.name not in page_urls]
+        if missing:
+            problems.append(f"{label}: {len(missing)} subsection page(s) have no search record, e.g. {missing[0]}")
+    return problems
+
+
+def check_live_search_index() -> list[str]:
+    """Build the live (non-preview) site twice into temp dirs and check the index holds only published pages.
+
+    1. the real book.yaml: no record may point at a draft page (today that means an empty index);
+    2. a copy with section 1.1 published: only section 1.1 pages appear, none from draft sections.
+    """
+    import contextlib
+    import io
+
+    import yaml
+
+    import build as build_mod
+
+    problems: list[str] = []
+    book = build_mod.load_book()
+    all_pages, _, _ = build_mod.load_pages(book, dev=False, drafts=True)
+    live_pages, _, _ = build_mod.load_pages(book, dev=False, drafts=False)
+    live_hrefs = {p["href"] for p in live_pages}
+    draft_hrefs = {p["href"] for p in all_pages} - live_hrefs
+
+    def build_live(book_file: Path, out: Path) -> bool:
+        saved = build_mod.BOOK_FILE
+        build_mod.BOOK_FILE = book_file
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(buf):
+                rc = build_mod.main(["--output", str(out)])
+        finally:
+            build_mod.BOOK_FILE = saved
+        if rc != 0:
+            problems.append("live search check: the live build failed:\n" + buf.getvalue()[-400:])
+        return rc == 0
+
+    tmp = Path(tempfile.mkdtemp(prefix="tb-live-search-"))
+    try:
+        site = tmp / "real" / "site"
+        if build_live(BOOK_PATH, site):
+            problems.extend(check_search_index(site, preview=False, label="live build"))
+            data = json.loads((site / "search-index.json").read_text(encoding="utf-8"))
+            for r in data["r"]:
+                rel = r["u"].partition("#")[0]
+                if rel in draft_hrefs:
+                    problems.append(f"live build: search record {r['t']!r} points at draft page {rel}")
+            if live_hrefs and not any(r["u"].partition("#")[0] in live_hrefs for r in data["r"]):
+                problems.append("live build: published pages exist but none is in the search index")
+
+        # Synthetic: publish only chapter 1, section 1 and confirm nothing else leaks in.
+        raw = yaml.safe_load(BOOK_PATH.read_text(encoding="utf-8"))
+        target = None
+        for ch in raw.get("toc") or []:
+            for sec in ch.get("sections") or []:
+                if ch.get("chapter") == 1 and sec.get("section") == 1:
+                    sec.pop("draft", None)
+                    target = sec
+        if target is None:
+            problems.append("live search check: could not find section 1.1 in book.yaml for the publish test")
+        else:
+            fake = tmp / "book-one-published.yaml"
+            fake.write_text(yaml.safe_dump(raw, allow_unicode=True, sort_keys=False), encoding="utf-8")
+            site2 = tmp / "one" / "site"
+            if build_live(fake, site2):
+                problems.extend(check_search_index(site2, preview=False, label="live build (1.1 published)"))
+                data2 = json.loads((site2 / "search-index.json").read_text(encoding="utf-8"))
+                pages2 = {r["u"].partition("#")[0] for r in data2["r"] if not r["u"].startswith("glossary.html")}
+                if not pages2:
+                    problems.append("live build (1.1 published): section 1.1 is published but not indexed")
+                stray = sorted(u for u in pages2 if not u.startswith("01-01-"))
+                if stray:
+                    problems.append(f"live build (1.1 published): index has pages outside section 1.1, e.g. {stray[0]}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return problems
+
+
+
 def run_static_checks(pages: dict[str, dict], *, include_source_links: bool = False) -> list[str]:
     problems: list[str] = []
     problems.extend(check_math(pages))
@@ -1969,6 +2100,10 @@ def main(argv: list[str] | None = None) -> int:
     with T.span("static: chapter-0 hidden + links/math/inline-style/KaTeX (student site)"):
         problems.extend(check_chapter0_hidden(pages))
         problems.extend(run_static_checks(pages, include_source_links=True))
+    with T.span("static: search index (student site + live build has no drafts)"):
+        is_preview_site = 'name="robots" content="noindex' in (student_site / "index.html").read_text(encoding="utf-8")
+        problems.extend(check_search_index(student_site, preview=is_preview_site, label="site-output"))
+        problems.extend(check_live_search_index())
     with T.span("static: hard-coded colors + root-absolute URLs"):
         problems.extend(check_hardcoded_colors())
         abs_problems, owned_hits = check_root_absolute_urls()

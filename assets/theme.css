@@ -209,6 +209,7 @@
   --z-skip: 1000;
   --z-header: 40;
   --z-popover: 45;
+  --z-search: 80;   /* above the Contents drawer (60) and its backdrop (50) */
   --z-backdrop: 50;
   --z-drawer: 60;
   --drawer-width: min(22rem, 92vw);
