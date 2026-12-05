@@ -1,0 +1,481 @@
+%---
+% chapter: 6
+% section: 6
+% subsection: 6
+% title: Section 6.6 Exercises
+%---
+% Source: OpenStax Calculus Volume 3, section 6.6, https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+For the following exercises, determine whether the statements are \emph{true or false}.
+
+\begin{exercise}
+\boxnumber{269}
+\label{exr-6-6-269}
+If surface \emph{S} is given by $\{(x,y,z):0\le x\le 1,0\le y\le 1,z=10\},$ then $\iint _{S}f(x,y,z)dS=\int _{0}^{1}\int _{0}^{1}f(x,y,10)dxdy.$
+\begin{solution}
+True
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{270}
+\label{exr-6-6-270}
+If surface \emph{S} is given by $\{(x,y,z):0\le x\le 1,0\le y\le 1,z=x\},$ then $\iint _{S}f(x,y,z)dS=\int _{0}^{1}\int _{0}^{1}f(x,y,x)dxdy.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{271}
+\label{exr-6-6-271}
+Surface $\mathbf{\text{r}}=\langle v\, \cos \, u,v\, \sin \, u,v^{2}\rangle ,\, \text{for}\, 0\le u\le \pi ,0\le v\le 2,$ is the same as surface $\mathbf{\text{r}}=\left\langle \sqrt{v}\, \cos \, 2u,\sqrt{v}\, \sin \, 2u,v \right\rangle ,$ for $0\le u\le \frac{\pi}{2},0\le v\le 4.$
+\begin{solution}
+True
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{272}
+\label{exr-6-6-272}
+Given the standard parameterization of a sphere, normal vectors $\text{t}_{u}^{}\, \times \, \text{t}_{v}$ are outward normal vectors.
+\end{exercise}
+
+For the following exercises, find parametric descriptions for the following surfaces.
+
+\begin{exercise}
+\boxnumber{273}
+\label{exr-6-6-273}
+Plane $3x-2y+z=2$
+\begin{solution}
+$\mathbf{\text{r}}(u,v)=\langle u,v,2-3u+2v\rangle$ for $-\infty \le u<\infty$ and $-\infty \le v<\infty .$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{274}
+\label{exr-6-6-274}
+Paraboloid $z=x^{2}+y^{2},$ for $0\le z\le 9.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{275}
+\label{exr-6-6-275}
+Plane $2x-4y+3z=16$
+\begin{solution}
+$\mathbf{\text{r}}(u,v)=\left\langle u,v,\frac{1}{3}(16-2u+4v) \right\rangle$ for $|u|<\infty$ and $|v|<\infty .$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{276}
+\label{exr-6-6-276}
+The frustum of cone $z^{2}=x^{2}+y^{2},\, \text{for}\, 2\le z\le 8$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{277}
+\label{exr-6-6-277}
+The portion of cylinder $x^{2}+y^{2}=9$ in the first octant, for $0\le z\le 3$
+
+\rasterimage{image-6-6-1.jpg}{A diagram in three dimensions of a section of a cylinder with radius 3. The center of its circular top is (0,0,3). The section exists for x, y, and z between 0 and 3.}
+\begin{solution}
+$\mathbf{\text{r}}(u,v)=\langle 3\, \cos \, u,3\, \sin \, u,v\rangle$ for $0\le u\le \frac{\pi}{2},0\le v\le 3$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{278}
+\label{exr-6-6-278}
+A cone with base radius \emph{r} and height \emph{h}, where \emph{r} and \emph{h} are positive constants
+\end{exercise}
+
+For the following exercises, use a computer algebra system to approximate the area of the following surfaces using a parametric description of the surface.
+
+\begin{exercise}
+\boxnumber{279}
+\label{exr-6-6-279}
+\textbf{[T]} Half cylinder $\{(r,\theta ,z):r=4,0\le \theta \le \pi ,0\le z\le 7\}$
+\begin{solution}
+$A=28\pi=87.9646$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{280}
+\label{exr-6-6-280}
+\textbf{[T]} Plane $z=10-x-y$ above square $|x|\le 2,|y|\le 2$
+\end{exercise}
+
+For the following exercises, let \emph{S} be the hemisphere $x^{2}+y^{2}+z^{2}=4,$ with $z\ge 0,$ and evaluate each surface integral.
+
+\begin{exercise}
+\boxnumber{281}
+\label{exr-6-6-281}
+$\iint _{S}zdS$
+\begin{solution}
+$\iint _{S}zdS=8\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{282}
+\label{exr-6-6-282}
+$\iint _{S}(x-2y)dS$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{283}
+\label{exr-6-6-283}
+$\iint _{S}(x^{2}+y^{2})zdS$
+\begin{solution}
+$\iint _{S}(x^{2}+y^{2})zdS=16\pi$
+\end{solution}
+\end{exercise}
+
+For the following exercises, evaluate $\int \int _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS$ for vector field \textbf{F}, where \textbf{N} is an upward pointing normal vector to surface \emph{S.}
+
+\begin{exercise}
+\boxnumber{284}
+\label{exr-6-6-284}
+$\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+2y\mathbf{\text{j}}-3z\mathbf{\text{k}},$ and \emph{S} is that part of plane $15x-12y+3z=6$ that lies above unit square $0\le x\le 1,0\le y\le 1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{285}
+\label{exr-6-6-285}
+$\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+y\mathbf{\text{j}},$ and \emph{S} is hemisphere $z=\sqrt{1-x^{2}-y^{2}}.$
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS=\dfrac{4\pi}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{286}
+\label{exr-6-6-286}
+$\mathbf{\text{F}}(x,y,z)=x^{2}\mathbf{\text{i}}+y^{2}\mathbf{\text{j}}+z^{2}\mathbf{\text{k}},$ and \emph{S} is the portion of plane $z=y+1$ that lies inside cylinder $x^{2}+y^{2}=1.$
+
+\rasterimage{image-6-6-2.jpg}{A cylinder and an intersecting plane shown in three-dimensions. S is the portion of the plane z = y + 1 inside the cylinder x\^{}2 + y \^{}2 = 1.}
+\end{exercise}
+
+For the following exercises, approximate the mass of the lamina that has the shape of given surface \emph{S.} Round to four decimal places.
+
+\begin{exercise}
+\boxnumber{287}
+\label{exr-6-6-287}
+\textbf{[T]} \emph{S} is surface $z=4-x-2y,\, \text{with}\, z\ge 0,\, x\ge 0,\, y\ge 0;\, \rho =x.$
+\begin{solution}
+$m\approx 13.0639$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{288}
+\label{exr-6-6-288}
+\textbf{[T]} \emph{S} is surface $z=x^{2}+y^{2},\, \text{with}\, z\le 1;\, \rho =z.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{289}
+\label{exr-6-6-289}
+\textbf{[T]} \emph{S} is surface $x^{2}+y^{2}+z^{2}=5,\, \text{with}\, z\ge 1;\, \rho =\theta ^{2}.$
+\begin{solution}
+$m\approx 228.5313$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{290}
+\label{exr-6-6-290}
+Evaluate $\iint _{S}(y^{2}z\mathbf{\text{i}}+y^{3}\mathbf{\text{j}}+xz\mathbf{\text{k}})\cdot dS,$ where \emph{S} is the surface of cube $-1\le x\le 1,-1\le y\le 1,\text{and}\, 0\le z\le 2.$ Assume an outward pointing normal.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{291}
+\label{exr-6-6-291}
+Evaluate surface integral $\iint _{S}gdS,$ where $g(x,y,z)=xz+2x^{2}-3xy$ and \emph{S} is the portion of plane $2x-3y+z=6$ that lies over unit square \emph{R}: $0\le x\le 1,\, 0\le y\le 1.$
+\begin{solution}
+$\iint _{S}gdS=3\sqrt{14}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{292}
+\label{exr-6-6-292}
+Evaluate $\iint _{S}(x^{2}+y-z)dS,$ where $S$ is the surface defined parametrically by $\mathbf{\text{r}}(u,v)=(2u+v)\mathbf{\text{i}}+(u-2v)\mathbf{\text{j}}+(u+3v)\mathbf{\text{k}}$ for $0\le u\le 1,\, \text{and}\, 0\le v\le 2.$
+
+\rasterimage{image-6-6-3.jpg}{A three-dimensional diagram of the given surface, which appears to be a steeply sloped plane stretching through the (x,y) plane.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{293}
+\label{exr-6-6-293}
+\textbf{[T]} Evaluate $\iint _{S}(x-y^{2}+z)dS,$ where \emph{S} is the surface defined by $\mathbf{\text{r}}(u,v)=u^{2}\mathbf{\text{i}}+v\mathbf{\text{j}}+u\mathbf{\text{k}},\, 0\le u\le 1,\, 0\le v\le 1.$
+
+\rasterimage{image-6-6-4.jpg}{A three-dimensional diagram of the given surface, which appears to be a curve with edges parallel to the y-axis. It increases in x components and decreases in z components the further it is from the y axis.}
+\begin{solution}
+$\iint _{S}(x-y^{2}+z)dS\approx 0.9617$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{294}
+\label{exr-6-6-294}
+\textbf{[T]} Evaluate $\int \int _{S}(x^{2}+y^{2}-z)dS$ where $S$ is the surface defined by $\mathbf{\text{r}}(u,v)=u\mathbf{\text{i}}-u^{2}\mathbf{\text{j}}+v\mathbf{\text{k}},\, 0\le u\le 2,\, 0\le v\le 1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{295}
+\label{exr-6-6-295}
+Evaluate $\iint _{S}(x^{2}+y^{2})dS,$ where \emph{S} is the surface of hemisphere $z=\sqrt{1-x^{2}-y^{2}},$ and above the plane $z=0.$
+\begin{solution}
+$\iint _{S}(x^{2}+y^{2})dS=\frac{4\pi}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{296}
+\label{exr-6-6-296}
+Evaluate $\iint _{S}(x^{2}+y^{2}+z^{2})dS,$ where \emph{S} is the portion of plane $z=x+1$ that lies inside cylinder $x^{2}+y^{2}=1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{297}
+\label{exr-6-6-297}
+\textbf{[T]} Evaluate $\iint _{S}x^{2}zdS,$ where \emph{S} is the portion of cone $z^{2}=x^{2}+y^{2}$ that lies between planes $z=1$ and $z=4.$
+
+\rasterimage{image-6-6-5.jpg}{A diagram of the given upward opening cone in three dimensions. The cone is cut by planes z=1 and z=4.}
+\begin{solution}
+$\iint _{S}x^{2}zdS=\frac{1023\pi \sqrt{2}}{5}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{298}
+\label{exr-6-6-298}
+\textbf{[T]} Evaluate $\iint _{S}(xz/y)dS,$ where \emph{S} is the portion of cylinder $x=y^{2}$ that lies in the first octant between planes $z=0,z=5,y=1,$ and $y=4.$
+
+\rasterimage{image-6-6-6.jpg}{A diagram of the given cylinder in three-dimensions. It is cut by the planes z=0, z=5, y=1, and y=4.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{299}
+\label{exr-6-6-299}
+\textbf{[T]} Evaluate $\iint _{S}(z+y)dS,$ where \emph{S} is the part of the graph of $z=\sqrt{1-x^{2}}$ in the first octant between the \emph{xz}-plane and plane $y=3.$
+
+\rasterimage{image-6-6-7.jpg}{A diagram of the given surface in three dimensions in the first octant between the xz-plane and plane y=3. The given graph of z= the square root of (1-x\^{}2) stretches down in a concave down curve from along (0,y,1) to along (1,y,0). It looks like a portion of a horizontal cylinder with base along the xz-plane and height along the y axis.}
+\begin{solution}
+$\iint _{S}(z+y)dS\approx 10.1$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{300}
+\label{exr-6-6-300}
+Evaluate $\iint _{S}xyzdS$ if \emph{S} is the part of plane $z=x+y$ that lies over the triangular region in the \emph{xy}-plane with vertices (0, 0, 0), (1, 0, 0), and (0, 2, 0).
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{301}
+\label{exr-6-6-301}
+Find the mass of a lamina of density $\rho (x,y,z)=z$ in the shape of hemisphere $z={(a^{2}-x^{2}-y^{2})}^{1/2}.$
+\begin{solution}
+$m=\pi a^{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{302}
+\label{exr-6-6-302}
+Compute $\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS,$ where $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}-5y\mathbf{\text{j}}+4z\mathbf{\text{k}}$ and \textbf{N} is an outward normal vector of \emph{S}, where \emph{S} is the union of two squares $S_{1}:x=0,\, 0\le y\le 1,\, 0\le z\le 1$ and $S_{2}:z=1,\, 0\le x\le 1,\, 0\le y\le 1.$
+
+\rasterimage{image-6-6-8.jpg}{A diagram in three dimensions. It shows the square formed by the components x=0, 0 <= y <= 1, and 0 <= z <= 1. It also shows the square formed by the components z=1, 0 <= x <= 1, and 0 <= y <= 1.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{303}
+\label{exr-6-6-303}
+Compute $\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS,$ where $\mathbf{\text{F}}(x,y,z)=xy\mathbf{\text{i}}+z\mathbf{\text{j}}+(x+y)\mathbf{\text{k}}$ and \textbf{N} is an upward pointing normal vector $S$, where \emph{S} is the triangular region of the plane $x+y+z=1$ in the first octant.
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS=\dfrac{13}{24}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{304}
+\label{exr-6-6-304}
+Compute $\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS,$ where $\mathbf{\text{F}}(x,y,z)=2yz\mathbf{\text{i}}+({\tan }^{-1}(xz))\mathbf{\text{j}}+e^{xy}\mathbf{\text{k}}$ and \textbf{N} is an outward normal vector of \emph{S}, where \emph{S} is the surface of sphere $x^{2}+y^{2}+z^{2}=1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{305}
+\label{exr-6-6-305}
+Compute $\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS,$ where $\mathbf{\text{F}}(x,y,z)=xyz\mathbf{\text{i}}+xyz\mathbf{\text{j}}+xyz\mathbf{\text{k}}$ and \textbf{N} is an outward normal vector \emph{S}, where \emph{S} is the surface of the five faces of the unit cube $0\le x\le 1,\, 0\le y\le 1,\, 0\le z\le 1$ missing $z=0.$
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS=\dfrac{3}{4}$
+\end{solution}
+\end{exercise}
+
+For the following exercises, express the surface integral as an iterated double integral by using a projection on \emph{S} on the \emph{yz}-plane.
+
+\begin{exercise}
+\boxnumber{306}
+\label{exr-6-6-306}
+$\iint _{S}xy^{2}z^{3}dS;$ \emph{S} is the first-octant portion of plane $2x+3y+4z=12.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{307}
+\label{exr-6-6-307}
+$\iint _{S}(x^{2}-2y+z)d\mathrm{S;}$ \emph{S} is the portion of the graph of $4x+y=8$ bounded by the coordinate planes and plane $z=6.$
+\begin{solution}
+$\int _{0}^{8}\int _{0}^{6}\left( 4-3y+\dfrac{1}{16}y^{2}+z \right) \left( \dfrac{1}{4}\sqrt{17} \right) dzdy$
+\end{solution}
+\end{exercise}
+
+For the following exercises, express the surface integral as an iterated double integral by using a projection on \emph{S} on the \emph{xz}-plane
+
+\begin{exercise}
+\boxnumber{308}
+\label{exr-6-6-308}
+$\iint _{S}xy^{2}z^{3}dS;$ \emph{S} is the first-octant portion of plane $2x+3y+4z=12.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{309}
+\label{exr-6-6-309}
+$\iint _{S}(x^{2}-2y+z)d\mathrm{S;}$ \emph{S} is the portion of the graph of $4x+y=8$ bounded by the coordinate planes and plane $z=6.$
+\begin{solution}
+$\int _{0}^{2}\int _{0}^{6}[x^{2}-2(8-4x)+z]\sqrt{17}dzdx$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{310}
+\label{exr-6-6-310}
+Evaluate surface integral $\iint _{S}yzdS,$ where \emph{S} is the first-octant part of plane $x+y+z=\lambda ,$ where $\lambda$ is a positive constant.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{311}
+\label{exr-6-6-311}
+Evaluate surface integral $\iint _{S}(x^{2}z+y^{2}z)dS,$ where \emph{S} is hemisphere $x^{2}+y^{2}+z^{2}=a^{2},z\ge 0.$
+\begin{solution}
+$\iint _{S}(x^{2}z+y^{2}z)dS=\frac{\pi a^{5}}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{312}
+\label{exr-6-6-312}
+Evaluate surface integral $\iint _{S}zdS,$ where \emph{S} is surface $z=\sqrt{x^{2}+y^{2}},0\le z\le 2.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{313}
+\label{exr-6-6-313}
+Evaluate surface integral $\iint _{S}x^{2}yzdS,$ where \emph{S} is the part of plane $z=1+2x+3y$ that lies above rectangle $0\le x\le 3\, \text{and}\, 0\le y\le 2.$
+\begin{solution}
+$\iint _{S}x^{2}yzdS=171\sqrt{14}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{314}
+\label{exr-6-6-314}
+Evaluate surface integral $\iint _{S}yzdS,$ where \emph{S} is plane $x+y+z=1$ that lies in the first octant.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{315}
+\label{exr-6-6-315}
+Evaluate surface integral $\iint _{S}yzdS,$ where \emph{S} is the part of plane $z=y+3$ that lies inside cylinder $x^{2}+y^{2}=1.$
+\begin{solution}
+$\iint _{S}yzdS=\frac{\sqrt{2}\pi}{4}$
+\end{solution}
+\end{exercise}
+
+For the following exercises, use geometric reasoning to evaluate the given surface integrals.
+
+\begin{exercise}
+\boxnumber{316}
+\label{exr-6-6-316}
+$\iint _{S}\sqrt{x^{2}+y^{2}+z^{2}}dS,$ where \emph{S} is surface $x^{2}+y^{2}+z^{2}=4,z\ge 0$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{317}
+\label{exr-6-6-317}
+$\iint _{S}(x\mathbf{\text{i}}+y\mathbf{\text{j}})\cdot dS,$ where \emph{S} is surface $x^{2}+y^{2}=4,1\le z\le 3,$ oriented with unit normal vectors pointing outward
+\begin{solution}
+$\iint _{S}(x\mathbf{\text{i}}+y\mathbf{\text{j}})\cdot dS=16\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{318}
+\label{exr-6-6-318}
+$\iint _{S}(z\mathbf{\text{k}})\cdot dS,$ where \emph{S} is disc $x^{2}+y^{2}\le 9$ on plane $z=4,$ oriented with unit normal vectors pointing upward
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{319}
+\label{exr-6-6-319}
+A lamina has the shape of a portion of sphere $x^{2}+y^{2}+z^{2}=a^{2}$ that lies within cone $z=\sqrt{x^{2}+y^{2}}.$ Let \emph{S} be the spherical shell centered at the origin with radius \emph{a}, and let \emph{C} be the right circular cone with a vertex at the origin and an axis of symmetry that coincides with the \emph{z}-axis. Determine the mass of the lamina if $\rho (x,y,z)=x^{2}y^{2}z.$
+
+\rasterimage{image-6-6-9.jpg}{A diagram in three dimensions. A cone opens upward with point at the origin and an asic of symmetry that coincides with the z-axis. The upper half of a hemisphere with center at the origin opens downward and is cut off by the xy-plane.}
+\begin{solution}
+$m=\frac{\pi a^{7}}{192}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{320}
+\label{exr-6-6-320}
+A lamina has the shape of a portion of sphere $x^{2}+y^{2}+z^{2}=a^{2}$ that lies within cone $z=\cot \varphi _{0}\sqrt{x^{2}+y^{2}}$ Let \emph{S} be the spherical shell centered at the origin with radius \emph{a}, and let \emph{C} be the right circular cone with a vertex at the origin and an axis of symmetry that coincides with the \emph{z}-axis. Suppose the angle between the sides of the cone and the \emph{z}-axis is $\phi _{0},\, \text{with}\, 0\le \phi _{0}<\frac{\pi}{2}.$ Determine the mass of that portion of the shape enclosed in the intersection of \emph{S} and \emph{C}. Assume $\rho (x,y,z)=x^{2}y^{2}z.$
+
+\rasterimage{image-6-6-10.jpg}{A diagram in three dimensions. A cone opens upward with point at the origin and an asic of symmetry that coincides with the z-axis. The upper half of a hemisphere with center at the origin opens downward and is cut off by the xy-plane.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{321}
+\label{exr-6-6-321}
+A paper cup has the shape of an inverted right circular cone of height 6 in. and radius of top 3 in. If the cup is full of water weighing $62.5\, \text{lb}/{\text{ft}}^{3},$ find the total force exerted by the water on the inside surface of the cup.
+\begin{solution}
+$F\approx 4.57\, \text{lb}.$
+\end{solution}
+\end{exercise}
+
+For the following exercises, the heat flow vector field for conducting objects is $\mathbf{\text{F}}=-k\nabla T,\, \text{where}\, T(x,y,z)$ is the temperature in the object and $k>0$ is a constant that depends on the material. Find the outward flux of \textbf{F} across the following surfaces \emph{S} for the given temperature distributions and assume $k=1.$
+
+\begin{exercise}
+\boxnumber{322}
+\label{exr-6-6-322}
+$T(x,y,z)=100e^{-x-y};$ \emph{S} consists of the faces of cube $|x|\le 1,|y|\le 1,|z|\le 1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{323}
+\label{exr-6-6-323}
+$T(x,y,z)=-\ln (x^{2}+y^{2}+z^{2});$ \emph{S} is sphere $x^{2}+y^{2}+z^{2}=a^{2}.$
+\begin{solution}
+$8\pi a$
+\end{solution}
+\end{exercise}
+
+For the following exercises, consider the radial fields $\mathbf{F}=\frac{\langle x,y,z\rangle}{{(x^{2}+y^{2}+z^{2})}^{\frac{p}{2}}}=\frac{\mathbf{\text{r}}}{{||\mathbf{r}||}^{p}},$ where \emph{p} is a real number. Let \emph{S} consist of spheres \emph{A} and \emph{B} centered at the origin with radii $0<a<b.$ The total outward flux across \emph{S} consists of the outward flux across the outer sphere \emph{B} less the flux into \emph{S} across inner sphere \emph{A}.
+
+\rasterimage{image-6-6-11.jpg}{A diagram in three dimensions of two spheres, one contained completely inside the other. Their centers are both at the origin. Arrows point in toward the origin from outside both spheres.}
+
+\begin{exercise}
+\boxnumber{324}
+\label{exr-6-6-324}
+Find the total flux across \emph{S} with $p=0.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{325}
+\label{exr-6-6-325}
+Show that for $p=3$ the flux across \emph{S} is independent of \emph{a} and \emph{b}.
+\begin{solution}
+The net flux is zero.
+\end{solution}
+\end{exercise}

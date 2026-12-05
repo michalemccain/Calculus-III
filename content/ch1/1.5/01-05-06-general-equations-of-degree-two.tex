@@ -1,0 +1,91 @@
+%---
+% chapter: 1
+% section: 5
+% subsection: 6
+% title: General Equations of Degree Two
+%---
+% Source: OpenStax Calculus Volume 3, section 1.5, https://openstax.org/books/calculus-volume-3/pages/1-5-conic-sections
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+A general equation of degree two can be written in the form
+
+\[
+Ax^{2}+Bxy+Cy^{2}+Dx+Ey+F=0.
+\]
+
+The graph of an equation of this form is a conic section. If $B\ne 0$ then the coordinate axes are rotated. To identify the conic section, we use the \textbf{discriminant} of the conic section $4AC-B^{2}.$ One of the following cases must be true:
+
+\begin{enumerate}
+\item $4AC-B^{2}>0.$ If so, the graph is an ellipse.
+\item $4AC-B^{2}=0.$ If so, the graph is a parabola.
+\item $4AC-B^{2}<0.$ If so, the graph is a hyperbola.
+\end{enumerate}
+
+The simplest example of a second-degree equation involving a cross term is $xy=1.$ This equation can be solved for \emph{y} to obtain $y=\frac{1}{x}.$ The graph of this function is called a \emph{rectangular hyperbola} as shown.
+
+\rasterfigure{fig-1-56}{fig-1-56.jpg}{Graph of the equation $xy=1;$ The red lines indicate the rotated axes.}{Graph of xy = 1, which has asymptotes at the x and y axes. This hyperbola is relegated to the first and third quadrants, and the graph also has red dashed lines along y = x and y = −x.}
+
+The asymptotes of this hyperbola are the \emph{x} and \emph{y} coordinate axes. To determine the angle $\theta$ of rotation of the conic section, we use the formula $\cot \, 2\theta =\frac{A-C}{B}.$ In this case $A=C=0$ and $B=1,$ so $\cot \, 2\theta =(0-0)/1=0$ and $\theta =45\text{°}.$ The method for graphing a conic section with rotated axes involves determining the coefficients of the conic in the rotated coordinate system. The new coefficients are labeled $A',B',C',D',E',\, \text{and}\, F',$ and are given by the formulas
+
+\[
+\begin{array}{rll} A' & = & A\, \cos ^{2}\theta +B\, \cos \, \theta \, \sin \, \theta +C\, \sin ^{2}\theta \\ B' & = & 0 \\ C' & = & A\, \sin ^{2}\theta -B\, \sin \, \theta \, \cos \, \theta +C\, \cos ^{2}\theta \\ D' & = & D\, \cos \, \theta +E\, \sin \, \theta \\ E' & = & -D\, \sin \, \theta +E\, \cos \, \theta \\ F' & = & F. \end{array}
+\]
+
+The procedure for graphing a rotated conic is the following:
+
+\begin{enumerate}
+\item Identify the conic section using the discriminant $4AC-B^{2}.$
+\item Determine $\theta$ using the formula $\cot \, 2\theta =\frac{A-C}{B}.$
+\item Calculate $A',B',C',D',E',\, \text{and}\, F'.$
+\item Rewrite the original equation using $A',B',C',D',E',\, \text{and}\, F'.$
+\item Draw a graph using the rotated equation.
+\end{enumerate}
+
+\begin{example}[Identifying a Rotated Conic]
+\boxnumber{1.24}
+\label{ex-1-24}
+Identify the conic and calculate the angle of rotation of axes for the curve described by the equation
+
+\[
+13x^{2}-6\sqrt{3}xy+7y^{2}-256=0.
+\]
+\begin{solution}
+In this equation, $A=13,B=-6\sqrt{3},C=7,D=0,E=0,$ and $F=-256.$ The discriminant of this equation is $4AC-B^{2}=4(13)(7)-{\left( -6\sqrt{3} \right) }^{2}=364-108=256.$ Therefore this conic is an ellipse. To calculate the angle of rotation of the axes, use $\cot \, 2\theta =\frac{A-C}{B}.$ This gives
+
+\[
+\begin{array}{rl} \cot \, 2\theta & =\dfrac{A-C}{B} \\ & =\dfrac{13-7}{-6\sqrt{3}} \\ & =-\dfrac{\sqrt{3}}{3}. \end{array}
+\]
+
+Therefore $2\theta ={120}^{\text{o}}$ and $\theta ={60}^{\text{o}},$ which is the angle of the rotation of the axes.
+
+To determine the rotated coefficients, use the formulas given above:
+
+\[
+\begin{array}{rll} A' & = & A\, \cos ^{2}\theta +B\, \cos \, \theta \, \sin \, \theta +C\, \sin ^{2}\theta \\ & = & 13\cos ^{2}60+\left( -6\sqrt{3} \right) \, \cos \, 60\, \sin \, 60+7\sin ^{2}60 \\ & = & 13{\left( \dfrac{1}{2} \right) }^{2}-6\sqrt{3}\left( \dfrac{1}{2} \right) \left( \dfrac{\sqrt{3}}{2} \right) +7{\left( \dfrac{\sqrt{3}}{2} \right) }^{2} \\ & = & 4, \\ B' & = & 0, \\ C' & = & A\, \sin ^{2}\theta -B\, \sin \, \theta \, \cos \, \theta +C\, \cos ^{2}\theta \\ & = & 13\sin ^{2}60+\left( -6\sqrt{3} \right) \, \sin \, 60\, \cos \, 60=7\cos ^{2}60 \\ & = & {\left( \dfrac{\sqrt{3}}{2} \right) }^{2}+6\sqrt{3}\left( \dfrac{\sqrt{3}}{2} \right) \left( \dfrac{1}{2} \right) +7{\left( \dfrac{1}{2} \right) }^{2} \\ & = & 16, \\ D' & = & D\, \cos \, \theta +E\, \sin \, \theta \\ & = & (0)\, \cos \, 60+(0)\, \sin \, 60 \\ & = & 0, \\ E' & = & -D\, \sin \, \theta +E\, \cos \, \theta \\ & = & -(0)\, \sin \, 60+(0)\, \cos \, 60 \\ & = & 0, \\ F' & = & F \\ & = & -256. \end{array}
+\]
+
+The equation of the conic in the rotated coordinate system becomes
+
+\[
+\begin{array}{rll} 4{(x')}^{2}+16{(y')}^{2} & = & 256 \\ \dfrac{{(x')}^{2}}{64}+\dfrac{{(y')}^{2}}{16} & = & 1. \end{array}
+\]
+
+A graph of this conic section appears as follows.
+
+\rasterfigure{fig-1-57}{fig-1-57.jpg}{Graph of the ellipse described by the equation $13x^{2}-6\sqrt{3}xy+7y^{2}-256=0.$ The axes are rotated $60\text{°}.$ The red dashed lines indicate the rotated axes.}{Graph of an ellipse with equation 13x2 – 6 times the square root of 3 times xy + 7y2 – 256 = 0. The center is at the origin, and the ellipse appears to be skewed 60 degrees. There are dashed red lines along the major and minor axes.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.23}
+\label{cp-1-23}
+Identify the conic and calculate the angle of rotation of axes for the curve described by the equation
+
+\[
+3x^{2}+5xy-2y^{2}-125=0.
+\]
+\begin{solution}
+The conic is a hyperbola and the angle of rotation of the axes is $\theta =22.5\text{°}.$
+\end{solution}
+\end{exercise}

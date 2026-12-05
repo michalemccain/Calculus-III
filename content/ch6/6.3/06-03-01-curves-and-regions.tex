@@ -1,0 +1,63 @@
+%---
+% chapter: 6
+% section: 3
+% subsection: 1
+% title: Curves and Regions
+%---
+% Source: OpenStax Calculus Volume 3, section 6.3, https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Before continuing our study of conservative vector fields, we need some geometric definitions. The theorems in the subsequent sections all rely on integrating over certain kinds of curves and regions, so we develop the definitions of those curves and regions here.
+
+We first define two special kinds of curves: closed curves and simple curves. As we have learned, a closed curve is one that begins and ends at the same point. A simple curve is one that does not cross itself. A curve that is both closed and simple is a simple closed curve (Figure \ref{fig-6-25}).
+
+\begin{definition}
+\boxnumber{}
+Curve \emph{C} is a \textbf{closed curve} if there is a parameterization $\mathbf{\text{r}}(t),a\le t\le b$ of \emph{C} such that the parameterization traverses the curve exactly once and $\mathbf{\text{r}}(a)=\mathbf{\text{r}}(b).$ Curve \emph{C} is a \textbf{simple curve} if \emph{C} does not cross itself. That is, \emph{C} is simple if there exists a parameterization $\mathbf{\text{r}}(t),a\le t\le b$ of \emph{C} such that \textbf{r} is one-to-one over $(a,b).$ It is possible for $\mathbf{\text{r}}(a)=\mathbf{\text{r}}(b),$ meaning that the simple curve is also closed.
+\end{definition}
+
+\rasterfigure{fig-6-25}{fig-6-25.jpg}{Types of curves that are simple or not simple and closed or not closed.}{An image showing eight curves and their types. The first curve is neither simple nor closed; it has two endpoints and crosses itself twice. The second curve is simple but not closed; it does not cross itself and has two endpoints. The third curve is closed but is not simple; it crosses itself a few times. The fourth is a simple closed curve; it does not cross itself and has no endpoints. The fifth is a simple, not closed curve; it does not cross itself, but it has endpoints. The sixth is a simple, closed curve; it does not cross itself and has no endpoints. The seventh is closed but not a simple curve; it crosses itself but has no endpoints. The last is not simple and not closed; it crosses itself and has endpoints.}
+
+\begin{example}[Determining Whether a Curve Is Simple and Closed]
+\boxnumber{6.27}
+\label{ex-6-27}
+Is the curve with parameterization $\mathbf{\text{r}}(t)=\left\langle \cos \, t,\frac{\sin (2t)}{2} \right\rangle ,0\le t\le 2\pi$ a simple closed curve?
+\begin{solution}
+Note that $\mathbf{\text{r}}(0)=\langle 1,0\rangle =\mathbf{\text{r}}(2\pi );$ therefore, the curve is closed. The curve is not simple, however. To see this, note that $\mathbf{\text{r}}\left( \frac{\pi}{2} \right) =\langle 0,0\rangle =\mathbf{\text{r}}\left( \frac{3\pi}{2} \right) ,$ and therefore the curve crosses itself at the origin (Figure \ref{fig-6-26}).
+
+\rasterfigure{fig-6-26}{fig-6-26.jpg}{A curve that is closed but not simple.}{A diagram in the (x,y) coordinate plane that shows a closed but not simple curve. It looks like a horizontal figure eight with the crossing point at the origin.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.24}
+\label{cp-6-24}
+Is the curve given by parameterization $\mathbf{\text{r}}(t)=\langle 2\, \cos \, t,3\, \sin \, t\rangle ,0\le t\le 6\pi ,$ a simple closed curve?
+\begin{solution}
+Yes
+\end{solution}
+\end{exercise}
+
+Many of the theorems in this chapter relate an integral over a region to an integral over the boundary of the region, where the region’s boundary is a simple closed curve or a union of simple closed curves. To develop these theorems, we need two geometric definitions for regions: that of a connected region and that of a simply connected region. A connected region is one in which there is a path in the region that connects any two points that lie within that region. A simply connected region is a connected region that does not have any holes in it. These two notions, along with the notion of a simple closed curve, allow us to state several generalizations of the Fundamental Theorem of Calculus later in the chapter. These two definitions are valid for regions in any number of dimensions, but we are only concerned with regions in two or three dimensions.
+
+\begin{definition}
+\boxnumber{}
+A region \emph{D} is a \textbf{connected region} if, for any two points $P_{1}$ and $P_{2},$ there is a path from $P_{1}$ to $P_{2}$ with a trace contained entirely inside \emph{D}. A region \emph{D} is a \textbf{simply connected region} if \emph{D} is connected for any simple closed curve \emph{C} that lies inside \emph{D}, and curve \emph{C} can be shrunk continuously to a point while staying entirely inside \emph{D}. In two dimensions, a region is simply connected if it is connected and has no holes.
+\end{definition}
+
+All simply connected regions are connected, but not all connected regions are simply connected (Figure \ref{fig-6-27}).
+
+\rasterfigure{fig-6-27}{fig-6-27.jpg}{Not all connected regions are simply connected. (a) Simply connected regions have no holes. (b) Connected regions that are not simply connected may have holes but you can still find a path in the region between any two points. (c) A region that is not connected has some points that cannot be connected by a path in the region.}{A diagram showing simply connected, connected, and not connected regions. The simply connected regions have no holes. The connected regions may have holes, but a path can still be found between any two points in the region. The not connected region has some points that cannot be connected by a path in the region. Here, this is illustrated by showing two circular shapes that are defined as part of region D1 but are separated by white space.}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.25}
+\label{cp-6-25}
+Is the region in the below image connected? Is the region simply connected?
+
+\rasterimage{image-6-3-1.jpg}{A shaded circle with an open space in the shape of a circle inside it but very close to the boundary.}
+\begin{solution}
+The region in the figure is connected. The region in the figure is not simply connected.
+\end{solution}
+\end{exercise}

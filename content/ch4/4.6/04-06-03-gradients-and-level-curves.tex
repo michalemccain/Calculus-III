@@ -1,0 +1,77 @@
+%---
+% chapter: 4
+% section: 6
+% subsection: 3
+% title: Gradients and Level Curves
+%---
+% Source: OpenStax Calculus Volume 3, section 4.6, https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall that if a curve is defined parametrically by the function pair $(x(t),y(t)),$ then the vector $x'(t)\mathbf{i}+y'(t)\mathbf{j}$ is tangent to the curve for every value of $t$ in the domain. Now let’s assume $z=f(x,y)$ is a differentiable function of $x\, \text{and}\, y,$ and $(x_{0},y_{0})$ is in its domain. Let’s suppose further that $x_{0}=x(t_{0})$ and $y_{0}=y(t_{0})$ for some value of $t,$ and consider the level curve $f(x,y)=k.$ Define $g(t)=f(x(t),y(t))$ and calculate $g'(t)$ on the level curve. By the chain Rule,
+
+\[
+g'(t)=f_{x}(x(t),y(t))x'(t)+f_{y}(x(t),y(t))y'(t).
+\]
+
+But $g'(t)=0$ because $g(t)=k$ for all $t.$ Therefore, on the one hand,
+
+\[
+f_{x}(x(t),y(t))x'(t)+f_{y}(x(t),y(t))y'(t)=0;
+\]
+
+on the other hand,
+
+\[
+f_{x}(x(t),y(t))x'(t)+f_{y}(x(t),y(t))y'(t)=\nabla f(x,y)\cdot \langle x'(t),y'(t)\rangle .
+\]
+
+Therefore,
+
+\[
+\nabla f(x,y)\cdot \langle x'(t),y'(t)\rangle =0.
+\]
+
+Thus, the dot product of these vectors is equal to zero, which implies they are orthogonal. However, the second vector is tangent to the level curve, which implies the gradient must be normal to the level curve, which gives rise to the following theorem.
+
+\begin{theorem}[Gradient Is Normal to the Level Curve]
+\boxnumber{4.14}
+\label{thm-4-14}
+Suppose the function $z=f(x,y)$ has continuous first-order partial derivatives in an open disk centered at a point $(x_{0},y_{0}).$ If $\nabla f(x_{0},y_{0})\ne \mathbf{0},$ then $\nabla f(x_{0},y_{0})$ is normal to the level curve of $f$ at $(x_{0},y_{0}).$
+\end{theorem}
+
+We can use this theorem to find tangent and normal vectors to level curves of a function.
+
+\begin{example}[Finding Tangents to Level Curves]
+\boxnumber{4.35}
+\label{ex-4-35}
+For the function $f(x,y)=2x^{2}-3xy+8y^{2}+2x-4y+4,$ find a tangent vector to the level curve at point $(-2,1).$ Graph the level curve corresponding to $f(x,y)=18$ and draw in $\nabla f(-2,1)$ and a tangent vector.
+\begin{solution}
+First, we must calculate $\nabla f(x,y):$
+
+\[
+f_{x}(x,y)=4x-3y+2\, \text{and}\, f_{y}=-3x+16y-4\, \text{so}\, \nabla f(x,y)=(4x-3y+2)\mathbf{i}+(-3x+16y-4)\mathbf{j}.
+\]
+
+Next, we evaluate $\nabla f(x,y)$ at $(-2,1):$
+
+\[
+\nabla f(-2,1)=(4(-2)-3(1)+2)\mathbf{i}+(-3(-2)+16(1)-4)\mathbf{j}=-9\mathbf{i}+18\mathbf{j}.
+\]
+
+This vector is orthogonal to the curve at point $(-2,1).$ We can obtain a tangent vector by reversing the components and multiplying either one by $-1.$ Thus, for example, $-18\mathbf{i}-9\mathbf{j}$ is a tangent vector (see the following graph).
+
+\rasterfigure{fig-4-45}{fig-4-45.jpg}{A rotated ellipse with equation f(x, y) = 18. At the point (–2, 1) on the ellipse, there are drawn two arrows, one tangent vector and one normal vector. The normal vector is marked ∇f(–2, 1) and is perpendicular to the tangent vector. Note that the tangent vector is drawn much shorter than it actually is to fit in the figure. The direction is correct, however.}{A rotated ellipse with equation f(x, y) = 10. At the point (–2, 1) on the ellipse, there are drawn two arrows, one tangent vector and one normal vector. The normal vector is marked ∇f(–2, 1) and is perpendicular to the tangent vector.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.31}
+\label{cp-4-31}
+For the function $f(x,y)=x^{2}-2xy+5y^{2}+3x-2y+4,$ find the tangent to the level curve at point $(1,1).$ Draw the graph of the level curve corresponding to $f(x,y)=9$ and draw $\nabla f(1,1)$ and a tangent vector.
+\begin{solution}
+$\nabla f(x,y)=(2x-2y+3)\mathbf{i}+(-2x+10y-2)\mathbf{j}$ \newline $\nabla f(1,1)=3\mathbf{i}+6\mathbf{j}$ \newline Tangent vector: $6\mathbf{i}-3\mathbf{j}$ or $-6\mathbf{i}+3\mathbf{j}$
+
+\rasterimage{image-4-6-1.jpg}{A rotated ellipse with equation f(x, y) = 8. At the point (1, 1) on the ellipse, there are drawn two arrows, one tangent vector and one normal vector. The normal vector is marked ∇f(1, 1) and is perpendicular to the tangent vector.}
+\end{solution}
+\end{exercise}

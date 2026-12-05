@@ -1,0 +1,64 @@
+%---
+% chapter: 2
+% section: 3
+% subsection: 4
+% title: Work
+%---
+% Source: OpenStax Calculus Volume 3, section 2.3, https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Now that we understand dot products, we can see how to apply them to real-life situations. The most common application of the dot product of two vectors is in the calculation of work.
+
+From physics, we know that work is done when an object is moved by a force. When the force is constant and applied in the same direction the object moves, then we define the work done as the product of the force and the distance the object travels: $W=Fd.$ We saw several examples of this type in earlier chapters. Now imagine the direction of the force is different from the direction of motion, as with the example of a child pulling a wagon. To find the work done, we need to multiply the component of the force that acts in the direction of the motion by the magnitude of the displacement. The dot product allows us to do just that. If we represent an applied force by a vector \textbf{F} and the displacement of an object by a vector \textbf{s}, then the \textbf{work done by the force} is the dot product of \textbf{F} and \textbf{s}.
+
+\begin{definition}
+\boxnumber{}
+When a constant force is applied to an object so the object moves in a straight line from point \emph{P} to point \emph{Q}, the work \emph{W} done by the force \textbf{F}, acting at an angle \emph{θ} from the line of motion, is given by
+
+\[
+W=\mathbf{\text{F}}\cdot \overrightarrow{PQ}=\| \mathbf{\text{F}}\| \| \overrightarrow{PQ}\| \cos \, \theta .
+\]
+\end{definition}
+
+Let’s revisit the problem of the child’s wagon introduced earlier. Suppose a child is pulling a wagon with a force having a magnitude of 8 lb on the handle at an angle of 55°. If the child pulls the wagon 50 ft, find the work done by the force (Figure \ref{fig-2-51}).
+
+\rasterfigure{fig-2-51}{fig-2-51.jpg}{The horizontal component of the force is the projection of \textbf{F} onto the positive \emph{x}-axis.}{This figure is an image of a wagon with a handle. The handle is represented with a vector labeled “8 lb.” There is another vector in the horizontal direction from the wagon labeled “50 ft.” The angle between these vectors is 55 degrees.}
+
+We have
+
+\[
+W=\| \mathbf{\text{F}}\| \| \overrightarrow{PQ}\| \cos \, \theta =8(50)(\cos (55\text{°}))\approx 229\, \text{ft}\cdot \text{lb}.
+\]
+
+In U.S. standard units, we measure the magnitude of force $\| \mathbf{\text{F}}\|$ in pounds. The magnitude of the displacement vector $\| \overrightarrow{PQ}\|$ tells us how far the object moved, and it is measured in feet. The customary unit of measure for work, then, is the foot-pound. One foot-pound is the amount of work required to move an object weighing 1 lb a distance of 1 ft straight up. In the metric system, the unit of measure for force is the newton (N), and the unit of measure of magnitude for work is a newton-meter (N·m), or a joule (J).
+
+\begin{example}[Calculating Work]
+\boxnumber{2.30}
+\label{ex-2-30}
+A conveyor belt generates a force $\mathbf{\text{F}}=5\mathbf{\text{i}}-3\mathbf{\text{j}}+\mathbf{\text{k}}$ that moves a suitcase from point $(1,1,1)$ to point $(9,4,7)$ along a straight line. Find the work done by the conveyor belt. The distance is measured in meters and the force is measured in newtons.
+\begin{solution}
+The displacement vector $\overrightarrow{PQ}$ has initial point $(1,1,1)$ and terminal point $(9,4,7):$
+
+\[
+\overrightarrow{PQ}=\langle 9-1,4-1,7-1\rangle =\langle 8,3,6\rangle =8\mathbf{\text{i}}+3\mathbf{\text{j}}+6\mathbf{\text{k}}.
+\]
+
+Work is the dot product of force and displacement:
+
+\[
+\begin{array}{rl} W & =\mathbf{\text{F}}\cdot \overrightarrow{PQ} \\ & =(5\mathbf{\text{i}}-3\mathbf{\text{j}}+\mathbf{\text{k}})\cdot (8\mathbf{\text{i}}+3\mathbf{\text{j}}+6\mathbf{\text{k}}) \\ & =5(8)+(-3)(3)+1(6) \\ & =37\text{N}\cdot \text{m} \\ & =37\, \text{J}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.29}
+\label{cp-2-29}
+A constant force of 30 lb is applied at an angle of 60° to pull a handcart 10 ft across the ground (Figure \ref{fig-2-52}). What is the work done by this force?
+
+\rasterfigure{fig-2-52}{fig-2-52.jpg}{}{This figure is an image of a hand cart with a crate. The vertical handle of the hand cart has two vectors. The first is horizontal to the handle and labeled “s.” The second is from the handle and labeled “F.” The angle between the two vectors is 60 degrees.}
+\begin{solution}
+150 ft-lb
+\end{solution}
+\end{exercise}

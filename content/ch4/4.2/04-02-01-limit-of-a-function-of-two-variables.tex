@@ -1,0 +1,261 @@
+%---
+% chapter: 4
+% section: 2
+% subsection: 1
+% title: Limit of a Function of Two Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.2, https://openstax.org/books/calculus-volume-3/pages/4-2-limits-and-continuity
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall from \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/2-2-the-limit-of-a-function}{The Limit of a Function} the definition of a limit of a function of one variable:
+
+Let $f(x)$ be defined for all $x\ne a$ in an open interval containing $a.$ Let $L$ be a real number. Then
+
+\[
+\lim _{x\to a}f(x)=L
+\]
+
+if for every $\varepsilon >0,$ there exists a $\delta >0,$ such that if $0<|x-a|<\delta$ for all $x$ in the domain of $f,$ then
+
+\[
+|f(x)-L|<\varepsilon .
+\]
+
+Before we can adapt this definition to define a limit of a function of two variables, we first need to see how to extend the idea of an open interval in one variable to an open interval in two variables.
+
+\begin{definition}
+\boxnumber{}
+Consider a point $(a,b)\in \mathbb{R}^{2}.$ A \textbf{$\delta$ disk} centered at point $(a,b)$ is defined to be an open disk of radius $\delta$ centered at point $(a,b)$—that is,
+
+\[
+\{(x,y)\in \mathbb{R}^{2}|{(x-a)}^{2}+{(y-b)}^{2}<\delta ^{2}\}
+\]
+
+as shown in the following graph.
+\end{definition}
+
+\rasterfigure{fig-4-14}{fig-4-14.jpg}{A $\delta$ disk centered around the point $(2,1).$}{On the xy plane, the point (2, 1) is shown, which is the center of a circle of radius δ.}
+
+The idea of a $\delta$ disk appears in the definition of the limit of a function of two variables. If $\delta$ is small, then all the points $(x,y)$ in the $\delta$ disk are close to $(a,b).$ This is completely analogous to $x$ being close to $a$ in the definition of a limit of a function of one variable. In one dimension, we express this restriction as
+
+\[
+a-\delta <x<a+\delta .
+\]
+
+In more than one dimension, we use a $\delta$ disk.
+
+\begin{definition}
+\boxnumber{}
+Let $f$ be a function of two variables, $x$ and $y.$ The limit of $f(x,y)$ as $(x,y)$ approaches $(a,b)$ is $L,$ written
+
+\[
+\lim _{(x,y)\to (a,b)}f(x,y)=L
+\]
+
+if for each $\varepsilon >0$ there exists a small enough $\delta >0$ such that for all points $(x,y)$ in a $\delta$ disk around $(a,b),$ except possibly for $(a,b)$ itself, the value of $f(x,y)$ is no more than $\varepsilon$ away from $L$ (Figure \ref{fig-4-15}). Using symbols, we write the following: For any $\varepsilon >0,$ there exists a number $\delta >0$ such that
+
+\[
+|f(x,y)-L|<\varepsilon \, \text{whenever}\, 0<\sqrt{{(x-a)}^{2}+{(y-b)}^{2}}<\delta .
+\]
+\end{definition}
+
+\rasterfigure{fig-4-15}{fig-4-15.jpg}{The limit of a function involving two variables requires that $f(x,y)$ be within $\varepsilon$ of $L$ whenever $(x,y)$ is within $\delta$ of $(a,b).$ The smaller the value of $\varepsilon ,$ the smaller the value of $\delta .$}{In xyz space, a function is drawn with point L. This point L is the center of a circle of radius ॉ, with points L ± ॉ marked. On the xy plane, there is a point (a, b) drawn with a circle of radius δ around it. This is denoted the δ-disk. There are dashed lines up from the δ-disk to make a disk on the function, which is called the image of delta disk. Then there are dashed lines from this disk to the circle around the point L, which is called the ॉ-neighborhood of L.}
+
+Proving that a limit exists using the definition of a limit of a function of two variables can be challenging. Instead, we use the following theorem, which gives us shortcuts to finding limits. The formulas in this theorem are an extension of the formulas in the limit laws theorem in \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/2-3-the-limit-laws}{The Limit Laws}.
+
+\begin{theorem}[Limit laws for functions of two variables]
+\boxnumber{4.1}
+\label{thm-4-1}
+Let $f(x,y)$ and $g(x,y)$ be defined for all $(x,y)\ne (a,b)$ in a neighborhood around $(a,b),$ and assume the neighborhood is contained completely inside the domain of $f.$ Assume that $L$ and $M$ are real numbers such that $\lim _{(x,y)\to (a,b)}f(x,y)=L$ and $\lim _{(x,y)\to (a,b)}g(x,y)=M,$ and let $c$ be a constant. Then each of the following statements holds:
+
+\textbf{Constant Law:}
+
+\[
+\lim _{(x,y)\to (a,b)}c=c
+\]
+
+\textbf{Identity Laws:}
+
+\[
+\lim _{(x,y)\to (a,b)}x=a
+\]
+
+\[
+\lim _{(x,y)\to (a,b)}y=b
+\]
+
+\textbf{Sum Law:}
+
+\[
+\lim _{(x,y)\to (a,b)}(f(x,y)+g(x,y))=L+M
+\]
+
+\textbf{Difference Law:}
+
+\[
+\lim _{(x,y)\to (a,b)}(f(x,y)-g(x,y))=L-M
+\]
+
+\textbf{Constant Multiple Law:}
+
+\[
+\lim _{(x,y)\to (a,b)}(cf(x,y))=cL
+\]
+
+\textbf{Product Law:}
+
+\[
+\lim _{(x,y)\to (a,b)}(f(x,y)g(x,y))=LM
+\]
+
+\textbf{Quotient Law:}
+
+\[
+\lim _{(x,y)\to (a,b)}\dfrac{f(x,y)}{g(x,y)}=\dfrac{L}{M}\, \text{for}\, M\ne 0
+\]
+
+\textbf{Power Law:}
+
+\[
+\lim _{(x,y)\to (a,b)}{(f(x,y))}^{n}=L^{n}
+\]
+
+for any positive integer $n.$
+
+\textbf{Root Law:}
+
+\[
+\lim _{(x,y)\to (a,b)}\sqrt[n]{f(x,y)}=\sqrt[n]{L}
+\]
+
+for all $L$ if $n$ is odd and positive, and for $L\ge 0$ if $n$ is even and positive provided that $f(x,y)\ge 0$ for all $(x,y)\ne (a,b)$ in neighborhood of $(a,b)$.
+\end{theorem}
+
+The proofs of these properties are similar to those for the limits of functions of one variable. We can apply these laws to finding limits of various functions.
+
+\begin{example}[Finding the Limit of a Function of Two Variables]
+\boxnumber{4.8}
+\label{ex-4-8}
+Find each of the following limits:
+
+\begin{enumerate}[a.]
+\item $\lim _{(x,y)\to (2,-1)}(x^{2}-2xy+3y^{2}-4x+3y-6)$
+\item $\lim _{(x,y)\to (2,-1)}\frac{2x+3y}{4x-3y}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item First use the sum and difference laws to separate the terms: \newline
+
+\[
+\begin{array}{l} \lim _{(x,y)\to (2,-1)}(x^{2}-2xy+3y^{2}-4x+3y-6) \\ =(\lim _{(x,y)\to (2,-1)}x^{2})-(\lim _{(x,y)\to (2,-1)}2xy)+(\lim _{(x,y)\to (2,-1)}3y^{2})-(\lim _{(x,y)\to (2,-1)}4x) \\ \ +(\lim _{(x,y)\to (2,-1)}3y)-(\lim _{(x,y)\to (2,-1)}6). \end{array}
+\]
+
+\newline  Next, use the constant multiple law on the second, third, fourth, and fifth limits: \newline
+
+\[
+\begin{array}{l} =(\lim _{(x,y)\to (2,-1)}x^{2})-2(\lim _{(x,y)\to (2,-1)}xy)+3(\lim _{(x,y)\to (2,-1)}y^{2})-4(\lim _{(x,y)\to (2,-1)}x) \\ \ +3(\lim _{(x,y)\to (2,-1)}y)-\lim _{(x,y)\to (2,-1)}6. \end{array}
+\]
+
+\newline  Now, use the power law on the first and third limits, and the product law on the second limit: \newline
+
+\[
+\begin{array}{l} ={(\lim _{(x,y)\to (2,-1)}x)}^{2}-2(\lim _{(x,y)\to (2,-1)}x)(\lim _{(x,y)\to (2,-1)}y)+3{(\lim _{(x,y)\to (2,-1)}y)}^{2} \\ \ -4(\lim _{(x,y)\to (2,-1)}x)+3(\lim _{(x,y)\to (2,-1)}y)-\lim _{(x,y)\to (2,-1)}6. \end{array}
+\]
+
+\newline  Last, use the identity laws on the first six limits and the constant law on the last limit: \newline  $\begin{array}{ll} \lim _{(x,y)\to (2,-1)}(x^{2}-2xy+3y^{2}-4x+3y-6) & ={(2)}^{2}-2(2)(-1)+3{(-1)}^{2}-4(2)+3(-1)-6 \\ & =-6. \end{array}$
+\item Before applying the quotient law, we need to verify that the limit of the denominator is nonzero. Using the difference law, constant multiple law, and identity law, \newline
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (2,-1)}(4x-3y) & =\lim _{(x,y)\to (2,-1)}4x-\lim _{(x,y)\to (2,-1)}3y \\ & =4(\lim _{(x,y)\to (2,-1)}x)-3(\lim _{(x,y)\to (2,-1)}y) \\ & =4(2)-3(-1)=11. \end{array}
+\]
+
+\newline  Since the limit of the denominator is nonzero, the quotient law applies. We now calculate the limit of the numerator using the difference law, constant multiple law, and identity law: \newline
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (2,-1)}(2x+3y) & =\lim _{(x,y)\to (2,-1)}2x+\lim _{(x,y)\to (2,-1)}3y \\ & =2(\lim _{(x,y)\to (2,-1)}x)+3(\lim _{(x,y)\to (2,-1)}y) \\ & =2(2)+3(-1) \\ & =1. \end{array}
+\]
+
+\newline  Therefore, according to the quotient law we have \newline
+
+\[
+\lim _{(x,y)\to (2,-1)}\dfrac{2x+3y}{4x-3y}=\dfrac{\lim _{(x,y)\to (2,-1)}(2x+3y)}{\lim _{(x,y)\to (2,-1)}(4x-3y)}=\dfrac{1}{11}.
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.6}
+\label{cp-4-6}
+Evaluate the following limit:
+
+\[
+\lim _{(x,y)\to (5,-2)}\sqrt[3]{\dfrac{x^{2}-y}{y^{2}+x-1}}.
+\]
+\begin{solution}
+$\lim _{(x,y)\to (5,-2)}\sqrt[3]{\frac{x^{2}-y}{y^{2}+x-1}}=\frac{3}{2}$
+\end{solution}
+\end{exercise}
+
+Since we are taking the limit of a function of two variables, the point $(a,b)$ is in $\mathbb{R}^{2},$ and it is possible to approach this point from an infinite number of directions. Sometimes when calculating a limit, the answer varies depending on the path taken toward $(a,b).$ If this is the case, then the limit fails to exist. In other words, the limit must be unique, regardless of path taken.
+
+\begin{example}[Limits That Fail to Exist]
+\boxnumber{4.9}
+\label{ex-4-9}
+Show that neither of the following limits exist:
+
+\begin{enumerate}[a.]
+\item $\lim _{(x,y)\to (0,0)}\frac{2xy}{3x^{2}+y^{2}}$
+\item $\lim _{(x,y)\to (0,0)}\frac{4xy^{2}}{x^{2}+3y^{4}}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item The domain of the function $f(x,y)=\frac{2xy}{3x^{2}+y^{2}}$ consists of all points in the $xy\text{-plane}$ except for the point $(0,0)$ (Figure \ref{fig-4-16}). To show that the limit does not exist as $(x,y)$ approaches $(0,0),$ we note that it is impossible to satisfy the definition of a limit of a function of two variables because of the fact that the function takes different values along different lines passing through point $(0,0).$ First, consider the line $y=0$ in the $xy\text{-plane.}$ Substituting $y=0$ into $f(x,y)$ gives \newline
+
+\[
+f(x,0)=\dfrac{2x(0)}{3x^{2}+0^{2}}=0
+\]
+
+\newline  for any value of $x.$ Therefore the value of $f$ remains constant for any point on the $x\text{-axis,}$ and as $y$ approaches zero, the function remains fixed at zero. \newline  Next, consider the line $y=x.$ Substituting $y=x$ into $f(x,y)$ gives \newline
+
+\[
+f(x,x)=\dfrac{2x(x)}{3x^{2}+x^{2}}=\dfrac{2x^{2}}{4x^{2}}=\dfrac{1}{2}.
+\]
+
+\newline  This is true for any point on the line $y=x.$ If we let $x$ approach zero while staying on this line, the value of the function remains fixed at $\frac{1}{2},$ regardless of how small $x$ is. \newline  Choose a value for $\varepsilon$ that is less than $1/2$—say, $1/4.$ Then, no matter how small a $\delta$ disk we draw around $(0,0),$ the values of $f(x,y)$ for points inside that $\delta$ disk will include both $0$ and $\frac{1}{2}.$ Therefore, the definition of limit at a point is never satisfied and the limit fails to exist. \newline
+
+\rasterfigure{fig-4-16}{fig-4-16.jpg}{Graph of the function $f(x,y)=(2xy)/(3x^{2}+y^{2}).$ Along the line $y=0,$ the function is equal to zero; along the line $y=x,$ the function is equal to $\frac{1}{2}.$}{In xyz space, the function f(x, y) = 2xy/(3x2 + y2) is shown, which is a slightly twisted plane, with values of 0 along the line y = 0 and values of ½ along the line y = x.}
+
+\newline  In a similar fashion to a., we can approach the origin along any straight line passing through the origin. If we try the $x\text{-axis}$ (i.e., $y=0),$ then the function remains fixed at zero. The same is true for the $y\text{-axis.}$ Suppose we approach the origin along a straight line of slope $k.$ The equation of this line is $y=kx.$ Then the limit becomes \newline
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (0,0)}\dfrac{4xy^{2}}{x^{2}+3y^{4}} & =\lim _{(x,y)\to (0,0)}\dfrac{4x{(kx)}^{2}}{x^{2}+3{(kx)}^{4}} \\ & =\lim _{(x,y)\to (0,0)}\dfrac{4k^{2}x^{3}}{x^{2}+3k^{4}x^{4}} \\ & =\lim _{(x,y)\to (0,0)}\dfrac{4k^{2}x}{1+3k^{4}x^{2}} \\ & =\dfrac{\lim _{(x,y)\to (0,0)}(4k^{2}x)}{\lim _{(x,y)\to (0,0)}(1+3k^{4}x^{2})} \\ & =0 \end{array}
+\]
+
+\newline  regardless of the value of $k.$ It would seem that the limit is equal to zero. What if we chose a curve passing through the origin instead? For example, we can consider the parabola given by the equation $x=y^{2}.$ Substituting $y^{2}$ in place of $x$ in $f(x,y)$ gives \newline
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (0,0)}\dfrac{4xy^{2}}{x^{2}+3y^{4}} & =\lim _{(x,y)\to (0,0)}\dfrac{4(y^{2})y^{2}}{{(y^{2})}^{2}+3y^{4}} \\ & =\lim _{(x,y)\to (0,0)}\dfrac{4y^{4}}{y^{4}+3y^{4}} \\ & =\lim _{(x,y)\to (0,0)}1 \\ & =1. \end{array}
+\]
+
+\newline  By the same logic in a., it is impossible to find a $\delta$ disk around the origin that satisfies the definition of the limit for any value of $\varepsilon <1.$ Therefore, $\lim _{(x,y)\to (0,0)}\frac{4xy^{2}}{x^{2}+3y^{4}}$ does not exist.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.7}
+\label{cp-4-7}
+Show that
+
+\[
+\lim _{(x,y)\to (2,1)}\dfrac{(x-2)(y-1)}{{(x-2)}^{2}+{(y-1)}^{2}}
+\]
+
+does not exist.
+\begin{solution}
+If $y=k(x-2)+1,$ then $\lim _{(x,y)\to (2,1)}\frac{(x-2)(y-1)}{{(x-2)}^{2}+{(y-1)}^{2}}=\frac{k}{1+k^{2}}.$ Since the answer depends on $k,$ the limit fails to exist.
+\end{solution}
+\end{exercise}

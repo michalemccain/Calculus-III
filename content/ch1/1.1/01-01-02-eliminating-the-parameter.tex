@@ -1,0 +1,138 @@
+%---
+% chapter: 1
+% section: 1
+% subsection: 2
+% title: Eliminating the Parameter
+%---
+% Source: OpenStax Calculus Volume 3, section 1.1, https://openstax.org/books/calculus-volume-3/pages/1-1-parametric-equations
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+To better understand the graph of a curve represented parametrically, it is useful to rewrite the two equations as a single equation relating the variables \emph{x} and \emph{y.} Then we can apply any previous knowledge of equations of curves in the plane to identify the curve. For example, the equations describing the plane curve in Example \ref{ex-1-1}b. are
+
+\[
+x(t)=t^{2}-3,\quad y(t)=2t+1,\quad -2\le t\le 3.
+\]
+
+Solving the second equation for \emph{t} gives
+
+\[
+t=\dfrac{y-1}{2}.
+\]
+
+This can be substituted into the first equation:
+
+\[
+x={\left( \dfrac{y-1}{2} \right) }^{2}-3=\dfrac{y^{2}-2y+1}{4}-3=\dfrac{y^{2}-2y-11}{4}.
+\]
+
+This equation describes \emph{x} as a function of \emph{y.} These steps give an example of \emph{eliminating the parameter}. The graph of this function is a parabola opening to the right. Recall that the plane curve started at $(1,-3)$ and ended at $(6,7).$ These terminations were due to the restriction on the parameter \emph{t.}
+
+\begin{example}[Eliminating the Parameter]
+\boxnumber{1.2}
+\label{ex-1-2}
+Eliminate the parameter for each of the plane curves described by the following parametric equations and describe the resulting graph.
+
+\begin{enumerate}[a.]
+\item $x(t)=\sqrt{2t+4},\quad y(t)=2t+1,\quad -2\le t\le 6$
+\item $x(t)=4\, \cos \, t,\quad y(t)=3\, \sin \, t,\quad 0\le t\le 2\pi$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item To eliminate the parameter, we can solve either of the equations for \emph{t.} For example, solving the first equation for \emph{t} gives \newline
+
+\[
+\begin{array}{rll} x & = & \sqrt{2t+4} \\ x^{2} & = & 2t+4 \\ x^{2}-4 & = & 2t \\ t & = & \dfrac{x^{2}-4}{2}. \end{array}
+\]
+
+\newline  Note that when we square both sides it is important to observe that $x\ge 0.$ Substituting $t=\frac{x^{2}-4}{2}$ this into $y(t)$ yields \newline
+
+\[
+\begin{array}{rll} y(t) & = & 2t+1 \\ y & = & 2\left( \dfrac{x^{2}-4}{2} \right) +1 \\ y & = & x^{2}-4+1 \\ y & = & x^{2}-3. \end{array}
+\]
+
+\newline  This is the equation of a parabola opening upward. There is, however, a domain restriction because of the limits on the parameter \emph{t}. When $t=-2,$ $x=\sqrt{2(-2)+4}=0,$ and when $t=6,$ $x=\sqrt{2(6)+4}=4.$ The graph of this plane curve follows. \newline
+
+\rasterfigure{fig-1-7}{fig-1-7.jpg}{Graph of the plane curve described by the parametric equations in part a.}{A curved line going from (−3, 0) through (2, 1) to (4, 13) with arrow going in that order. The point (−3, 0) is marked t = −2, the point (2, 1) is marked t = 0, the point (2 times the square root of 2, 5) is marked t = 2, the point (3 times the square root of 2, 9) is marked t = 4, and the point (4, 13) is marked t = 6. On the graph there are also written three equations: x(t) = square root of the quantity (2t + 4), y(t) = 2t + 1, and −2 ≤ t ≤ 6.}
+\item Sometimes it is necessary to be a bit creative in eliminating the parameter. The parametric equations for this example are \newline
+
+\[
+x(t)=4\, \cos \, t\, \text{and}\, y(t)=3\, \sin \, t.
+\]
+
+\newline  Solving either equation for \emph{t} directly is not advisable because sine and cosine are not one-to-one functions. However, dividing the first equation by 4 and the second equation by 3 (and suppressing the \emph{t}) gives us \newline
+
+\[
+\cos \, t=\dfrac{x}{4}\, \text{and}\, \sin \, t=\dfrac{y}{3}.
+\]
+
+\newline  Now use the Pythagorean identity ${\cos }^{2}t+{\sin }^{2}t=1$ and replace the expressions for $\sin \, t$ and $\cos \, t$ with the equivalent expressions in terms of \emph{x} and \emph{y}. This gives \newline
+
+\[
+\begin{array}{rll} {\left( \dfrac{x}{4} \right) }^{2}+{\left( \dfrac{y}{3} \right) }^{2} & = & 1 \\ \dfrac{x^{2}}{16}+\dfrac{y^{2}}{9} & = & 1. \end{array}
+\]
+
+\newline  This is the equation of a horizontal ellipse centered at the origin, with semimajor axis 4 and semiminor axis 3 as shown in the following graph. \newline
+
+\rasterfigure{fig-1-8}{fig-1-8.jpg}{Graph of the plane curve described by the parametric equations in part b.}{An ellipse with major axis horizontal and of length 8 and with minor radius vertical and of length 6 that is centered at the origin with arrow going counterclockwise. The point (4, 0) is marked t = 0, the point (0, 3) is marked t = π/2, the point (−4, 0) is marked t = π, and the point (0, −3) is marked t = 3π/2. On the graph there are also written three equations: x(t) = 4 cos(t), y(t) = 3 sin(t), and 0 ≤ t ≤ 2π.}
+
+\newline  As \emph{t} progresses from $0$ to $2\pi ,$ a point on the curve traverses the ellipse once, in a counterclockwise direction. Recall from the section opener that the orbit of Earth around the Sun is also elliptical. This is a perfect example of using parameterized curves to model a real-world phenomenon.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.2}
+\label{cp-1-2}
+Eliminate the parameter for the plane curve defined by the following parametric equations and describe the resulting graph.
+
+\[
+x(t)=2+\dfrac{3}{t},\quad y(t)=t-1,\quad 2\le t\le 6
+\]
+\begin{solution}
+$x=2+\frac{3}{y+1},$ or $y=-1+\frac{3}{x-2}.$ This equation describes a portion of a rectangular hyperbola centered at $(2,-1).$
+
+\rasterimage{image-1-1-2.jpg}{A curved line going from (3.5, 1) to (2.5, 5) with arrow going in that order. The point (3.5, 1) is marked t = 2 and the point (2.5, 5) is marked t = 6. On the graph there are also written three equations: x(t) = 2 + 3/t, y(t) = t − 1, and 2 ≤ t ≤ 6.}
+\end{solution}
+\end{exercise}
+
+So far we have seen the method of eliminating the parameter, assuming we know a set of parametric equations that describe a plane curve. What if we would like to start with the equation of a curve and determine a pair of parametric equations for that curve? This is certainly possible, and in fact it is possible to do so in many different ways for a given curve. The process is known as \textbf{parameterization of a curve}.
+
+\begin{example}[Parameterizing a Curve]
+\boxnumber{1.3}
+\label{ex-1-3}
+Find two different pairs of parametric equations to represent the graph of $y=2x^{2}-3.$
+\begin{solution}
+First, it is always possible to parameterize a curve by defining $x(t)=t,$ then replacing \emph{x} with \emph{t} in the equation for $y(t).$ This gives the parameterization
+
+\[
+x(t)=t,\quad y(t)=2t^{2}-3.
+\]
+
+Since there is no restriction on the domain in the original graph, there is no restriction on the values of \emph{t.}
+
+We have complete freedom in the choice for the second parameterization. For example, we can choose $x(t)=3t-2.$ The only thing we need to check is that there are no restrictions imposed on \emph{x}; that is, the range of $x(t)$ is all real numbers. This is the case for $x(t)=3t-2.$ Now since $y=2x^{2}-3,$ we can substitute $x(t)=3t-2$ for \emph{x.} This gives
+
+\[
+\begin{array}{rl} y(t) & =2{(3t-2)}^{2}-3 \\ & =2(9t^{2}-12t+4)-3 \\ & =18t^{2}-24t+8-3 \\ & =18t^{2}-24t+5. \end{array}
+\]
+
+Therefore, a second parameterization of the curve can be written as
+
+\[
+x(t)=3t-2\, \text{and}\, y(t)=18t^{2}-24t+5.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.3}
+\label{cp-1-3}
+Find two different sets of parametric equations to represent the graph of $y=x^{2}+2x.$
+\begin{solution}
+One possibility is $x(t)=t,\quad y(t)=t^{2}+2t.$ Another possibility is $x(t)=2t-3,\quad y(t)={(2t-3)}^{2}+2(2t-3)=4t^{2}-8t+3.$
+
+There are, in fact, an infinite number of possibilities.
+\end{solution}
+\end{exercise}

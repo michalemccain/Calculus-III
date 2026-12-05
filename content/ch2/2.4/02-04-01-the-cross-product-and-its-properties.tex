@@ -1,0 +1,260 @@
+%---
+% chapter: 2
+% section: 4
+% subsection: 1
+% title: The Cross Product and Its Properties
+%---
+% Source: OpenStax Calculus Volume 3, section 2.4, https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The dot product is a multiplication of two vectors that results in a scalar. In this section, we introduce a product of two vectors that generates a third vector orthogonal to the first two. Consider how we might find such a vector. Let $\mathbf{\text{u}}=\langle u_{1},u_{2},u_{3}\rangle$ and $\mathbf{\text{v}}=\langle v_{1},v_{2},v_{3}\rangle$ be nonzero vectors. We want to find a vector $\mathbf{\text{w}}=\langle w_{1},w_{2},w_{3}\rangle$ orthogonal to both $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$—that is, we want to find $\mathbf{\text{w}}$ such that $\mathbf{\text{u}}\cdot \mathbf{\text{w}}=0$ and $\mathbf{\text{v}}\cdot \mathbf{\text{w}}=0.$ Therefore, $w_{1},$ $w_{2},$ and $w_{3}$ must satisfy
+
+\[
+\begin{array}{rll} u_{1}w_{1}+u_{2}w_{2}+u_{3}w_{3} & = & 0 \\ v_{1}w_{1}+v_{2}w_{2}+v_{3}w_{3} & = & 0. \end{array}
+\]
+
+If we multiply the top equation by $v_{3}$ and the bottom equation by $u_{3}$ and subtract, we can eliminate the variable $w_{3},$ which gives
+
+\[
+(u_{1}v_{3}-v_{1}u_{3})w_{1}+(u_{2}v_{3}-v_{2}u_{3})w_{2}=0.
+\]
+
+If we select
+
+\[
+\begin{array}{rll} w_{1} & = & u_{2}v_{3}-u_{3}v_{2} \\ w_{2} & = & -(u_{1}v_{3}-u_{3}v_{1}), \end{array}
+\]
+
+we get a possible solution vector. Substituting these values back into the original equations gives
+
+\[
+w_{3}=u_{1}v_{2}-u_{2}v_{1}.
+\]
+
+That is, vector
+
+\[
+\mathbf{\text{w}}=\langle u_{2}v_{3}-u_{3}v_{2},-(u_{1}v_{3}-u_{3}v_{1}),u_{1}v_{2}-u_{2}v_{1}\rangle
+\]
+
+is orthogonal to both $\mathbf{\text{u}}$ and $\mathbf{\text{v}},$ which leads us to define the following operation, called the cross product.
+
+\begin{definition}
+\boxnumber{}
+Let $\mathbf{\text{u}}=\langle u_{1},u_{2},u_{3}\rangle \, \text{and}\, \mathbf{\text{v}}=\langle v_{1},v_{2},v_{3}\rangle .$ Then, the \textbf{cross product} $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ is vector
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\, \times \, \mathbf{\text{v}} & =(u_{2}v_{3}-u_{3}v_{2})\mathbf{\text{i}}-(u_{1}v_{3}-u_{3}v_{1})\mathbf{\text{j}}+(u_{1}v_{2}-u_{2}v_{1})\mathbf{\text{k}} \\ & =\langle u_{2}v_{3}-u_{3}v_{2},-(u_{1}v_{3}-u_{3}v_{1}),u_{1}v_{2}-u_{2}v_{1}\rangle . \end{array}
+\]
+\end{definition}
+
+From the way we have developed $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}},$ it should be clear that the cross product is orthogonal to both $\mathbf{\text{u}}$ and $\mathbf{\text{v}}.$ However, it never hurts to check. To show that $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ is orthogonal to $\mathbf{\text{u}},$ we calculate the dot product of $\mathbf{\text{u}}$ and $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}.$
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\cdot (\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}) & =\langle u_{1},u_{2},u_{3}\rangle \cdot \langle u_{2}v_{3}-u_{3}v_{2},-u_{1}v_{3}+u_{3}v_{1},u_{1}v_{2}-u_{2}v_{1}\rangle \\ & =u_{1}(u_{2}v_{3}-u_{3}v_{2})+u_{2}(-u_{1}v_{3}+u_{3}v_{1})+u_{3}(u_{1}v_{2}-u_{2}v_{1}) \\ & =u_{1}u_{2}v_{3}-u_{1}u_{3}v_{2}-u_{1}u_{2}v_{3}+u_{2}u_{3}v_{1}+u_{1}u_{3}v_{2}-u_{2}u_{3}v_{1} \\ & =(u_{1}u_{2}v_{3}-u_{1}u_{2}v_{3})+(-u_{1}u_{3}v_{2}+u_{1}u_{3}v_{2})+(u_{2}u_{3}v_{1}-u_{2}u_{3}v_{1}) \\ & =0 \end{array}
+\]
+
+In a similar manner, we can show that the cross product is also orthogonal to $\mathbf{\text{v}}.$
+
+\begin{example}[Finding a Cross Product]
+\boxnumber{2.31}
+\label{ex-2-31}
+Let $\mathbf{\text{p}}=\langle -1,2,5\rangle \, \text{and}\, \mathbf{\text{q}}=\langle 4,0,-3\rangle$ (Figure \ref{fig-2-53}). Find $\mathbf{\text{p}}\, \times \, \mathbf{\text{q}}.$
+
+\rasterfigure{fig-2-53}{fig-2-53.jpg}{Finding a cross product to two given vectors.}{This figure is the 3-dimensional coordinate system. It has two vectors in standard position. The first vector is labeled “p = <-1, 2, 5>.” The second vector is labeled “q = <4, 0, -3>.”}
+\begin{solution}
+Substitute the components of the vectors into \href{https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product#fs-id1163723754200}{Equation 2.9}:
+
+\[
+\begin{array}{rl} \mathbf{p}\, \times \, \mathbf{q} & =\langle -1,2,5\rangle \, \times \, \langle 4,0,-3\rangle \\ & =\langle p_{2}q_{3}-p_{3}q_{2},-(p_{1}q_{3}\ -\ p_{3}q_{1}),p_{1}q_{2}-p_{2}q_{1}\rangle \\ & =\langle p_{2}q_{3}-p_{3}q_{2},p_{3}q_{1}-p_{1}q_{3},p_{1}q_{2}-p_{2}q_{1}\rangle \\ & =\langle 2(-3)-5(0),5(4)-(-1)(-3),(-1)0-2(4)\rangle \\ & =\langle -6,17,-8\rangle . \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.30}
+\label{cp-2-30}
+Find $\mathbf{\text{p}}\, \times \, \mathbf{\text{q}}$ for $\mathbf{\text{p}}=\langle 5,1,2\rangle$ and $\mathbf{\text{q}}=\langle -2,0,1\rangle .$ Express the answer using standard unit vectors.
+\begin{solution}
+$\mathbf{\text{i}}-9\mathbf{\text{j}}+2\mathbf{\text{k}}$
+\end{solution}
+\end{exercise}
+
+Although it may not be obvious from \href{https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product#fs-id1163723754200}{Equation 2.9}, the direction of $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ is given by the right-hand rule. If we hold the right hand out with the fingers pointing in the direction of $\mathbf{\text{u}},$ then curl the fingers toward vector $\mathbf{\text{v}},$ the thumb points in the direction of the cross product, as shown.
+
+\rasterfigure{fig-2-54}{fig-2-54.jpg}{The direction of $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ is determined by the right-hand rule.}{This figure has two images. The first image has three vectors with the same initial point. Two of the vectors are labeled “u” and “v.” The angle between u and v is theta. The third vector is perpendicular to u and v. It is labeled “u cross v.” The second image has three vectors. The vectors are labeled “u, v, and u cross v.” “u cross v” is perpendicular to u and v. Also, on the image of these three vectors is a right hand. The fingers are in the direction of u. As the hand is closing, the direction of the closing fingers is the direction of v. The thumb is up and in the direction of “u cross v.”}
+
+Notice what this means for the direction of $\mathbf{\text{v}}\, \times \, \mathbf{\text{u}}.$ If we apply the right-hand rule to $\mathbf{\text{v}}\, \times \, \mathbf{\text{u}},$ we start with our fingers pointed in the direction of $\mathbf{\text{v}},$ then curl our fingers toward the vector $\mathbf{\text{u}}.$ In this case, the thumb points in the opposite direction of $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}.$ (Try it!)
+
+\begin{example}[Anticommutativity of the Cross Product]
+\boxnumber{2.32}
+\label{ex-2-32}
+Let $\mathbf{\text{u}}=\langle 0,2,1\rangle$ and $\mathbf{\text{v}}=\langle 3,-1,0\rangle .$ Calculate $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ and $\mathbf{\text{v}}\, \times \, \mathbf{\text{u}}$ and graph them.
+
+\rasterfigure{fig-2-55}{fig-2-55.jpg}{Are the cross products $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ and $\mathbf{\text{v}}\, \times \, \mathbf{\text{u}}$ in the same direction?}{This figure is the 3-dimensional coordinate system. It has two vectors in standard position. The first vector is labeled “u = <0, 2, 1>.” The second vector is labeled “v = <3, -1, 0>.”}
+\begin{solution}
+We have
+
+\[
+\begin{array}{rll} \mathbf{\text{u}}\, \times \, \mathbf{\text{v}} & = & \langle (0+1),-(0-3),(0-6)\rangle =\langle 1,3,-6\rangle \\ \mathbf{\text{v}}\, \times \, \mathbf{\text{u}} & = & \langle (-1-0),-(3-0),(6-0)\rangle =\langle -1,-3,6\rangle . \end{array}
+\]
+
+We see that, in this case, $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}=-(\mathbf{\text{v}}\, \times \, \mathbf{\text{u}})$ (Figure \ref{fig-2-56}). We prove this in general later in this section.
+
+\rasterfigure{fig-2-56}{fig-2-56.jpg}{The cross products $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ and $\mathbf{\text{v}}\, \times \, \mathbf{\text{u}}$ are both orthogonal to $\mathbf{\text{u}}$ and $\mathbf{\text{v}},$ but in opposite directions.}{This figure is the 3-dimensional coordinate system. It has two vectors in standard position. The first vector is labeled “u = <0, 2, 1>.” The second vector is labeled “v = <3, -1, 0>.” It also has two vectors that are cross products. The first is “u x v = <1, 3, -6>.” The second is “v x u = <-1, -3, 6>.”}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.31}
+\label{cp-2-31}
+Suppose vectors $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ lie in the \emph{xy}-plane (the \emph{z}-component of each vector is zero). Now suppose the \emph{x}- and \emph{y}-components of $\mathbf{\text{u}}$ and the \emph{y}-component of $\mathbf{\text{v}}$ are all positive, whereas the \emph{x}-component of $\mathbf{\text{v}}$ is negative. Assuming the coordinate axes are oriented in the usual positions, in which direction does $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ point?
+\begin{solution}
+Up (the positive \emph{z}-direction)
+\end{solution}
+\end{exercise}
+
+The cross products of the standard unit vectors $\mathbf{\text{i}},\mathbf{\text{j}},$ and $\mathbf{\text{k}}$ can be useful for simplifying some calculations, so let’s consider these cross products. A straightforward application of the definition shows that
+
+\[
+\mathbf{\text{i}}\, \times \, \mathbf{\text{i}}=\mathbf{\text{j}}\, \times \, \mathbf{\text{j}}=\mathbf{\text{k}}\, \times \, \mathbf{\text{k}}=\mathbf{0}.
+\]
+
+(The cross product of two vectors is a vector, so each of these products results in the zero vector, not the scalar $0.)$ It’s up to you to verify the calculations on your own.
+
+Furthermore, because the cross product of two vectors is orthogonal to each of these vectors, we know that the cross product of $\mathbf{\text{i}}$ and $\mathbf{\text{j}}$ is parallel to $\mathbf{\text{k}}.$ Similarly, the vector product of $\mathbf{\text{i}}$ and $\mathbf{\text{k}}$ is parallel to $\mathbf{\text{j}},$ and the vector product of $\mathbf{\text{j}}$ and $\mathbf{\text{k}}$ is parallel to $\mathbf{\text{i}}.$ We can use the right-hand rule to determine the direction of each product. Then we have
+
+\[
+\begin{array}{rllccrll} \mathbf{\text{i}}\, \times \, \mathbf{\text{j}} & = & \mathbf{\text{k}} & & & \mathbf{\text{j}}\, \times \, \mathbf{\text{i}} & = & -\mathbf{\text{k}} \\ \mathbf{\text{j}}\, \times \, \mathbf{\text{k}} & = & \mathbf{\text{i}} & & & \mathbf{\text{k}}\, \times \, \mathbf{\text{j}} & = & -\mathbf{\text{i}} \\ \mathbf{\text{k}}\, \times \, \mathbf{\text{i}} & = & \mathbf{\text{j}} & & & \mathbf{\text{i}}\, \times \, \mathbf{\text{k}} & = & -\mathbf{\text{j}}. \end{array}
+\]
+
+These formulas come in handy later.
+
+\begin{example}[Cross Product of Standard Unit Vectors]
+\boxnumber{2.33}
+\label{ex-2-33}
+Find $\mathbf{\text{i}}\, \times \, (\mathbf{\text{j}}\, \times \, \mathbf{\text{k}}).$
+\begin{solution}
+We know that $\mathbf{\text{j}}\, \times \, \mathbf{\text{k}}=\mathbf{\text{i}}.$ Therefore, $\mathbf{\text{i}}\, \times \, (\mathbf{\text{j}}\, \times \, \mathbf{\text{k}})=\mathbf{\text{i}}\, \times \, \mathbf{\text{i}}=\mathbf{0}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.32}
+\label{cp-2-32}
+Find $(\mathbf{\text{i}}\, \times \, \mathbf{\text{j}})\, \times \, (\mathbf{\text{k}}\, \times \, \mathbf{\text{i}}).$
+\begin{solution}
+$-\mathbf{\text{i}}$
+\end{solution}
+\end{exercise}
+
+As we have seen, the dot product is often called the \emph{scalar product} because it results in a scalar. The cross product results in a vector, so it is sometimes called the \textbf{vector product}. These operations are both versions of vector multiplication, but they have very different properties and applications. Let’s explore some properties of the cross product. We prove only a few of them. Proofs of the other properties are left as exercises.
+
+\begin{theorem}[Properties of the Cross Product]
+\boxnumber{2.6}
+\label{thm-2-6}
+Let $\mathbf{\text{u}},\mathbf{\text{v}},$ and $\mathbf{\text{w}}$ be vectors in space, and let $c$ be a scalar.
+
+\[
+\begin{array}{lccrllcl} \text{i.} & & & \mathbf{\text{u}}\, \times \, \mathbf{\text{v}} & = & -(\mathbf{\text{v}}\, \times \, \mathbf{\text{u}}) & & \text{Anticommutative property} \\ \text{ii.} & & & \mathbf{\text{u}}\, \times \, (\mathbf{\text{v}}+\mathbf{\text{w}}) & = & \mathbf{\text{u}}\, \times \, \mathbf{\text{v}}+\mathbf{\text{u}}\, \times \, \mathbf{\text{w}} & & \text{Distributive property} \\ \text{iii.} & & & c(\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}) & = & (c\mathbf{\text{u}})\, \times \, \mathbf{\text{v}}=\mathbf{\text{u}}\, \times \, (c\mathbf{\text{v}}) & & \text{Multiplication by a constant} \\ \text{iv.} & & & \mathbf{\text{u}}\, \times \, \mathbf{0} & = & \mathbf{0}\, \times \, \mathbf{\text{u}}=\mathbf{0} & & \text{Cross product of the zero vector} \\ \text{v.} & & & \mathbf{\text{v}}\, \times \, \mathbf{\text{v}} & = & \mathbf{0} & & \text{Cross product of a vector with itself} \\ \text{vi.} & & & \mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}) & = & (\mathbf{\text{u}}\, \times \, \mathbf{\text{v}})\cdot \mathbf{\text{w}} & & \text{Scalar triple product} \end{array}
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+For property $\text{i}.,$ we want to show $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}=-(\mathbf{\text{v}}\, \times \, \mathbf{\text{u}}).$ We have
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\, \times \, \mathbf{\text{v}} & =\langle u_{1},u_{2},u_{3}\rangle \, \times \, \langle v_{1},v_{2},v_{3}\rangle \\ & =\langle u_{2}v_{3}-u_{3}v_{2},-u_{1}v_{3}+u_{3}v_{1},u_{1}v_{2}-u_{2}v_{1}\rangle \\ & =-\langle u_{3}v_{2}-u_{2}v_{3},-u_{3}v_{1}+u_{1}v_{3},u_{2}v_{1}-u_{1}v_{2}\rangle \\ & =-\langle v_{1},v_{2},v_{3}\rangle \, \times \, \langle u_{1},u_{2},u_{3}\rangle \\ & =-(\mathbf{\text{v}}\, \times \, \mathbf{\text{u}}). \end{array}
+\]
+
+Unlike most operations we’ve seen, the cross product is not commutative. This makes sense if we think about the right-hand rule.
+
+For property $\text{iv}.,$ this follows directly from the definition of the cross product. We have
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\, \times \, \mathbf{0} & =\langle u_{2}(0)-u_{3}(0),-(u_{2}(0)-u_{3}(0)),u_{1}(0)-u_{2}(0)\rangle \\ & =\langle 0,0,0\rangle =\mathbf{0}. \end{array}
+\]
+
+Then, by property i., $\mathbf{0}\, \times \, \mathbf{\text{u}}=\mathbf{0}$ as well. Remember that the dot product of a vector and the zero vector is the \emph{scalar} $0,$ whereas the cross product of a vector with the zero vector is the \emph{vector} $\mathbf{0}.$
+
+Property $\text{vi}.$ looks like the associative property, but note the change in operations:
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}) & =\mathbf{\text{u}}\cdot \langle v_{2}w_{3}-v_{3}w_{2},-v_{1}w_{3}+v_{3}w_{1},v_{1}w_{2}-v_{2}w_{1}\rangle \\ & =u_{1}(v_{2}w_{3}-v_{3}w_{2})+u_{2}(-v_{1}w_{3}+v_{3}w_{1})+u_{3}(v_{1}w_{2}-v_{2}w_{1}) \\ & =u_{1}v_{2}w_{3}-u_{1}v_{3}w_{2}-u_{2}v_{1}w_{3}+u_{2}v_{3}w_{1}+u_{3}v_{1}w_{2}-u_{3}v_{2}w_{1} \\ & =(u_{2}v_{3}-u_{3}v_{2})w_{1}+(u_{3}v_{1}-u_{1}v_{3})w_{2}+(u_{1}v_{2}-u_{2}v_{1})w_{3} \\ & =\langle u_{2}v_{3}-u_{3}v_{2},u_{3}v_{1}-u_{1}v_{3},u_{1}v_{2}-u_{2}v_{1}\rangle \cdot \langle w_{1},w_{2},w_{3}\rangle \\ & =(\mathbf{\text{u}}\, \times \, \mathbf{\text{v}})\cdot \mathbf{\text{w}}. \end{array}
+\]
+
+□
+
+\begin{example}[Using the Properties of the Cross Product]
+\boxnumber{2.34}
+\label{ex-2-34}
+Use the cross product properties to calculate $(2\mathbf{\text{i}}\, \times \, 3\mathbf{\text{j}})\, \times \, \mathbf{\text{j}}.$
+\begin{solution}
+\[
+\begin{array}{rl} (2\mathbf{\text{i}}\, \times \, 3\mathbf{\text{j}})\, \times \, \mathbf{\text{j}} & =2(\mathbf{\text{i}}\, \times \, 3\mathbf{\text{j}})\, \times \, \mathbf{\text{j}} \\ & =2(3)(\mathbf{\text{i}}\, \times \, \mathbf{\text{j}})\, \times \, \mathbf{\text{j}} \\ & =(6\mathbf{\text{k}})\, \times \, \mathbf{\text{j}} \\ & =6(\mathbf{\text{k}}\, \times \, \mathbf{\text{j}}) \\ & =6(-\mathbf{\text{i}})=-6\mathbf{\text{i}}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.33}
+\label{cp-2-33}
+Use the properties of the cross product to calculate $(\mathbf{\text{i}}\, \times \, \mathbf{\text{k}})\, \times \, (\mathbf{\text{k}}\, \times \, \mathbf{\text{j}}).$
+\begin{solution}
+$-\mathbf{\text{k}}$
+\end{solution}
+\end{exercise}
+
+So far in this section, we have been concerned with the direction of the vector $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}},$ but we have not discussed its magnitude. It turns out there is a simple expression for the magnitude of $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ involving the magnitudes of $\mathbf{\text{u}}$ and $\mathbf{\text{v}},$ and the sine of the angle between them.
+
+\begin{theorem}[Magnitude of the Cross Product]
+\boxnumber{2.7}
+\label{thm-2-7}
+Let $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ be vectors, and let $\theta$ be the angle between them. Then, $\| \mathbf{\text{u}}\, \times \, \mathbf{\text{v}}\| =\| \mathbf{\text{u}}\| \cdot \| \mathbf{\text{v}}\| \cdot \sin \, \theta .$
+\end{theorem}
+
+\subsection*{Proof}
+
+Let $\mathbf{\text{u}}=\langle u_{1},u_{2},u_{3}\rangle$ and $\mathbf{\text{v}}=\langle v_{1},v_{2},v_{3}\rangle$ be vectors, and let $\theta$ denote the angle between them. Then
+
+\[
+\begin{array}{rl} {\| \mathbf{\text{u}}\, \times \, \mathbf{\text{v}}\| }^{2} & ={(u_{2}v_{3}-u_{3}v_{2})}^{2}+{(u_{3}v_{1}-u_{1}v_{3})}^{2}+{(u_{1}v_{2}-u_{2}v_{1})}^{2} \\ & =u_{2}^{2}v_{3}^{2}-2u_{2}u_{3}v_{2}v_{3}+u_{3}^{2}v_{2}^{2}+u_{3}^{2}v_{1}^{2}-2u_{1}u_{3}v_{1}v_{3}+u_{1}^{2}v_{3}^{2}+u_{1}^{2}v_{2}^{2}-2u_{1}u_{2}v_{1}v_{2}+u_{2}^{2}v_{1}^{2} \\ & =u_{1}^{2}v_{1}^{2}+u_{1}^{2}v_{2}^{2}+u_{1}^{2}v_{3}^{2}+u_{2}^{2}v_{1}^{2}+u_{2}^{2}v_{2}^{2}+u_{2}^{2}v_{3}^{2}+u_{3}^{2}v_{1}^{2}+u_{3}^{2}v_{2}^{2}+u_{3}^{2}v_{3}^{2} \\ & \qquad -(u_{1}^{2}v_{1}^{2}+u_{2}^{2}v_{2}^{2}+u_{3}^{2}v_{3}^{2}+2u_{1}u_{2}v_{1}v_{2}+2u_{1}u_{3}v_{1}v_{3}+2u_{2}u_{3}v_{2}v_{3}) \\ & =(u_{1}^{2}+u_{2}^{2}+u_{3}^{2})(v_{1}^{2}+v_{2}^{2}+v_{3}^{2})-{(u_{1}v_{1}+u_{2}v_{2}+u_{3}v_{3})}^{2} \\ & ={\| \mathbf{\text{u}}\| }^{2}{\| \mathbf{\text{v}}\| }^{2}-{(\mathbf{\text{u}}\cdot \mathbf{\text{v}})}^{2} \\ & ={\| \mathbf{\text{u}}\| }^{2}{\| \mathbf{\text{v}}\| }^{2}-{\| \mathbf{\text{u}}\| }^{2}{\| \mathbf{\text{v}}\| }^{2}\cos ^{2}\theta \\ & ={\| \mathbf{\text{u}}\| }^{2}{\| \mathbf{\text{v}}\| }^{2}(1-{\cos }^{2}\theta ) \\ & ={\| \mathbf{\text{u}}\| }^{2}{\| \mathbf{\text{v}}\| }^{2}({\sin }^{2}\theta ). \end{array}
+\]
+
+Taking square roots and noting that $\sqrt{{\sin }^{2}\theta}=\sin \, \theta$ for $0\le \theta \le 180\text{°},$ we have the desired result:
+
+\[
+\| \mathbf{\text{u}}\, \times \, \mathbf{\text{v}}\| =\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \sin \, \theta .
+\]
+
+□
+
+This definition of the cross product allows us to visualize or interpret the product geometrically. It is clear, for example, that the cross product is defined only for vectors in three dimensions, not for vectors in two dimensions. In two dimensions, it is impossible to generate a vector simultaneously orthogonal to two nonparallel vectors.
+
+\begin{example}[Calculating the Cross Product]
+\boxnumber{2.35}
+\label{ex-2-35}
+Use Properties of the Cross \ref{thm-2-6} to find the magnitude of the cross product of $\mathbf{\text{u}}=\langle 0,4,0\rangle$ and $\mathbf{\text{v}}=\langle 0,0,-3\rangle .$
+\begin{solution}
+We have
+
+\[
+\begin{array}{rl} \| \mathbf{\text{u}}\, \times \, \mathbf{\text{v}}\| & =\| \mathbf{\text{u}}\| \cdot \| \mathbf{\text{v}}\| \cdot \sin \, \theta \\ & =\sqrt{0^{2}+4^{2}+0^{2}}\cdot \sqrt{0^{2}+0^{2}+{(-3)}^{2}}\cdot \sin \, \dfrac{\pi}{2} \\ & =4(3)(1)=12. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.34}
+\label{cp-2-34}
+Use Properties of the Cross \ref{thm-2-6} to find the magnitude of $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}},$ where $\mathbf{\text{u}}=\langle -8,0,0\rangle$ and $\mathbf{\text{v}}=\langle 0,2,0\rangle .$
+\begin{solution}
+$16$
+\end{solution}
+\end{exercise}

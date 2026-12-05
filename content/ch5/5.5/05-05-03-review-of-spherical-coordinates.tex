@@ -1,0 +1,42 @@
+%---
+% chapter: 5
+% section: 5
+% subsection: 3
+% title: Review of Spherical Coordinates
+%---
+% Source: OpenStax Calculus Volume 3, section 5.5, https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In three-dimensional space $\mathbb{R}^{3}$ in the spherical coordinate system, we specify a point $P$ by its distance $\rho$ from the origin, the polar angle $\theta$ from the positive $x\text{-axis}$ (same as in the cylindrical coordinate system), and the angle $\varphi$ from the positive $z\text{-axis}$ and the line $OP$ (Figure \ref{fig-5-55}). Note that $\rho \ge 0$ and $0\le \varphi \le \pi .$ (Refer to \href{https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates}{Cylindrical and Spherical Coordinates} for a review.) Spherical coordinates are useful for triple integrals over regions that are symmetric with respect to the origin.
+
+\rasterfigure{fig-5-55}{fig-5-55.jpg}{The spherical coordinate system locates points with two angles and a distance from the origin.}{A depiction of the spherical coordinate system: a point (x, y, z) is shown, which is equal to (rho, theta, phi) in spherical coordinates. Rho serves as the spherical radius, theta serves as the angle from the x axis in the xy plane, and phi serves as the angle from the z axis.}
+
+Recall the relationships that connect rectangular coordinates with spherical coordinates.
+
+From spherical coordinates to rectangular coordinates:
+
+\[
+x=\rho \, \sin \, \varphi \, \cos \, \theta ,y=\rho \, \sin \, \varphi \, \sin \, \theta ,\, \text{and}\, z=\rho \, \cos \, \varphi .
+\]
+
+From rectangular coordinates to spherical coordinates:
+
+\[
+\rho ^{2}=x^{2}+y^{2}+z^{2},\tan \, \theta =\dfrac{y}{x},\varphi =\arccos \left( \dfrac{z}{\sqrt{x^{2}+y^{2}+z^{2}}} \right) .
+\]
+
+Other relationships that are important to know for conversions are
+
+\[
+\begin{array}{lclccc} {\bullet} & & r=\rho \, \sin \, \varphi & & & \\ {\bullet} & & \theta =\theta & & & \begin{array}{l} \text{These equations are used to convert from} \\ \text{spherical coordinates to cylindrical coordinates} \end{array} \\ {\bullet} & & z=\rho \, \cos \, \varphi & & & \end{array}
+\]
+
+and
+
+\[
+\begin{array}{lclccc} {\bullet} & & \rho =\sqrt{r^{2}+z^{2}} & & & \\ {\bullet} & & \theta =\theta & & & \begin{array}{l} \text{These equations are used to convert from} \\ \text{cylindrical coordinates to spherical} \\ \text{coordinates.} \end{array} \\ {\bullet} & & \varphi =\arccos \left( \dfrac{z}{\sqrt{r^{2}+z^{2}}} \right) & & & \end{array}
+\]
+
+The following figure shows a few solid regions that are convenient to express in spherical coordinates.
+
+\rasterfigure{fig-5-56}{fig-5-56.jpg}{Spherical coordinates are especially convenient for working with solids bounded by these types of surfaces. (The letter $c$ indicates a constant.)}{This figure consists of four figures. In the first, a sphere is shown with the note Sphere rho = c (constant). In the second, a half plane is drawn from the z axis with the note Half plane theta = c (constant). In the last two figures, a half cone is drawn in each with the note Half cone phi = c (constant). In the first of these, the cone opens up and it is marked 0 < c < pi/2. In the second of these, the cone opens down and it is marked pi/2 < c < pi.}

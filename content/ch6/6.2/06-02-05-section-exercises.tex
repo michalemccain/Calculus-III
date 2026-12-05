@@ -1,0 +1,494 @@
+%---
+% chapter: 6
+% section: 2
+% subsection: 5
+% title: Section 6.2 Exercises
+%---
+% Source: OpenStax Calculus Volume 3, section 6.2, https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+\begin{exercise}
+\boxnumber{39}
+\label{exr-6-2-39}
+\emph{True or False?} Line integral $\int _{C}^{}f(x,y)ds$ is equal to a definite integral if \emph{C} is a smooth curve defined on $[a,b]$ and if function $f$ is continuous on some region that contains curve \emph{C}.
+\begin{solution}
+True
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{40}
+\label{exr-6-2-40}
+\emph{True or False?} Vector functions ${\mathbf{\text{r}}}_{1}=t\mathbf{\text{i}}+t^{2}\mathbf{\text{j}},$ $0\le t\le 1,$ and ${\mathbf{\text{r}}}_{2}=(1-t)\mathbf{\text{i}}+{(1-t)}^{2}\mathbf{\text{j}},$ $0\le t\le 1,$ define the same oriented curve.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{41}
+\label{exr-6-2-41}
+\emph{True or False?} $\int _{-C}^{}(Pdx+Qdy)=\int _{C}^{}(Pdx-Qdy)$
+\begin{solution}
+False
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{42}
+\label{exr-6-2-42}
+\emph{True or False?} A piecewise smooth curve \emph{C} consists of a finite number of smooth curves that are joined together end to end.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{43}
+\label{exr-6-2-43}
+\emph{True or False?} If \emph{C} is given by $x(t)=t,\, y(t)=t\text{, 0}\le \text{t}\le 1,$ then $\int _{C}^{}xyds=\int _{0}^{1}t^{2}dt.$
+\begin{solution}
+False
+\end{solution}
+\end{exercise}
+
+For the following exercises, use a computer algebra system (CAS) to evaluate the line integrals over the indicated path.
+
+\begin{exercise}
+\boxnumber{44}
+\label{exr-6-2-44}
+\textbf{[T]} $\int _{C}^{}(x+y)ds$
+
+$C:\, x=t,y=(1-t),\, z=0$ from (0, 1, 0) to (1, 0, 0)
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{45}
+\label{exr-6-2-45}
+\textbf{[T]} $\int _{C}^{}(x-y)ds$
+
+$C:\, \mathbf{\text{r}}(t)=4t\mathbf{\text{i}}+3t\mathbf{\text{j}}$ when $0\le t\le 2$
+\begin{solution}
+$\int _{C}^{}(x-y)ds=10$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{46}
+\label{exr-6-2-46}
+\textbf{[T]} $\int _{C}^{}(x^{2}+y^{2}+z^{2})ds$
+
+$C:\, \mathbf{\text{r}}(t)=\sin \, t\mathbf{\text{i}}+\cos \, t\mathbf{\text{j}}+8t\mathbf{\text{k}}$ when $0\le t\le \frac{\pi}{2}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{47}
+\label{exr-6-2-47}
+\textbf{[T]} Evaluate $\int _{C}^{}xy^{4}ds,$ where \emph{C} is the right half of circle $x^{2}+y^{2}=16$ and is traversed in the clockwise direction.
+\begin{solution}
+$\int _{C}^{}xy^{4}ds=\frac{8192}{5}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{48}
+\label{exr-6-2-48}
+\textbf{[T]} Evaluate $\int _{C}^{}4x^{3}ds,$ where \emph{C} is the line segment from $(-2,-1)$ to (1, 2).
+\end{exercise}
+
+For the following exercises, find the work done.
+
+\begin{exercise}
+\boxnumber{49}
+\label{exr-6-2-49}
+Find the work done by vector field $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+3xy\mathbf{\text{j}}-(x+z)\mathbf{\text{k}}$ on a particle moving along a line segment that goes from $(1,4,2)$ to $(0,5,1).$
+\begin{solution}
+$W=8$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{50}
+\label{exr-6-2-50}
+Find the work done by a person weighing 150 lb walking exactly one revolution up a circular, spiral staircase of radius 3 ft if the person rises 10 ft.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{51}
+\label{exr-6-2-51}
+Find the work done by force field $\mathbf{\text{F}}(x,y,z)=-\frac{1}{2}x\mathbf{\text{i}}-\frac{1}{2}y\mathbf{\text{j}}+\frac{1}{4}\mathbf{\text{k}}$ on a particle as it moves along the helix $\mathbf{\text{r}}(t)=\cos \, t\mathbf{\text{i}}+\sin \, t\mathbf{\text{j}}+t\mathbf{\text{k}}$ from point $(1,0,0)$ to point $(-1,0,3\pi ).$
+\begin{solution}
+$W=\frac{3\pi}{4}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{52}
+\label{exr-6-2-52}
+Find the work done by vector field $\mathbf{\text{F}}(x,y)=y\mathbf{\text{i}}+2x\mathbf{\text{j}}$ in moving an object along path \emph{C}, the straight line which joins points (1, 0) and (0, 1).
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{53}
+\label{exr-6-2-53}
+Find the work done by force $\mathbf{\text{F}}(x,y)=2y\mathbf{\text{i}}+3x\mathbf{\text{j}}+(x+y)\mathbf{\text{k}}$ in moving an object along curve $\mathbf{\text{r}}(t)=\cos (t)\mathbf{\text{i}}+\sin (t)\mathbf{\text{j}}+\frac{1}{6}\mathbf{\text{k}},$ where $0\le t\le 2\pi .$
+\begin{solution}
+$W=\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{54}
+\label{exr-6-2-54}
+Find the mass of a wire in the shape of a circle of radius 2 centered at (3, 4) with linear mass density $\rho (x,y)=y^{2}.$
+\end{exercise}
+
+For the following exercises, evaluate the line integrals.
+
+\begin{exercise}
+\boxnumber{55}
+\label{exr-6-2-55}
+Evaluate $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $\mathbf{\text{F}}(x,y)=-1\mathbf{\text{j}},$ and \emph{C} is the part of the graph of $y=\frac{1}{2}x^{3}-x$ from $(2,2)$ to $(-2,-2).$
+\begin{solution}
+$\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=4$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{56}
+\label{exr-6-2-56}
+Evaluate $\int _{\gamma}^{}{(x^{2}+y^{2}+z^{2})}^{-1}ds,$ where $\gamma$ is the helix $x=\cos \, t,y=\sin \, t,z=t(0\le t\le T).$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{57}
+\label{exr-6-2-57}
+Evaluate $\int _{C}^{}yz\, dx+xz\, dy+xy\, dz$ over the line segment from $(1,1,1)$ to $(3,2,0).$
+\begin{solution}
+$\int _{C}^{}yzdx+xzdy+xydz=-1$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{58}
+\label{exr-6-2-58}
+Let \emph{C} be the line segment from point (0, 1, 1) to point (2, 2, 3). Evaluate line integral $\int _{C}^{}yds.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{59}
+\label{exr-6-2-59}
+\textbf{[T]} Use a computer algebra system to evaluate the line integral $\int _{C}y^{2}dx+xdy,$ where \emph{C} is the arc of the parabola $x=4-y^{2}$ from (−5, −3) to (0, 2).
+\begin{solution}
+$\int _{C}^{}(y^{2})dx+(x)dy=\frac{245}{6}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{60}
+\label{exr-6-2-60}
+\textbf{[T]} Use a computer algebra system to evaluate the line integral $\int _{C}^{}(x+3y^{2})dy$ over the path \emph{C} given by $x=2t,\, y=10t,$ where $0\le t\le 1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{61}
+\label{exr-6-2-61}
+\textbf{[T]} Use a CAS to evaluate line integral $\int _{C}^{}xydx+ydy$ over path \emph{C} given by $x=2t,\, y=10t,$ where $0\le t\le 1.$
+\begin{solution}
+$\int _{C}^{}xydx+ydy=\dfrac{190}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{62}
+\label{exr-6-2-62}
+Evaluate line integral $\int _{C}^{}(2x-y)dx+(x+3y)dy,$ where \emph{C} lies along the \emph{x}-axis from $x=0\, \text{to}\, x=5.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{63}
+\label{exr-6-2-63}
+\textbf{[T]} Use a CAS to evaluate $\int _{C}^{}\dfrac{y}{2x^{2}-y^{2}}ds,$ where \emph{C} is $x=t,\, y=t,\, 1\le t\le 5.$
+\begin{solution}
+$\int _{C}\dfrac{y}{2x^{2}-y^{2}}ds=\sqrt{2}\, \ln \, 5$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{64}
+\label{exr-6-2-64}
+\textbf{[T]} Use a CAS to evaluate $\int _{C}xyds,$ where \emph{C} is $x=t^{2},y=4t,0\le t\le 1.$
+\end{exercise}
+
+In the following exercises, find the work done by force field \textbf{F} on an object moving along the indicated path.
+
+\begin{exercise}
+\boxnumber{65}
+\label{exr-6-2-65}
+$\mathbf{\text{F}}(x,y)=-x\mathbf{\text{i}}-2y\mathbf{\text{j}}$
+
+$C:\, y=x^{3}\, \text{from (0, 0) to (2, 8)}$
+\begin{solution}
+$W=-66$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{66}
+\label{exr-6-2-66}
+$\mathbf{\text{F}}(x,\, y)=2x\mathbf{i}+y\mathbf{\text{j}}$
+
+\emph{C}: counterclockwise around the triangle with vertices (0, 0), (1, 0), and (1, 1)
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{67}
+\label{exr-6-2-67}
+$\mathbf{\text{F}}(x,\, y,\, z)=x\mathbf{\text{i}}+y\mathbf{\text{j}}-5z\mathbf{\text{k}}$
+
+$\text{C}:\, \mathbf{\text{r}}(t)=2\, \cos \, t\mathbf{\text{i}}+2\, \sin \, t\mathbf{\text{j}}+t\mathbf{\text{k}},\, 0\le t\le 2\pi$
+\begin{solution}
+$W=-10\pi ^{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{68}
+\label{exr-6-2-68}
+Let \textbf{F} be vector field $\mathbf{\text{F}}(x,y)=(y^{2}+2xe^{y}+1)\mathbf{\text{i}}+(2xy+x^{2}e^{y}+2y)\mathbf{\text{j}}.$ Compute the work of integral $\int _{C}^{}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where \emph{C} is the path $\mathbf{\text{r}}(t)=\sin \, t\mathbf{\text{i}}+\cos \, t\mathbf{\text{j}},\, 0\le t\le \frac{\pi}{2}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{69}
+\label{exr-6-2-69}
+Compute the work done by force $\mathbf{\text{F}}(x,y,z)=2x\mathbf{\text{i}}+3y\mathbf{\text{j}}-z\mathbf{\text{k}}$ along path $\mathbf{\text{r}}(t)=t\mathbf{\text{i}}+t^{2}\mathbf{\text{j}}+t^{3}\mathbf{\text{k}},$ where $0\le t\le 1.$
+\begin{solution}
+$W=2$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{70}
+\label{exr-6-2-70}
+Evaluate $\int _{C}^{}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $\mathbf{\text{F}}(x,y)=\frac{1}{x+y}\mathbf{\text{i}}+\frac{1}{x+y}\mathbf{\text{j}}$ and \emph{C} is the segment of the unit circle going counterclockwise from $(1,0)$ to (0, 1).
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{71}
+\label{exr-6-2-71}
+Force $\mathbf{\text{F}}(x,y,z)=zy\mathbf{\text{i}}+x\mathbf{\text{j}}+z^{2}x\mathbf{\text{k}}$ acts on a particle that travels from the origin to point (1, 2, 3). Calculate the work done if the particle travels:
+
+\begin{enumerate}[a.]
+\item along the path $(0,0,0)\to (1,0,0)\to (1,2,0)\to (1,2,3)$ along straight-line segments joining each pair of endpoints;
+\item along the straight line joining the initial and final points.
+\item Is the work the same along the two paths? \newline 
+
+\rasterimage{image-6-2-1.jpg}{A curve and vector field in three dimensions. The curve segments go from (1,2,3) to (0,0,0) to (1,0,0) to (1,2,0), and the arrowheads point to (0,0,0), (1,0,0), and (1,2,0). The surrounding vectors are larger the more the z component increases.}
+\end{enumerate}
+\begin{solution}
+a. $W=11;$ b. $W=\frac{39}{4};$ c. No
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{72}
+\label{exr-6-2-72}
+Find the work done by vector field $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+3xy\mathbf{\text{j}}-(x+z)\mathbf{\text{k}}$ on a particle moving along a line segment that goes from (1, 4, 2) to (0, 5, 1).
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{73}
+\label{exr-6-2-73}
+How much work is required to move an object in vector field $\mathbf{\text{F}}(x,y)=y\mathbf{\text{i}}+3x\mathbf{\text{j}}$ along the upper part of ellipse $\frac{x^{2}}{4}+y^{2}=1$ from (2, 0) to $(-2,0)?$
+\begin{solution}
+$W=2\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{74}
+\label{exr-6-2-74}
+A vector field is given by $\mathbf{\text{F}}(x,y)=(2x+3y)\mathbf{\text{i}}+(3x+2y)\mathbf{\text{j}}.$ Evaluate the line integral of the field around a circle of unit radius traversed in a clockwise fashion.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{75}
+\label{exr-6-2-75}
+Evaluate the line integral of scalar function $xy$ along parabolic path $y=x^{2}$ connecting the origin to point (1, 1).
+\begin{solution}
+$\int _{C}^{}xy\ ds=\dfrac{25\sqrt{5}+1}{120}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{76}
+\label{exr-6-2-76}
+Find $\int _{C}^{}y^{2}dx+(xy-x^{2})dy$ along \emph{C}: $y=3x$ from (0, 0) to (1, 3).
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{77}
+\label{exr-6-2-77}
+Find $\int _{C}^{}y^{2}dx+(xy-x^{2})dy$ along \emph{C}: $y^{2}=9x$ from (0, 0) to (1, 3).
+\begin{solution}
+$\int _{C}^{}y^{2}dx+(xy-x^{2})dy=6.15$
+\end{solution}
+\end{exercise}
+
+For the following exercises, use a CAS to evaluate the given line integrals.
+
+\begin{exercise}
+\boxnumber{78}
+\label{exr-6-2-78}
+\textbf{[T]} Evaluate $\mathbf{\text{F}}(x,y,z)=x^{2}z\mathbf{\text{i}}+6y\mathbf{\text{j}}+yz^{2}\mathbf{\text{k}},$ where \emph{C} is represented by $\mathbf{\text{r}}(t)=t\mathbf{\text{i}}+t^{2}\mathbf{\text{j}}+\ln \, t\mathbf{\text{k}},\, 1\le t\le 3.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{79}
+\label{exr-6-2-79}
+\textbf{[T]} Evaluate line integral $\int _{\gamma}^{}xe^{y}ds$ where, $\gamma$ is the arc of curve $x=e^{y}$ from $(1,0)$ to $(e,1).$
+\begin{solution}
+$\int _{\gamma}^{}xe^{y}ds\approx 7.157$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{80}
+\label{exr-6-2-80}
+\textbf{[T]} Evaluate the integral $\int _{\gamma}^{}xy^{2}ds,$ where $\gamma$ is a triangle with vertices (0, 1, 2), (1, 0, 3), and $(0,-1,0).$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{81}
+\label{exr-6-2-81}
+\textbf{[T]} Evaluate line integral $\int _{\gamma}^{}(y^{2}-xy)ds,$ where $\gamma$ is curve $y=\ln \, x$ from (1, 0) toward $(e,\, 1).$
+\begin{solution}
+$\int _{\gamma}^{}(y^{2}-xy)dx\approx -1.379$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{82}
+\label{exr-6-2-82}
+\textbf{[T]} Evaluate line integral $\int _{\gamma}^{}xy^{4}ds,$ where $\gamma$ is the right half of circle $x^{2}+y^{2}=16.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{83}
+\label{exr-6-2-83}
+\textbf{[T]} Evaluate $\int _{C}^{}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $\mathbf{\text{F}}(x,y,z)=x^{2}y\mathbf{\text{i}}+(x-z)\mathbf{\text{j}}+xyz\mathbf{\text{k}}$ and
+
+\emph{C}: $\mathbf{\text{r}}(t)=t\mathbf{\text{i}}+t^{2}\mathbf{\text{j}}+2\mathbf{\text{k}},\, 0\le t\le 1.$
+\begin{solution}
+$\int _{C}^{}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}\approx -1.133$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{84}
+\label{exr-6-2-84}
+Evaluate $\int _{C}^{}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $\mathbf{\text{F}}(x,y)=2x\, \sin (y)\mathbf{\text{i}}+(x^{2}\cos (y)-3y^{2})\mathbf{\text{j}}$ and
+
+\emph{C} is any path from $(-1,0)$ to (5, 1).
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{85}
+\label{exr-6-2-85}
+Find the line integral of $\mathbf{\text{F}}(x,y,z)=12x^{2}\mathbf{\text{i}}-5xy\mathbf{\text{j}}+xz\mathbf{\text{k}}$ over path \emph{C} defined by $y=x^{2},$ $z=x^{3}$ from point (0, 0, 0) to point (2, 4, 8).
+\begin{solution}
+$\int _{C}^{}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}\approx 22.857$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{86}
+\label{exr-6-2-86}
+Find the line integral of $\int _{C}^{}(1+x^{2}y)ds,$ where \emph{C} is ellipse $\mathbf{\text{r}}(t)=2\, \cos \, t\mathbf{\text{i}}+3\, \sin \, t\mathbf{\text{j}}$ from $0\le t\le \pi .$
+\end{exercise}
+
+For the following exercises, find the flux.
+
+\begin{exercise}
+\boxnumber{87}
+\label{exr-6-2-87}
+Compute the flux of $\mathbf{\text{F}}=x^{2}\mathbf{\text{i}}+y\mathbf{\text{j}}$ across a line segment from (0, 0) to (1, 2).
+\begin{solution}
+$\text{flux}=-\frac{1}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{88}
+\label{exr-6-2-88}
+Let $\mathbf{\text{F}}=5\mathbf{\text{i}}$ and let \emph{C} be curve $y=0,0\le x\le 4.$ Find the flux across \emph{C}.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{89}
+\label{exr-6-2-89}
+Let $\mathbf{\text{F}}=5\mathbf{\text{j}}$ and let \emph{C} be curve $y=0,0\le x\le 4.$ Find the flux across \emph{C}.
+\begin{solution}
+$\text{flux}=-20$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{90}
+\label{exr-6-2-90}
+Let $\mathbf{\text{F}}=-y\mathbf{\text{i}}+x\mathbf{\text{j}}$ and let \emph{C}: $\mathbf{\text{r}}(t)=\cos \, t\mathbf{\text{i}}+\sin \, t\mathbf{\text{j}}$ $(0\le t\le 2\pi ).$ Calculate the flux across \emph{C}.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{91}
+\label{exr-6-2-91}
+Let $\mathbf{\text{F}}=(x^{2}+y^{3})\mathbf{\text{i}}+(2xy)\mathbf{\text{j}}.$ Calculate flux \textbf{F} orientated counterclockwise across curve \emph{C}: $x^{2}+y^{2}=9.$
+\begin{solution}
+$\text{flux}=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{92}
+\label{exr-6-2-92}
+Find the line integral of $\int _{C}^{}z^{2}dx+ydy+2ydz,$ where \emph{C} consists of two parts: $C_{1}$ and $C_{2}.$ $C_{1}$ is the intersection of cylinder $x^{2}+y^{2}=16$ and plane $z=3$ from (0, 4, 3) to $(-4,0,3).$ $C_{2}$ is a line segment from $(-4,0,3)$ to (0, 1, 5).
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{93}
+\label{exr-6-2-93}
+A spring is made of a thin wire twisted into the shape of a circular helix $x=2\, \cos \, t,\, y=2\, \sin \, t,\, z=t.$ Find the mass of two turns of the spring if the wire has constant mass density.
+\begin{solution}
+$m=4\pi \rho \sqrt{5}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{94}
+\label{exr-6-2-94}
+A thin wire is bent into the shape of a semicircle of radius \emph{a}. If the linear mass density at point \emph{P} is directly proportional to its distance from the line through the endpoints, find the mass of the wire.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{95}
+\label{exr-6-2-95}
+An object moves in force field $\mathbf{\text{F}}(x,y,z)=y^{2}\mathbf{\text{i}}+2(x+1)y\mathbf{\text{j}}$ counterclockwise from point (2, 0) along elliptical path $x^{2}+4y^{2}=4$ to $(-2,0),$ and back to point (2, 0) along the \emph{x}-axis. How much work is done by the force field on the object?
+\begin{solution}
+$W=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{96}
+\label{exr-6-2-96}
+Find the work done when an object moves in force field $\mathbf{\text{F}}(x,y,z)=2x\mathbf{\text{i}}-(x+z)\mathbf{\text{j}}+(y-x)\mathbf{\text{k}}$ along the path given by $\mathbf{\text{r}}(t)=t^{2}\mathbf{\text{i}}+(t^{2}-t)\mathbf{\text{j}}+3\mathbf{\text{k}},$ $0\le t\le 1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{97}
+\label{exr-6-2-97}
+If an inverse force field \textbf{F} is given by $\mathbf{\text{F}}(x,y,z)=\frac{\mathbf{k}}{{\| \mathbf{\text{r}}\| }^{3}}\mathbf{\text{r}},$ where \emph{k} is a constant, find the work done by \textbf{F} as its point of application moves along the \emph{x}-axis from $A(1,0,0)\, \text{to}\, B(2,0,0).$
+\begin{solution}
+$W=\frac{k}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{98}
+\label{exr-6-2-98}
+David and Sandra plan to evaluate line integral $\int _{C}^{}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ along a path in the \emph{xy}-plane from (0, 0) to (1, 1). The force field is $\mathbf{\text{F}}(x,y)=(x+2y)\mathbf{\text{i}}+(-x+y^{2})\mathbf{\text{j}}.$ David chooses the path that runs along the \emph{x}-axis from (0, 0) to (1, 0) and then runs along the vertical line $x=1$ from (1, 0) to the final point (1, 1). Sandra chooses the direct path along the diagonal line $y=x$ from (0, 0) to (1, 1). Whose line integral is larger and by how much?
+\end{exercise}

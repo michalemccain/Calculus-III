@@ -1,0 +1,297 @@
+{
+  "figures": [
+    "6.25",
+    "6.26",
+    "6.27",
+    "6.28",
+    "6.29",
+    "6.30",
+    "6.31"
+  ],
+  "definitions": 3,
+  "rules": [],
+  "theorems": [
+    "6.7",
+    "6.8",
+    "6.9",
+    "6.10",
+    "6.11"
+  ],
+  "examples": [
+    {
+      "number": "6.27",
+      "title": "Determining Whether a Curve Is Simple and Closed",
+      "has_solution": true
+    },
+    {
+      "number": "6.28",
+      "title": "Evaluating a Line Integral and the Antiderivatives of the Endpoints",
+      "has_solution": true
+    },
+    {
+      "number": "6.29",
+      "title": "Applying the Fundamental Theorem",
+      "has_solution": true
+    },
+    {
+      "number": "6.30",
+      "title": "Showing That a Vector Field Is Not Conservative",
+      "has_solution": true
+    },
+    {
+      "number": "6.31",
+      "title": "Finding a Potential Function",
+      "has_solution": true
+    },
+    {
+      "number": "6.32",
+      "title": "Finding a Potential Function in $\\mathbb{R}^{3}$",
+      "has_solution": true
+    },
+    {
+      "number": "6.33",
+      "title": "Finding a Potential Function",
+      "has_solution": true
+    },
+    {
+      "number": "6.34",
+      "title": "Determining Whether a Vector Field Is Conservative",
+      "has_solution": true
+    },
+    {
+      "number": "6.35",
+      "title": "Determining Whether a Vector Field Is Conservative",
+      "has_solution": true
+    },
+    {
+      "number": "6.36",
+      "title": "Using the Fundamental Theorem for Line Integrals",
+      "has_solution": true
+    },
+    {
+      "number": "6.37",
+      "title": "Work Done on a Particle",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "6.24",
+    "6.25",
+    "6.26",
+    "6.27",
+    "6.28",
+    "6.29",
+    "6.30",
+    "6.31",
+    "6.32",
+    "6.33"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "99",
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "111",
+    "112",
+    "113",
+    "114",
+    "115",
+    "116",
+    "117",
+    "118",
+    "119",
+    "120",
+    "121",
+    "122",
+    "123",
+    "124",
+    "125",
+    "126",
+    "127",
+    "128",
+    "129",
+    "130",
+    "131",
+    "132",
+    "133",
+    "134",
+    "135",
+    "136",
+    "137",
+    "138",
+    "139",
+    "140",
+    "141",
+    "142",
+    "143",
+    "144",
+    "145"
+  ],
+  "exercises_with_answer": [
+    "99",
+    "101",
+    "103",
+    "105",
+    "107",
+    "109",
+    "111",
+    "113",
+    "115",
+    "117",
+    "119",
+    "121",
+    "123",
+    "125",
+    "127",
+    "129",
+    "131",
+    "133",
+    "135",
+    "137",
+    "139",
+    "141",
+    "143"
+  ],
+  "exercises_without_answer": [
+    "100",
+    "102",
+    "104",
+    "106",
+    "108",
+    "110",
+    "112",
+    "114",
+    "116",
+    "118",
+    "120",
+    "122",
+    "124",
+    "126",
+    "128",
+    "130",
+    "132",
+    "134",
+    "136",
+    "138",
+    "140",
+    "142",
+    "144",
+    "145"
+  ],
+  "equations": 55,
+  "inline_math": 381,
+  "images_unnumbered": [
+    "image-6-3-1.jpg",
+    "image-6-3-2.jpg",
+    "image-6-3-3.jpg",
+    "image-6-3-4.jpg",
+    "image-6-3-5.jpg"
+  ],
+  "warnings": [
+    "unhandled note 'Problem-Solving Strategy'",
+    "unhandled block <h4 title ['os-subtitle']>"
+  ],
+  "subsections": [
+    "Curves and Regions",
+    "Fundamental Theorem for Line Integrals",
+    "Conservative Vector Fields and Potential Functions",
+    "Testing a Vector Field"
+  ],
+  "images": [
+    {
+      "file": "fig-6-25.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6b7ab47eeaf8153b1a5df319d257a4e13e034e1d",
+      "alt": "An image showing eight curves and their types. The first curve is neither simple nor closed; it has two endpoints and crosses itself twice. The second curve is simple but not closed; it does not cross itself and has two endpoints. The third curve is closed but is not simple; it crosses itself a few times. The fourth is a simple closed curve; it does not cross itself and has no endpoints. The fifth is a simple, not closed curve; it does not cross itself, but it has endpoints. The sixth is a simple, closed curve; it does not cross itself and has no endpoints. The seventh is closed but not a simple curve; it crosses itself but has no endpoints. The last is not simple and not closed; it crosses itself and has endpoints.",
+      "openstax_width": "929",
+      "openstax_height": "379"
+    },
+    {
+      "file": "fig-6-26.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e3c0f528ccac9907f5cd1fba1bcfa807ed43ebe7",
+      "alt": "A diagram in the (x,y) coordinate plane that shows a closed but not simple curve. It looks like a horizontal figure eight with the crossing point at the origin.",
+      "openstax_width": "642",
+      "openstax_height": "371"
+    },
+    {
+      "file": "fig-6-27.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8d0eb3f345f768a2c295aa0f1991aaf19d3bcca2",
+      "alt": "A diagram showing simply connected, connected, and not connected regions. The simply connected regions have no holes. The connected regions may have holes, but a path can still be found between any two points in the region. The not connected region has some points that cannot be connected by a path in the region. Here, this is illustrated by showing two circular shapes that are defined as part of region D1 but are separated by white space.",
+      "openstax_width": "548",
+      "openstax_height": "657"
+    },
+    {
+      "file": "image-6-3-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4fa7f7d2717cf20dc660c0bca880c7c7de267432",
+      "alt": "A shaded circle with an open space in the shape of a circle inside it but very close to the boundary.",
+      "openstax_width": "254",
+      "openstax_height": "254"
+    },
+    {
+      "file": "fig-6-28.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b801957dd45b11865bb430466bc4718add1ba07a",
+      "alt": "A vector field in two dimensions. The arrows are longer the further away from the origin they are. They stretch out from the origin, forming a rectangular pattern. A line segment is drawn from P_0 at (0,0) to P_1 at (2,2).",
+      "openstax_width": "455",
+      "openstax_height": "385"
+    },
+    {
+      "file": "image-6-3-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9f28a5ea7739065108e57a778883047758bdf7f7",
+      "alt": "A vector field in two dimensions. The arrows near the origin are the shortest, and the arrows in the upper right and lower left corners of quadrants 1 and 3 are the shortest. The arrows go up and to the left in quadrants 1 and 3. In quadrant 2, the arrows stretch up and to the right for values greater than x=-1. The closer the arrows are to y=1, the more horizontal they become. For values less than x=-1, the arrows point up and form a curve to the left. The closer the arrows are to y=1, the more horizontal they become. Above y=1, it looks like the arrows are shifting from vertical, going down to horizontal. In quadrant 4, the arrows go up and to the right fairly regularly, but they tend to be curving to the right the larger the x value becomes. For y values less than -1, the arrows shift from pointing up to pointing down, following x=1. The lower half of the unit circle with center at the origin is drawn in quadrants 3 and 4.",
+      "openstax_width": "642",
+      "openstax_height": "459"
+    },
+    {
+      "file": "fig-6-29.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/db3b7b07dc4a4243dcbf4dd01addbc41609ec1eb",
+      "alt": "A vector field in two dimensions. The arrows are shorter the closer to the x axis and line x=1.5 they become. The arrows point up, converging around x=1.5 in quadrant 1. That line is approached from the left and from the right. Below, in quadrant 4, the arrows in the rough interval [1,2.5] curve out, away from the given line x=1.5, but do turn back in and converge to x=1.5 above the x axis. Outside of that interval, the arrows go to the left and right horizontally for x values less than 1 and greater than 2.5, respectively. A line is drawn from P_1 at the origin to P_2 at (3,.75) and labeled C_2. C_1 is a simple curve that connects the given endpoints above C_2, C_3 is a simple curve that connects the given endpoints below C_2.",
+      "openstax_width": "655",
+      "openstax_height": "352"
+    },
+    {
+      "file": "fig-6-30.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/96903a4e93cc5b2a37d8748493ad2684ea71c218",
+      "alt": "A diagram of a region D in the rough shape of a backwards C. It is a simply connected region formed by a closed curve. Another curve C_1 is drawn inside D from point X to (a,y). C_2 is a horizontal line segment drawn from (a,y) to (x,y). Arrowheads point to (a,y) on C_1 and to (x,y) on C_2.",
+      "openstax_width": "428",
+      "openstax_height": "511"
+    },
+    {
+      "file": "fig-6-31.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f04c50a036101a7fa1172a0b89c787ab72e1aa7c",
+      "alt": "A vector field drawn in two dimensions. The arrows are roughly the same length. They point directly up but tend to shift to the right in the upper right portion of quadrant 1. Curves C_1 and C_2 connect the origin to point (1,1). They are both simple curves, and their arrowheads point to (1,1).",
+      "openstax_width": "340",
+      "openstax_height": "348"
+    },
+    {
+      "file": "image-6-3-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f83343c12d47dc0f71bff986a03c1c835dbcd109",
+      "alt": "A vector fields in two dimensions is shown. It has short arrows close to the origin. Longer arrows are in the upper right corner of quadrant 1 and somewhat in the bottom right of quadrant 4, upper left of quadrant 2, and lower left of quadrant 3. The arrows all point away from the origin at about 90-degrees in their respective quadrants. A unit circle with center at the origin is drawn as C_1. Curve C_2 connects the origin, (1,1), and (3,1) with arrowheads pointing in that order.",
+      "openstax_width": "247",
+      "openstax_height": "263"
+    },
+    {
+      "file": "image-6-3-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bd9bb59772288edebb171bd8fbb40481cd28ef0c",
+      "alt": "A vector field has the same curves C_1 and C_2. However, the arrows are different. Here, the arrows spiral out from the origin in a clockwise manner. The further away they are from the origin, the longer they become. They are largely horizontal in quadrants 1 and 3 and largely vertical in quadrants 2 and 4.",
+      "openstax_width": "239",
+      "openstax_height": "257"
+    },
+    {
+      "file": "image-6-3-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/93b98d53db18cf380a3552706f0a62aaff52b344",
+      "alt": "A vector field in two dimensions. The arrows are shorter the closer they are to the origin. They surround the origin in a counterclockwise radial pattern. The outline of the circle has counterclockwise arrows. The upper half of a circle with radius 2 and center at the origin is drawn. (-2,0) and (2,0) are labeled as –a and a, respectively, and the curve is labeled r_1.",
+      "openstax_width": "382",
+      "openstax_height": "298"
+    }
+  ],
+  "answers_found": 33,
+  "unmapped_mathml": []
+}

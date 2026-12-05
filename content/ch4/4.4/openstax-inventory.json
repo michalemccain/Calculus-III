@@ -1,0 +1,242 @@
+{
+  "figures": [
+    "4.27",
+    "4.28",
+    "4.29",
+    "4.30",
+    "4.31",
+    "4.32",
+    "4.33"
+  ],
+  "definitions": 6,
+  "rules": [],
+  "theorems": [
+    "4.6",
+    "4.7"
+  ],
+  "examples": [
+    {
+      "number": "4.21",
+      "title": "Finding a Tangent Plane",
+      "has_solution": true
+    },
+    {
+      "number": "4.22",
+      "title": "Finding Another Tangent Plane",
+      "has_solution": true
+    },
+    {
+      "number": "4.23",
+      "title": "Using a Tangent Plane Approximation",
+      "has_solution": true
+    },
+    {
+      "number": "4.24",
+      "title": "Demonstrating Differentiability",
+      "has_solution": true
+    },
+    {
+      "number": "4.25",
+      "title": "Approximation by Differentials",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "4.19",
+    "4.20",
+    "4.21",
+    "4.22"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "163",
+    "164",
+    "165",
+    "166",
+    "167",
+    "168",
+    "169",
+    "170",
+    "171",
+    "172",
+    "173",
+    "174",
+    "175",
+    "176",
+    "177",
+    "178",
+    "179",
+    "180",
+    "181",
+    "182",
+    "183",
+    "184",
+    "185",
+    "186",
+    "187",
+    "188",
+    "189",
+    "190",
+    "191",
+    "192",
+    "193",
+    "194",
+    "195",
+    "196",
+    "197",
+    "198",
+    "199",
+    "200",
+    "201",
+    "202",
+    "203",
+    "204",
+    "205",
+    "206",
+    "207",
+    "208",
+    "209",
+    "210",
+    "211",
+    "212",
+    "213",
+    "214"
+  ],
+  "exercises_with_answer": [
+    "163",
+    "165",
+    "167",
+    "169",
+    "171",
+    "173",
+    "175",
+    "177",
+    "179",
+    "181",
+    "183",
+    "185",
+    "187",
+    "189",
+    "191",
+    "193",
+    "195",
+    "197",
+    "199",
+    "201",
+    "203",
+    "205",
+    "207",
+    "209",
+    "211",
+    "213"
+  ],
+  "exercises_without_answer": [
+    "164",
+    "166",
+    "168",
+    "170",
+    "172",
+    "174",
+    "176",
+    "178",
+    "180",
+    "182",
+    "184",
+    "186",
+    "188",
+    "190",
+    "192",
+    "194",
+    "196",
+    "198",
+    "200",
+    "202",
+    "204",
+    "206",
+    "208",
+    "210",
+    "212",
+    "214"
+  ],
+  "equations": 37,
+  "inline_math": 404,
+  "images_unnumbered": [
+    "image-4-4-1.jpg",
+    "image-4-4-2.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Tangent Planes",
+    "Linear Approximations",
+    "Differentiability",
+    "Differentials",
+    "Differentiability of a Function of Three Variables"
+  ],
+  "images": [
+    {
+      "file": "fig-4-27.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2de785f78d28cffc460915eef0cf52b93b3c97e5",
+      "alt": "A surface S is shown with a point P0 = (x0, y0, z0). There are two intersecting curves shown on S that pass through P0. There are tangents drawn for each of these curves at P0, and these tangent lines create a plane, namely, the tangent plane at P0.",
+      "openstax_width": "697",
+      "openstax_height": "684"
+    },
+    {
+      "file": "fig-4-28.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cf58bd206dde43d214be75688147e1943d6447ad",
+      "alt": "A curved surface f(x, y) = 2x2 – 3xy + 8y2 + 2x + 4y + 4 with tangent plane z = 13x – 26y – 18 at point (2, –1, 34).",
+      "openstax_width": "764",
+      "openstax_height": "474"
+    },
+    {
+      "file": "fig-4-29.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6fdefa2a526674bdef95c70897602be5871cc399",
+      "alt": "A curved surface that passes through (0, 0, 0) and that folds up on either side of the z axis.",
+      "openstax_width": "581",
+      "openstax_height": "418"
+    },
+    {
+      "file": "fig-4-30.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/602561ab24ede6141d9edd9b4889067be766e741",
+      "alt": "A curve in the xy plane with a point and a tangent to that point. The figure is marked tangent line approximation.",
+      "openstax_width": "342",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-4-31.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/866c0fde94b80681d83c3d319bb90454738019b4",
+      "alt": "A paraboloid with surface z = f(x, y). There is a point given on the paraboloid P (x0, y0) with a tangent plane at that point. There is a point on the plane which is marked as the linear approximation L(x, y) to f(x0, y0), which is close to the corresponding point on the paraboloid.",
+      "openstax_width": "650",
+      "openstax_height": "673"
+    },
+    {
+      "file": "fig-4-32.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c7b1db92eaefb8feb918dbb875d45ba6892703ae",
+      "alt": "A curved surface in xyz space that remains constant along the positive x axis and curves downward along the line y = –x in the second quadrant.",
+      "openstax_width": "579",
+      "openstax_height": "518"
+    },
+    {
+      "file": "fig-4-33.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4e7eed08bb612191ff0705b02dfcfea2e32fc155",
+      "alt": "A surface f in the xyz plane, with a tangent plane at the point (x, y, f(x, y)). On the (x, y) plane, there is a point marked (x + Δx, y + Δy). There is a dashed line to the corresponding point on the graph of f and the line then continues to the tangent plane; the distance to the graph of f is marked f(x + + Δx, y + Δy), and the distance to the tangent plane is marked as the linear approximation.",
+      "openstax_width": "435",
+      "openstax_height": "349"
+    },
+    {
+      "file": "image-4-4-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1639e5a07afa95f4d1736abcaa12fb9e3cd5255d",
+      "alt": "A surface in the xyz plane is marked as z = f(x, y). This surface has a tangent plane at (x0, y0, z0), with the corresponding point (x0, y0) marked on the xy plane. Also marked on the xy plane is the point (x0 + Δx, y0 + Δy). From this point, a line is drawn to the surface and three points are marked. The first point is C, which is (x0 + Δx, y0 + Δy, z0), then there is B, which is on the tangent plane, and then there is A, which is on the surface. The distance between B and C is marked df(x0, y0).",
+      "openstax_width": "409",
+      "openstax_height": "456"
+    },
+    {
+      "file": "image-4-4-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/178fbbede640430c98129ce94437bb7fb6fa28eb",
+      "alt": "A curved surface is shown with tangent plane at (0, 0, 0). The curved surface looks like the middle part of the bottom of a boat, and the tangent plane is z = 0.",
+      "openstax_width": "416",
+      "openstax_height": "247"
+    }
+  ],
+  "answers_found": 30,
+  "unmapped_mathml": []
+}

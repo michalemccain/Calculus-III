@@ -1,0 +1,48 @@
+%---
+% chapter: 6
+% section: 8
+% subsection: 1
+% title: Overview of Theorems
+%---
+% Source: OpenStax Calculus Volume 3, section 6.8, https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Before examining the divergence theorem, it is helpful to begin with an overview of the versions of the Fundamental Theorem of Calculus we have discussed:
+
+\begin{enumerate}
+\item \textbf{The Fundamental Theorem of Calculus}: \newline
+
+\[
+\int _{a}^{b}f'(x)dx=f(b)-f(a).
+\]
+
+\newline  This theorem relates the integral of derivative $f'$ over line segment $[a,b]$ along the \emph{x}-axis to a difference of $f$ evaluated on the boundary.
+\item \textbf{The Fundamental Theorem for Line Integrals}: \newline
+
+\[
+\int _{C}\nabla f\cdot d\mathbf{\text{r}}=f(P_{1})-f(P_{0}),
+\]
+
+\newline  where $P_{0}$ is the initial point of \emph{C} and $P_{1}$ is the terminal point of \emph{C}. The Fundamental Theorem for Line Integrals allows path \emph{C} to be a path in a plane or in space, not just a line segment on the \emph{x}-axis. If we think of the gradient as a derivative, then this theorem relates an integral of derivative $\nabla f$ over path \emph{C} to a difference of $f$ evaluated on the boundary of \emph{C}.
+\item \textbf{Green’s theorem, circulation form}: \newline
+
+\[
+\iint _{D}(Q_{x}-P_{y})dA=\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+
+\newline  Since $Q_{x}-P_{y}=\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{k}}$ and curl is a derivative of sorts, Green’s theorem relates the integral of derivative curl\textbf{F} over planar region \emph{D} to an integral of \textbf{F} over the boundary of \emph{D}.
+\item \textbf{Green’s theorem, flux form}: \newline
+
+\[
+\iint _{D}(P_{x}+Q_{y})dA=\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds.
+\]
+
+\newline  Since $P_{x}+Q_{y}=\text{div}\, \mathbf{\text{F}}$ and divergence is a derivative of sorts, the flux form of Green’s theorem relates the integral of derivative div\textbf{F} over planar region \emph{D} to an integral of \textbf{F} over the boundary of \emph{D}.
+\item \textbf{Stokes’ theorem}: \newline
+
+\[
+\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+
+\newline  If we think of the curl as a derivative of sorts, then Stokes’ theorem relates the integral of derivative curl\textbf{F} over surface \emph{S} (not necessarily planar) to an integral of \textbf{F} over the boundary of \emph{S}.
+\end{enumerate}

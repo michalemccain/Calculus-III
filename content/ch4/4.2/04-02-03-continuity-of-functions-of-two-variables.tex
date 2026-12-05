@@ -1,0 +1,109 @@
+%---
+% chapter: 4
+% section: 2
+% subsection: 3
+% title: Continuity of Functions of Two Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.2, https://openstax.org/books/calculus-volume-3/pages/4-2-limits-and-continuity
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/2-4-continuity}{Continuity}, we defined the continuity of a function of one variable and saw how it relied on the limit of a function of one variable. In particular, three conditions are necessary for $f(x)$ to be continuous at point $x=a:$
+
+\begin{enumerate}
+\item $f(a)$ exists.
+\item $\lim _{x\to a}f(x)$ exists.
+\item $\lim _{x\to a}f(x)=f(a).$
+\end{enumerate}
+
+These three conditions are necessary for continuity of a function of two variables as well.
+
+\begin{definition}
+\boxnumber{}
+A function $f(x,y)$ is continuous at a point $(a,b)$ in its domain if the following conditions are satisfied:
+
+\begin{enumerate}
+\item $f(a,b)$ exists.
+\item $\lim _{(x,y)\to (a,b)}f(x,y)$ exists.
+\item $\lim _{(x,y)\to (a,b)}f(x,y)=f(a,b).$
+\end{enumerate}
+\end{definition}
+
+\begin{example}[Demonstrating Continuity for a Function of Two Variables]
+\boxnumber{4.11}
+\label{ex-4-11}
+Show that the function $f(x,y)=\frac{3x+2y}{x+y+1}$ is continuous at point $(5,-3).$
+\begin{solution}
+There are three conditions to be satisfied, per the definition of continuity. In this example, $a=5$ and $b=-3.$
+
+\begin{enumerate}
+\item $f(a,b)$ exists. This is true because the domain of the function $f$ consists of those ordered pairs for which the denominator is nonzero (i.e., $x+y+1\ne 0).$ Point $(5,-3)$ satisfies this condition. Furthermore, \newline
+
+\[
+f(a,b)=f(5,-3)=\dfrac{3(5)+2(-3)}{5+(-3)+1}=\dfrac{15-6}{2+1}=3.
+\]
+\item $\lim _{(x,y)\to (a,b)}f(x,y)$ exists. This is also true: \newline
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (a,b)}f(x,y) & =\lim _{(x,y)\to (5,-3)}\dfrac{3x+2y}{x+y+1} \\ & =\dfrac{\lim _{(x,y)\to (5,-3)}(3x+2y)}{\lim _{(x,y)\to (5,-3)}(x+y+1)} \\ & =\dfrac{15-6}{5-3+1} \\ & =3. \end{array}
+\]
+\item $\lim _{(x,y)\to (a,b)}f(x,y)=f(a,b).$ This is true because we have just shown that both sides of this equation equal three.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.9}
+\label{cp-4-9}
+Show that the function $f(x,y)=\sqrt{26-2x^{2}-y^{2}}$ is continuous at point $(2,-3).$
+\begin{solution}
+\begin{enumerate}
+\item The domain of $f$ contains the ordered pair $(2,-3)$ because $f(a,b)=f(2,-3)=\sqrt{16-2{(2)}^{2}-{(-3)}^{2}}=3$
+\item $\lim _{(x,y)\to (a,b)}f(x,y)=3$
+\item $\lim _{(x,y)\to (a,b)}f(x,y)=f(a,b)=3$
+\end{enumerate}
+\end{solution}
+\end{exercise}
+
+Continuity of a function of any number of variables can also be defined in terms of delta and epsilon. A function of two variables is continuous at a point $(x_{0},y_{0})$ in its domain if for every $\varepsilon >0$ there exists a $\delta >0$ such that, whenever $\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}<\delta$ it is true, $|f(x,y)-f(a,b)|<\varepsilon .$ This definition can be combined with the formal definition (that is, the \emph{epsilon–delta definition}) of continuity of a function of one variable to prove the following theorems:
+
+\begin{theorem}[The Sum of Continuous Functions Is Continuous]
+\boxnumber{4.2}
+\label{thm-4-2}
+If $f(x,y)$ is continuous at $(x_{0},y_{0}),$ and $g(x,y)$ is continuous at $(x_{0},y_{0}),$ then $f(x,y)+g(x,y)$ is continuous at $(x_{0},y_{0}).$
+\end{theorem}
+
+\begin{theorem}[The Product of Continuous Functions Is Continuous]
+\boxnumber{4.3}
+\label{thm-4-3}
+If $g(x)$ is continuous at $x_{0}$ and $h(y)$ is continuous at $y_{0},$ then $f(x,y)=g(x)h(y)$ is continuous at $(x_{0},y_{0}).$
+\end{theorem}
+
+\begin{theorem}[The Composition of Continuous Functions Is Continuous]
+\boxnumber{4.4}
+\label{thm-4-4}
+Let $g$ be a function of two variables from a domain $D\subseteq \mathbb{R}^{2}$ to a range $R\subseteq \mathbb{R}.$ Suppose $g$ is continuous at some point $(x_{0},y_{0})\in D$ and define $z_{0}=g(x_{0},y_{0}).$ Let $f$ be a function that maps $\mathbb{R}$ to $\mathbb{R}$ such that $z_{0}$ is in the domain of $f.$ Last, assume $f$ is continuous at $z_{0}.$ Then $f\circ g$ is continuous at $(x_{0},y_{0})$ as shown in the following figure.
+\end{theorem}
+
+\rasterfigure{fig-4-20}{fig-4-20.jpg}{The composition of two continuous functions is continuous.}{A shape is shown labeled the domain of g with point (x, y) inside of it. From the domain of g there is an arrow marked g pointing to the range of g, which is a straight line with point z on it. The range of g is also marked the domain of f. Then there is another arrow marked f from this shape to a line marked range of f.}
+
+Let’s now use the previous theorems to show continuity of functions in the following examples.
+
+\begin{example}[More Examples of Continuity of a Function of Two Variables]
+\boxnumber{4.12}
+\label{ex-4-12}
+Show that the functions $f(x,y)=4x^{3}y^{2}$ and $g(x,y)=\cos (4x^{3}y^{2})$ are continuous everywhere.
+\begin{solution}
+The polynomials $g(x)=4x^{3}$ and $h(y)=y^{2}$ are continuous at every real number, and therefore by the product of continuous functions theorem, $f(x,y)=4x^{3}y^{2}$ is continuous at every point $(x,y)$ in the $xy\text{-plane.}$ Since $f(x,y)=4x^{3}y^{2}$ is continuous at every point $(x,y)$ in the $xy\text{-plane}$ and $g(x)=\cos \, x$ is continuous at every real number $x,$ the continuity of the composition of functions tells us that $g(x,y)=\cos (4x^{3}y^{2})$ is continuous at every point $(x,y)$ in the $xy\text{-plane.}$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.10}
+\label{cp-4-10}
+Show that the functions $f(x,y)=2x^{2}y^{3}+3$ and $g(x,y)={(2x^{2}y^{3}+3)}^{4}$ are continuous everywhere.
+\begin{solution}
+The polynomials $g(x)=2x^{2}$ and $h(y)=y^{3}$ are continuous at every real number; therefore, by the product of continuous functions theorem, $f(x,y)=2x^{2}y^{3}$ is continuous at every point $(x,y)$ in the $xy\text{-plane.}$ Furthermore, any constant function is continuous everywhere, so $g(x,y)=3$ is continuous at every point $(x,y)$ in the $xy\text{-plane.}$ Therefore, $f(x,y)=2x^{2}y^{3}+3$ is continuous at every point $(x,y)$ in the $xy\text{-plane.}$ Last, $h(x)=x^{4}$ is continuous at every real number $x,$ so by the continuity of composite functions theorem $g(x,y)={(2x^{2}y^{3}+3)}^{4}$ is continuous at every point $(x,y)$ in the $xy\text{-plane.}$
+\end{solution}
+\end{exercise}

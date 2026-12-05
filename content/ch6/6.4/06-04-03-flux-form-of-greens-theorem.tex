@@ -1,0 +1,182 @@
+%---
+% chapter: 6
+% section: 4
+% subsection: 3
+% title: Flux Form of Green’s Theorem
+%---
+% Source: OpenStax Calculus Volume 3, section 6.4, https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The circulation form of Green’s theorem relates a double integral over region \emph{D} to line integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds,$ where \emph{C} is the boundary of \emph{D}. The flux form of Green’s theorem relates a double integral over region \emph{D} to the flux across boundary \emph{C}. The flux of a fluid across a curve can be difficult to calculate using the flux line integral. This form of Green’s theorem allows us to translate a difficult flux integral into a double integral that is often easier to calculate.
+
+\begin{theorem}[Green’s Theorem, Flux Form]
+\boxnumber{6.13}
+\label{thm-6-13}
+Let \emph{D} be an open, simply connected region with a boundary curve \emph{C} that is a piecewise smooth, simple closed curve that is oriented counterclockwise (Figure \ref{fig-6-38}). Let $\mathbf{\text{F}}=\langle P,Q\rangle$ be a vector field with component functions that have continuous partial derivatives on an open region containing \emph{D}. Then,
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\iint _{D}P_{x}+Q_{y}dA.
+\]
+\end{theorem}
+
+\rasterfigure{fig-6-38}{fig-6-38.jpg}{The flux form of Green’s theorem relates a double integral over region \emph{D} to the flux across curve \emph{C}.}{A vector field in two dimensions. A generic curve C encloses a simple region D around the origin oriented counterclockwise. Normal vectors N point out and away from the curve into quadrants 1, 3, and 4.}
+
+Because this form of Green’s theorem contains unit normal vector \textbf{N}, it is sometimes referred to as the \emph{normal form} of Green’s theorem.
+
+\subsection*{Proof}
+
+Recall that $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\int _{C}-Qdx+Pdy.$ Let $M=-Q$ and $N=P.$ By the circulation form of Green’s theorem,
+
+\[
+\begin{array}{rl} \int _{C}-Qdx+Pdy & =\int _{C}Mdx+Ndy \\ & =\iint _{D}N_{x}-M_{y}dA \\ & =\iint _{D}P_{x}-{(-Q)}_{y}dA \\ & =\iint _{D}P_{x}+Q_{y}dA. \end{array}
+\]
+
+□
+
+\begin{example}[Applying Green’s Theorem for Flux across a Circle]
+\boxnumber{6.41}
+\label{ex-6-41}
+Let \emph{C} be a circle of radius \emph{r} centered at the origin (Figure \ref{fig-6-39}) and let $\mathbf{\text{F}}(x,y)=\langle x,y\rangle .$ Calculate the flux across \emph{C}.
+
+\rasterfigure{fig-6-39}{fig-6-39.jpg}{Curve \emph{C} is a circle of radius \emph{r} centered at the origin.}{A vector field in two dimensions. The arrows point away from the origin in a radial pattern. They are shorter near the origin and much longer further away. A circle with radius 2 and center at the origin is drawn.}
+\begin{solution}
+Let \emph{D} be the disk enclosed by \emph{C.} The flux across \emph{C} is $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds.$ We could evaluate this integral using tools we have learned, but Green’s theorem makes the calculation much more simple. Let $P(x,y)=x$ and $Q(x,y)=y$ so that $\mathbf{\text{F}}=\langle P,Q\rangle .$ Note that $P_{x}=1=Q_{y},$ and therefore $P_{x}+Q_{y}=2.$ By Green’s theorem,
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\int \int _{D}2dA=2\int \int _{D}dA.
+\]
+
+Since $\int \int _{D}dA$ is the area of the circle, $\int \int _{D}dA=\pi r^{2}.$ Therefore, the flux across \emph{C} is $2\pi r^{2}.$
+\end{solution}
+\end{example}
+
+\begin{example}[Applying Green’s Theorem for Flux across a Triangle]
+\boxnumber{6.42}
+\label{ex-6-42}
+Let \emph{S} be the triangle with vertices $(0,0),$ $(1,0),$ and $(0,3)$ oriented clockwise (Figure \ref{fig-6-40}). Calculate the flux of $\mathbf{\text{F}}(x,y)=\langle P(x,y),Q(x,y)\rangle =\langle x^{2}+e^{y},x+y\rangle$ across \emph{S}.
+
+\rasterfigure{fig-6-40}{fig-6-40.jpg}{Curve \emph{S} is a triangle with vertices $(0,0),$ $(1,0),$ and $(0,3)$ oriented clockwise.}{A vector field in two dimensions. A triangle is drawn oriented clockwise with vertices at (0,0), (1,0), and (0,3). The arrows in the field point to the right and up slightly. The angle is greater the closer they are to the axis.}
+\begin{solution}
+To calculate the flux without Green’s theorem, we would need to break the flux integral into three line integrals, one integral for each side of the triangle. Using Green’s theorem to translate the flux line integral into a single double integral is much more simple.
+
+Let \emph{D} be the region enclosed by \emph{S}. Note that $P_{x}=2x$ and $Q_{y}=1;$ therefore, $P_{x}+Q_{y}=2x+1.$ Green’s theorem applies only to simple closed curves oriented counterclockwise, but we can still apply the theorem because $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=-\int _{-S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds$ and $-S$ is oriented counterclockwise. By Green’s theorem, the flux is
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds & =\int _{-S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds \\ & =-\iint _{D}(P_{x}+Q_{y})dA \\ & =-\iint _{D}(2x+1)dA. \end{array}
+\]
+
+Notice that the top edge of the triangle is the line $y=-3x+3.$ Therefore, in the iterated double integral, the \emph{y}-values run from $y=0$ to $y=-3x+3,$ and we have
+
+\[
+\begin{array}{rl} -\iint _{D}(2x+1)dA & =-\int _{0}^{1}\int _{0}^{-3x+3}(2x+1)dydx \\ & =-\int _{0}^{1}(2x+1)(-3x+3)dx=-\int _{0}^{1}(-6x^{2}+3x+3)dx \\ & =-{\left[ -2x^{3}+\dfrac{3x^{2}}{2}+3x \right] }_{0}^{1}=-\dfrac{5}{2}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.36}
+\label{cp-6-36}
+Calculate the flux of $\mathbf{\text{F}}(x,y)=\langle x^{3},y^{3}\rangle$ across a unit circle oriented counterclockwise.
+\begin{solution}
+$\frac{3\pi}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Applying Green’s Theorem for Water Flow across a Rectangle]
+\boxnumber{6.43}
+\label{ex-6-43}
+Water flows from a spring located at the origin. The velocity of the water is modeled by vector field $\mathbf{\text{v}}(x,y)=\langle 5x+y,x+3y\rangle$ m/sec. Find the amount of water per second that flows across the rectangle with vertices $(-1,-2),(1,-2),(1,3),\, \text{and}\, (-1,3),$ oriented counterclockwise (Figure \ref{fig-6-41}).
+
+\rasterfigure{fig-6-41}{fig-6-41.jpg}{Water flows across the rectangle with vertices $(-1,-2),(1,-2),(1,3),\, \text{and}\, (-1,3),$ oriented counterclockwise.}{A vector field in two dimensions. A rectangle is drawn oriented counterclockwise with vertices at (-1,3), (1,3), (-1,-2), and (1,-2). The arrows point out and away from the origin in a radial pattern. However, the arrows in quadrants 2 and 4 curve slightly towards the y axis instead of directly out. The arrows near the origin are short, and those further away from the origin are much longer.}
+\begin{solution}
+Let \emph{C} represent the given rectangle and let \emph{D} be the rectangular region enclosed by \emph{C}. To find the amount of water flowing across \emph{C}, we calculate flux $\int _{C}\mathbf{\text{v}}\cdot \mathbf{\text{N}\mathrm{ds}}.$ Let $P(x,y)=5x+y$ and $Q(x,y)=x+3y$ so that $\mathbf{\text{v}}=(P,Q).$ Then, $P_{x}=5$ and $Q_{y}=3.$ By Green’s theorem,
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{v}}\cdot \mathbf{\text{N}\mathrm{ds}} & =\iint _{D}(P_{x}+Q_{y})dA \\ & =\iint _{D}8dA \\ & =8(\text{area of}\, D)=80. \end{array}
+\]
+
+Therefore, the water flux is 80 m$^{\text{2}}$/sec.
+\end{solution}
+\end{example}
+
+Recall that if vector field \textbf{F} is conservative, then \textbf{F} does no work around closed curves—that is, the circulation of \textbf{F} around a closed curve is zero. In fact, if the domain of \textbf{F} is simply connected, then \textbf{F} is conservative if and only if the circulation of \textbf{F} around any closed curve is zero. If we replace “circulation of \textbf{F}” with “flux of \textbf{F,}” then we get a definition of a source-free vector field. The following statements are all equivalent ways of defining a source-free field $\mathbf{\text{F}}=\langle P,Q\rangle$ on a simply connected domain (note the similarities with properties of conservative vector fields):
+
+\begin{enumerate}
+\item The flux $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds$ across any closed curve \emph{C} is zero.
+\item If $C_{1}$ and $C_{2}$ are curves in the domain of \textbf{F} with the same starting points and endpoints, then $\int _{C_{1}}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\int _{C_{2}}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds.$ In other words, flux is independent of path.
+\item There is a \textbf{stream function} $g(x,y)$ for \textbf{F}. A stream function for $\mathbf{\text{F}}=\langle P,Q\rangle$ is a function \emph{g} such that $P=g_{y}$ and $Q=-g_{x}.$ Geometrically, $\mathbf{\text{F}}(a,b)$ is tangential to the level curve of \emph{g} at $(a,b).$ Since the gradient of \emph{g} is perpendicular to the level curve of \emph{g} at $(a,b),$ stream function \emph{g} has the property $\mathbf{\text{F}}(a,b)\cdot {\nabla}g(a,b)=0$ for any point $(a,b)$ in the domain of \emph{g}. (Stream functions play the same role for source-free fields that potential functions play for conservative fields.)
+\item $P_{x}+Q_{y}=0$
+\end{enumerate}
+
+\begin{example}[Finding a Stream Function]
+\boxnumber{6.44}
+\label{ex-6-44}
+Verify that rotation vector field $\mathbf{\text{F}}(x,y)=\langle y,-x\rangle$ is source free, and find a stream function for \textbf{F}.
+\begin{solution}
+Note that the domain of \textbf{F} is all of $\mathbb{R}^{2},$ which is simply connected. Therefore, to show that \textbf{F} is source free, we can show any of items 1 through 4 from the previous list to be true. In this example, we show that item 4 is true. Let $P(x,y)=y$ and $Q(x,y)=-x.$ Then $P_{x}+Q_{y}=0+0=0.$ Thus, \textbf{F} is source free.
+
+To find a stream function for \textbf{F}, proceed in the same manner as finding a potential function for a conservative field. Let \emph{g} be a stream function for \textbf{F}. Then $g_{y}=y,$ which implies that
+
+\[
+g(x,y)=\dfrac{y^{2}}{2}+h(x).
+\]
+
+Since $-g_{x}=Q=-x,$ we have $h'(x)=x.$ Therefore,
+
+\[
+h(x)=\dfrac{x^{2}}{2}+C.
+\]
+
+Letting $C=0$ gives stream function
+
+\[
+g(x,y)=\dfrac{x^{2}}{2}+\dfrac{y^{2}}{2}.
+\]
+
+To confirm that \emph{g} is a stream function for \textbf{F}, note that $g_{y}=y=P$ and $-g_{x}=-x=Q.$
+
+Notice that source-free rotation vector field $\mathbf{\text{F}}(x,y)=\langle y,-x\rangle$ is perpendicular to conservative radial vector field ${\nabla}g=\langle x,y\rangle$ (Figure \ref{fig-6-42}).
+
+\rasterfigure{fig-6-42}{fig-6-42.jpg}{(a) In this image, we see the three-level curves of \emph{g} and vector field \textbf{F}. Note that the \textbf{F} vectors on a given level curve are tangent to the level curve. (b) In this image, we see the three-level curves of \emph{g} and vector field ${\nabla}g.$ The gradient vectors are perpendicular to the corresponding level curve. Therefore, $\mathbf{\text{F}}(a,b)\cdot {\nabla}g(a,b)=0$ for any point in the domain of \emph{g}.}{Two vector fields in two dimensions. The first has arrows surrounding the origin in a clockwise circular pattern. The second has arrows pointing out and away from the origin in a radial manner. Circles with radii 1.5, 2, and 2.5 and centers at the origin are drawn in both. The arrows near the origin are shorter than those much further away. The first is labeled F(x,y) = <y, -x> and the second is labeled for the gradient, delta g = <x, -y>.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.37}
+\label{cp-6-37}
+Find a stream function for vector field $\mathbf{\text{F}}(x,y)=\langle x\, \sin \, y,\cos \, y\rangle .$
+\begin{solution}
+$g(x,y)=-x\, \cos \, y$
+\end{solution}
+\end{exercise}
+
+Vector fields that are both conservative and source free are important vector fields. One important feature of conservative and source-free vector fields on a simply connected domain is that any potential function $f$ of such a field satisfies Laplace’s equation $f_{xx}+f_{yy}=0.$ Laplace’s equation is foundational in the field of partial differential equations because it models such phenomena as gravitational and magnetic potentials in space, and the velocity potential of an ideal fluid. A function that satisfies Laplace’s equation is called a \emph{harmonic} function. Therefore any potential function of a conservative and source-free vector field is harmonic.
+
+To see that any potential function of a conservative and source-free vector field on a simply connected domain is harmonic, let $f$ be such a potential function of vector field $\mathbf{\text{F}}=\langle P,Q\rangle .$ Then, $f_{x}=P$ and $f_{x}=Q$ because ${\nabla}f=\mathbf{\text{F}}.$ Therefore, $f_{xx}=P_{x}$ and $f_{yy}=Q_{y}.$ Since \textbf{F} is source free, $f_{xx}+f_{yy}=P_{x}+Q_{y}=0,$ and we have that $f$ is harmonic.
+
+\begin{example}[Satisfying Laplace’s Equation]
+\boxnumber{6.45}
+\label{ex-6-45}
+For vector field $\mathbf{\text{F}}(x,y)=\langle e^{x}\sin \, y,e^{x}\cos \, y\rangle ,$ verify that the field is both conservative and source free, find a potential function for \textbf{F}, and verify that the potential function is harmonic.
+\begin{solution}
+Let $P(x,y)=e^{x}\sin \, y$ and $Q(x,y)=e^{x}\cos \, y.$ Notice that the domain of \textbf{F} is all of two-space, which is simply connected. Therefore, we can check the cross-partials of \textbf{F} to determine whether \textbf{F} is conservative. Note that $P_{y}=e^{x}\cos \, y=Q_{x},$ so \textbf{F} is conservative. Since $P_{x}=e^{x}\sin \, y$ and $Q_{y}=-e^{x}\sin \, y,P_{x}+Q_{y}=0$ and the field is source free.
+
+To find a potential function for \textbf{F}, let $f$ be a potential function. Then, ${\nabla}f=\mathbf{\text{F}},$ so $f_{x}=e^{x}\sin \, y.$ Integrating this equation with respect to \emph{x} gives $f(x,y)=e^{x}\sin \, y+h(y).$ Since $f_{y}=e^{x}\cos \, y,$ differentiating $f$ with respect to \emph{y} gives $e^{x}\cos \, y=e^{x}\cos \, y+h'(y).$ Therefore, we can take $h(y)=0,$ and $f(x,y)=e^{x}\sin \, y$ is a potential function for $f.$
+
+To verify that $f$ is a harmonic function, note that $f_{xx}=\frac{\partial}{\partial x}(e^{x}\sin \, y)=e^{x}\sin \, y$ and
+
+$f_{yy}=\frac{\partial}{\partial x}(e^{x}\cos \, y)=-e^{x}\sin \, y.$ Therefore, $f_{xx}+f_{yy}=0,$ and $f$ satisfies Laplace’s equation.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.38}
+\label{cp-6-38}
+Is the function $f(x,y)=e^{x+5y}$ harmonic?
+\begin{solution}
+No
+\end{solution}
+\end{exercise}

@@ -1,0 +1,115 @@
+%---
+% chapter: 4
+% section: 3
+% subsection: 2
+% title: Functions of More Than Two Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.3, https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Suppose we have a function of three variables, such as $w=f(x,y,z).$ We can calculate partial derivatives of $w$ with respect to any of the independent variables, simply as extensions of the definitions for partial derivatives of functions of two variables.
+
+\begin{definition}
+\boxnumber{}
+Let $f(x,y,z)$ be a function of three variables. Then, the \emph{partial derivative of $f$ with respect to x,} written as $\partial f/\partial x,$ or $f_{x},$ is defined to be
+
+\[
+\dfrac{\partial f}{\partial x}=\lim _{h\to 0}\dfrac{f(x+h,y,z)-f(x,y,z)}{h}.
+\]
+
+The \emph{partial derivative of} $f$ \emph{with respect to} $y,$ written as $\partial f/\partial y,$ or $f_{y},$ is defined to be
+
+\[
+\dfrac{\partial f}{\partial y}=\lim _{k\to 0}\dfrac{f(x,y+k,z)-f(x,y,z)}{k}.
+\]
+
+The \emph{partial derivative of} $f$ \emph{with respect to} $z,$ written as $\partial f/\partial z,$ or $f_{z},$ is defined to be
+
+\[
+\dfrac{\partial f}{\partial z}=\lim _{m\to 0}\dfrac{f(x,y,z+m)-f(x,y,z)}{m}.
+\]
+\end{definition}
+
+We can calculate a partial derivative of a function of three variables using the same idea we used for a function of two variables. For example, if we have a function $f$ of $x,y,\text{and}\, z,$ and we wish to calculate $\partial f/\partial x,$ then we treat the other two independent variables as if they are constants, then differentiate with respect to $x.$
+
+\begin{example}[Calculating Partial Derivatives for a Function of Three Variables]
+\boxnumber{4.17}
+\label{ex-4-17}
+Use the limit definition of partial derivatives to calculate $\partial f/\partial x$ for the function
+
+\[
+f(x,y,z)=x^{2}-3xy+2y^{2}-4xz+5yz^{2}-12x+4y-3z.
+\]
+
+Then, find $\partial f/\partial y$ and $\partial f/\partial z$ by setting the other two variables constant and differentiating accordingly.
+\begin{solution}
+We first calculate $\partial f/\partial x$ using \href{https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives#fs-id1167793432298}{Equation 4.14}, then we calculate the other two partial derivatives by holding the remaining variables constant. To use the equation to find $\partial f/\partial x,$ we first need to calculate $f(x+h,y,z):$
+
+\[
+\begin{array}{rl} f(x+h,y,z) & ={(x+h)}^{2}-3(x+h)y+2y^{2}-4(x+h)z+5yz^{2}-12(x+h)+4y-3z \\ & =x^{2}+2xh+h^{2}-3xy-3xh+2y^{2}-4xz-4hz+5yz^{2}-12x-12h+4y-3z \end{array}
+\]
+
+and recall that $f(x,y,z)=x^{2}-3xy+2y^{2}-4zx+5yz^{2}-12x+4y-3z.$ Next, we substitute these two expressions into the equation:
+
+\[
+\begin{array}{rl} \dfrac{\partial f}{\partial x} & =\lim _{h\to 0}[\dfrac{x^{2}+2xh+h^{2}-3xy-3hy+2y^{2}-4xz-4hz+5yz^{2}-12x-12h+4y-3z}{h} \\ & \ -\dfrac{x^{2}-3xy+2y^{2}-4xz+5yz^{2}-12x+4y-3z}{h}] \\ & =\lim _{h\to 0}\left[ \dfrac{2xh+h^{2}-3hy-4hz-12h}{h} \right] \\ & =\lim _{h\to 0}\left[ \dfrac{h(2x+h-3y-4z-12)}{h} \right] \\ & =\lim _{h\to 0}(2x+h-3y-4z-12) \\ & =2x-3y-4z-12. \end{array}
+\]
+
+Then we find $\partial f/\partial y$ by holding $x\, \text{and}\, z$ constant. Therefore, any term that does not include the variable $y$ is constant, and its derivative is zero. We can apply the sum, difference, and power rules for functions of one variable:
+
+\[
+\begin{array}{l} \dfrac{\partial}{\partial y}[x^{2}-3xy+2y^{2}-4xz+5yz^{2}-12x+4y-3z] \\ =\dfrac{\partial}{\partial y}[x^{2}]-\dfrac{\partial}{\partial y}[3xy]+\dfrac{\partial}{\partial y}[2y^{2}]-\dfrac{\partial}{\partial y}[4xz]+\dfrac{\partial}{\partial y}[5yz^{2}]-\dfrac{\partial}{\partial y}[12x]+\dfrac{\partial}{\partial y}[4y]-\dfrac{\partial}{\partial y}[3z] \\ =0-3x+4y-0+5z^{2}-0+4-0 \\ =-3x+4y+5z^{2}+4. \end{array}
+\]
+
+To calculate $\partial f/\partial z,$ we hold \emph{x} and \emph{y} constant and apply the sum, difference, and power rules for functions of one variable:
+
+\[
+\begin{array}{l} \dfrac{\partial}{\partial z}[x^{2}-3xy+2y^{2}-4xz+5yz^{2}-12x+4y-3z] \\ =\dfrac{\partial}{\partial z}[x^{2}]-\dfrac{\partial}{\partial z}[3xy]+\dfrac{\partial}{\partial z}[2y^{2}]-\dfrac{\partial}{\partial z}[4xz]+\dfrac{\partial}{\partial z}[5yz^{2}]-\dfrac{\partial}{\partial z}[12x]+\dfrac{\partial}{\partial z}[4y]-\dfrac{\partial}{\partial z}[3z] \\ =0-0+0-4x+10yz-0+0-3 \\ =-4x+10yz-3. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.15}
+\label{cp-4-15}
+Use the limit definition of partial derivatives to calculate $\partial f/\partial x$ for the function
+
+\[
+f(x,y,z)=2x^{2}-4x^{2}y+2y^{2}+5xz^{2}-6x+3z-8.
+\]
+
+Then find $\partial f/\partial y$ and $\partial f/\partial z$ by setting the other two variables constant and differentiating accordingly.
+\begin{solution}
+$\frac{\partial f}{\partial x}=4x-8xy+5z^{2}-6,\quad \frac{\partial f}{\partial y}=-4x^{2}+4y,\quad \frac{\partial f}{\partial z}=10xz+3$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Calculating Partial Derivatives for a Function of Three Variables]
+\boxnumber{4.18}
+\label{ex-4-18}
+Calculate the three partial derivatives of the following functions.
+
+\begin{enumerate}[a.]
+\item $f(x,y,z)=\frac{x^{2}y-4xz+y^{2}}{x-3yz}$
+\item $g(x,y,z)=\sin (x^{2}y-z)+\cos (x^{2}-yz)$
+\end{enumerate}
+\begin{solution}
+In each case, treat all variables as constants except the one whose partial derivative you are calculating.
+
+\begin{enumerate}[a.]
+\item $\begin{array}{rl} \frac{\partial f}{\partial x} & =\frac{\partial}{\partial x}\left[ \frac{x^{2}y-4xz+y^{2}}{x-3yz} \right] \\ & =\frac{\frac{\partial}{\partial x}(x^{2}y-4xz+y^{2})(x-3yz)-(x^{2}y-4xz+y^{2})\frac{\partial}{\partial x}(x-3yz)}{{(x-3yz)}^{2}} \\ & =\frac{(2xy-4z)(x-3yz)-(x^{2}y-4xz+y^{2})(1)}{{(x-3yz)}^{2}} \\ & =\frac{2x^{2}y-6xy^{2}z-4xz+12yz^{2}-x^{2}y+4xz-y^{2}}{{(x-3yz)}^{2}} \\ & =\frac{x^{2}y-6xy^{2}z-4xz+12yz^{2}+4xz-y^{2}}{{(x-3yz)}^{2}} \end{array}$ \newline $\begin{array}{rl} \frac{\partial f}{\partial y} & =\frac{\partial}{\partial y}\left[ \frac{x^{2}y-4xz+y^{2}}{x-3yz} \right] \\ & =\frac{\frac{\partial}{\partial y}(x^{2}y-4xz+y^{2})(x-3yz)-(x^{2}y-4xz+y^{2})\frac{\partial}{\partial y}(x-3yz)}{{(x-3yz)}^{2}} \\ & =\frac{(x^{2}+2y)(x-3yz)-(x^{2}y-4xz+y^{2})(-3z)}{{(x-3yz)}^{2}} \\ & =\frac{x^{3}-3x^{2}yz+2xy-6y^{2}z+3x^{2}yz-12xz^{2}+3y^{2}z}{{(x-3yz)}^{2}} \\ & =\frac{x^{3}+2xy-3y^{2}z-12xz^{2}}{{(x-3yz)}^{2}} \end{array}$ \newline $\begin{array}{rl} \frac{\partial f}{\partial z} & =\frac{\partial}{\partial z}\left[ \frac{x^{2}y-4xz+y^{2}}{x-3yz} \right] \\ & =\frac{\frac{\partial}{\partial z}(x^{2}y-4xz+y^{2})(x-3yz)-(x^{2}y-4xz+y^{2})\frac{\partial}{\partial z}(x-3yz)}{{(x-3yz)}^{2}} \\ & =\frac{(-4x)(x-3yz)-(x^{2}y-4xz+y^{2})(-3y)}{{(x-3yz)}^{2}} \\ & =\frac{-4x^{2}+12xyz+3x^{2}y^{2}-12xyz+3y^{3}}{{(x-3yz)}^{2}} \\ & =\frac{-4x^{2}+3x^{2}y^{2}+3y^{3}}{{(x-3yz)}^{2}} \end{array}$
+\item $\begin{array}{rl} \frac{\partial f}{\partial x} & =\frac{\partial}{\partial x}[\sin (x^{2}y-z)+\cos (x^{2}-yz)] \\ & =(\cos (x^{2}y-z))\frac{\partial}{\partial x}(x^{2}y-z)-(\sin (x^{2}-yz))\frac{\partial}{\partial x}(x^{2}-yz) \\ & =2xy\, \cos (x^{2}y-z)-2x\, \sin (x^{2}-yz) \\ \frac{\partial f}{\partial y} & =\frac{\partial}{\partial y}[\sin (x^{2}y-z)+\cos (x^{2}-yz)] \\ & =(\cos (x^{2}y-z))\frac{\partial}{\partial y}(x^{2}y-z)-(\sin (x^{2}-yz))\frac{\partial}{\partial y}(x^{2}-yz) \\ & =x^{2}\cos (x^{2}y-z)+z\, \sin (x^{2}-yz) \\ \frac{\partial f}{\partial z} & =\frac{\partial}{\partial z}[\sin (x^{2}y-z)+\cos (x^{2}-yz)] \\ & =(\cos (x^{2}y-z))\frac{\partial}{\partial z}(x^{2}y-z)-(\sin (x^{2}-yz))\frac{\partial}{\partial z}(x^{2}-yz) \\ & =-\cos (x^{2}y-z)+y\, \sin (x^{2}-yz) \end{array}$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.16}
+\label{cp-4-16}
+Calculate $\partial f/\partial x,$ $\partial f/\partial y,$ and $\partial f/\partial z$ for the function $f(x,y,z)=\sec (x^{2}y)-\tan (x^{3}yz^{2}).$
+\begin{solution}
+$\begin{array}{l} \frac{\partial f}{\partial x}=2xy\, \sec (x^{2}y)\tan (x^{2}y)-3x^{2}yz^{2}\sec ^{2}(x^{3}yz^{2}) \\ \frac{\partial f}{\partial y}=x^{2}\sec (x^{2}y)\tan (x^{2}y)-x^{3}z^{2}\sec ^{2}(x^{3}yz^{2}) \\ \frac{\partial f}{\partial z}=-2x^{3}yz\, \sec ^{2}(x^{3}yz^{2}) \end{array}$
+\end{solution}
+\end{exercise}

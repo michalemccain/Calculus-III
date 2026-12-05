@@ -1,0 +1,88 @@
+%---
+% chapter: 2
+% section: 4
+% subsection: 3
+% title: Using the Cross Product
+%---
+% Source: OpenStax Calculus Volume 3, section 2.4, https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The cross product is very useful for several types of calculations, including finding a vector orthogonal to two given vectors, computing areas of triangles and parallelograms, and even determining the volume of the three-dimensional geometric shape made of parallelograms known as a \emph{parallelepiped}. The following examples illustrate these calculations.
+
+\begin{example}[Finding a Unit Vector Orthogonal to Two Given Vectors]
+\boxnumber{2.38}
+\label{ex-2-38}
+Let $\mathbf{\text{a}}=\langle 5,2,-1\rangle$ and $\mathbf{\text{b}}=\langle 0,-1,4\rangle .$ Find a unit vector orthogonal to both $\mathbf{\text{a}}$ and $\mathbf{\text{b}}.$
+\begin{solution}
+The cross product $\mathbf{\text{a}}\, \times \, \mathbf{\text{b}}$ is orthogonal to both vectors $\mathbf{\text{a}}$ and $\mathbf{\text{b}}.$ We can calculate it with a determinant:
+
+\[
+\begin{array}{rl} \mathbf{\text{a}}\, \times \, \mathbf{\text{b}} & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ 5 & 2 & -1 \\ 0 & -1 & 4 \end{vmatrix}=\begin{vmatrix} 2 & -1 \\ -1 & 4 \end{vmatrix}\mathbf{\text{i}}-\begin{vmatrix} 5 & -1 \\ 0 & 4 \end{vmatrix}\mathbf{\text{j}}+\begin{vmatrix} 5 & 2 \\ 0 & -1 \end{vmatrix}\mathbf{\text{k}} \\ & =(8-1)\mathbf{\text{i}}-(20-0)\mathbf{\text{j}}+(-5-0)\mathbf{\text{k}} \\ & =7\mathbf{\text{i}}-20\mathbf{\text{j}}-5\mathbf{\text{k}}. \end{array}
+\]
+
+Normalize this vector to find a unit vector in the same direction:
+
+\[
+\| \mathbf{\text{a}}\, \times \, \mathbf{\text{b}}\| =\sqrt{{(7)}^{2}+{(-20)}^{2}+{(-5)}^{2}}=\sqrt{474}.
+\]
+
+Thus, $\left\langle \frac{7}{\sqrt{474}},\frac{-20}{\sqrt{474}},\frac{-5}{\sqrt{474}} \right\rangle$ is a unit vector orthogonal to $\mathbf{\text{a}}$ and $\mathbf{\text{b}}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.37}
+\label{cp-2-37}
+Find a unit vector orthogonal to both $\mathbf{\text{a}}$ and $\mathbf{\text{b}},$ where $\mathbf{\text{a}}=\langle 4,0,3\rangle$ and $\mathbf{\text{b}}=\langle 1,1,4\rangle .$
+\begin{solution}
+$\left\langle \frac{-3}{\sqrt{194}},\frac{-13}{\sqrt{194}},\frac{4}{\sqrt{194}} \right\rangle$
+\end{solution}
+\end{exercise}
+
+To use the cross product for calculating areas, we state and prove the following theorem.
+
+\begin{theorem}[Area of a Parallelogram]
+\boxnumber{2.8}
+\label{thm-2-8}
+If we locate vectors $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ such that they form adjacent sides of a parallelogram, then the area of the parallelogram is given by $\| \mathbf{\text{u}}\, \times \, \mathbf{\text{v}}\|$ (Figure \ref{fig-2-57}).
+\end{theorem}
+
+\rasterfigure{fig-2-57}{fig-2-57.jpg}{The parallelogram with adjacent sides $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ has base $\| \mathbf{\text{u}}\|$ and height $\| \mathbf{\text{v}}\| \sin \, \theta .$}{This figure is a parallelogram. One side is represented with a vector labeled “v.” The second side, the base, has the same initial point as vector v and is labeled “u.” The angle between u and v is theta. Also, a perpendicular line segment is drawn from the terminal point of v to vector u. It is labeled “|v|sin(theta).”}
+
+\subsection*{Proof}
+
+We show that the magnitude of the cross product is equal to the base times height of the parallelogram.
+
+\[
+\begin{array}{rl} \text{Area of a parallelogram} & =\text{base}\, \times \, \text{height} \\ & =\| \mathbf{\text{u}}\| (\| \mathbf{\text{v}}\| \sin \, \theta ) \\ & =\| \mathbf{\text{u}}\, \times \, \mathbf{\text{v}}\| \end{array}
+\]
+
+□
+
+\begin{example}[Finding the Area of a Triangle]
+\boxnumber{2.39}
+\label{ex-2-39}
+Let $P=(1,0,0),Q=(0,1,0),\, \text{and}\, R=(0,0,1)$ be the vertices of a triangle (Figure \ref{fig-2-58}). Find its area.
+
+\rasterfigure{fig-2-58}{fig-2-58.jpg}{Finding the area of a triangle by using the cross product.}{This figure is the 3-dimensional coordinate system. It has a triangle drawn in the first octant. The vertices of the triangle are points P(1, 0, 0); Q(0, 1, 0); and R(0, 0, 1).}
+\begin{solution}
+We have $\overrightarrow{PQ}=\langle 0-1,1-0,0-0\rangle =\langle -1,1,0\rangle$ and $\overrightarrow{PR}=\langle 0-1,0-0,1-0\rangle =\langle -1,0,1\rangle .$ The area of the parallelogram with adjacent sides $\overrightarrow{PQ}$ and $\overrightarrow{PR}$ is given by $\| \overrightarrow{PQ}\, \times \, \overrightarrow{PR}\| :$
+
+\[
+\begin{array}{rll} \overrightarrow{PQ}\, \times \, \overrightarrow{PR} & = & \begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ -1 & 1 & 0 \\ -1 & 0 & 1 \end{vmatrix}=(1-0)\mathbf{\text{i}}-(-1-0)\mathbf{\text{j}}+(0-(-1))\mathbf{\text{k}}=\mathbf{\text{i}}+\mathbf{\text{j}}+\mathbf{\text{k}} \\ \| \overrightarrow{PQ}\, \times \, \overrightarrow{PR}\| & = & \| \langle 1,1,1\rangle \| =\sqrt{1^{2}+1^{2}+1^{2}}=\sqrt{3}. \end{array}
+\]
+
+The area of ${\Delta}PQR$ is half the area of the parallelogram, or $\sqrt{3}/2.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.38}
+\label{cp-2-38}
+Find the area of the parallelogram $PQRS$ with vertices $P(1,1,0),Q(7,1,0),R(9,4,2),$ and $S(3,4,2).$
+\begin{solution}
+$6\sqrt{13}$
+\end{solution}
+\end{exercise}

@@ -1,0 +1,145 @@
+%---
+% chapter: 4
+% section: 7
+% subsection: 2
+% title: Second Derivative Test
+%---
+% Source: OpenStax Calculus Volume 3, section 4.7, https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Consider the function $f(x)=x^{3}.$ This function has a critical point at $x=0,$ since $f'(0)=3{(0)}^{2}=0.$ However, $f$ does not have an extreme value at $x=0.$ Therefore, the existence of a critical value at $x=x_{0}$ does not guarantee a local extremum at $x=x_{0}.$ The same is true for a function of two or more variables. One way this can happen is at a \textbf{saddle point}. An example of a saddle point appears in the following figure.
+
+\rasterfigure{fig-4-48}{fig-4-48.jpg}{Graph of the function $z=x^{2}-y^{2}.$ This graph has a saddle point at the origin.}{The function z = x2 – y2 is shown, which is roughly saddle looking, with the function achieving maxima along the x and y axes.}
+
+In this graph, the origin is a saddle point. This is because the first partial derivatives of $f(x,y)=x^{2}-y^{2}$ are both equal to zero at this point, but it is neither a maximum nor a minimum for the function. Furthermore the vertical trace corresponding to $y=0$ is $z=x^{2}$ (a parabola opening upward), but the vertical trace corresponding to $x=0$ is $z=-y^{2}$ (a parabola opening downward). Therefore, it is both a global maximum for one trace and a global minimum for another.
+
+\begin{definition}
+\boxnumber{}
+Given the function $z=f(x,y),$ the point $(x_{0},y_{0},f(x_{0},y_{0}))$ is a saddle point if both $f_{x}(x_{0},y_{0})=0$ and $f_{y}(x_{0},y_{0})=0,$ but $f$ does not have a local extremum at $(x_{0},y_{0}).$
+\end{definition}
+
+The second derivative test for a function of one variable provides a method for determining whether an extremum occurs at a critical point of a function. When extending this result to a function of two variables, an issue arises related to the fact that there are, in fact, four different second-order partial derivatives, although equality of mixed partials reduces this to three. The second derivative test for a function of two variables, stated in the following theorem, uses a \textbf{discriminant} $D$ that replaces $f''(x_{0})$ in the second derivative test for a function of one variable.
+
+\begin{theorem}[Second Derivative Test]
+\boxnumber{4.17}
+\label{thm-4-17}
+Let $z=f(x,y)$ be a function of two variables for which the first- and second-order partial derivatives are continuous on some disk containing the point $(x_{0},y_{0}).$ Suppose $f_{x}(x_{0},y_{0})=0$ and $f_{y}(x_{0},y_{0})=0.$ Define the quantity
+
+\[
+D=f_{xx}(x_{0},y_{0})f_{yy}(x_{0},y_{0})-{(f_{xy}(x_{0},y_{0}))}^{2}.
+\]
+
+\begin{enumerate}[i.]
+\item If $D>0$ and $f_{xx}(x_{0},y_{0})>0,$ then $f$ has a local minimum at $(x_{0},y_{0}).$
+\item If $D>0$ and $f_{xx}(x_{0},y_{0})<0,$ then $f$ has a local maximum at $(x_{0},y_{0}).$
+\item If $D<0,$ then $f$ has a saddle point at $(x_{0},y_{0}).$
+\item If $D=0,$ then the test is inconclusive.
+\end{enumerate}
+
+See Figure \ref{fig-4-49}.
+\end{theorem}
+
+\rasterfigure{fig-4-49}{fig-4-49.jpg}{The second derivative test can often determine whether a function of two variables has a local minima (a), a local maxima (b), or a saddle point (c).}{This figure consists of three figures labeled a, b, and c. Figure a has two bulbous mounds pointing down, and the two extrema are listed as the local minima. Figure b has two bulbous mounds pointed up, and the two extrema are listed as the local maxima. Figure c is shaped like a saddle, and in the middle of the saddle, a point is marked as the saddle point.}
+
+To apply the second derivative test, it is necessary that we first find the critical points of the function. There are several steps involved in the entire procedure, which are outlined in a problem-solving strategy.
+
+Using the Second Derivative Test for Functions of Two Variables
+
+Let $z=f(x,y)$ be a function of two variables for which the first- and second-order partial derivatives are continuous on some disk containing the point $(x_{0},y_{0}).$ To apply the second derivative test to find local extrema, use the following steps:
+
+\begin{enumerate}
+\item Determine the critical points $(x_{0},y_{0})$ of the function $f$ where $f_{x}(x_{0},y_{0})=f_{y}(x_{0},y_{0})=0.$ Discard any points where at least one of the partial derivatives does not exist.
+\item Calculate the discriminant $D=f_{xx}(x_{0},y_{0})f_{yy}(x_{0},y_{0})-{(f_{xy}(x_{0},y_{0}))}^{2}$ for each critical point of $f.$
+\item Apply Second Derivative \ref{thm-4-17} to determine whether each critical point is a local maximum, local minimum, or saddle point, or whether the theorem is inconclusive.
+\end{enumerate}
+
+\begin{example}[Using the Second Derivative Test]
+\boxnumber{4.39}
+\label{ex-4-39}
+Find the critical points for each of the following functions, and use the second derivative test to find the local extrema:
+
+\begin{enumerate}[a.]
+\item $f(x,y)=4x^{2}+9y^{2}+8x-36y+24$
+\item $g(x,y)=\frac{1}{3}x^{3}+y^{2}+2xy-6x-3y+4$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Step $1$ of the problem-solving strategy involves finding the critical points of $f.$ To do this, we first calculate $f_{x}(x,y)$ and $f_{y}(x,y),$ then set each of them equal to zero: \newline
+
+\[
+\begin{array}{rll} f_{x}(x,y) & = & 8x+8 \\ f_{y}(x,y) & = & 18y-36. \end{array}
+\]
+
+\newline  Setting them equal to zero yields the system of equations \newline
+
+\[
+\begin{array}{rll} 8x+8 & = & 0 \\ 18y-36 & = & 0. \end{array}
+\]
+
+\newline  The solution to this system is $x=-1$ and $y=2.$ Therefore $(-1,2)$ is a critical point of $f.$ \newline  Step 2 of the problem-solving strategy involves calculating $D.$ To do this, we first calculate the second partial derivatives of $f:$ \newline
+
+\[
+\begin{array}{rll} f_{xx}(x,y) & = & 8 \\ f_{xy}(x,y) & = & 0 \\ f_{yy}(x,y) & = & 18. \end{array}
+\]
+
+\newline  Therefore, $D=f_{xx}(-1,2)f_{yy}(-1,2)-{(f_{xy}(-1,2))}^{2}=(8)(18)-{(0)}^{2}=144.$ \newline  Step 3 states to check the Second Derivative Test for Functions of Two \ref{thm-4-16}. Since $D>0$ and $f_{xx}(-1,2)>0,$ this corresponds to case 1. Therefore, $f$ has a local minimum at $(-1,2)$ as shown in the following figure. \newline
+
+\rasterfigure{fig-4-50}{fig-4-50.jpg}{The function $f(x,y)$ has a local minimum at $(-1,2,-16).$}{The function f(x, y) = 4x2 + 9y2 + 8x – 36y + 24 is shown with local minimum at (–1, 2, –16). The shape is a plane curving up on both ends parallel to the y axis.}
+\item For step 1, we first calculate $g_{x}(x,y)$ and $g_{y}(x,y),$ then set each of them equal to zero: \newline
+
+\[
+\begin{array}{rll} g_{x}(x,y) & = & x^{2}+2y-6 \\ g_{y}(x,y) & = & 2y+2x-3. \end{array}
+\]
+
+\newline  Setting them equal to zero yields the system of equations \newline
+
+\[
+\begin{array}{rll} x^{2}+2y-6 & = & 0 \\ 2y+2x-3 & = & 0. \end{array}
+\]
+
+\newline  To solve this system, first solve the second equation for \emph{y.} This gives $y=\frac{3-2x}{2}.$ Substituting this into the first equation gives \newline
+
+\[
+\begin{array}{rll} x^{2}+3-2x-6 & = & 0 \\ x^{2}-2x-3 & = & 0 \\ (x-3)(x+1) & = & 0. \end{array}
+\]
+
+Therefore, $x=-1$ or $x=3.$ Substituting these values into the equation $y=\frac{3-2x}{2}$ yields the critical points $\left( -1,\frac{5}{2} \right)$ and $\left( 3,-\frac{3}{2} \right) .$
+
+Step 2 involves calculating the second partial derivatives of $g:$
+
+\[
+\begin{array}{rll} g_{xx}(x,y) & = & 2x \\ g_{xy}(x,y) & = & 2 \\ g_{yy}(x,y) & = & 2. \end{array}
+\]
+
+\newline  Then, we find a general formula for $D:$ \newline
+
+\[
+\begin{array}{rl} D & =g_{xx}(x_{0},y_{0})g_{yy}(x_{0},y_{0})-{(g_{xy}(x_{0},y_{0}))}^{2} \\ & =(2x_{0})(2)-2^{2} \\ & =4x_{0}-4. \end{array}
+\]
+
+\newline  Next, we substitute each critical point into this formula: \newline
+
+\[
+\begin{array}{rll} D\left( -1,\dfrac{5}{2} \right) & = & (2(-1))(2)-{(2)}^{2}=-4-4=-8 \\ D\left( 3,-\dfrac{3}{2} \right) & = & (2(3))(2)-{(2)}^{2}=12-4=8. \end{array}
+\]
+
+\newline  In step 3, we note that, applying the Second Derivative Test for Functions of Two \ref{thm-4-16} to point $\left( -1,\frac{5}{2} \right)$ leads to case $3,$ which means that $\left( -1,\frac{5}{2} \right)$ is a saddle point. Applying the theorem to point $\left( 3,-\frac{3}{2} \right)$ leads to case 1, which means that $\left( 3,-\frac{3}{2} \right)$ corresponds to a local minimum as shown in the following figure. \newline
+
+\rasterfigure{fig-4-51}{fig-4-51.jpg}{The function $g(x,y)$ has a local minimum and a saddle point.}{The function f(x, y) = (1/3)x3 + y2 + + 2xy – 6x – 3y + 4 is shown with local minimum at (3, –3/2, –29/4) and saddle point at (−1, 5/2, 41/12). The shape is a plane curving up on the corners near (4, 3) and (−2, −2).}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.35}
+\label{cp-4-35}
+Use the second derivative to find the local extrema of the function
+
+\[
+f(x,y)=x^{3}+2xy-6x-4y^{2}.
+\]
+\begin{solution}
+$\left( \frac{4}{3},\frac{1}{3} \right)$ is a saddle point, $\left( -\frac{3}{2},-\frac{3}{8} \right)$ is a local maximum.
+\end{solution}
+\end{exercise}

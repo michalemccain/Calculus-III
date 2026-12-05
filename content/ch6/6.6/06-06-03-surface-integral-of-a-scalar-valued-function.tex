@@ -1,0 +1,233 @@
+%---
+% chapter: 6
+% section: 6
+% subsection: 3
+% title: Surface Integral of a Scalar-Valued Function
+%---
+% Source: OpenStax Calculus Volume 3, section 6.6, https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Now that we can parameterize surfaces and we can calculate their surface areas, we are able to define surface integrals. First, let’s look at the surface integral of a scalar-valued function. Informally, the surface integral of a scalar-valued function is an analog of a scalar line integral in one higher dimension. The domain of integration of a scalar line integral is a parameterized curve (a one-dimensional object); the domain of integration of a scalar surface integral is a parameterized surface (a two-dimensional object). Therefore, the definition of a surface integral follows the definition of a line integral quite closely. For scalar line integrals, we chopped the domain curve into tiny pieces, chose a point in each piece, computed the function at that point, and took a limit of the corresponding Riemann sum. For scalar surface integrals, we chop the domain \emph{region} (no longer a curve) into tiny pieces and proceed in the same fashion.
+
+Let \emph{S} be a piecewise smooth surface with parameterization $\mathbf{\text{r}}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle$ with parameter domain \emph{D} and let $f(x,y,z)$ be a function with a domain that contains \emph{S.} For now, assume the parameter domain \emph{D} is a rectangle, but we can extend the basic logic of how we proceed to any parameter domain (the choice of a rectangle is simply to make the notation more manageable). Divide rectangle \emph{D} into subrectangles $D_{ij}$ with horizontal width ${\Delta}u$ and vertical length ${\Delta}v.$ Suppose that \emph{i} ranges from 1 to \emph{m} and \emph{j} ranges from 1 to \emph{n} so that \emph{D} is subdivided into \emph{mn} rectangles. This division of \emph{D} into subrectangles gives a corresponding division of \emph{S} into pieces $S_{ij}.$ Choose point $P_{ij}$ in each piece $S_{ij},$ evaluate $P_{ij}$ at $f$, and multiply by area ${\Delta}S_{ij}$ to form the Riemann sum
+
+\[
+\sum _{i=1}^{m}\sum _{j=1}^{n}f(P_{ij}){\Delta}S_{ij}.
+\]
+
+To define a surface integral of a scalar-valued function, we let the areas of the pieces of \emph{S} shrink to zero by taking a limit.
+
+\begin{definition}
+\boxnumber{}
+The \textbf{surface integral of a scalar-valued function} of $f$ over a piecewise smooth surface \emph{S} is
+
+\[
+\iint _{S}f(x,y,z)dS=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(P_{ij}){\Delta}S_{ij}.
+\]
+\end{definition}
+
+Again, notice the similarities between this definition and the definition of a scalar line integral. In the definition of a line integral we chop a curve into pieces, evaluate a function at a point in each piece, and let the length of the pieces shrink to zero by taking the limit of the corresponding Riemann sum. In the definition of a surface integral, we chop a surface into pieces, evaluate a function at a point in each piece, and let the area of the pieces shrink to zero by taking the limit of the corresponding Riemann sum. Thus, a surface integral is similar to a line integral but in one higher dimension.
+
+The definition of a scalar line integral can be extended to parameter domains that are not rectangles by using the same logic used earlier. The basic idea is to chop the parameter domain into small pieces, choose a sample point in each piece, and so on. The exact shape of each piece in the sample domain becomes irrelevant as the areas of the pieces shrink to zero.
+
+Scalar surface integrals are difficult to compute from the definition, just as scalar line integrals are. To develop a method that makes surface integrals easier to compute, we approximate surface areas ${\Delta}S_{ij}$ with small pieces of a tangent plane, just as we did in the previous subsection. Recall the definition of vectors $\mathbf{\text{t}}_{u}$ and $\mathbf{\text{t}}_{v}:$
+
+\[
+\mathbf{\text{t}}_{u}=\left\langle \dfrac{\partial x}{\partial u},\dfrac{\partial y}{\partial u},\dfrac{\partial z}{\partial u} \right\rangle \, \text{and}\, \mathbf{\text{t}}_{v}=\left\langle \dfrac{\partial x}{\partial v},\dfrac{\partial y}{\partial v},\dfrac{\partial z}{\partial v} \right\rangle .
+\]
+
+From the material we have already studied, we know that
+
+\[
+{\Delta}S_{ij}\approx \| \mathbf{\text{t}}_{u}(P_{ij})\, \times \, \mathbf{\text{t}}_{v}(P_{ij})\| {\Delta}u{\Delta}v.
+\]
+
+Therefore,
+
+\[
+\iint _{S}f(x,y,z)dS\approx \lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(P_{ij})\| \mathbf{\text{t}}_{u}(P_{ij})\, \times \, \mathbf{\text{t}}_{v}(P_{ij})\| {\Delta}u{\Delta}v.
+\]
+
+This approximation becomes arbitrarily close to $\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(P_{ij}){\Delta}S_{ij}$ as we increase the number of pieces $S_{ij}$ by letting \emph{m} and \emph{n} go to infinity. Therefore, we have the following equation to calculate scalar surface integrals:
+
+\[
+\iint _{S}f(x,y,z)dS=\iint _{D}f(\mathbf{\text{r}}(u,v))\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\| dA.
+\]
+
+\href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793757749}{Equation 6.19} allows us to calculate a surface integral by transforming it into a double integral. This equation for surface integrals is analogous to \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals}{Equation 6.7} for line integrals:
+
+\[
+\int _{C}f(x,y,z)ds=\int _{a}^{b}f(\mathbf{\text{r}}(t))\| \mathbf{r'}(t)\| dt.
+\]
+
+In this case, vector $\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}$ is perpendicular to the surface, whereas vector $\mathbf{r'}(t)$ is tangent to the curve.
+
+\begin{example}[Calculating a Surface Integral]
+\boxnumber{6.65}
+\label{ex-6-65}
+Calculate surface integral $\iint _{S}5dS,$ where $S$ is the surface with parameterization $\mathbf{\text{r}}(u,v)=\langle u,u^{2},v\rangle$ for $0\le u\le 2$ and $0\le v\le u.$
+\begin{solution}
+Notice that this parameter domain \emph{D} is a triangle, and therefore the parameter domain is not rectangular. This is not an issue though, because \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793757749}{Equation 6.19} does not place any restrictions on the shape of the parameter domain.
+
+To use \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793757749}{Equation 6.19} to calculate the surface integral, we first find vector $\mathbf{\text{t}}_{u}$ and $\mathbf{\text{t}}_{v}.$ Note that $\mathbf{\text{t}}_{u}=\langle 1,2u,0\rangle$ and $\mathbf{\text{t}}_{v}=\langle 0,0,1\rangle .$ Therefore,
+
+\[
+\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}=\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ 1 & 2u & 0 \\ 0 & 0 & 1 \end{vmatrix}=\langle 2u,-1,0\rangle
+\]
+
+and
+
+\[
+\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\| =\sqrt{1+4u^{2}}.
+\]
+
+By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793757749}{Equation 6.19},
+
+\[
+\begin{array}{rl} \iint _{S}5dS & =5\iint _{D}\sqrt{1+4u^{2}}dA \\ & =5\int _{0}^{2}\int _{0}^{u}\sqrt{1+4u^{2}}dvdu=5\int _{0}^{2}u\sqrt{1+4u^{2}}du \\ & =5{\left[ \dfrac{{(1+4u^{2})}^{3/2}}{3} \right] }_{0}^{2}=\dfrac{5({17}^{3/2}-1)}{12}\approx 28.79. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Calculating the Surface Integral of a Cylinder]
+\boxnumber{6.66}
+\label{ex-6-66}
+Calculate surface integral $\iint _{S}(x+y^{2})dS,$ where \emph{S} is cylinder $x^{2}+y^{2}=4,0\le z\le 3$ (Figure \ref{fig-6-71}).
+
+\rasterfigure{fig-6-71}{fig-6-71.jpg}{Integrating function $f(x,y,z)=x+y^{2}$ over a cylinder.}{A graph in three dimensions of a cylinder. The base of the cylinder is on the (x,z) plane, with center on the y axis. It stretches along the y axis.}
+\begin{solution}
+To calculate the surface integral, we first need a parameterization of the cylinder. Following Example \ref{ex-6-58}, a parameterization is
+
+\[
+\mathbf{\text{r}}(u,v)=\langle 2\cos \, u,2\sin \, u,v\rangle ,0\le u\le 2\pi ,0\le v\le 3.
+\]
+
+The tangent vectors are $\mathbf{\text{t}}_{u}=\langle -2\sin \, u,2\cos \, u,0\rangle$ and $\mathbf{\text{t}}_{v}=\langle 0,0,1\rangle .$ Then,
+
+\[
+\mathbf{t}_{u}\, \times \, \mathbf{t}_{v}=\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ -2\sin \, u & 2\cos \, u & 0 \\ 0 & 0 & 1 \end{vmatrix}=\langle 2\cos \, u,2\sin \, u,0\rangle
+\]
+
+and $\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\| =\sqrt{{4\cos }^{2}u+{4\sin }^{2}u}=2.$ By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793757749}{Equation 6.19},
+
+\[
+\begin{array}{c} \, \\ \, \\ \, \\ \quad \iint _{S}f(x,y,z)dS=\iint _{D}f(\mathbf{r}(u,v))\| \mathbf{t}_{u}\, \times \, \mathbf{t}_{v}\| \, dA \\ =\int _{0}^{3}\int _{0}^{2\pi}(2\cos \, u+4\sin ^{2}u)2dudv \\ =2\int _{0}^{3}{[2\sin \, u+2u-\sin (2u)]}_{0}^{2\pi}dv=2\int _{0}^{3}4\pi dv=24\pi . \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.54}
+\label{cp-6-54}
+Calculate $\iint _{S}(x^{2}-z)dS,$ where \emph{S} is the surface with parameterization $\mathbf{\text{r}}(u,v)=\langle v,u^{2}+v^{2},1\rangle ,0\le u\le 2,0\le v\le 3.$
+\begin{solution}
+24
+\end{solution}
+\end{exercise}
+
+\begin{example}[Calculating the Surface Integral of a Piece of a Sphere]
+\boxnumber{6.67}
+\label{ex-6-67}
+Calculate surface integral $\iint _{S}f(x,y,z)dS,$ where $f(x,y,z)=z^{2}$ and \emph{S} is the surface that consists of the piece of sphere $x^{2}+y^{2}+z^{2}=4$ that lies on or above plane $z=1$ and the disk that is enclosed by intersection plane $z=1$ and the given sphere (Figure \ref{fig-6-72}).
+
+\rasterfigure{fig-6-72}{fig-6-72.jpg}{Calculating a surface integral over surface \emph{S}.}{A diagram in three dimensions of the upper half of a sphere. The center is at the origin, and the radius is 2. The top part above the plane z=1 is cut off and shaded; the rest is simply an outline of the hemisphere. The top section has center at (0,0,1) and radius of radical three.}
+\begin{solution}
+Notice that \emph{S} is not smooth but is piecewise smooth; \emph{S} can be written as the union of its base $S_{1}$ and its spherical top $S_{2},$ and both $S_{1}$ and $S_{2}$ are smooth. Therefore, to calculate $\iint _{S}z^{2}dS,$ we write this integral as $\iint _{S_{1}}z^{2}dS+\iint _{S_{2}}z^{2}dS$ and we calculate integrals $\iint _{S_{1}}z^{2}dS$ and $\iint _{S_{2}}z^{2}dS.$
+
+First, we calculate $\iint _{S_{1}}z^{2}dS.$ To calculate this integral we need a parameterization of $S_{1}.$ This surface is a disk in plane $z=1$ centered at $(0,0,1).$ To parameterize this disk, we need to know its radius. Since the disk is formed where plane $z=1$ intersects sphere $x^{2}+y^{2}+z^{2}=4,$ we can substitute $z=1$ into equation $x^{2}+y^{2}+z^{2}=4:$
+
+\[
+x^{2}+y^{2}+1=4\Rightarrow x^{2}+y^{2}=3.
+\]
+
+Therefore, the radius of the disk is $\sqrt{3}$ and a parameterization of $S_{1}$ is $\mathbf{\text{r}}(u,v)=\langle u\, \cos \, v,u\, \sin \, v,1\rangle ,0\le u\le \sqrt{3},0\le v\le 2\pi .$ The tangent vectors are $\mathbf{\text{t}}_{u}=\langle \cos \, v,\sin \, v,0\rangle$ and $\mathbf{\text{t}}_{v}=\langle -u\, \sin \, v,ucosv,0\rangle ,$ and thus
+
+\[
+\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}=\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ \cos \, v & \sin \, v & 0 \\ -u\, \sin \, v & u\, \cos \, v & 0 \end{vmatrix}=\langle 0,0,u\, {\cos }^{2}v+u\, {\sin }^{2}v\rangle =\langle 0,0,u\rangle .
+\]
+
+The magnitude of this vector is \emph{u}. Therefore,
+
+\[
+\begin{array}{rl} \iint _{S_{1}}z^{2}dS & =\int _{0}^{\sqrt{3}}\int _{0}^{2\pi}f(\mathbf{\text{r}}(u,v))\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\| \, dv\, du \\ & =\int _{0}^{\sqrt{3}}\int _{0}^{2\pi}u\, dv\, du \\ & =2\pi \int _{0}^{\sqrt{3}}udu \\ & =3\pi . \end{array}
+\]
+
+Now we calculate $\iint _{S_{2}}dS.$ To calculate this integral, we need a parameterization of $S_{2}.$ The parameterization of full sphere $x^{2}+y^{2}+z^{2}=4$ is
+
+\[
+\mathbf{\text{r}}(\phi ,\theta )=\langle 2\, \cos \, \theta \, \sin \, \phi ,2\, \sin \, \theta \, \sin \, \phi ,2\, \cos \, \phi \rangle ,0\le \theta \le 2\pi ,0\le \phi \le \pi .
+\]
+
+Since we are only taking the piece of the sphere on or above plane $z=1,$ we have to restrict the domain of $\phi .$ To see how far this angle sweeps, notice that the angle can be located in a right triangle, as shown in Figure \ref{fig-6-73} (the $\sqrt{3}$ comes from the fact that the base of \emph{S} is a disk with radius $\sqrt{3}).$ Therefore, the tangent of $\phi$ is $\sqrt{3},$ which implies that $\phi$ is $\pi /3.$ We now have a parameterization of $S_{2}:$
+
+\[
+\mathbf{\text{r}}(\phi ,\theta )=\langle 2\, \cos \, \theta \, \sin \, \phi ,2\, \sin \, \theta \, \sin \, \phi ,2\, \cos \, \phi \rangle ,0\le \theta \le 2\pi ,0\le \phi \le \pi /3.
+\]
+
+\rasterfigure{fig-6-73}{fig-6-73.jpg}{The maximum value of $\phi$ has a tangent value of $\sqrt{3}.$}{A diagram of a plane within the three-dimensional coordinate system. Two points are marked on the z axis: (0,0,2) and (0,0,1). The distance from the origin to (0,0,1) is marked as 1, the horizontal distance between the point (0,0,1) and a point of the sphere is labeled radical three, and the angle between the origin and the point on the sphere is theta. There is a line drawn from the origin to the point on the sphere, and this forms a triangle.}
+
+The tangent vectors are
+
+\[
+\mathbf{\text{t}}_{\phi}=\langle 2\, \cos \, \theta \, \cos \, \phi ,2\, \sin \, \theta \, \cos \, \phi ,-2\, \sin \, \phi \rangle \, \text{and}\, \mathbf{\text{t}}_{\theta}=\langle -2\, \sin \, \theta \, \sin \, \phi ,u\, \cos \, \theta \, \sin \, \phi ,0\rangle ,
+\]
+
+and thus
+
+\[
+\begin{array}{rl} \mathbf{\text{t}}_{\phi}\, \times \, \mathbf{\text{t}}_{\theta} & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ 2\, \cos \, \theta \, \cos \, \phi & 2\, \sin \, \theta \, \cos \, \phi & -2\, \sin \, \phi \\ -2\, \sin \, \theta \, \sin \, \phi & 2\, \cos \, \theta \, \sin \, \phi & 0 \end{vmatrix} \\ & =\langle 4\, \cos \, \theta \, {\sin }^{2}\phi ,4\, \sin \, \theta \, {\sin }^{2}\phi ,4\, {\cos }^{2}\theta \, \cos \, \phi \, \sin \, \phi +4\, {\sin }^{2}\theta \, \cos \, \phi \, \sin \, \phi \rangle \\ & =\langle 4\, \cos \, \theta \, {\sin }^{2}\phi ,4\, \sin \, \theta \, {\sin }^{2}\phi ,4\, \cos \, \phi \, \sin \, \phi \rangle . \end{array}
+\]
+
+The magnitude of this vector is
+
+\[
+\begin{array}{rl} \| \mathbf{\text{t}}_{\phi}\, \times \, \mathbf{\text{t}}_{\theta}\| & =\sqrt{16\, {\cos }^{2}\theta \, {\sin }^{4}\phi +16\, {\sin }^{2}\theta \, {\sin }^{4}\phi +16\, {\cos }^{2}\phi \, {\sin }^{2}\phi} \\ & =4\sqrt{{\sin }^{4}\phi +{\cos }^{2}\phi \, {\sin }^{2}\phi}. \end{array}
+\]
+
+Therefore,
+
+\[
+\begin{array}{cc} \iint _{S_{2}}zdS & =\int _{0}^{\pi \text{/3}}\int _{0}^{2\pi}f(\mathbf{r}(\phi ,\theta ))\| \mathbf{t}_{\phi}\, \times \, \mathbf{t}_{\theta}\| \, d\theta \, d\phi \\ & =\int _{0}^{\pi \text{/3}}\int _{0}^{2\pi}16\, \cos ^{2}\phi \sqrt{\sin ^{4}\phi +\cos ^{2}\phi \, \sin ^{2}\phi}d\theta \, d\phi \\ & =32\pi \int _{0}^{\pi \text{/3}}\cos ^{2}\phi \sqrt{\sin ^{4}\phi +\cos ^{2}\phi \, \sin ^{2}\phi}\, d\phi \\ & =32\pi \int _{0}^{\pi \text{/3}}\cos ^{2}\phi \, \sin \, \phi \sqrt{\sin ^{2}\phi +\cos ^{2}\phi}\, d\phi \\ & =32\pi \int _{0}^{\pi \text{/3}}\cos ^{2}\phi \, \sin \, \phi \, d\phi \\ & =32\pi {\left[ -\dfrac{\cos ^{3}\phi}{3} \right] }_{0}^{\pi /3}=32\pi \left[ \dfrac{1}{3}-\dfrac{\sqrt{3}}{8} \right] =\dfrac{28\pi}{3}. \end{array}
+\]
+
+Since $\iint _{S}z^{2}dS=\iint _{S_{1}}z^{2}dS+\iint _{S_{2}}z^{2}dS=3\pi+\frac{28\pi}{3}=\frac{37\pi}{3}$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.55}
+\label{cp-6-55}
+Calculate surface integral $\iint _{S}(x-y)dS,$ where \emph{S} is cylinder $x^{2}+y^{2}=1,0\le z\le 2,$ including the circular top and bottom.
+\begin{solution}
+0
+\end{solution}
+\end{exercise}
+
+Scalar surface integrals have several real-world applications. Recall that scalar line integrals can be used to compute the mass of a wire given its density function. In a similar fashion, we can use scalar surface integrals to compute the mass of a sheet given its density function. If a thin sheet of metal has the shape of surface \emph{S} and the density of the sheet at point $(x,y,z)$ is $\rho (x,y,z),$ then mass \emph{m} of the sheet is $m=\iint _{S}\rho (x,y,z)dS.$
+
+\begin{example}[Calculating the Mass of a Sheet]
+\boxnumber{6.68}
+\label{ex-6-68}
+A flat sheet of metal has the shape of surface $z=1+x+2y$ that lies above rectangle $0\le x\le 4$ and $0\le y\le 2.$ If the density of the sheet is given by $\rho (x,y,z)=x^{2}yz,$ what is the mass of the sheet?
+\begin{solution}
+Let \emph{S} be the surface that describes the sheet. Then, the mass of the sheet is given by $m=\iint _{S}x^{2}yzdS.$ To compute this surface integral, we first need a parameterization of \emph{S}. Since \emph{S} is given by the function $f(x,y)=1+x+2y,$ a parameterization of \emph{S} is $\mathbf{\text{r}}(x,y)=\langle x,y,1+x+2y\rangle ,0\le x\le 4,0\le y\le 2.$
+
+The tangent vectors are $\mathbf{\text{t}}_{x}=\langle 1,0,1\rangle$ and $\mathbf{\text{t}}_{y}=\langle 1,0,2\rangle .$ Therefore, $\mathbf{\text{t}}_{x}\, \times \, \mathbf{\text{t}}_{y}=\langle -1,-2,1\rangle$ and $\| \mathbf{\text{t}}_{x}\, \times \, \mathbf{\text{t}}_{y}\| =\sqrt{6}.$ By \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals}{Equation 6.5},
+
+\[
+\begin{array}{rl} m & =\iint _{S}x^{2}yz^{}dS \\ & =\sqrt{6}\int _{0}^{4}\int _{0}^{2}x^{2}y(1+x+2y)dydx \\ & =\sqrt{6}\int _{0}^{4}\dfrac{22x^{2}}{3}+2x^{3}dx \\ & =\dfrac{2560\sqrt{6}}{9} \\ & \approx 696.74. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.56}
+\label{cp-6-56}
+A piece of metal has a shape that is modeled by paraboloid $z=x^{2}+y^{2},0\le z\le 4,$ and the density of the metal is given by $\rho (x,y,z)=z+1.$ Find the mass of the piece of metal.
+\begin{solution}
+$38.401\pi \approx 120.640$
+\end{solution}
+\end{exercise}

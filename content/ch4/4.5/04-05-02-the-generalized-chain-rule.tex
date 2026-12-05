@@ -1,0 +1,126 @@
+%---
+% chapter: 4
+% section: 5
+% subsection: 2
+% title: The Generalized Chain Rule
+%---
+% Source: OpenStax Calculus Volume 3, section 4.5, https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Now that we’ve see how to extend the original chain rule to functions of two variables, it is natural to ask: Can we extend the rule to more than two variables? The answer is yes, as the \textbf{generalized chain rule} states.
+
+\begin{theorem}[Generalized Chain Rule]
+\boxnumber{4.10}
+\label{thm-4-10}
+Let $w=f(x_{1},x_{2}\text{,…,}\, x_{m})$ be a differentiable function of $m$ independent variables, and for each $i\in \{1\text{,…,}\, m\},$ let $x_{i}=x_{i}(t_{1},t_{2}\text{,…,}\, t_{n})$ be a differentiable function of $n$ independent variables. Then
+
+\[
+\dfrac{\partial w}{\partial t_{j}}=\dfrac{\partial w}{\partial x_{1}}\, \dfrac{\partial x_{1}}{\partial t_{j}}+\dfrac{\partial w}{\partial x_{2}}\, \dfrac{\partial x_{2}}{\partial t_{j}}+{\cdots}+\dfrac{\partial w}{\partial x_{m}}\, \dfrac{\partial x_{m}}{\partial t_{j}}
+\]
+
+for any $j\in \{1,2\text{,…,}\, n\}.$
+\end{theorem}
+
+In the next example we calculate the derivative of a function of three independent variables in which each of the three variables is dependent on two other variables.
+
+\begin{example}[Using the Generalized Chain Rule]
+\boxnumber{4.28}
+\label{ex-4-28}
+Calculate $\partial w/\partial u$ and $\partial w/\partial v$ using the following functions:
+
+\[
+\begin{array}{rll} w & = & f(x,y,z)=3x^{2}-2xy+4z^{2} \\ x & = & x(u,v)=e^{u}\sin \, v \\ y & = & y(u,v)=e^{u}\cos \, v \\ z & = & z(u,v)=e^{u}. \end{array}
+\]
+\begin{solution}
+The formulas for $\partial w/\partial u$ and $\partial w/\partial v$ are
+
+\[
+\begin{array}{l} \dfrac{\partial w}{\partial u}=\dfrac{\partial w}{\partial x}\cdot \dfrac{\partial x}{\partial u}+\dfrac{\partial w}{\partial y}\cdot \dfrac{\partial y}{\partial u}+\dfrac{\partial w}{\partial z}\cdot \dfrac{\partial z}{\partial u} \\ \dfrac{\partial w}{\partial v}=\dfrac{\partial w}{\partial x}\cdot \dfrac{\partial x}{\partial v}+\dfrac{\partial w}{\partial y}\cdot \dfrac{\partial y}{\partial v}+\dfrac{\partial w}{\partial z}\cdot \dfrac{\partial z}{\partial v}. \end{array}
+\]
+
+Therefore, there are nine different partial derivatives that need to be calculated and substituted. We need to calculate each of them:
+
+\[
+\begin{array}{rllccrllccrll} \dfrac{\partial w}{\partial x} & = & 6x-2y & & & \dfrac{\partial w}{\partial y} & = & -2x & & & \dfrac{\partial w}{\partial z} & = & 8z \\ \dfrac{\partial x}{\partial u} & = & e^{u}\sin \, v & & & \dfrac{\partial y}{\partial u} & = & e^{u}\cos \, v & & & \dfrac{\partial z}{\partial u} & = & e^{u} \\ \dfrac{\partial x}{\partial v} & = & e^{u}\cos \, v & & & \dfrac{\partial y}{\partial v} & = & -e^{u}\sin \, v & & & \dfrac{\partial z}{\partial v} & = & 0. \end{array}
+\]
+
+Now, we substitute each of them into the first formula to calculate $\partial w/\partial u:$
+
+\[
+\begin{array}{rl} \dfrac{\partial w}{\partial u} & =\dfrac{\partial w}{\partial x}\cdot \dfrac{\partial x}{\partial u}+\dfrac{\partial w}{\partial y}\cdot \dfrac{\partial y}{\partial u}+\dfrac{\partial w}{\partial z}\cdot \dfrac{\partial z}{\partial u} \\ & =(6x-2y)e^{u}\sin \, v-2xe^{u}\cos \, v+8ze^{u}, \end{array}
+\]
+
+then substitute $x(u,v)=e^{u}\sin \, v,y(u,v)=e^{u}\cos \, v,$ and $z(u,v)=e^{u}$ into this equation:
+
+\[
+\begin{array}{rl} \dfrac{\partial w}{\partial u} & =(6x-2y)e^{u}\sin \, v-2xe^{u}\cos \, v+8ze^{u} \\ & =(6e^{u}\sin \, v-2e^{u}\cos \, v)e^{u}\sin \, v-2(e^{u}\sin \, v)e^{u}\cos \, v+8e^{2u} \\ & =6e^{2u}\sin ^{2}v-4e^{2u}\sin \, v\, \cos \, v+8e^{2u} \\ & =2e^{2u}(3\, {\sin }^{2}v-2\, \sin \, v\, \cos \, v+4). \end{array}
+\]
+
+Next, we calculate $\partial w/\partial v:$
+
+\[
+\begin{array}{rl} \dfrac{\partial w}{\partial v} & =\dfrac{\partial w}{\partial x}\cdot \dfrac{\partial x}{\partial v}+\dfrac{\partial w}{\partial y}\cdot \dfrac{\partial y}{\partial v}+\dfrac{\partial w}{\partial z}\cdot \dfrac{\partial z}{\partial v} \\ & =(6x-2y)e^{u}\cos \, v-2x(-e^{u}\sin \, v)+8z(0), \end{array}
+\]
+
+then we substitute $x(u,v)=e^{u}\sin \, v,y(u,v)=e^{u}\cos \, v,$ and $z(u,v)=e^{u}$ into this equation:
+
+\[
+\begin{array}{cc} \dfrac{\partial w}{\partial v} & =(6x-2y)e^{u}\cos \, v-2x(-e^{u}\sin \, v) \\ & =(6e^{u}\sin \, v-2e^{u}\cos \, v)e^{u}\cos \, v+2(e^{u}\sin \, v)(e^{u}\sin \, v) \\ & =2e^{2u}\sin ^{2}v+6e^{2u}\sin \, v\, \cos \, v-2e^{2u}\cos ^{2}v \\ & =2e^{2u}(v+3\sin \ \sin v\ \cos \ \cos v-v). \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.25}
+\label{cp-4-25}
+Calculate $\partial w/\partial u$ and $\partial w/\partial v$ given the following functions:
+
+\[
+\begin{array}{rll} w & = & f(x,y,z)=\dfrac{x+2y-4z}{2x-y+3z} \\ x & = & x(u,v)=e^{2u}\cos \, 3v \\ y & = & y(u,v)=e^{2u}\sin \, 3v \\ z & = & z(u,v)=e^{2u}. \end{array}
+\]
+\begin{solution}
+$\begin{array}{l} \frac{\partial w}{\partial u}=0 \\ \frac{\partial w}{\partial v}=\frac{15-33\, \sin \, 3v+6\, \cos \, 3v}{{(3+2\, \cos \, 3v-\sin \, 3v)}^{2}} \end{array}$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Drawing a Tree Diagram]
+\boxnumber{4.29}
+\label{ex-4-29}
+Create a tree diagram for the case when
+
+\[
+w=f(x,y,z),x=x(t,u,v),y=y(t,u,v),z=z(t,u,v)
+\]
+
+and write out the formulas for the three partial derivatives of $w.$
+\begin{solution}
+Starting from the left, the function $f$ has three independent variables: $x,y,\text{and}\, z.$ Therefore, three branches must be emanating from the first node. Each of these three branches also has three branches, for each of the variables $t,u,\, \text{and}\, v.$
+
+\rasterfigure{fig-4-36}{fig-4-36.jpg}{Tree diagram for a function of three variables, each of which is a function of three independent variables.}{A diagram that starts with w = f(x, y, z). Along the first branch, it is written ∂w/∂x, then x = x(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂x ∂x/∂t; the second subbranch says u and then ∂w/∂x ∂x/∂u; and the third subbranch says v and then ∂w/∂x ∂x/∂v. Along the second branch, it is written ∂w/∂y, then y = y(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂y ∂y/∂t; the second subbranch says u and then ∂w/∂y ∂y/∂u; and the third subbranch says v and then ∂w/∂y ∂y/∂v. Along the third branch, it is written ∂w/∂z, then z = z(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂z ∂z/∂t; the second subbranch says u and then ∂w/∂z ∂z/∂u; and the third subbranch says v and then ∂w/∂z ∂z/∂v.}
+
+The three formulas are
+
+\[
+\begin{array}{l} \dfrac{\partial w}{\partial t}=\dfrac{\partial w}{\partial x}\, \dfrac{\partial x}{\partial t}+\dfrac{\partial w}{\partial y}\, \dfrac{\partial y}{\partial t}+\dfrac{\partial w}{\partial z}\, \dfrac{\partial z}{\partial t} \\ \dfrac{\partial w}{\partial u}=\dfrac{\partial w}{\partial x}\, \dfrac{\partial x}{\partial u}+\dfrac{\partial w}{\partial y}\, \dfrac{\partial y}{\partial u}+\dfrac{\partial w}{\partial z}\, \dfrac{\partial z}{\partial u} \\ \dfrac{\partial w}{\partial v}=\dfrac{\partial w}{\partial x}\, \dfrac{\partial x}{\partial v}+\dfrac{\partial w}{\partial y}\, \dfrac{\partial y}{\partial v}+\dfrac{\partial w}{\partial z}\, \dfrac{\partial z}{\partial v}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.26}
+\label{cp-4-26}
+Create a tree diagram for the case when
+
+\[
+w=f(x,y),x=x(t,u,v),y=y(t,u,v)
+\]
+
+and write out the formulas for the three partial derivatives of $w.$
+\begin{solution}
+$\begin{array}{l} \frac{\partial w}{\partial t}=\frac{\partial w}{\partial x}\, \frac{\partial x}{\partial t}+\frac{\partial w}{\partial y}\, \frac{\partial y}{\partial t} \\ \frac{\partial w}{\partial u}=\frac{\partial w}{\partial x}\, \frac{\partial x}{\partial u}+\frac{\partial w}{\partial y}\, \frac{\partial y}{\partial u} \\ \frac{\partial w}{\partial v}=\frac{\partial w}{\partial x}\, \frac{\partial x}{\partial v}+\frac{\partial w}{\partial y}\, \frac{\partial y}{\partial v} \end{array}$
+
+\rasterimage{image-4-5-1.jpg}{A diagram that starts with w = f(x, y). Along the first branch, it is written ∂w/∂x, then x = x(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂x ∂x/∂t; the second subbranch says u and then ∂w/∂x ∂x/∂u; and the third subbranch says v and then ∂w/∂x ∂x/∂v. Along the second branch, it is written ∂w/∂y, then y = y(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂y ∂y/∂t; the second subbranch says u and then ∂w/∂y ∂y/∂u; and the third subbranch says v and then ∂w/∂y ∂y/∂v.}
+\end{solution}
+\end{exercise}

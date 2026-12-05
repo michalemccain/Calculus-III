@@ -1,0 +1,196 @@
+%---
+% chapter: 4
+% section: 1
+% subsection: 3
+% title: Level Curves
+%---
+% Source: OpenStax Calculus Volume 3, section 4.1, https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+If hikers walk along rugged trails, they might use a topographical map that shows how steeply the trails change. A topographical map contains curved lines called \emph{contour lines}. Each contour line corresponds to the points on the map that have equal elevation (Figure \ref{fig-4-7}). A level curve of a function of two variables $f(x,y)$ is completely analogous to a contour line on a topographical map.
+
+\rasterfigure{fig-4-7}{fig-4-7.jpg}{(a) A topographical map of Devil’s Tower, Wyoming. Lines that are close together indicate very steep terrain. (b) A perspective photo of Devil’s Tower shows just how steep its sides are. Notice the top of the tower has the same shape as the center of the topographical map.}{This figure consists of two figures marked a and b. Figure a shows a topographic map of Devil’s Tower, which has its lines very close together to indicate the very steep terrain. Figure b shows a picture of Devil’s Tower, which has very steep sides.}
+
+\begin{definition}
+\boxnumber{}
+Given a function $f(x,y)$ and a number $c$ in the range of $f,\, \text{a}$ \textbf{level curve of a function of two variables} for the value $c$ is defined to be the set of points satisfying the equation $f(x,y)=c.$
+\end{definition}
+
+Returning to the function $g(x,y)=\sqrt{9-x^{2}-y^{2}},$ we can determine the level curves of this function. The range of $g$ is the closed interval $[0,3].$ First, we choose any number in this closed interval—say, $c=2.$ The level curve corresponding to $c=2$ is described by the equation
+
+\[
+\sqrt{9-x^{2}-y^{2}}=2.
+\]
+
+To simplify, square both sides of this equation:
+
+\[
+9-x^{2}-y^{2}=4.
+\]
+
+Now, multiply both sides of the equation by $-1$ and add $9$ to each side:
+
+\[
+x^{2}+y^{2}=5.
+\]
+
+This equation describes a circle centered at the origin with radius $\sqrt{5}.$ Using values of $c$ between $0\, \text{and}\, 3$ yields other circles also centered at the origin. If $c=3,$ then the circle has radius $0,$ so it consists solely of the origin. Figure \ref{fig-4-8} is a graph of the level curves of this function corresponding to $c=0,1,2,\, \text{and}\, 3.$ Note that in the previous derivation it may be possible that we introduced extra solutions by squaring both sides. This is not the case here because the range of the square root function is nonnegative.
+
+\rasterfigure{fig-4-8}{fig-4-8.jpg}{Level curves of the function $g(x,y)=\sqrt{9-x^{2}-y^{2}},$ using $c=0,1,2,$ and $3$ $(c=3$ corresponds to the origin).}{Three concentric circles with center at the origin. The largest circle marked c = 0 has a radius of 3. The medium circle marked c = 1 has a radius slightly less than 3. The smallest circle marked c = 2 has a radius slightly more than 2.}
+
+A graph of the various level curves of a function is called a \textbf{contour map}.
+
+\begin{example}[Making a Contour Map]
+\boxnumber{4.4}
+\label{ex-4-4}
+Given the function $f(x,y)=\sqrt{8+8x-4y-4x^{2}-y^{2}},$ find the level curve corresponding to $c=0.$ Then create a contour map for this function. What are the domain and range of $f?$
+\begin{solution}
+To find the level curve for $c=0,$ we set $f(x,y)=0$ and solve. This gives
+
+\[
+0=\sqrt{8+8x-4y-4x^{2}-y^{2}}.
+\]
+
+We then square both sides and multiply both sides of the equation by $-1:$
+
+\[
+4x^{2}+y^{2}-8x+4y-8=0.
+\]
+
+Now, we rearrange the terms, putting the $x$ terms together and the $y$ terms together, and add $8$ to each side:
+
+\[
+4x^{2}-8x+y^{2}+4y=8.
+\]
+
+Next, we group the pairs of terms containing the same variable in parentheses, and factor $4$ from the first pair:
+
+\[
+4(x^{2}-2x)+(y^{2}+4y)=8.
+\]
+
+Then we complete the square in each pair of parentheses and add the correct value to the right-hand side:
+
+\[
+4(x^{2}-2x+1)+(y^{2}+4y+4)=8+4(1)+4.
+\]
+
+Next, we factor the left-hand side and simplify the right-hand side:
+
+\[
+4{(x-1)}^{2}+{(y+2)}^{2}=16.
+\]
+
+Last, we divide both sides by $16:$
+
+\[
+\dfrac{{(x-1)}^{2}}{4}+\dfrac{{(y+2)}^{2}}{16}=1.
+\]
+
+This equation describes an ellipse centered at $(1,-2).$ The graph of this ellipse appears in the following graph.
+
+\rasterfigure{fig-4-9}{fig-4-9.jpg}{Level curve of the function $f(x,y)=\sqrt{8+8x-4y-4x^{2}-y^{2}}$ corresponding to $c=0.$}{An ellipse with center (1, –2), major axis vertical and of length 8, and minor axis horizontal of length 4.}
+
+We can repeat the same derivation for values of $c$ less than $4.$ Then, \href{https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables#fs-id1167793547522}{Equation 4.1} becomes
+
+\[
+\dfrac{4{(x-1)}^{2}}{16-c^{2}}+\dfrac{{(y+2)}^{2}}{16-c^{2}}=1
+\]
+
+for an arbitrary value of $c.$ Figure \ref{fig-4-10} shows a contour map for $f(x,y)$ using the values $c=0,1,2,\, \text{and}\, 3.$ When $c=4,$ the level curve is the point $(1,-2).$
+
+\rasterfigure{fig-4-10}{fig-4-10.jpg}{Contour map for the function $f(x,y)=\sqrt{8+8x-4y-4x^{2}-y^{2}}$ using the values $c=0,1,2,3,\text{and}\, 4.$}{An series of four concentric ellipses with center (1, –2). The largest one is marked c = 0 and has major axis vertical and of length 8 and minor axis horizontal of length 4. The next smallest one is marked c = 1 and is only slightly smaller. The next two are marked c = 2 and c = 3 and are increasingly smaller. Finally, there is a point marked c = 4 at the center (1, –2).}
+
+$\begin{array}{l} \text{Domain:}(x,y)\ \text{inside the ellipse}\ \frac{{(x-1)}^{2}}{4}+\frac{{(y+2)}^{2}}{16}=1 \\ \text{Range:}\ [0,4) \end{array}$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.2}
+\label{cp-4-2}
+Find and graph the level curve of the function $g(x,y)=x^{2}+y^{2}-6x+2y$ corresponding to $c=15.$
+\begin{solution}
+The equation of the level curve can be written as ${(x-3)}^{2}+{(y+1)}^{2}=25,$ which is a circle with radius $5$ centered at $(3,-1).$
+
+\rasterimage{image-4-1-2.jpg}{An circle of radius 5 with center (3, –1).}
+\end{solution}
+\end{exercise}
+
+Another useful tool for understanding the \textbf{graph of a function of two variables} is called a vertical trace. Level curves are always graphed in the $xy\text{-plane,}$ but as their name implies, vertical traces are graphed in the $xz$- or $yz\text{-planes.}$
+
+\begin{definition}
+\boxnumber{}
+Consider a function $z=f(x,y)$ with domain $D\subseteq \mathbb{R}^{2}.$ A \textbf{vertical trace} of the function can be either the set of points that solves the equation $f(a,y)=z$ for a given constant $x=a$ or $f(x,b)=z$ for a given constant $y=b.$
+\end{definition}
+
+\begin{example}[Finding Vertical Traces]
+\boxnumber{4.5}
+\label{ex-4-5}
+Find vertical traces for the function $f(x,y)=\sin \, x\, \cos \, y$ corresponding to $x=-\frac{\pi}{4},0,\, \text{and}\, \frac{\pi}{4},$ and $y=-\frac{\pi}{4},0,\, \text{and}\, \frac{\pi}{4}.$
+\begin{solution}
+First set $x=-\frac{\pi}{4}$ in the equation $z=\sin \, x\, \cos \, y:$
+
+\[
+z=\sin \left( -\dfrac{\pi}{4} \right) \cos \, y=-\dfrac{\sqrt{2}\, \cos \, y}{2}\approx -0.7071\, \cos \, y.
+\]
+
+This describes a cosine graph in the plane $x=-\frac{\pi}{4}.$ The other values of $z$ appear in the following table.
+
+$c$
+
+\emph{Vertical Trace for} $x=c$
+
+$-\frac{\pi}{4}$
+
+$z=-\frac{\sqrt{2}\, \cos \, y}{2}$
+
+$0$
+
+$z=0$
+
+$\frac{\pi}{4}$
+
+$z=\frac{\sqrt{2}\, \cos \, y}{2}$
+
+Table  4.1   Vertical Traces Parallel to the $xz\text{-Plane}$ for the Function $f(x,y)=\sin \, x\, \cos \, y$
+
+In a similar fashion, we can substitute the $y\text{-values}$ in the equation $f(x,y)$ to obtain the traces in the $yz\text{-plane,}$ as listed in the following table.
+
+$d$
+
+\emph{Vertical Trace for} $y=d$
+
+$-\frac{\pi}{4}$
+
+$z=\frac{\sqrt{2}\, \sin \, x}{2}$
+
+$0$
+
+$z=\sin \, x$
+
+$\frac{\pi}{4}$
+
+$z=\frac{\sqrt{2}\, \sin \, x}{2}$
+
+Table  4.2   Vertical Traces Parallel to the $yz\text{-Plane}$ for the Function $f(x,y)=\sin \, x\, \cos \, y$
+
+The three traces in the $xz\text{-plane}$ are cosine functions; the three traces in the $yz\text{-plane}$ are sine functions. These curves appear in the intersections of the surface with the planes $x=-\frac{\pi}{4},x=0,x=\frac{\pi}{4}$ and $y=-\frac{\pi}{4},y=0,y=\frac{\pi}{4}$ as shown in the following figure.
+
+\rasterfigure{fig-4-11}{fig-4-11.jpg}{Vertical traces of the function $f(x,y)$ are cosine curves in the $xz\text{-planes}$ (a) and sine curves in the $yz\text{-planes}$ (b).}{This figure consists of two figures marked a and b. In figure a, a function is given in three dimensions and it is intersected by three parallel x-z planes at y = ±π/4 and 0. In figure b, a function is given in three dimensions and it is intersected by three parallel y-z planes at x = ±π/4 and 0.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.3}
+\label{cp-4-3}
+Determine the equation of the vertical trace of the function $g(x,y)=-x^{2}-y^{2}+2x+4y-1$ corresponding to $y=3,$ and describe its graph.
+\begin{solution}
+$z=3-{(x-1)}^{2}.$ This function describes a parabola opening downward in the plane $y=3.$
+\end{solution}
+\end{exercise}
+
+Functions of two variables can produce some striking-looking surfaces. The following figure shows two examples.
+
+\rasterfigure{fig-4-12}{fig-4-12.jpg}{Examples of surfaces representing functions of two variables: (a) a combination of a power function and a sine function and (b) a combination of trigonometric, exponential, and logarithmic functions.}{This figure consists of two figures marked a and b. In figure a, the function f(x, y) = x2 sin y is given; it has some sinusoidal properties by increases as the square along the maximums of the sine function. In figure b, the function f(x, y) = sin(ex) cos(ln y) is given in three dimensions; it decreases gently from the corner nearest (–2, 20) but then seems to bunch up into a series of folds that are parallel to the x and y axes.}

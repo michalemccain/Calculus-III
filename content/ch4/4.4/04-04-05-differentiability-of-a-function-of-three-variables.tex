@@ -1,0 +1,27 @@
+%---
+% chapter: 4
+% section: 4
+% subsection: 5
+% title: Differentiability of a Function of Three Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.4, https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+All of the preceding results for differentiability of functions of two variables can be generalized to functions of three variables. First, the definition:
+
+\begin{definition}
+\boxnumber{}
+A function $f(x,y,z)$ is differentiable at a point $P(x_{0},y_{0},z_{0})$ if for all points $(x,y,z)$ in a $\delta$ disk around $P$ we can write
+
+\[
+\begin{array}{rl} f(x,y,z) & =f(x_{0},y_{0},z_{0})+f_{x}(x_{0},y_{0},z_{0})(x-x_{0})+f_{y}(x_{0},y_{0},z_{0})(y-y_{0}) \\ & \ +f_{z}(x_{0},y_{0},z_{0})(z-z_{0})+E(x,y,z), \end{array}
+\]
+
+where the error term \emph{E} satisfies
+
+\[
+\lim _{(x,y,z)\to (x_{0},y_{0},z_{0})}\dfrac{E(x,y,z)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}+{(z-z_{0})}^{2}}}=0.
+\]
+\end{definition}
+
+If a function of three variables is differentiable at a point $(x_{0},y_{0},z_{0}),$ then it is continuous there. Furthermore, continuity of first partial derivatives at that point guarantees differentiability.

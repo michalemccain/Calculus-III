@@ -1,0 +1,207 @@
+%---
+% chapter: 5
+% section: 3
+% subsection: 3
+% title: Polar Areas and Volumes
+%---
+% Source: OpenStax Calculus Volume 3, section 5.3, https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+As in rectangular coordinates, if a solid $S$ is bounded by the surface $z=f(r,\theta ),$ as well as by the surfaces $r=a,r=b,\theta =\alpha ,$ and $\theta =\beta ,$ we can find the volume $V$ of $S$ by double integration, as
+
+\[
+V=\iint _{R}f(r,\theta )r\, dr\, d\theta =\int _{\theta =\alpha}^{\theta =\beta}\, \int _{r=a}^{r=b}f(r,\theta )r\, dr\, d\theta .
+\]
+
+If the base of the solid can be described as $D=\{(r,\theta )|\alpha \le \theta \le \beta ,h_{1}(\theta )\le r\le h_{2}(\theta )\},$ then the double integral for the volume becomes
+
+\[
+V=\iint _{D}f(r,\theta )r\, dr\, d\theta =\int _{\theta =\alpha}^{\theta =\beta}\, \int _{r=h_{1}(\theta )}^{r=h_{2}(\theta )}f(r,\theta )r\, dr\, d\theta .
+\]
+
+We illustrate this idea with some examples.
+
+\begin{example}[Finding a Volume Using a Double Integral]
+\boxnumber{5.29}
+\label{ex-5-29}
+Find the volume of the solid that lies under the paraboloid $z=1-x^{2}-y^{2}$ and above the unit circle on the $xy$-plane (see the following figure).
+
+\rasterfigure{fig-5-34}{fig-5-34.jpg}{The paraboloid $z=1-x^{2}-y^{2}$.}{The paraboloid z = 1 minus x squared minus y squared is shown, which in this graph looks like a sheet with the middle gently puffed up and the corners anchored.}
+\begin{solution}
+By the method of double integration, we can see that the volume is the iterated integral of the form $\iint _{R}(1-x^{2}-y^{2})dA$ where $R=\{(r,\theta )|0\le r\le 1,0\le \theta \le 2\pi \}.$
+
+This integration was shown before in Example \ref{ex-5-26}, so the volume is $\frac{\pi}{2}$ cubic units.
+\end{solution}
+\end{example}
+
+\begin{example}[Finding a Volume Using Double Integration]
+\boxnumber{5.30}
+\label{ex-5-30}
+Find the volume of the solid that lies under the paraboloid $z=4-x^{2}-y^{2}$ and above the disk ${(x-1)}^{2}+y^{2}=1$ on the $xy$-plane. See the paraboloid in Figure \ref{fig-5-35} intersecting the cylinder ${(x-1)}^{2}+y^{2}=1$ above the $xy$-plane.
+
+\rasterfigure{fig-5-35}{fig-5-35.jpg}{Finding the volume of a solid with a paraboloid cap and a circular base.}{A paraboloid with equation z = 4 minus x squared minus y squared is intersected by a cylinder with equation (x minus 1) squared + y squared = 1.}
+\begin{solution}
+First change the disk ${(x-1)}^{2}+y^{2}=1$ to polar coordinates. Expanding the square term, we have $x^{2}-2x+1+y^{2}=1.$ Then simplify to get $x^{2}+y^{2}=2x,$ which in polar coordinates becomes $r^{2}=2r\, \cos \, \theta$ and then either $r=0$ or $r=2\, \cos \, \theta .$ Similarly, the equation of the paraboloid changes to $z=4-r^{2}.$ Therefore we can describe the disk ${(x-1)}^{2}+y^{2}=1$ on the $xy$-plane as the region
+
+\[
+D=\{(r,\theta )|0\le \theta \le \pi ,0\le r\le 2\, \cos \, \theta \}.
+\]
+
+Hence the volume of the solid below the paraboloid $z=4-x^{2}-y^{2}$ and above $r=2\, \cos \, \theta$ is
+
+\[
+\begin{array}{cl} V & =\iint _{D}f(r,\theta )r\, dr\, d\theta =\int _{\theta =-\frac{\pi}{2}}^{\theta =\frac{\pi}{2}}\, \int _{r=0}^{r=2\, \cos \, \theta}(4-r^{2})r\, dr\, d\theta \\ & =\int _{\theta =-\frac{\pi}{2}}^{\theta =\frac{\pi}{2}}\left[ 4\dfrac{r^{2}}{2}-{\dfrac{r^{4}}{4}|}_{0}^{2\, \cos \, \theta} \right] d\theta \\ & =\int _{-\frac{\pi}{2}}^{\frac{\pi}{2}}[8\, \cos ^{2}\theta -4\, \cos ^{4}\theta ]d\theta ={\left[ \dfrac{5}{2}\theta +\dfrac{5}{2}\sin \, \text{2}\theta -\dfrac{1}{8}\sin \, \text{4}\theta \right] }_{-\frac{\pi}{2}}^{\frac{\pi}{2}}=\dfrac{5}{2}\pi . \end{array}
+\]
+\end{solution}
+\end{example}
+
+Notice in the next example that integration is not always easy with polar coordinates. Complexity of integration depends on the function and also on the region over which we need to perform the integration. If the region has a more natural expression in polar coordinates or if $f$ has a simpler antiderivative in polar coordinates, then the change in polar coordinates is appropriate; otherwise, use rectangular coordinates.
+
+\begin{example}[Finding a Volume Using a Double Integral]
+\boxnumber{5.31}
+\label{ex-5-31}
+Find the volume of the region that lies under the paraboloid $z=x^{2}+y^{2}$ and above the triangle enclosed by the lines $y=x,x=0,$ and $x+y=2$ in the $xy$-plane (Figure \ref{fig-5-36}).
+\begin{solution}
+First examine the region over which we need to set up the double integral and the accompanying paraboloid.
+
+\rasterfigure{fig-5-36}{fig-5-36.jpg}{Finding the volume of a solid under a paraboloid and above a given triangle.}{This figure consists of three figures. The first is simply a paraboloid that opens up. The second shows the region D bounded by x = 0, y = x, and x + y = 2 with a vertical double-sided arrow within the region. The second shows the same region but in polar coordinates, so the lines bounding D are theta = pi/2, r = 2/(cos theta + sin theta), and theta = pi/4, with a double-sided arrow that has one side pointed at the origin.}
+
+The region $D$ is $\{(x,y)|0\le x\le 1,x\le y\le 2-x\}.$ Converting the lines $y=x,x=0,$ and $x+y=2$ in the $xy$-plane to functions of $r$ and $\theta ,$ we have $\theta =\pi /4,$ $\theta =\pi /2,$ and $r=2/(\cos \, \theta +\sin \, \theta ),$ respectively. Graphing the region on the $xy$-plane, we see that it looks like $D=\{(r,\theta )|\pi /4\le \theta \le \pi /2,0\le r\le 2/(\cos \, \theta +\sin \, \theta )\}.$ Now converting the equation of the surface gives $z=x^{2}+y^{2}=r^{2}.$ Therefore, the volume of the solid is given by the double integral
+
+\[
+\begin{array}{rl} V & =\iint _{D}f(r,\theta )r\, dr\, d\theta =\int _{\theta =\pi /4}^{\theta =\pi /2}\, \int _{r=0}^{r=2/(\cos \, \theta +\sin \, \theta )}r^{2}r\, dr\, d\theta ={\int _{\pi /4}^{\pi /2}\left[ \dfrac{r^{4}}{4} \right] }_{0}^{2/(\cos \, \theta +\sin \, \theta )}d\theta \\ & =\dfrac{1}{4}{\int _{\pi /4}^{\pi /2}\left( \dfrac{2}{\cos \, \theta +\sin \, \theta} \right) }^{4}d\theta =\dfrac{16}{4}{\int _{\pi /4}^{\pi /2}\left( \dfrac{1}{\cos \, \theta +\sin \, \theta} \right) }^{4}d\theta =4{\int _{\pi /4}^{\pi /2}\left( \dfrac{1}{\cos \, \theta +\sin \, \theta} \right) }^{4}d\theta . \end{array}
+\]
+
+As you can see, this integral is very complicated. So, we can instead evaluate this double integral in rectangular coordinates as
+
+\[
+V=\int _{0}^{1}\, \int _{x}^{2-x}(x^{2}+y^{2})dy\, dx.
+\]
+
+Evaluating gives
+
+\[
+\begin{array}{rl} V & =\int _{0}^{1}\, \int _{x}^{2-x}(x^{2}+y^{2})dy\, dx={\int _{0}^{1}\left[ x^{2}y+\dfrac{y^{3}}{3} \right] |}_{x}^{2-x}dx \\ & =\int _{0}^{1}\dfrac{8}{3}-4x+4x^{2}-\dfrac{8x^{3}}{3}dx \\ & ={\left[ \dfrac{8x}{3}-2x^{2}+\dfrac{4x^{3}}{3}-\dfrac{2x^{4}}{3} \right] |}_{0}^{1}=\dfrac{4}{3}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+To answer the question of how the formulas for the volumes of different standard solids such as a sphere, a cone, or a cylinder are found, we want to demonstrate an example and find the volume of an arbitrary cone.
+
+\begin{example}[Finding a Volume Using a Double Integral]
+\boxnumber{5.32}
+\label{ex-5-32}
+Use polar coordinates to find the volume inside the cone $z=2-\sqrt{x^{2}+y^{2}}$ and above the $xy\text{-plane}.$
+\begin{solution}
+The region $D$ for the integration is the base of the cone, which appears to be a circle on the $xy\text{-plane}$ (see the following figure).
+
+\rasterfigure{fig-5-37}{fig-5-37.jpg}{Finding the volume of a solid inside the cone and above the $xy$-plane.}{A cone given by z = 2 minus the square root of (x squared plus y squared) and a circle given by x squared plus y squared = 4. The cone is above the circle in xyz space.}
+
+We find an equation of the circle by setting $z=0:$
+
+\[
+\begin{array}{rll} 0 & = & 2-\sqrt{x^{2}+y^{2}} \\ 2 & = & \sqrt{x^{2}+y^{2}} \\ x^{2}+y^{2} & = & 4. \end{array}
+\]
+
+This means the radius of the circle is $2,$ so for the integration we have $0\le \theta \le 2\pi$ and $0\le r\le 2.$ Substituting $x=r\, \cos \, \theta$ and $y=r\, \sin \, \theta$ in the equation $z=2-\sqrt{x^{2}+y^{2}}$ we have $z=2-r.$ Therefore, the volume of the cone is
+
+$\int _{\theta =0}^{\theta =2\pi}\, \int _{r=0}^{r=2}(2-r)r\, dr\, d\theta =2\pi \frac{4}{3}=\frac{8\pi}{3}$ cubic units.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.20}
+\label{cp-5-20}
+Use polar coordinates to find an iterated integral for finding the volume of the solid enclosed by the paraboloids $z=x^{2}+y^{2}$ and $z=16-x^{2}-y^{2}.$
+\begin{solution}
+$V=\int _{0}^{2\pi}\, \int _{0}^{2\sqrt{2}}(16-2r^{2})r\, dr\, d\theta =64\pi$ cubic units
+\end{solution}
+\end{exercise}
+
+As with rectangular coordinates, we can also use polar coordinates to find areas of certain regions using a double integral. As before, we need to understand the region whose area we want to compute. Sketching a graph and identifying the region can be helpful to realize the limits of integration. Generally, the area formula in double integration will look like
+
+\[
+\text{Area}\, A=\int _{\alpha}^{\beta}\, \int _{h_{1}(\theta )}^{h_{2}(\theta )}1r\, dr\, d\theta .
+\]
+
+\begin{example}[Finding an Area Using a Double Integral in Polar Coordinates]
+\boxnumber{5.33}
+\label{ex-5-33}
+Evaluate the area bounded by the curve $r=\cos \, 4\theta .$
+\begin{solution}
+Sketching the graph of the function $r=\cos \, 4\theta$ reveals that it is a polar rose with eight petals (see the following figure).
+
+\rasterfigure{fig-5-38}{fig-5-38.jpg}{Finding the area of a polar rose with eight petals.}{A rose with eight petals given by r = cos (4 theta).}
+
+Using symmetry, we can see that we need to find the area of one petal and then multiply it by $8.$ Notice that the values of $\theta$ for which the graph passes through the origin are the zeros of the function $\cos \, 4\theta ,$ and these are odd multiples of $\pi /8.$ Thus, one of the petals corresponds to the values of $\theta$ in the interval $[-\pi /8,\pi /8].$ Therefore, the area bounded by the curve $r=\cos \, 4\theta$ is
+
+\[
+\begin{array}{rl} A & =8\int _{\theta =-\pi /8}^{\theta =\pi /8}\, \int _{r=0}^{r=\cos \, 4\theta}1r\, dr\, d\theta \\ & =8\int _{-\pi /8}^{\pi /8}\left[ \dfrac{1}{2}{r^{2}|}_{0}^{\cos \, 4\theta} \right] d\theta =8\int _{-\pi /8}^{\pi /8}\dfrac{1}{2}{\cos }^{2}4\theta \, d\theta =8\left[ \dfrac{1}{4}\theta +{\dfrac{1}{16}\sin \, 4\theta \, \cos \, 4\theta |}_{-\pi /8}^{\pi /8} \right] =8\left[ \dfrac{\pi}{16} \right] =\dfrac{\pi}{2}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Finding Area Between Two Polar Curves]
+\boxnumber{5.34}
+\label{ex-5-34}
+Find the area enclosed by the circle $r=3\, \cos \, \theta$ and the cardioid $r=1+\cos \, \theta .$
+\begin{solution}
+First and foremost, sketch the graphs of the region (Figure \ref{fig-5-39}).
+
+\rasterfigure{fig-5-39}{fig-5-39.jpg}{Finding the area enclosed by both a circle and a cardioid.}{A cardioid with equation 1 + cos theta is shown overlapping a circle given by r = 3 cos theta, which is a circle of radius 3 with center (1.5, 0). The area bounded by the x axis, the cardioid, and the dashed line connecting the origin to the intersection of the cardioid and circle on the r = 2 line is shaded.}
+
+We can from see the symmetry of the graph that we need to find the points of intersection. Setting the two equations equal to each other gives
+
+\[
+3\, \cos \, \theta =1+\cos \, \theta .
+\]
+
+One of the points of intersection is $\theta =\pi /3.$ The area above the polar axis consists of two parts, with one part defined by the cardioid from $\theta =0$ to $\theta =\pi /3$ and the other part defined by the circle from $\theta =\pi /3$ to $\theta =\pi /2.$ By symmetry, the total area is twice the area above the polar axis. Thus, we have
+
+\[
+A=2\left[ \int _{\theta =0}^{\theta =\pi /3}\, \int _{r=0}^{r=1+\cos \, \theta}1r\, dr\, d\theta +\int _{\theta =\pi /3}^{\theta =\pi /2}\, \int _{r=0}^{r=3\, \cos \, \theta}1r\, dr\, d\theta \right] .
+\]
+
+Evaluating each piece separately, we find that the area is
+
+\[
+A=2\left( \dfrac{1}{4}\pi +\dfrac{9}{16}\sqrt{3}+\dfrac{3}{8}\pi -\dfrac{9}{16}\sqrt{3} \right) =2\left( \dfrac{5}{8}\pi \right) =\dfrac{5}{4}\pi \, \text{square units}.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.21}
+\label{cp-5-21}
+Find the area enclosed inside the cardioid $r=3-3\, \sin \, \theta$ and outside the cardioid $r=1+\sin \, \theta .$
+\begin{solution}
+$A=2\int _{-\pi /2}^{\pi /6}\, \int _{1+\sin \, \theta}^{3-3\, \sin \, \theta}r\, dr\, d\theta =8\pi +9\sqrt{3}$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Evaluating an Improper Double Integral in Polar Coordinates]
+\boxnumber{5.35}
+\label{ex-5-35}
+Evaluate the integral $\iint _{\mathbb{R}^{2}}e^{-10(x^{2}+y^{2})}dx\, dy.$
+\begin{solution}
+This is an improper integral because we are integrating over an unbounded region $\mathbb{R}^{2}.$ In polar coordinates, the entire plane $\mathbb{R}^{2}$ can be seen as $0\le \theta \le 2\pi ,$ $0\le r<\infty .$
+
+Using the changes of variables from rectangular coordinates to polar coordinates, we have
+
+\[
+\begin{array}{rl} \iint _{\mathbb{R}^{2}}e^{-10(x^{2}+y^{2})}dx\, dy & =\int _{\theta =0}^{\theta =2\pi}\, \int _{r=0}^{r=\infty}e^{-10r^{2}}r\, dr\, d\theta =\int _{\theta =0}^{\theta =2\pi}\left( \lim _{a\to \infty}\int _{r=0}^{r=a}e^{-10r^{2}}r\, dr \right) d\theta \\ & =\left( \int _{\theta =0}^{\theta =2\pi}d\theta \right) \left( \lim _{a\to \infty}\int _{r=0}^{r=a}e^{-10r^{2}}r\, dr \right) \\ & =2\pi \left( \lim _{a\to \infty}\int _{r=0}^{r=a}e^{-10r^{2}}r\, dr \right) \\ & =2\pi \lim _{a\to \infty}\left( -\dfrac{1}{20} \right) ({e^{-10r^{2}}|}_{0}^{a}) \\ & =2\pi \left( -\dfrac{1}{20} \right) \lim _{a\to \infty}(e^{-10a^{2}}-1) \\ & =\dfrac{\pi}{10}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.22}
+\label{cp-5-22}
+Evaluate the integral $\iint _{\mathbb{R}^{2}}e^{-4(x^{2}+y^{2})}dx\, dy.$
+\begin{solution}
+$\frac{\pi}{4}$
+\end{solution}
+\end{exercise}

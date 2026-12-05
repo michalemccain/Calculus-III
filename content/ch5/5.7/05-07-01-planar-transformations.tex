@@ -1,0 +1,77 @@
+%---
+% chapter: 5
+% section: 7
+% subsection: 1
+% title: Planar Transformations
+%---
+% Source: OpenStax Calculus Volume 3, section 5.7, https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+A \textbf{planar transformation} $T$ is a function that transforms a region $G$ in one plane into a region $R$ in another plane by a change of variables. Both $G$ and $R$ are subsets of $\mathbb{R}^{2}.$ For example, Figure \ref{fig-5-71} shows a region $G$ in the $uv\text{-plane}$ transformed into a region $R$ in the $xy\text{-plane}$ by the change of variables $x=g(u,v)$ and $y=h(u,v),$ or sometimes we write $x=x(u,v)$ and $y=y(u,v).$ We shall typically assume that each of these functions has continuous first partial derivatives, which means $g_{u},g_{v},h_{u},$ and $h_{v}$ exist and are also continuous. The need for this requirement will become clear soon.
+
+\rasterfigure{fig-5-71}{fig-5-71.jpg}{The transformation of a region $G$ in the $uv\text{-plane}$ into a region $R$ in the $xy\text{-plane}.$}{On the left-hand side of this figure, there is a region G with point (u, v) given in the Cartesian u v-plane. Then there is an arrow from this graph to the right-hand side of the figure marked with x = g(u, v) and y = h(u, v). On the right-hand side of this figure there is a region R with point (x, y) given in the Cartesian xy- plane.}
+
+\begin{definition}
+\boxnumber{}
+A transformation $T:\, G\to R,$ defined as $T(u,v)=(x,y),$ is said to be a \textbf{one-to-one transformation} if no two points map to the same image point.
+\end{definition}
+
+To show that $T$ is a one-to-one transformation, we assume $T(u_{1},v_{1})=T(u_{2},v_{2})$ and show that as a consequence we obtain $(u_{1},v_{1})=(u_{2},v_{2}).$ If the transformation $T$ is one-to-one in the domain $G,$ then the inverse $T^{-1}$ exists with the domain $R$ such that $T^{-1}\circ T$ and $T\circ T^{-1}$ are identity functions.
+
+Figure \ref{fig-5-71} shows the mapping $T(u,v)=(x,y)$ where $x$ and $y$ are related to $u$ and $v$ by the equations $x=g(u,v)$ and $y=h(u,v).$ The region $G$ is the domain of $T$ and the region $R$ is the range of $T,$ also known as the \emph{image} of $G$ under the transformation $T.$
+
+\begin{example}[Determining How the Transformation Works]
+\boxnumber{5.65}
+\label{ex-5-65}
+Suppose a transformation $T$ is defined as $T(r,\theta )=(x,y)$ where $x=r\, \cos \, \theta ,y=r\, \sin \, \theta .$ Find the image of the polar rectangle $G=\{(r,\theta )|0<r\le 1,0\le \theta \le \pi /2\}$ in the $r\theta \text{-plane}$ to a region $R$ in the $xy\text{-plane}.$ Show that $T$ is a one-to-one transformation in $G$ and find $T^{-1}(x,y).$
+\begin{solution}
+Since $r$ varies from 0 to 1 in the $r\theta \text{-plane},$ we have a circular disc of radius 0 to 1 in the $xy\text{-plane}.$ Because $\theta$ varies from 0 to $\pi \text{/2}$ in the $r\theta \text{-plane},$ we end up getting a quarter circle of radius $1$ in the first quadrant of the $xy\text{-plane}$ (Figure \ref{fig-5-72}). Hence $R$ is a quarter circle bounded by $x^{2}+y^{2}=1$ in the first quadrant.
+
+\rasterfigure{fig-5-72}{fig-5-72.jpg}{A rectangle in the $r\theta \text{-plane}$ is mapped into a quarter circle in the $xy\text{-plane}.$}{On the left-hand side of this figure, there is a rectangle G with a marked subrectangle given in the first quadrant of the Cartesian r theta-plane. Then there is an arrow from this graph to the right-hand side of the figure marked with x = r cos theta and y = r sin theta. On the right-hand side of this figure there is a quarter circle R with a marked subannulus (analogous to the rectangle in the other graph) given in the Cartesian x y-plane.}
+
+In order to show that $T$ is a one-to-one transformation, assume $T(r_{1},\theta _{1})=T(r_{2},\theta _{2})$ and show as a consequence that $(r_{1},\theta _{1})=(r_{2},\theta _{2}).$ In this case, we have
+
+\[
+\begin{array}{ccc} T(r_{1},\theta _{1}) & = & T(r_{2},\theta _{2}), \\ (x_{1},y_{1}) & = & (x_{2},y_{2}), \\ (r_{1}\cos \, \theta _{1},r_{1}\sin \, \theta _{1}) & = & (r_{2}\cos \, \theta _{2},r_{2}\sin \, \theta _{2}), \\ r_{1}\cos \, \theta _{1} & = & r_{2}\cos \, \theta _{2} \\ r_{1}\sin \, \theta _{1} & = & r_{2}\sin \, \theta _{2} \end{array}
+\]
+
+Dividing, we obtain
+
+\[
+\begin{array}{rll} \dfrac{r_{1}\cos \, \theta _{1}}{r_{1}\sin \, \theta _{1}} & = & \dfrac{r_{2}\cos \, \theta _{2}}{r_{2}\sin \, \theta _{2}} \\ \dfrac{\cos \, \theta _{1}}{\sin \, \theta _{1}} & = & \dfrac{\cos \, \theta _{2}}{\sin \, \theta _{2}} \\ \cot \, \theta _{1} & = & \cot \, \theta _{2} \\ \theta _{1} & = & \theta _{2} \end{array}
+\]
+
+since the cotangent function is one-one function in the interval $0\le \theta \le \pi /2.$ Also, since $0<r\le 1,$ we have $r_{1}=r_{2},\theta _{1}=\theta _{2}.$ Therefore, $(r_{1},\theta _{1})=(r_{2},\theta _{2})$ and $T$ is a one-to-one transformation from $G$ into $R.$
+
+To find $T^{-1}(x,y)$ solve for $r,\theta$ in terms of $x,y.$ We already know that $r^{2}=x^{2}+y^{2}$ and $\tan \, \theta =\frac{y}{x}.$ Thus $T^{-1}(x,y)=(r,\theta )$ is defined as $r=\sqrt{x^{2}+y^{2}}$ and $\theta ={\tan }^{-1}\left( \frac{y}{x} \right) .$
+\end{solution}
+\end{example}
+
+\begin{example}[Finding the Image under $T$]
+\boxnumber{5.66}
+\label{ex-5-66}
+Let the transformation $T$ be defined by $T(u,v)=(x,y)$ where $x=u^{2}-v^{2}$ and $y=uv.$ Find the image of the triangle in the $uv\text{-plane}$ with vertices $(0,0),(0,1),$ and $(1,1).$
+\begin{solution}
+The triangle and its image are shown in Figure \ref{fig-5-73}. To understand how the sides of the triangle transform, call the side that joins $(0,0)$ and $(0,1)$ side $A,$ the side that joins $(0,0)$ and $(1,1)$ side $B,$ and the side that joins $(1,1)$ and $(0,1)$ side $C.$
+
+\rasterfigure{fig-5-73}{fig-5-73.jpg}{A triangular region in the $uv\text{-plane}$ is transformed into an image in the $xy\text{-plane}.$}{On the left-hand side of this figure, there is a triangular region given in the Cartesian uv-plane with boundaries A, B, and C represented by the v axis, the line u = v, and the line v = 1, respectively. Then there is an arrow from this graph to the right-hand side of the figure marked with x = u squared minus v squared and y = u v. On the right-hand side of this figure there is a complex region given in the Cartesian x y-plane with boundaries A’, B’, and C’ given by the x axis, y axis, and a line curving from (negative 1, 0) through (0, 1), namely x = y squared minus 1, respectively.}
+
+For the side $A:\, u=0,0\le v\le 1$ transforms to $x=-v^{2},y=0$ so this is the side $A'$ that joins $(-1,0)$ and $(0,0).$
+
+For the side $B:\, u=v,0\le u\le 1$ transforms to $x=0,y=u^{2}$ so this is the side $B'$ that joins $(0,0)$ and $(0,1).$
+
+For the side $C:\, 0\le u\le 1,v=1$ transforms to $x=u^{2}-1,y=u$ (hence $x=y^{2}-1)$ so this is the side $C'$ that makes the upper half of the parabolic arc joining $(-1,0)$ and $(0,1).$
+
+All the points in the entire region of the triangle in the $uv\text{-plane}$ are mapped inside the parabolic region in the $xy\text{-plane}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.43}
+\label{cp-5-43}
+Let a transformation $T$ be defined as $T(u,v)=(x,y)$ where $x=u+v,y=3v.$ Find the image of the rectangle $G=\{(u,v):\, 0\le u\le 1,0\le v\le 2\}$ from the $uv\text{-plane}$ after the transformation into a region $R$ in the $xy\text{-plane}.$ Show that $T$ is a one-to-one transformation and find $T^{-1}(x,y).$
+\begin{solution}
+$T^{-1}(x,y)=(u,v)$ where $u=\frac{3x-y}{3}$ and $v=\frac{y}{3}$
+\end{solution}
+\end{exercise}

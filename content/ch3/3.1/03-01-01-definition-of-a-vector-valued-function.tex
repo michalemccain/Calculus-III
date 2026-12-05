@@ -1,0 +1,72 @@
+%---
+% chapter: 3
+% section: 1
+% subsection: 1
+% title: Definition of a Vector-Valued Function
+%---
+% Source: OpenStax Calculus Volume 3, section 3.1, https://openstax.org/books/calculus-volume-3/pages/3-1-vector-valued-functions-and-space-curves
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Our first step in studying the calculus of vector-valued functions is to define what exactly a vector-valued function is. We can then look at graphs of vector-valued functions and see how they define curves in both two and three dimensions.
+
+\begin{definition}
+\boxnumber{}
+A \textbf{vector-valued function} is a function of the form
+
+\[
+\mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}\quad \text{or}\quad \mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}+h(t)\, \mathbf{\text{k}},
+\]
+
+where the \textbf{component functions} \emph{f, g,} and \emph{h}, are real-valued functions of the parameter \emph{t.} Vector-valued functions are also written in the form
+
+\[
+\mathbf{\text{r}}(t)=\langle f(t),g(t)\rangle \quad \text{or}\quad \mathbf{\text{r}}(t)=\langle f(t),g(t),h(t)\rangle .
+\]
+
+In both cases, the first form of the function defines a two-dimensional vector-valued function; the second form describes a three-dimensional vector-valued function.
+\end{definition}
+
+The parameter \emph{t} can lie between two real numbers: $a\le t\le b.$ Another possibility is that the value of \emph{t} might take on all real numbers. Last, the component functions themselves may have domain restrictions that enforce restrictions on the value of \emph{t.} We often use \emph{t} as a parameter because \emph{t} can represent time.
+
+\begin{example}[Evaluating Vector-Valued Functions and Determining Domains]
+\boxnumber{3.1}
+\label{ex-3-1}
+For each of the following vector-valued functions, evaluate $\mathbf{\text{r}}(0),\, \mathbf{\text{r}}\left( \frac{\pi}{2} \right) ,\text{and}\, \mathbf{\text{r}}\left( \frac{2\pi}{3} \right) .$ Do any of these functions have domain restrictions?
+
+\begin{enumerate}[a.]
+\item $\mathbf{\text{r}}(t)=4\, \cos \, t\, \mathbf{\text{i}}+3\, \sin \, t\, \mathbf{\text{j}}$
+\item $\mathbf{\text{r}}(t)=3\, \tan \, t\, \mathbf{\text{i}}+4\, \sec \, t\, \mathbf{\text{j}}+5t\, \mathbf{\text{k}}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item To calculate each of the function values, substitute the appropriate value of \emph{t} into the function: \newline
+
+\[
+\begin{array}{rll} \mathbf{\text{r}}(0) & = & 4\, \cos (0)\, \mathbf{\text{i}}+3\, \sin (0)\, \mathbf{\text{j}} \\ & = & 4\, \mathbf{\text{i}}+0\, \mathbf{\text{j}}=4\, \mathbf{\text{i}} \\ \mathbf{\text{r}}\left( \dfrac{\pi}{2} \right) & = & 4\, \cos \left( \dfrac{\pi}{2} \right) \, \mathbf{\text{i}}+3\, \sin \left( \dfrac{\pi}{2} \right) \, \mathbf{\text{j}} \\ & = & 0\, \mathbf{\text{i}}+3\, \mathbf{\text{j}}=3\, \mathbf{\text{j}} \\ \mathbf{\text{r}}\left( \dfrac{2\pi}{3} \right) & = & 4\, \cos \left( \dfrac{2\pi}{3} \right) \, \mathbf{\text{i}}+3\, \sin \left( \dfrac{2\pi}{3} \right) \, \mathbf{\text{j}} \\ & = & 4\left( -\dfrac{1}{2} \right) \, \mathbf{\text{i}}+3\left( \dfrac{\sqrt{3}}{2} \right) \, \mathbf{\text{j}}=-2\, \mathbf{\text{i}}+\dfrac{3\sqrt{3}}{2}\, \mathbf{\text{j}}. \end{array}
+\]
+
+\newline  To determine whether this function has any domain restrictions, consider the component functions separately. The first component function is $f(t)=4\, \cos \, t$ and the second component function is $g(t)=3\, \sin \, t.$ Neither of these functions has a domain restriction, so the domain of $\mathbf{\text{r}}(t)=4\, \cos \, t\, \mathbf{\text{i}}+3\, \sin \, t\, \mathbf{\text{j}}$ is all real numbers.
+\item To calculate each of the function values, substitute the appropriate value of \emph{t} into the function: \newline
+
+\[
+\begin{array}{rll} \, \mathbf{\text{r}}(0) & = & 3\, \tan (0)\, \mathbf{\text{i}}+4\, \sec (0)\, \mathbf{\text{j}}+5(0)\, \mathbf{\text{k}} \\ & = & 0\, \mathbf{\text{i}}+4\, \mathbf{\text{j}}+0\, \mathbf{\text{k}}=4\, \mathbf{\text{j}} \\ \, \mathbf{\text{r}}\left( \dfrac{\pi}{2} \right) & = & 3\, \tan \left( \dfrac{\pi}{2} \right) \, \mathbf{\text{i}}+4\, \sec \left( \dfrac{\pi}{2} \right) \, \mathbf{\text{j}}+5\left( \dfrac{\pi}{2} \right) \, \mathbf{\text{k}},\text{which does not exist} \\ \, \mathbf{\text{r}}\left( \dfrac{2\pi}{3} \right) & = & 3\, \tan \left( \dfrac{2\pi}{3} \right) \, \mathbf{\text{i}}+4\, \sec \left( \dfrac{2\pi}{3} \right) \, \mathbf{\text{j}}+5\left( \dfrac{2\pi}{3} \right) \, \mathbf{\text{k}} \\ & = & 3\left( -\sqrt{3} \right) \, \mathbf{\text{i}}+4(-2)\, \mathbf{\text{j}}+\dfrac{10\pi}{3}\, \mathbf{\text{k}} \\ & = & -3\sqrt{3}\, \mathbf{\text{i}}-8\, \mathbf{\text{j}}+\dfrac{10\pi}{3}\, \mathbf{\text{k}}. \end{array}
+\]
+
+\newline  To determine whether this function has any domain restrictions, consider the component functions separately. The first component function is $f(t)=3\, \tan \, t,$ the second component function is $g(t)=4\, \sec \, t,$ and the third component function is $h(t)=5t.$ The first two functions are not defined for odd multiples of $\pi /2,$ so the function is not defined for odd multiples of $\pi /2.$ Therefore, $\text{dom}(\, \mathbf{\text{r}}(t))=\left\{ t\, |t\ne \frac{(2n+1)\pi}{2} \right\} ,$ where \emph{n} is any integer.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.1}
+\label{cp-3-1}
+For the vector-valued function $\mathbf{\text{r}}(t)=(t^{2}-3t)\, \mathbf{\text{i}}+(4t+1)\, \mathbf{\text{j}},$ evaluate $\mathbf{\text{r}}(0),\, \mathbf{\text{r}}(1),\text{and}\, \mathbf{\text{r}}(-4).$ Does this function have any domain restrictions?
+\begin{solution}
+$\mathbf{\text{r}}(0)=\mathbf{\text{j}},\, \mathbf{\text{r}}(1)=-2\, \mathbf{\text{i}}+5\, \mathbf{\text{j}},\, \mathbf{\text{r}}(-4)=28\, \mathbf{\text{i}}-15\, \mathbf{\text{j}}$
+
+The domain of $\mathbf{\text{r}}(t)=(t^{2}-3t)\, \mathbf{\text{i}}+(4t+1)\, \mathbf{\text{j}}$ is all real numbers.
+\end{solution}
+\end{exercise}
+
+Example \ref{ex-3-1} illustrates an important concept. The domain of a vector-valued function consists of real numbers. The domain can be all real numbers or a subset of the real numbers. The range of a vector-valued function consists of vectors. Each real number in the domain of a vector-valued function is mapped to either a two- or a three-dimensional vector.

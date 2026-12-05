@@ -1,0 +1,64 @@
+%---
+% chapter: 4
+% section: 2
+% subsection: 4
+% title: Functions of Three or More Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.2, https://openstax.org/books/calculus-volume-3/pages/4-2-limits-and-continuity
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The limit of a function of three or more variables occurs readily in applications. For example, suppose we have a function $f(x,y,z)$ that gives the temperature at a physical location $(x,y,z)$ in three dimensions. Or perhaps a function $g(x,y,z,t)$ can indicate air pressure at a location $(x,y,z)$ at time $t.$ How can we take a limit at a point in $\mathbb{R}^{3}?$ What does it mean to be continuous at a point in four dimensions?
+
+The answers to these questions rely on extending the concept of a $\delta$ disk into more than two dimensions. Then, the ideas of the limit of a function of three or more variables and the continuity of a function of three or more variables are very similar to the definitions given earlier for a function of two variables.
+
+\begin{definition}
+\boxnumber{}
+Let $(x_{0},y_{0},z_{0})$ be a point in $\mathbb{R}^{3}.$ Then, a \textbf{$\delta$ ball} in three dimensions consists of all points in $\mathbb{R}^{3}$ lying at a distance of less than $\delta$ from $(x_{0},y_{0},z_{0})$—that is,
+
+\[
+\left\{ (x,y,z)\in \mathbb{R}^{3}|\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}+{(z-z_{0})}^{2}}<\delta \right\} .
+\]
+
+To define a $\delta$ ball in higher dimensions, add additional terms under the radical to correspond to each additional dimension. For example, given a point $P=(w_{0},x_{0},y_{0},z_{0})$ in $\mathbb{R}^{4},$ a $\delta$ ball around $P$ can be described by
+
+\[
+\left\{ (w,x,y,z)\in \mathbb{R}^{4}|\sqrt{{(w-w_{0})}^{2}+{(x-x_{0})}^{2}+{(y-y_{0})}^{2}+{(z-z_{0})}^{2}}<\delta \right\} .
+\]
+\end{definition}
+
+To show that a limit of a function of three variables exists at a point $(x_{0},y_{0},z_{0}),$ it suffices to show that for any point in a $\delta$ ball centered at $(x_{0},y_{0},z_{0}),$ the value of the function at that point is arbitrarily close to a fixed value (the limit value). All the limit laws for functions of two variables hold for functions of more than two variables as well.
+
+\begin{example}[Finding the Limit of a Function of Three Variables]
+\boxnumber{4.13}
+\label{ex-4-13}
+Find $\lim _{(x,y,z)\to (4,1,-3)}\frac{x^{2}y-3z}{2x+5y-z}.$
+\begin{solution}
+Before we can apply the quotient law, we need to verify that the limit of the denominator is nonzero. Using the difference law, the identity law, and the constant law,
+
+\[
+\begin{array}{rl} \lim _{(x,y,z)\to (4,1,-3)}(2x+5y-z) & =2(\lim _{(x,y,z)\to (4,1,-3)}x)+5(\lim _{(x,y,z)\to (4,1,-3)}y)-(\lim _{(x,y,z)\to (4,1,-3)}z) \\ & =2(4)+5(1)-(-3) \\ & =16. \end{array}
+\]
+
+Since this is nonzero, we next find the limit of the numerator. Using the product law, difference law, constant multiple law, and identity law,
+
+\[
+\begin{array}{rl} \lim _{(x,y,z)\to (4,1,-3)}(x^{2}y-3z) & ={(\lim _{(x,y,z)\to (4,1,-3)}x)}^{2}(\lim _{(x,y,z)\to (4,1,-3)}y)-3\lim _{(x,y,z)\to (4,1,-3)}z \\ & =(4^{2})(1)-3(-3) \\ & =16+9 \\ & =25. \end{array}
+\]
+
+Last, applying the quotient law:
+
+\[
+\begin{array}{rl} \lim _{(x,y,z)\to (4,1,-3)}\dfrac{x^{2}y-3z}{2x+5y-z} & =\dfrac{\lim _{(x,y,z)\to (4,1,-3)}(x^{2}y-3z)}{\lim _{(x,y,z)\to (4,1,-3)}(2x+5y-z)} \\ & =\dfrac{25}{16}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.11}
+\label{cp-4-11}
+Find $\lim _{(x,y,z)\to (4,-1,3)}\sqrt{13-x^{2}-2y^{2}+z^{2}}.$
+\begin{solution}
+$\lim _{(x,y,z)\to (4,-1,3)}\sqrt{13-x^{2}-2y^{2}+z^{2}}=2$
+\end{solution}
+\end{exercise}

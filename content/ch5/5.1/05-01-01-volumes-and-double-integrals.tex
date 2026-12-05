@@ -1,0 +1,102 @@
+%---
+% chapter: 5
+% section: 1
+% subsection: 1
+% title: Volumes and Double Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 5.1, https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We begin by considering the space above a rectangular region \emph{R}. Consider a continuous function $f(x,y)\ge 0$ of two variables defined on the closed rectangle \emph{R}:
+
+\[
+R=[a,b]\, \times \, [c,d]=\{(x,y)\in \mathbb{R}^{2}|a\le x\le b,c\le y\le d\}
+\]
+
+Here $[a,b]\, \times \, [c,d]$ denotes the Cartesian product of the two closed intervals $[a,b]$ and $[c,d].$ It consists of rectangular pairs $(x,y)$ such that $a\le x\le b$ and $c\le y\le d.$ The graph of $f$ represents a surface above the $xy$-plane with equation $z=f(x,y)$ where $z$ is the height of the surface at the point $(x,y).$ Let $S$ be the solid that lies above $R$ and under the graph of $f$ (Figure \ref{fig-5-2}). The base of the solid is the rectangle $R$ in the $xy$-plane. We want to find the volume $V$ of the solid $S.$
+
+\rasterfigure{fig-5-2}{fig-5-2.jpg}{The graph of $f(x,y)$ over the rectangle $R$ in the $xy$-plane is a curved surface.}{In xyz space, there is a surface z = f(x, y). On the x axis, the lines denoting a and b are drawn; on the y axis the lines for c and d are drawn. When the surface is projected onto the xy plane, it forms a rectangle with corners (a, c), (a, d), (b, c), and (b, d).}
+
+We divide the region $R$ into small rectangles $R_{ij},$ each with area ${\Delta}A$ and with sides ${\Delta}x$ and ${\Delta}y$ (Figure \ref{fig-5-3}). We do this by dividing the interval $[a,b]$ into $m$ subintervals and dividing the interval $[c,d]$ into $n$ subintervals. Hence ${\Delta}x=\frac{b-a}{m},$ ${\Delta}y=\frac{d-c}{n},$ and ${\Delta}A={\Delta}x{\Delta}y.$
+
+\rasterfigure{fig-5-3}{fig-5-3.jpg}{Rectangle $R$ is divided into small rectangles $R_{ij},$ each with area ${\Delta}A.$}{In the xy plane, there is a rectangle with corners (a, c), (a, d), (b, c), and (b, d). Between a and b on the x axis lines are drawn from a, x1, x2, …, xi, …, b with distance Delta x between each line; between c and d on the y axis lines are drawn from c, y1, y2, …, yj, …, d with distance Delta y between each line. Among the resulting subrectangles, the one in the second column and third row up has a point marked (x*23, y*23). The rectangle Rij is marked with upper right corner (xi, yj). Within this rectangle the point (x*ij, y*ij) is marked.}
+
+The volume of a thin rectangular box above $R_{ij}$ is $f(x_{ij}^{*},y_{ij}^{*}){\Delta}A,$ where $(x_{ij}^{*},y_{ij}^{*})$ is an arbitrary sample point in each $R_{ij}$ as shown in the following figure.
+
+\rasterfigure{fig-5-4}{fig-5-4.jpg}{A thin rectangular box above $R_{ij}$ with height $f(x_{ij}^{*},y_{ij}^{*}).$}{In xyz space, there is a surface z = f(x, y). On the x axis, the lines denoting a and b are drawn; on the y axis the lines for c and d are drawn. When the surface is projected onto the xy plane, it forms a rectangle with corners (a, c), (a, d), (b, c), and (b, d). There are additional squares drawn to correspond to changes of Delta x and Delta y. On the surface, a square is marked and its projection onto the plane is marked as Rij. The average value for this small square is f(x*ij, y*ij).}
+
+Using the same idea for all the subrectangles, we obtain an approximate volume of the solid $S$ as $V\approx \sum _{i=1}^{m}\sum _{j=1}^{n}f(x_{ij}^{*},y_{ij}^{*}){\Delta}A.$ This sum is known as a \textbf{double Riemann sum} and can be used to approximate the value of the volume of the solid. Here the double sum means that for each subrectangle we evaluate the function at the chosen point, multiply by the area of each rectangle, and then add all the results.
+
+As we have seen in the single-variable case, we obtain a better approximation to the actual volume if \emph{m} and \emph{n} become larger.
+
+\[
+V=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(x_{ij}^{*},y_{ij}^{*}){\Delta}A\, \text{or}\, V=\lim _{{\Delta}x,{\Delta}y\to 0}\sum _{i=1}^{m}\sum _{j=1}^{n}f(x_{ij}^{*},y_{ij}^{*}){\Delta}A.
+\]
+
+Note that the sum approaches a limit in either case and the limit is the volume of the solid with the base \emph{R}. Now we are ready to define the double integral.
+
+\begin{definition}
+\boxnumber{}
+The \textbf{double integral} of the function $f(x,y)$ over the rectangular region $R$ in the $xy$-plane is defined as
+
+\[
+\iint _{R}f(x,y)dA=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(x_{i}^{*},y_{j}^{*}){\Delta}A.
+\]
+\end{definition}
+
+If $f(x,y)\ge 0,$ then the volume \emph{V} of the solid \emph{S}, which lies above $R$ in the $xy$-plane and under the graph of \emph{f}, is the double integral of the function $f(x,y)$ over the rectangle $R.$ If the function is ever negative, then the double integral can be considered a “signed” volume in a manner similar to the way we defined net signed area in \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-2/pages/1-2-the-definite-integral}{The Definite Integral}.
+
+\begin{example}[Setting up a Double Integral and Approximating It by Double Sums]
+\boxnumber{5.1}
+\label{ex-5-1}
+Consider the function $z=f(x,y)=3x^{2}-y$ over the rectangular region $R=[0,2]\, \times \, [0,2]$ (Figure \ref{fig-5-5}).
+
+\begin{enumerate}[a.]
+\item Set up a double integral for finding the value of the signed volume of the solid \emph{S} that lies above $R$ and “under” the graph of $f.$
+\item Divide \emph{R} into four squares with $m=n=2,$ and choose the sample point as the upper right corner point of each square $(1,1),(2,1),(1,2),$ and $(2,2)$ (Figure \ref{fig-5-6}) to approximate the signed volume of the solid \emph{S} that lies above $R$ and “under” the graph of $f.$
+\item Divide \emph{R} into four squares with $m=n=2,$ and choose the sample point as the midpoint of each square: $(1/2,1/2),(3/2,1/2),(1/2,3/2),\text{and}\, (3/2,3/2)$ to approximate the signed volume. \newline
+
+\rasterfigure{fig-5-5}{fig-5-5.jpg}{The function $z=f(x,y)$ graphed over the rectangular region $R=[0,2]\, \times \, [0,2].$}{In xyz space, there is a surface z = f(x, y) = 3x2 minus y. The corners of the surface are given as (0, 0, 0), (2, 0, 12), (0, 2, negative 2), and (2, 2, 10). The surface is parabolic along the x axis.}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item As we can see, the function $z=f(x,y)=3x^{2}-y^{}$ is both above and below the plane. To find the signed volume of \emph{S}, we need to divide the region \emph{R} into small rectangles $R_{ij},$ each with area ${\Delta}A$ and with sides ${\Delta}x$ and ${\Delta}y,$ and choose $(x_{ij}^{*},y_{ij}^{*})$ as sample points in each $R_{ij}.$ Hence, a double integral is set up as \newline
+
+\[
+V=\iint _{R}(3x^{2}-y)dA=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}[3{(x_{ij}^{*})}^{2}-y_{ij}^{*}]{\Delta}A.
+\]
+\item Approximating the signed volume using a Riemann sum with $m=n=2$ we have ${\Delta}A={\Delta}x{\Delta}y=1\, \times \, 1=1.$ Also, the sample points are (1, 1), (2, 1), (1, 2), and (2, 2) as shown in the following figure. \newline
+
+\rasterfigure{fig-5-6}{fig-5-6.jpg}{Subrectangles for the rectangular region $R=[0,2]\, \times \, [0,2].$}{On the xy plane, the points (1, 1), (1, 2), (2, 1), and (2, 2) are marked, and these form the upper right corners of four squares marked R11, R12, R21, and R22, respectively. Each square has area Delta A = 1.}
+
+\newline  Hence, \newline
+
+\[
+\begin{array}{cl} V & =\sum _{i=1}^{2}\sum _{j=1}^{2}f(x_{ij}^{*},y_{ij}^{*}){\Delta}A \\ & =\sum _{i=1}^{2}(f(x_{i1}^{*},y_{i1}^{*})+f(x_{i2}^{*},y_{i2}^{*})){\Delta}A \\ & =f(x_{11}^{*},y_{11}^{*}){\Delta}A+f(x_{21}^{*},y_{21}^{*}){\Delta}A+f(x_{12}^{*},y_{12}^{*}){\Delta}A+f(x_{22}^{*},y_{22}^{*}){\Delta}A \\ & =f(1,1)(1)+f(2,1)(1)+f(1,2)(1)+f(2,2)(1) \\ & =(3-1)(1)+(12-1)(1)+(3-2)(1)+(12-2)(1) \\ & =2\ +\ 11\ +\ 1\ +\ 10\ =\ 24 \end{array}
+\]
+\item Approximating the signed volume using a Riemann sum with $m=n=2,$ we have ${\Delta}A={\Delta}x{\Delta}y=1\, \times \, 1=1.$ In this case the sample points are (1/2, 1/2), (3/2, 1/2), (1/2, 3/2), \newline and (3/2, 3/2). \newline  Hence \newline
+
+\[
+\begin{array}{cc} V & =\sum _{i=1}^{2}\sum _{j=1}^{2}f(x_{ij}^{*},y_{ij}^{*}){\Delta}A \\ & =f(x_{11}^{*},y_{11}^{*}){\Delta}A+f(x_{21}^{*},y_{21}^{*}){\Delta}A+f(x_{12}^{*},y_{12}^{*}){\Delta}A+f(x_{22}^{*},y_{22}^{*}){\Delta}A \\ & =f\left( \dfrac{1}{2},\dfrac{1}{2} \right) (1)+f\left( \dfrac{3}{2},\dfrac{1}{2} \right) (1)+f\left( \dfrac{1}{2},\dfrac{3}{2} \right) (1)+f\left( \dfrac{3}{2},\dfrac{3}{2} \right) (1) \\ & =\left( \dfrac{3}{4}-\dfrac{1}{2} \right) (1)+\left( \dfrac{27}{4}-\dfrac{1}{2} \right) (1)+\left( \dfrac{3}{4}-\dfrac{3}{2} \right) (1)+\left( \dfrac{27}{4}-\dfrac{3}{2} \right) (1) \\ & =\dfrac{1}{4}+\dfrac{25}{4}+\left( -\dfrac{3}{4} \right) +\dfrac{21}{4}=\dfrac{44}{4}=11 \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.1}
+\label{cp-5-1}
+Use the same function $z=f(x,y)=3x^{2}-y^{}$ over the rectangular region $R=[0,2]\, \times \, [0,2].$
+
+Divide \emph{R} into the same four squares with $m=n=2,$ and choose the sample points as the upper left corner point of each square $(0,1),(1,1),(0,2),$ and $(1,2)$ (Figure \ref{fig-5-6}) to approximate the signed volume of the solid \emph{S} that lies above $R$ and “under” the graph of $f.$
+\begin{solution}
+$V=\sum _{i=1}^{2}\sum _{j=1}^{2}f(x_{ij}^{*},y_{ij}^{*}){\Delta}A=0$
+\end{solution}
+\end{exercise}
+
+Note that we developed the concept of double integral using a rectangular region \emph{R}. This concept can be extended to any general region. However, when a region is not rectangular, the subrectangles may not all fit perfectly into \emph{R}, particularly if the base area is curved. We examine this situation in more detail in the next section, where we study regions that are not always rectangular and subrectangles may not fit perfectly in the region \emph{R}. Also, the heights may not be exact if the surface $z=f(x,y)$ is curved. However, the errors on the sides and the height where the pieces may not fit perfectly within the solid \emph{S} approach 0 as \emph{m} and \emph{n} approach infinity. Also, the double integral of the function $z=f(x,y)$ exists provided that the function $f$ is not too discontinuous. If the function is bounded and continuous over \emph{R} except on a finite number of smooth curves, then the double integral exists and we say that $f$ is integrable over \emph{R}.
+
+Since ${\Delta}A={\Delta}x{\Delta}y={\Delta}y{\Delta}x,$ we can express $dA$ as $dx\, dy$ or $dy\, dx.$ This means that, when we are using rectangular coordinates, the double integral over a region $R$ denoted by $\iint _{R}f(x,y)dA$ can be written as $\iint _{R}f(x,y)dx\, dy$ or $\iint _{R}f(x,y)dy\, dx.$
+
+Now let’s list some of the properties that can be helpful to compute double integrals.

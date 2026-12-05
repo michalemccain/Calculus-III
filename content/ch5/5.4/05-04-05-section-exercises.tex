@@ -1,0 +1,521 @@
+%---
+% chapter: 5
+% section: 4
+% subsection: 5
+% title: Section 5.4 Exercises
+%---
+% Source: OpenStax Calculus Volume 3, section 5.4, https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In the following exercises, evaluate the triple integrals over the rectangular solid box $B.$
+
+\begin{exercise}
+\boxnumber{181}
+\label{exr-5-4-181}
+$\iiint _{B}(2x+3y^{2}+4z^{3})dV,$ where $B=\{(x,y,z)|0\le x\le 1,0\le y\le 2,0\le z\le 3\}$
+\begin{solution}
+$192$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{182}
+\label{exr-5-4-182}
+$\iiint _{B}(xy+yz+xz)dV,$ where $B=\{(x,y,z)|1\le x\le 2,0\le y\le 2,1\le z\le 3\}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{183}
+\label{exr-5-4-183}
+$\iiint _{B}(x\, \cos \, y+z)dV,$ where $B=\{(x,y,z)|0\le x\le 1,0\le y\le \pi ,-1\le z\le 1\}$
+\begin{solution}
+$0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{184}
+\label{exr-5-4-184}
+$\iiint _{B}(z\, \sin \, x+y^{2})dV,$ where $B=\{(x,y,z)|0\le x\le \pi ,0\le y\le 1,-1\le z\le 2\}$
+\end{exercise}
+
+In the following exercises, change the order of integration by integrating first with respect to $z,$ then $x,$ then $y.$
+
+\begin{exercise}
+\boxnumber{185}
+\label{exr-5-4-185}
+$\int _{0}^{1}\, \int _{1}^{2}\, \int _{2}^{3}(x^{2}+\ln \, y+z)dx\, dy\, dz$
+\begin{solution}
+$\int _{1}^{2}\, \int _{2}^{3}\, \int _{0}^{1}(x^{2}+\ln \, y+z)dz\, dx\, dy=\frac{35}{6}+2\, \ln \, 2$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{186}
+\label{exr-5-4-186}
+$\int _{-1}^{1}\, \int _{0}^{3}\, \int _{0}^{1}(ze^{x}+2y)dx\, dy\, dz$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{187}
+\label{exr-5-4-187}
+$\int _{-1}^{2}\, \int _{1}^{3}\, \int _{0}^{4}\left( x^{2}z+\dfrac{1}{y} \right) dx\, dy\, dz$
+\begin{solution}
+$\int _{1}^{3}\, \int _{0}^{4}\, \int _{-1}^{2}\left( x^{2}z+\dfrac{1}{y} \right) dz\, dx\, dy=64+12\, \ln \, 3$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{188}
+\label{exr-5-4-188}
+$\int _{1}^{2}\, \int _{-2}^{-1}\, \int _{0}^{1}\dfrac{x+y}{z}dx\, dy\, dz$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{189}
+\label{exr-5-4-189}
+Let $F,G,\, \text{and}\, H$ be continuous functions on $[a,b],[c,d],$ and $[e,f],$ respectively, where $a,b,c,d,e,\, \text{and}\, f$ are real numbers such that $a<b,c<d,\, \text{and}\, e<f.$ Show that
+
+\[
+\int _{a}^{b}\, \int _{c}^{d}\, \int _{e}^{f}F(x)G(y)H(z)dz\, dy\, dx=\left( \int _{a}^{b}F(x)dx \right) \left( \int _{c}^{d}G(y)dy \right) \left( \int _{e}^{f}H(z)dz \right) .
+\]
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{190}
+\label{exr-5-4-190}
+Let $F,G,\, \text{and}\, H$ be differential functions on $[a,b],[c,d],$ and $[e,f],$ respectively, where $a,b,c,d,e,\, \text{and}\, f$ are real numbers such that $a<b,c<d,\, \text{and}\, e<f.$ Show that
+
+\[
+\int _{a}^{b}\, \int _{c}^{d}\, \int _{e}^{f}F'(x)G'(y)H'(z)dz\, dy\, dx=[F(b)-F(a)]\, [G(d)-G(c)]\, [H(f)-H(e)].
+\]
+\end{exercise}
+
+In the following exercises, evaluate the triple integrals over the bounded region $E=\{(x,y,z)|a\le x\le b,h_{1}(x)\le y\le h_{2}(x),e\le z\le f\}.$
+
+\begin{exercise}
+\boxnumber{191}
+\label{exr-5-4-191}
+$\iiint _{E}(2x+5y+7z)dV,$ where $E=\{(x,y,z)|0\le x\le 1,0\le y\le -x+1,1\le z\le 2\}$
+\begin{solution}
+$\frac{77}{12}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{192}
+\label{exr-5-4-192}
+$\iiint _{E}(y\, \ln \, x+z)dV,$ where $E=\{(x,y,z)|1\le x\le e,0\le y\le \ln \, x,0\le z\le 1\}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{193}
+\label{exr-5-4-193}
+$\iiint _{E}(\sin \, x+\sin \, y)dV,$ where $E=\left\{ (x,y,z)|0\le x\le \frac{\pi}{2},-\cos \, x\le y\le \cos \, x,-1\le z\le 1 \right\}$
+\begin{solution}
+$2$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{194}
+\label{exr-5-4-194}
+$\iiint _{E}(xy+yz+xz)dV,$ where $E=\{(x,y,z)|0\le x\le 1,-x^{2}\le y\le x^{2},0\le z\le 1\}$
+\end{exercise}
+
+In the following exercises, evaluate the triple integrals over the indicated bounded region $E.$
+
+\begin{exercise}
+\boxnumber{195}
+\label{exr-5-4-195}
+$\iiint _{E}(x+2yz)dV,$ where $E=\{(x,y,z)|0\le x\le 1,0\le y\le x,0\le z\le 5-x-y\}$
+\begin{solution}
+$\frac{439}{120}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{196}
+\label{exr-5-4-196}
+$\iiint _{E}(x^{3}+y^{3}+z^{3})dV,$ where $E=\{(x,y,z)|0\le x\le 2,0\le y\le 2x,0\le z\le 4-x-y\}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{197}
+\label{exr-5-4-197}
+$\iiint _{E}y\, dV,$ where $E=\left\{ (x,y,z)|-1\le x\le 1,-\sqrt{1-x^{2}}\le y\le \sqrt{1-x^{2}},0\le z\le 1-x^{2}-y^{2} \right\}$
+\begin{solution}
+$0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{198}
+\label{exr-5-4-198}
+$\iiint _{E}x\, dV,$ where $E=\left\{ (x,y,z)|-2\le x\le 2,-\sqrt{4-x^{2}}\le y\le \sqrt{4-x^{2}},0\le z\le 4-x^{2}-y^{2} \right\}$
+\end{exercise}
+
+In the following exercises, evaluate the triple integrals over the bounded region $E$ of the form $E=\{(x,y,z)|g_{1}(y)\le x\le g_{2}(y),c\le y\le d,e\le z\le f\}.$
+
+\begin{exercise}
+\boxnumber{199}
+\label{exr-5-4-199}
+$\iiint _{E}x^{2}dV,$ where $E=\{(x,y,z)|1-y^{2}\le x\le y^{2}-1,-1\le y\le 1,1\le z\le 2\}$
+\begin{solution}
+$-\frac{64}{105}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{200}
+\label{exr-5-4-200}
+$\iiint _{E}(\sin \, x+y)dV,$ where $E=\{(x,y,z)|-y^{4}\le x\le y^{4},0\le y\le 2,0\le z\le 4\}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{201}
+\label{exr-5-4-201}
+$\iiint _{E}(x-yz)dV,$ where $E=\left\{ (x,y,z)|-y^{6}\le x\le \sqrt{y},0\le y\le 1,-1\le z\le 1 \right\}$
+\begin{solution}
+$\frac{11}{26}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{202}
+\label{exr-5-4-202}
+$\iiint _{E}zdV,$ where $E=\left\{ (x,y,z)|2-2y\le x\le 2+\sqrt{y},0\le y\le 1,2\le z\le 3 \right\}$
+\end{exercise}
+
+In the following exercises, evaluate the triple integrals over the bounded region
+
+\[
+E=\{(x,y,z)|g_{1}(y)\le x\le g_{2}(y),c\le y\le d,u_{1}(x,y)\le z\le u_{2}(x,y)\}.
+\]
+
+\begin{exercise}
+\boxnumber{203}
+\label{exr-5-4-203}
+$\iiint _{E}zdV,$ where $E=\{(x,y,z)|-y\le x\le y,0\le y\le 1,0\le z\le 1-x^{4}-y^{4}\}$
+\begin{solution}
+$\frac{113}{450}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{204}
+\label{exr-5-4-204}
+$\iiint _{E}(xz+1)dV,$ where $E=\left\{ (x,y,z)|0\le x\le \sqrt{y},0\le y\le 2,0\le z\le 1-x^{2}-y^{2} \right\}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{205}
+\label{exr-5-4-205}
+$\iiint _{E}(x-z)dV,$ where $E=\left\{ (x,y,z)|-\sqrt{1-y^{2}}\le x\le 0,0\le y\le \frac{1}{2},0\le z\le 1-x^{2}-y^{2} \right\}$
+\begin{solution}
+$\frac{-609-216\sqrt{3}-80\pi}{5760}\approx -0.21431$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{206}
+\label{exr-5-4-206}
+$\iiint _{E}(x+y)dV,$ where $E=\left\{ (x,y,z)|0\le x\le \sqrt{1-y^{2}},0\le y\le 1,0\le z\le 1-x \right\}$
+\end{exercise}
+
+In the following exercises, evaluate the triple integrals over the bounded region
+
+$E=\{(x,y,z)|(x,y)\in D,u_{1}(x,y)\le z\le u_{2}(x,y)\},$ where $D$ is the projection of $E$ onto the $xy$-plane.
+
+\begin{exercise}
+\boxnumber{207}
+\label{exr-5-4-207}
+$\iint _{D}\left( \int _{1}^{2}(x+z)dz \right) dA,$ where $D=\{(x,y)|x^{2}+y^{2}\le 1\}$
+\begin{solution}
+$\frac{3\pi}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{208}
+\label{exr-5-4-208}
+$\iint _{D}\left( \int _{1}^{3}x(z+1)dz \right) dA,$ where $D=\left\{ (x,y)|x^{2}-y^{2}\ge 1,1\le x\le \sqrt{5} \right\}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{209}
+\label{exr-5-4-209}
+$\iint _{D}\left( \int _{0}^{10-x-y}(x+2z)dz \right) dA,$ where $D=\{(x,y)|y\ge 0,x\ge 0,x+y\le 10\}$
+\begin{solution}
+$1250$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{210}
+\label{exr-5-4-210}
+$\iint _{D}\left( \int _{0}^{4x^{2}+4y^{2}}y\, dz \right) dA,$ where $D=\{(x,y)|x^{2}+y^{2}\le 4,y\ge 1,x\ge 0\}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{211}
+\label{exr-5-4-211}
+The solid $E$ bounded by $y^{2}+z^{2}=9,z=0,x=0,$ and $x=5$ is shown in the following figure. Evaluate the integral $\iiint _{E}z\, dV$ by integrating first with respect to $z,$ then $y,\, \text{and then}\, x.$
+
+\rasterimage{image-5-4-1.jpg}{A solid arching shape that reaches its maximum along the y axis with z = 3. The shape reach zero at y = plus or minus 3, and the graph is truncated at x = 0 and 5.}
+\begin{solution}
+$\int _{0}^{5}\, \int _{-3}^{3}\, \int _{0}^{\sqrt{9-y^{2}}}z\, dz\, dy\, dx=90$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{212}
+\label{exr-5-4-212}
+The solid $E$ bounded by $y=\sqrt{x},$ $x=4,$ $y=0,$ $z=-2$, and $z=1$ is given in the following figure. Evaluate the integral $\iiint _{E}xyz\, dV$ by integrating first with respect to $x,$ then $y,$ and then $z.$
+
+\rasterimage{image-5-4-2.jpg}{A quarter section of an oval cylinder with z from negative 2 to positive 1. The solid is bounded by y = 0 and x = 4, and the top of the shape runs from (0, 0, 1) to (4, 2, 1) in a gentle arc.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{213}
+\label{exr-5-4-213}
+\textbf{[T]} The volume of a solid $E$ is given by the integral $\int _{-2}^{0}\, \int _{x}^{0}\, \int _{0}^{x^{2}+y^{2}}dz\, dy\, dx.$ Use a computer algebra system (CAS) to graph $E$ and find its volume. Round your answer to two decimal places.
+\begin{solution}
+$V=5.33$
+
+\rasterimage{image-5-4-3.jpg}{A complex shape that starts at the origin and reaches its maximum at (negative 2, negative 2, 8). The shape is truncated by the x = y plane, the x = 0 plane, the y = negative 2 plane, the z = 0 plane, and a complex triangular-like shape with curved edges and sides (negative 2, negative 2, 8), (0, 0, 0), and (0, negative 2, 4).}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{214}
+\label{exr-5-4-214}
+\textbf{[T]} The volume of a solid $E$ is given by the integral $\int _{-1}^{0}\, \int _{-x^{2}}^{0}\, \int _{0}^{1+\sqrt{x^{2}+y^{2}}}dz\, dy\, dx.$ Use a CAS to graph $E$ and find its volume $V.$ Round your answer to two decimal places.
+\end{exercise}
+
+In the following exercises, use two circular permutations of the variables $x,y,\, \text{and}\, z$ to write new integrals whose values equal the value of the original integral. A circular permutation of $x,y,\, \text{and}\, z$ is the arrangement of the numbers in one of the following orders: $y,z,\, \text{and}\, x\, \text{or}\, z,x,\, \text{and}\, y.$
+
+\begin{exercise}
+\boxnumber{215}
+\label{exr-5-4-215}
+$\int _{0}^{1}\, \int _{1}^{3}\, \int _{2}^{4}(x^{2}z^{2}+1)dx\, dy\, dz$
+\begin{solution}
+$\int _{0}^{1}\, \int _{1}^{3}\, \int _{2}^{4}(y^{2}z^{2}+1)dz\, dx\, dy;$ $\int _{0}^{1}\, \int _{1}^{3}\, \int _{2}^{4}(x^{2}y^{2}+1)dy\, dz\, dx$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{216}
+\label{exr-5-4-216}
+$\int _{1}^{3}\, \int _{0}^{1}\, \int _{0}^{{-}\text{y}+1}(2y+5z+7x)dz\, dy\, dx$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{217}
+\label{exr-5-4-217}
+$\int _{0}^{1}\, \int _{-y}^{y}\, \int _{0}^{1-x^{4}-y^{4}}e^{x}\, dz\, dx\, dy$
+\begin{solution}
+$\int _{0}^{1}\, \int _{\text{-z}}^{z}\, \int _{0}^{1-y^{4}-z^{4}}e^{x}\, dx\, dy\, dz;\ \int _{0}^{1}\, \int _{\text{-x}}^{x}\, \int _{0}^{1-z^{4}-x^{4}}\ln \ z\, dy\, dz\, dx$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{218}
+\label{exr-5-4-218}
+$\int _{-1}^{1}\, \int _{0}^{1}\, \int _{-y^{6}}^{\sqrt{y}}(x+yz)dx\, dy\, dz$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{219}
+\label{exr-5-4-219}
+Set up the integral that gives the volume of the solid $E$ bounded by $y^{2}=x^{2}+z^{2}$ and $y=a,$ where $a>0$ and $y\ \ge \ 0$
+\begin{solution}
+$V=\int _{-a}^{a}\, \int _{-\sqrt{a^{2}-z^{2}}}^{\sqrt{a^{2}-z^{2}}}\int _{\sqrt{x^{2}+z^{2}}}^{a^{2}}dy\, dx\, dz$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{220}
+\label{exr-5-4-220}
+Set up the integral that gives the volume of the solid $E$ bounded by $x=y^{2}+z^{2}$ and $x=a^{2},$ where $a>0.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{221}
+\label{exr-5-4-221}
+Find the average value of the function $f(x,y,z)=x+y+z$ over the parallelepiped determined by $x=0,x=1,y=0,y=3,z=0,$ and $z=5.$
+\begin{solution}
+$\frac{9}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{222}
+\label{exr-5-4-222}
+Find the average value of the function $f(x,y,z)=xyz$ over the solid $E=[0,1]\, \times \, [0,1]\, \times \, [0,1]$ situated in the first octant.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{223}
+\label{exr-5-4-223}
+Find the volume of the solid $E$ that lies under the plane $x+y+z=9$ and whose projection onto the $xy$-plane is bounded by $x=\sqrt{y-1},x=0,$ and $x+y=7.$
+\begin{solution}
+$\frac{156}{5}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{224}
+\label{exr-5-4-224}
+Find the volume of the solid \emph{E} that lies under the plane $2x+y+z=8$ and whose projection onto the $xy$-plane is bounded by $x={\sin }^{-1}y,y=0,$ and $x=\frac{\pi}{2}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{225}
+\label{exr-5-4-225}
+Consider the pyramid with the base in the $xy$-plane of $[-2,2]\, \times \, [-2,2]$ and the vertex at the point $(0,0,8).$
+
+\begin{enumerate}[a.]
+\item Show that the equations of the planes of the lateral faces of the pyramid are $4y+z=8,$ $4y-z=-8,$ $4x+z=8,$ and $-4x+z=8.$
+\item Find the volume of the pyramid.
+\end{enumerate}
+\begin{solution}
+a. Answers may vary; b. $\frac{128}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{226}
+\label{exr-5-4-226}
+Consider the pyramid with the base in the $xy$-plane of $[-3,3]\, \times \, [-3,3]$ and the vertex at the point $(0,0,9).$
+
+\begin{enumerate}[a.]
+\item Show that the equations of the planes of the side faces of the pyramid are 
+\[
+3x+z=9,-3x+z=9,-3y+z=9,\text{ and }3y+z=9
+\]
+\item Find the volume of the pyramid.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{227}
+\label{exr-5-4-227}
+The solid $E$ bounded by the sphere of equation $x^{2}+y^{2}+z^{2}=r^{2}$ with $r>0$ and located in the first octant is represented in the following figure.
+
+\rasterimage{image-5-4-4.jpg}{The eighth of a sphere of radius 2 with center at the origin for positive x, y, and z.}
+
+\begin{enumerate}[a.]
+\item Write the triple integral that gives the volume of $E$ by integrating first with respect to $z,$ then with $y,$ and then with $x.$
+\item Rewrite the integral in part a. as an equivalent integral in five other orders.
+\end{enumerate}
+\begin{solution}
+a. $\int _{0}^{r}\, \int _{0}^{\sqrt{r^{2}-x^{2}}}\, \int _{0}^{\sqrt{r^{2}-x^{2}-y^{2}}}dz\, dy\, dx;$ b. $\int _{0}^{r}\, \int _{0}^{\sqrt{r^{2}-y^{2}}}\, \int _{0}^{\sqrt{r^{2}-x^{2}-y^{2}}}dz\, dx\, dy,$ $\int _{0}^{r}\, \int _{0}^{\sqrt{r^{2}-z^{2}}}\, \int _{0}^{\sqrt{r^{2}-x^{2}-z^{2}}}dy\, dx\, dz,$ $\int _{0}^{r}\, \int _{0}^{\sqrt{r^{2}-x^{2}}}\, \int _{0}^{\sqrt{r^{2}-x^{2}-z^{2}}}dy\, dz\, dx,$ $\int _{0}^{r}\, \int _{0}^{\sqrt{r^{2}-z^{2}}}\, \int _{0}^{\sqrt{r^{2}-y^{2}-z^{2}}}dx\, dy\, dz,$ $\int _{0}^{r}\, \int _{0}^{\sqrt{r^{2}-y^{2}}}\, \int _{0}^{\sqrt{r^{2}-y^{2}-z^{2}}}dx\, dz\, dy$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{228}
+\label{exr-5-4-228}
+The solid $E$ bounded by the equation $9x^{2}+4y^{2}+z^{2}=1$ and located in the first octant is represented in the following figure.
+
+\rasterimage{image-5-4-5.jpg}{In the first octant, a complex shape is shown that is roughly a solid ovoid with center the origin, height 1, width 0.5, and length 0.35.}
+
+\begin{enumerate}[a.]
+\item Write the triple integral that gives the volume of $E$ by integrating first with respect to $z,$ then with $y,$ and then with $x.$
+\item Rewrite the integral in part a. as an equivalent integral in five other orders.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{229}
+\label{exr-5-4-229}
+Find the volume of the prism with vertices $(0,0,0),(2,0,0),(2,3,0),$ $(0,3,0),(0,0,1),\, \text{and}\, (2,0,1).$
+\begin{solution}
+$3$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{230}
+\label{exr-5-4-230}
+Find the volume of the prism with vertices $(0,0,0),(4,0,0),(4,6,0),$ $(0,6,0),(0,0,1),\, \text{and}\, (4,0,1).$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{231}
+\label{exr-5-4-231}
+The solid $E$ bounded by $z=10-2x-y$ and situated in the first octant is given in the following figure. Find the volume of the solid.
+
+\rasterimage{image-5-4-6.jpg}{A tetrahedron bounded by the x y, y z, and x z planes and a triangle with vertices (0, 0, 10), (5, 0, 0), and (0, 10, 0).}
+\begin{solution}
+$\frac{250}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{232}
+\label{exr-5-4-232}
+The solid $E$ bounded by $z=1-x^{2}$ and $y=5$ and situated in the first octant is given in the following figure. Find the volume of the solid.
+
+\rasterimage{image-5-4-7.jpg}{A complex shape in the first octant with height 1, width 5, and length 1. The shape appears to be a slightly deformed quarter of a cylinder of radius 1 and width 5.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{233}
+\label{exr-5-4-233}
+The midpoint rule for the triple integral $\iiint _{B}f(x,y,z)dV$ over the rectangular solid box $B$ is a generalization of the midpoint rule for double integrals. The region $B$ is divided into subboxes of equal sizes and the integral is approximated by the triple Riemann sum $\sum _{i=1}^{l}\sum _{j=1}^{m}\sum _{k=1}^{n}f(\overline{x_{i}},\overline{y_{j}},\overline{z_{k}}){\Delta}V,$ where $(\overline{x_{i}},\overline{y_{j}},\overline{z_{k}})$ is the center of the box $B_{ijk}$ and ${\Delta}V$ is the volume of each subbox. Apply the midpoint rule to approximate $\iiint _{B}x^{2}dV$ over the solid $B=\{(x,y,z)|0\le x\le 1,0\le y\le 1,0\le z\le 1\}$ by using a partition of eight cubes of equal size. Round your answer to three decimal places.
+\begin{solution}
+$\frac{5}{16}\approx 0.313$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{234}
+\label{exr-5-4-234}
+\textbf{[T]}
+
+\begin{enumerate}[a.]
+\item Apply the midpoint rule to approximate $\iiint _{B}e^{-x^{2}}dV$ over the solid $B=\{(x,y,z)|0\le x\le 1,0\le y\le 1,0\le z\le 1\}$ by using a partition of eight cubes of equal size. Round your answer to three decimal places.
+\item Use a CAS to improve the above integral approximation in the case of a partition of $n^{3}$ cubes of equal size, where $n=3,4\text{,…,}\, 10.$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{235}
+\label{exr-5-4-235}
+Suppose that the temperature in degrees Celsius at a point $(x,y,z)$ of a solid $E$ bounded by the coordinate planes and $x+y+z=5$ is $T(x,y,z)=xz+5z+10.$ Find the average temperature over the solid.
+\begin{solution}
+$\frac{35}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{236}
+\label{exr-5-4-236}
+Suppose that the temperature in degrees Fahrenheit at a point $(x,y,z)$ of a solid $E$ bounded by the coordinate planes and $x+y+z=5$ is $T(x,y,z)=x+y+xy.$ Find the average temperature over the solid.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{237}
+\label{exr-5-4-237}
+Show that the volume of a right square pyramid of height $h$ and side length $a$ is $v=\frac{ha^{2}}{3}$ by using triple integrals.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{238}
+\label{exr-5-4-238}
+Show that the volume of a regular right hexagonal prism of edge length $a$ is $\frac{3a^{3}\sqrt{3}}{2}$ by using triple integrals.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{239}
+\label{exr-5-4-239}
+Show that the volume of a regular right hexagonal pyramid of edge length $a$ is $\frac{a^{3}\sqrt{3}}{2}$ by using triple integrals.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{240}
+\label{exr-5-4-240}
+If the charge density at an arbitrary point $(x,y,z)$ of a solid $E$ is given by the function $\rho (x,y,z),$ then the total charge inside the solid is defined as the triple integral $\iiint _{E}\rho (x,y,z)dV.$ Assume that the charge density of the solid $E$ enclosed by the paraboloids $x=5-y^{2}-z^{2}$ and $x=y^{2}+z^{2}-5$ is equal to the distance from an arbitrary point of $E$ to the origin. Set up the integral that gives the total charge inside the solid $E.$
+\end{exercise}

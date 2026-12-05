@@ -1,0 +1,247 @@
+{
+  "figures": [
+    "6.87",
+    "6.88",
+    "6.89",
+    "6.90"
+  ],
+  "definitions": 0,
+  "rules": [],
+  "theorems": [
+    "6.20",
+    "6.21"
+  ],
+  "examples": [
+    {
+      "number": "6.77",
+      "title": "Verifying the Divergence Theorem",
+      "has_solution": true
+    },
+    {
+      "number": "6.78",
+      "title": "Applying the Divergence Theorem",
+      "has_solution": true
+    },
+    {
+      "number": "6.79",
+      "title": "Applying the Divergence Theorem",
+      "has_solution": true
+    },
+    {
+      "number": "6.80",
+      "title": "The Divergence of $\\mathbf{\\text{F}}_{r}$ Is Zero",
+      "has_solution": true
+    },
+    {
+      "number": "6.81",
+      "title": "Using Gauss’ law",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "6.65",
+    "6.66",
+    "6.67",
+    "6.68"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "376",
+    "377",
+    "378",
+    "379",
+    "380",
+    "381",
+    "382",
+    "383",
+    "384",
+    "385",
+    "386",
+    "387",
+    "388",
+    "389",
+    "390",
+    "391",
+    "392",
+    "393",
+    "394",
+    "395",
+    "396",
+    "397",
+    "398",
+    "399",
+    "400",
+    "401",
+    "402",
+    "403",
+    "404",
+    "405",
+    "406",
+    "407",
+    "408",
+    "409",
+    "410",
+    "411",
+    "412",
+    "413",
+    "414",
+    "415",
+    "416",
+    "417",
+    "418",
+    "419",
+    "420",
+    "421",
+    "422",
+    "423",
+    "424",
+    "425",
+    "426"
+  ],
+  "exercises_with_answer": [
+    "377",
+    "379",
+    "381",
+    "383",
+    "385",
+    "387",
+    "389",
+    "391",
+    "393",
+    "395",
+    "397",
+    "399",
+    "401",
+    "403",
+    "405",
+    "407",
+    "409",
+    "411",
+    "413",
+    "415",
+    "417",
+    "419",
+    "421",
+    "423",
+    "425"
+  ],
+  "exercises_without_answer": [
+    "376",
+    "378",
+    "380",
+    "382",
+    "384",
+    "386",
+    "388",
+    "390",
+    "392",
+    "394",
+    "396",
+    "398",
+    "400",
+    "402",
+    "404",
+    "406",
+    "408",
+    "410",
+    "412",
+    "414",
+    "416",
+    "418",
+    "420",
+    "422",
+    "424",
+    "426"
+  ],
+  "equations": 38,
+  "inline_math": 319,
+  "images_unnumbered": [
+    "image-6-8-1.jpg",
+    "image-6-8-2.jpg",
+    "image-6-8-3.jpg",
+    "image-6-8-4.jpg",
+    "image-6-8-5.jpg",
+    "image-6-8-6.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Overview of Theorems",
+    "Stating the Divergence Theorem",
+    "Using the Divergence Theorem",
+    "Application to Electrostatic Fields"
+  ],
+  "images": [
+    {
+      "file": "fig-6-87.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/16c8cc9b5583098cc6e5e8e03c9960cf22ae115d",
+      "alt": "A diagram of a closed surface S, vector field, and solid E enclosed by the surface in three dimensions. The surface is a roughly rectangular prism with curved sides. The normal vectors stretch out and away from the surface. The arrows have negative x components and positive y and z components.",
+      "openstax_width": "458",
+      "openstax_height": "352"
+    },
+    {
+      "file": "fig-6-88.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a595c7c56ce093a816b7975f349045259c97af6d",
+      "alt": "This figure has three diagrams. The first is a surface E in three dimensions with a small box B inside it. The second just has box B. The height is labeled as delta z, the width is labeled as delta x, and the width is labeled as delta y. An arrow perpendicular to the top points up and away from the box and is labeled k. An arrow perpendicular to the bottom points down and away from the box and is labeled –k. The third diagram is a side views of box B. The center is (x, y, z), the midpoint of the side below it is (x, y, z – delta z / 2), and the midpoint of the size above it is (x, y, z + delta z / 2). The height is delta z.",
+      "openstax_width": "820",
+      "openstax_height": "306"
+    },
+    {
+      "file": "image-6-8-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1123cb8936f61e0c4c918e9fe929269d3f7108a9",
+      "alt": "This figure is a vector diagram in three dimensions. The cone x^2 + y^2 = z^2 is shown. Its point is at the origin, and it opens up. There is a cover across the top. The arrows seem to be following the shape of the cone.",
+      "openstax_width": "431",
+      "openstax_height": "507"
+    },
+    {
+      "file": "fig-6-89.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/080757d736fde60fe5a4db3f2c013d8c202015eb",
+      "alt": "This figure is a diagram of ball B_r, with small radius r centered at P. Arrows are drawn pointing up and to the right across the ball.",
+      "openstax_width": "291",
+      "openstax_height": "281"
+    },
+    {
+      "file": "image-6-8-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/fa8b2142bc81bdd12599548fa09480f093c2293b",
+      "alt": "This figure is a vector diagram in three dimensions. The box of the figure spans x from 0 to 2; y from 0 to 4; and z from 0 to 1. The vectors point up increasingly with distance from the origin; toward larger x with increasing distance from the origin; and toward smaller y values with increasing height.",
+      "openstax_width": "323",
+      "openstax_height": "302"
+    },
+    {
+      "file": "fig-6-90.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4df0ac7e1163d69369ff76a71f516bddb63c4bcb",
+      "alt": "This is a figure of a diagram of the given vector field in three dimensions. The x components are –y/z, the y components are x/z, and the z components are 0.",
+      "openstax_width": "478",
+      "openstax_height": "533"
+    },
+    {
+      "file": "image-6-8-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/45a6455289cadd1546ff0f55a0f72a5278bb1427",
+      "alt": "This is a figure of a diagram of the given vector field in three dimensions. The x components are x/z, the y components are y/z, and the z components are 0.",
+      "openstax_width": "485",
+      "openstax_height": "526"
+    },
+    {
+      "file": "image-6-8-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2eb3196ca98319de3668eee5f59037d500ae8ae2",
+      "alt": "A vector field in three dimensions, with focus on the area with x > 0, y>0, and z>0. A quarter of a cylinder is drawn with center on the z axis. The arrows have positive x, y, and z components; they point away from the origin.",
+      "openstax_width": "417",
+      "openstax_height": "458"
+    },
+    {
+      "file": "image-6-8-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/41fd054c5d6c50c2af6b86882630fceb5825444b",
+      "alt": "A vector field in three dimensions, with arrows becoming larger the further away from the origin they are, especially in their x components. S is the surface consisting of all faces of the tetrahedron bounded by the plane x + y + z = 1. As such, a portion of the given plane, the (x, y) plane, the (x, z) plane, and the (y, z) plane are shown. The arrows point towards the origin for negative x components, away from the origin for positive x components, down for positive x and negative y components, as well as positive y and negative x components, and for positive x and y components, as well as negative x and negative y components.",
+      "openstax_width": "436",
+      "openstax_height": "505"
+    },
+    {
+      "file": "image-6-8-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b291fd4a91739824a1058880fb56400315031f0a",
+      "alt": "A vector field in three dimensions with all of the arrows pointing down. They seem to follow the path of the paraboloid drawn opening down with vertex at the origin. S is the surface of this paraboloid and the disk in the (x, y) plane that forms its bottom.",
+      "openstax_width": "428",
+      "openstax_height": "477"
+    }
+  ],
+  "answers_found": 29,
+  "unmapped_mathml": []
+}

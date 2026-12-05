@@ -1,0 +1,56 @@
+%---
+% chapter: 6
+% section: 2
+% subsection: 3
+% title: Applications of Line Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 6.2, https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Scalar line integrals have many applications. They can be used to calculate the length or mass of a wire, the surface area of a sheet of a given height, or the electric potential of a charged wire given a linear charge density. Vector line integrals are extremely useful in physics. They can be used to calculate the work done on a particle as it moves through a force field, or the flow rate of a fluid across a curve. Here, we calculate the mass of a wire using a scalar line integral and the work done by a force using a vector line integral.
+
+Suppose that a piece of wire is modeled by curve \emph{C} in space. The mass per unit length (the linear density) of the wire is a continuous function $\rho (x,y,z).$ We can calculate the total mass of the wire using the scalar line integral $\int _{C}\rho (x,y,z)ds.$ The reason is that mass is density multiplied by length, and therefore the density of a small piece of the wire can be approximated by $\rho (x*,y*,z*){\Delta}s$ for some point $(x*,y*,z*)$ in the piece. Letting the length of the pieces shrink to zero with a limit yields the line integral $\int _{C}\rho (x,y,z)ds.$
+
+\begin{example}[Calculating the Mass of a Wire]
+\boxnumber{6.22}
+\label{ex-6-22}
+Calculate the mass of a spring in the shape of a curve parameterized by $\langle t,2\, \cos \, t,2\, \sin \, t\rangle ,$ $0\le t\le \frac{\pi}{2},$ with a density function given by $\rho (x,y,z)=e^{x}+yz$ kg/m (Figure \ref{fig-6-21}).
+
+\rasterfigure{fig-6-21}{fig-6-21.jpg}{The wire from Example \ref{ex-6-22}.}{A three dimensional diagram. An increasing, then slightly decreasing concave down curve is drawn from (0,2,0) to (pi/2, 0, 2). The arrow on the curve is pointing to the latter endpoint.}
+\begin{solution}
+To calculate the mass of the spring, we must find the value of the scalar line integral $\int _{C}(e^{x}+yz)ds,$ where \emph{C} is the given helix. To calculate this integral, we write it in terms of \emph{t} using \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793952322}{Equation 6.8}:
+
+\[
+\begin{array}{rl} \int _{C}e^{x}+yzds & =\int _{0}^{\pi /2}\left( (e^{t}+4\, \cos \, t\, \sin \, t)\sqrt{1+{(-2\, \cos \, t)}^{2}+{(2\, \sin \, t)}^{2}} \right) dt \\ & =\int _{0}^{\pi /2}\left( (e^{t}+4\, \cos \, t\, \sin \, t)\sqrt{5} \right) dt \\ & =\sqrt{5}{[e^{t}+2\, {\sin }^{2}t]}_{t=0}^{t=\pi /2} \\ & =\sqrt{5}(e^{\pi /2}+1). \end{array}
+\]
+
+Therefore, the mass is $\sqrt{5}(e^{\pi /2}+1)$ kg.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.20}
+\label{cp-6-20}
+Calculate the mass of a spring in the shape of a helix parameterized by $\mathbf{\text{r}}(t)=\langle \cos \, t,\sin \, t,t\rangle ,0\le t\le 6\pi ,$ with a density function given by $\rho (x,y,z)=x+y+z$ kg/m.
+\begin{solution}
+$18\sqrt{2}\pi ^{2}$ kg
+\end{solution}
+\end{exercise}
+
+When we first defined vector line integrals, we used the concept of work to motivate the definition. Therefore, it is not surprising that calculating the work done by a vector field representing a force is a standard use of vector line integrals. Recall that if an object moves along curve \emph{C} in force field \textbf{F}, then the work required to move the object is given by $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$
+
+\begin{example}[Calculating Work]
+\boxnumber{6.23}
+\label{ex-6-23}
+How much work is required to move an object in vector force field $\mathbf{\text{F}}=\langle yz,xy,xz\rangle$ along path $\mathbf{\text{r}}(t)=\langle t^{2},t,t^{4}\rangle ,$ $0\le t\le 1?$ See Figure \ref{fig-6-22}.
+\begin{solution}
+Let \emph{C} denote the given path. We need to find the value of $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$ To do this, we use \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793635294}{Equation 6.9}:
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{0}^{1}(\langle t^{5},t^{3},t^{6}\rangle \cdot \langle 2t,1,4t^{3}\rangle )dt \\ & =\int _{0}^{1}(2t^{6}+t^{3}+4t^{9})dt \\ & ={\left[ \dfrac{2t^{7}}{7}+\dfrac{t^{4}}{4}+\dfrac{2t^{10}}{5} \right] }_{t=0}^{t=1}=\dfrac{131}{140}. \end{array}
+\]
+
+\rasterfigure{fig-6-22}{fig-6-22.jpg}{The curve and vector field for Example \ref{ex-6-23}.}{A three dimensional diagram of the curve and vector field for the example. The curve is an increasing concave up curve starting close to the origin and above the x axis. As the curve goes left above the (x,y) plane, the height also increases. The arrows in the vector field get longer as the z component becomes larger.}
+\end{solution}
+\end{example}

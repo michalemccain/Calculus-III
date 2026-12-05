@@ -1,0 +1,152 @@
+%---
+% chapter: 2
+% section: 5
+% subsection: 4
+% title: Equations for a Plane
+%---
+% Source: OpenStax Calculus Volume 3, section 2.5, https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We know that a line is determined by two points. In other words, for any two distinct points, there is exactly one line that passes through those points, whether in two dimensions or three. Similarly, given any three points that do not all lie on the same line, there is a unique plane that passes through these points. Just as a line is determined by two points, a plane is determined by three.
+
+This may be the simplest way to characterize a plane, but we can use other descriptions as well. For example, given two distinct, intersecting lines, there is exactly one plane containing both lines. A plane is also determined by a line and any point that does not lie on the line. These characterizations arise naturally from the idea that a plane is determined by three points. Perhaps the most surprising characterization of a plane is actually the most useful.
+
+Imagine a pair of orthogonal vectors that share an initial point. Visualize grabbing one of the vectors and twisting it. As you twist, the other vector spins around and sweeps out a plane. Here, we describe that concept mathematically. Let $\mathbf{\text{n}}=\langle a,b,c\rangle$ be a vector and $P=(x_{0},y_{0},z_{0})$ be a point. Then the set of all points $Q=(x,y,z)$ such that $\overrightarrow{PQ}$ is orthogonal to $\mathbf{\text{n}}$ forms a plane (Figure \ref{fig-2-69}). We say that $\mathbf{\text{n}}$ is a \textbf{normal vector}, or perpendicular to the plane. Remember, the dot product of orthogonal vectors is zero. This fact generates the \textbf{vector equation of a plane}: $\mathbf{\text{n}}\cdot \overrightarrow{PQ}=0.$ Rewriting this equation provides additional ways to describe the plane:
+
+\[
+\begin{array}{rll} \mathbf{\text{n}}\cdot \overrightarrow{PQ} & = & 0 \\ \langle a,b,c\rangle \cdot \langle x-x_{0},y-y_{0},z-z_{0}\rangle & = & 0 \\ a(x-x_{0})+b(y-y_{0})+c(z-z_{0}) & = & 0. \end{array}
+\]
+
+\rasterfigure{fig-2-69}{fig-2-69.jpg}{Given a point $P$ and vector $\mathbf{\text{n}},$ the set of all points $Q$ with $\overrightarrow{PQ}$ orthogonal to $\mathbf{\text{n}}$ forms a plane.}{This figure is a parallelogram representing a plane. In the plane is a vector from point P to point Q. Perpendicular to the vector P Q is the vector n.}
+
+\begin{definition}
+\boxnumber{}
+Given a point $P$ and vector $\mathbf{\text{n}},$ the set of all points $Q$ satisfying the equation $\mathbf{\text{n}}\cdot \overrightarrow{PQ}=0$ forms a plane. The equation
+
+\[
+\mathbf{\text{n}}\cdot \overrightarrow{PQ}=0
+\]
+
+is known as the vector equation of a plane.
+
+The \textbf{scalar equation of a plane} containing point $P=(x_{0},y_{0},z_{0})$ with normal vector $\mathbf{\text{n}}=\langle a,b,c\rangle$ is
+
+\[
+a(x-x_{0})+b(y-y_{0})+c(z-z_{0})=0.
+\]
+
+This equation can be expressed as $ax+by+cz+d=0,$ where $d=-ax_{0}-by_{0}-cz_{0}.$ This form of the equation is sometimes called the \textbf{general form of the equation of a plane}.
+\end{definition}
+
+As described earlier in this section, any three points that do not all lie on the same line determine a plane. Given three such points, we can find an equation for the plane containing these points.
+
+\begin{example}[Writing an Equation of a Plane Given Three Points in the Plane]
+\boxnumber{2.49}
+\label{ex-2-49}
+Write an equation for the plane containing points $P=(1,1,-2),$ $Q=(0,2,1),$ and $R=(-1,-1,0)$ in both standard and general forms.
+\begin{solution}
+To write an equation for a plane, we must find a normal vector for the plane. We start by identifying two vectors in the plane:
+
+\[
+\begin{array}{rll} \overrightarrow{PQ} & = & \langle 0-1,2-1,1-(-2)\rangle =\langle -1,1,3\rangle \\ \overrightarrow{QR} & = & \langle -1-0,-1-2,0-1\rangle =\langle -1,-3,-1\rangle . \end{array}
+\]
+
+The cross product $\overrightarrow{PQ}\, \times \, \overrightarrow{QR}$ is orthogonal to both $\overrightarrow{PQ}$ and $\overrightarrow{QR},$ so it is normal to the plane that contains these two vectors:
+
+\[
+\begin{array}{rl} \mathbf{\text{n}} & =\overrightarrow{PQ}\, \times \, \overrightarrow{QR} \\ & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ -1 & 1 & 3 \\ -1 & -3 & -1 \end{vmatrix} \\ & =(-1+9)\mathbf{\text{i}}-(1+3)\mathbf{\text{j}}+(3+1)\mathbf{\text{k}} \\ & =8\mathbf{\text{i}}-4\mathbf{\text{j}}+4\mathbf{\text{k}}. \end{array}
+\]
+
+Thus, $\mathbf{\text{n}}=\langle 8,-4,4\rangle ,$ and we can choose any of the three given points to write an equation of the plane:
+
+\[
+\begin{array}{rll} 8(x-1)-4(y-1)+4(z+2) & = & 0 \\ 8x-4y+4z+4 & = & 0. \end{array}
+\]
+\end{solution}
+\end{example}
+
+The scalar equations of a plane vary depending on the normal vector and point chosen.
+
+\begin{example}[Writing an Equation for a Plane Given a Point and a Line]
+\boxnumber{2.50}
+\label{ex-2-50}
+Find an equation of the plane that passes through point $(1,4,3)$ and contains the line given by $x=\frac{y-1}{2}=z+1.$
+\begin{solution}
+Symmetric equations describe the line that passes through point $(0,1,-1)$ parallel to vector $\mathbf{\text{v}}_{1}=\langle 1,2,1\rangle$ (see the following figure). Use this point and the given point, $(1,4,3),$ to identify a second vector parallel to the plane:
+
+\[
+\mathbf{\text{v}}_{2}=\langle 1-0,4-1,3-(-1)\rangle =\langle 1,3,4\rangle .
+\]
+
+Use the cross product of these vectors to identify a normal vector for the plane:
+
+\[
+\begin{array}{rl} \mathbf{\text{n}} & =\mathbf{\text{v}}_{1}\, \times \, \mathbf{\text{v}}_{2} \\ & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ 1 & 2 & 1 \\ 1 & 3 & 4 \end{vmatrix} \\ & =(8-3)\mathbf{\text{i}}-(4-1)\mathbf{\text{j}}+(3-2)\mathbf{\text{k}} \\ & =5\mathbf{\text{i}}-3\mathbf{\text{j}}+\mathbf{\text{k}}. \end{array}
+\]
+
+The scalar equations for the plane are $5x-3(y-1)+(z+1)=0$ and $5x-3y+z+4=0.$
+
+\rasterimage{image-2-5-4.jpg}{This figure is the 3-dimensional coordinate system. There is a plane sketched. It is vertical, but skew to the z-axis.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.47}
+\label{cp-2-47}
+Find an equation of the plane containing the lines $L_{1}$ and $L_{2}:$
+
+\[
+\begin{array}{l} L_{1}:x=-y=z \\ L_{2}:\dfrac{x-3}{2}=y=z-2. \end{array}
+\]
+\begin{solution}
+$-2(x-1)+(y+1)+3(z-1)=0$ or $-2x+y+3z=0$
+\end{solution}
+\end{exercise}
+
+Now that we can write an equation for a plane, we can use the equation to find the distance $d$ between a point $P$ and the plane. It is defined as the shortest possible distance from $P$ to a point on the plane.
+
+\rasterfigure{fig-2-70}{fig-2-70.jpg}{We want to find the shortest distance from point \emph{P} to the plane. Let point $R$ be the point in the plane such that, for any other point in the plane $Q,$ $\| \overrightarrow{RP}\| <\| \overrightarrow{QP}\| .$}{This figure is the sketch of a parallelogram representing a plane. In the plane are points Q and R. there is a broken line from Q to R on the plane. There is a vector n out of the plane at point Q. Also, there is a vector labeled “R P” from point R to point P which is above the plane. This vector is perpendicular to the plane.}
+
+Just as we find the two-dimensional distance between a point and a line by calculating the length of a line segment perpendicular to the line, we find the three-dimensional distance between a point and a plane by calculating the length of a line segment perpendicular to the plane. Let $R$ be the point in the plane such that $\overrightarrow{RP}$ is orthogonal to the plane, and let $Q$ be an arbitrary point in the plane. Then the projection of vector $\overrightarrow{QP}$ onto the normal vector describes vector $\overrightarrow{RP},$ as shown in Figure \ref{fig-2-70}.
+
+\begin{theorem}[The Distance between a Plane and a Point]
+\boxnumber{2.13}
+\label{thm-2-13}
+Suppose a plane with normal vector $\mathbf{\text{n}}$ passes through point $Q.$ The distance $d$ from the plane to a point $P$ not in the plane is given by
+
+\[
+d=\| {\text{proj}}_{\mathbf{\text{n}}}\overrightarrow{QP}\| =|{\text{comp}}_{\mathbf{\text{n}}}\overrightarrow{QP}|=\dfrac{|\overrightarrow{QP}\cdot \mathbf{\text{n}}|}{\| \mathbf{\text{n}}\|}.
+\]
+\end{theorem}
+
+\begin{example}[Distance between a Point and a Plane]
+\boxnumber{2.51}
+\label{ex-2-51}
+Find the distance between point $P=(3,1,2)$ and the plane given by $x-2y+z=5$ (see the following figure).
+
+\rasterimage{image-2-5-5.jpg}{This figure is the 3-dimensional coordinate system. There is a point drawn at (3, 1, 2). The point is labeled “P(3, 1, 2).” There is a plane drawn. There is a perpendicular line from the plane to point P(3, 1, 2).}
+\begin{solution}
+The coefficients of the plane’s equation provide a normal vector for the plane: $\mathbf{\text{n}}=\langle 1,-2,1\rangle .$ To find vector $\overrightarrow{QP},$ we need a point in the plane. Any point will work, so set $y=z=0$ to see that point $Q=(5,0,0)$ lies in the plane. Find the component form of the vector from $Q\, \text{to}\, P:$
+
+\[
+\overrightarrow{QP}=\langle 3-5,1-0,2-0\rangle =\langle -2,1,2\rangle .
+\]
+
+Apply the distance formula from \href{https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space#fs-id1163724183136}{Equation 2.19}:
+
+\[
+\begin{array}{rl} d & =\dfrac{|\overrightarrow{QP}\cdot \mathbf{\text{n}}|}{\| \mathbf{\text{n}}\|} \\ & =\dfrac{|\langle -2,1,2\rangle \cdot \langle 1,-2,1\rangle |}{\sqrt{1^{2}+{(-2)}^{2}+1^{2}}} \\ & =\dfrac{|-2-2+2|}{\sqrt{6}} \\ & =\dfrac{2}{\sqrt{6}}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.48}
+\label{cp-2-48}
+Find the distance between point $P=(5,-1,0)$ and the plane given by $4x+2y-z=3.$
+\begin{solution}
+$\frac{15}{\sqrt{21}}$
+\end{solution}
+\end{exercise}

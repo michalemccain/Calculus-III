@@ -1,0 +1,121 @@
+%---
+% chapter: 6
+% section: 7
+% subsection: 3
+% title: Interpretation of Curl
+%---
+% Source: OpenStax Calculus Volume 3, section 6.7, https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In addition to translating between line integrals and flux integrals, Stokes’ theorem can be used to justify the physical interpretation of curl that we have learned. Here we investigate the relationship between curl and circulation, and we use Stokes’ theorem to state Faraday’s law—an important law in electricity and magnetism that relates the curl of an electric field to the rate of change of a magnetic field.
+
+Recall that if \emph{C} is a closed curve and \textbf{F} is a vector field defined on \emph{C}, then the circulation of \textbf{F} around \emph{C} is line integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$ If \textbf{F} represents the velocity field of a fluid in space, then the circulation measures the tendency of the fluid to move in the direction of \emph{C}.
+
+Let \textbf{F} be a continuous vector field and let $D_{r}$ be a small disk of radius \emph{r} with center $P_{0}$ (Figure \ref{fig-6-85}). If $D_{r}$ is small enough, then $(\text{curl}\, \mathbf{\text{F}})(P)\approx (\text{curl}\, \mathbf{\text{F}})(P_{0})$ for all points \emph{P} in $D_{r}$ because the curl is continuous. Let $C_{r}$ be the boundary circle of $D_{r}.$ By Stokes’ theorem,
+
+\[
+\int _{C_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\iint _{D_{r}}\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}}dS\approx \iint _{D_{r}}(\text{curl}\, \mathbf{\text{F}})(P_{0})\cdot \mathbf{\text{N}}(P_{0})dS.
+\]
+
+\rasterfigure{fig-6-85}{fig-6-85.jpg}{Disk $D_{r}$ is a small disk in a continuous vector field.}{A Disk D\_r is a small disk in a continuous vector field in three dimensions. The radius of the disk is labeled r, and the center is labeled P\_0. The arrows appear to have negative x components, slightly positive y components, and positive z components that become larger as z becomes larger.}
+
+The quantity $(\text{curl}\, \mathbf{\text{F}})(P_{0})\cdot \mathbf{\text{N}}(P_{0})$ is constant, and therefore
+
+\[
+\iint _{D_{r}}(\text{curl}\, \mathbf{\text{F}})(P_{0})\cdot \mathbf{\text{N}}(P_{0})dS=\pi r^{2}[(\text{curl}\, \mathbf{\text{F}})(P_{0})\cdot \mathbf{\text{N}}(P_{0})].
+\]
+
+Thus
+
+\[
+\int _{C_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}\approx \pi r^{2}[(\text{curl}\, \mathbf{\text{F}})(P_{0})\cdot \mathbf{\text{N}}(P_{0})],
+\]
+
+and the approximation gets arbitrarily close as the radius shrinks to zero. Therefore Stokes’ theorem implies that
+
+\[
+(\text{curl}\, \mathbf{\text{F}})(P_{0})\cdot \mathbf{\text{N}}(P_{0})=\lim _{r\to 0^{+}}\dfrac{1}{\pi r^{2}}\int _{C_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+
+This equation relates the curl of a vector field to the circulation. Since the area of the disk is $\pi r^{2},$ this equation says we can view the curl (in the limit) as the circulation per unit area. Recall that if \textbf{F} is the velocity field of a fluid, then circulation $\int _{C_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\int _{C_{r}}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds$ is a measure of the tendency of the fluid to move around $C_{r}.$ The reason for this is that $\mathbf{\text{F}}\cdot \mathbf{\text{T}}$ is a component of \textbf{F} in the direction of \textbf{T}, and the closer the direction of \textbf{F} is to \textbf{T}, the larger the value of $\mathbf{\text{F}}\cdot \mathbf{\text{T}}$ (remember that if \textbf{a} and \textbf{b} are vectors and \textbf{b} is fixed, then the dot product $\mathbf{\text{a}}\cdot \mathbf{\text{b}}$ is maximal when \textbf{a} points in the same direction as \textbf{b}). Therefore, if \textbf{F} is the velocity field of a fluid, then $\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}}$ is a measure of how the fluid rotates about axis \textbf{N}. The effect of the curl is largest about the axis that points in the direction of \textbf{N}, because in this case $\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}}$ is as large as possible.
+
+To see this effect in a more concrete fashion, imagine placing a tiny paddlewheel at point $P_{0}$ (Figure \ref{fig-6-86}). The paddlewheel achieves its maximum speed when the axis of the wheel points in the direction of curl\textbf{F}. This justifies the interpretation of the curl we have learned: curl is a measure of the rotation in the vector field about the axis that points in the direction of the normal vector \textbf{N}, and Stokes’ theorem justifies this interpretation.
+
+\rasterfigure{fig-6-86}{fig-6-86.jpg}{To visualize curl at a point, imagine placing a tiny paddlewheel at that point in the vector field.}{A diagram of a tiny paddlewheel in water. A segment is stretching up out of its center, and that has an arrow labeled curl v. Red arrows are drawn to show the rotation of the wheel in a counterclockwise direction.}
+
+Now that we have learned about Stokes’ theorem, we can discuss applications in the area of electromagnetism. In particular, we examine how we can use Stokes’ theorem to translate between two equivalent forms of Faraday’s law. Before stating the two forms of Faraday’s law, we need some background terminology.
+
+Let \emph{C} be a closed curve that models a thin wire. In the context of electric fields, the wire may be moving over time, so we write $C(t)$ to represent the wire. At a given time \emph{t}, curve $C(t)$ may be different from original curve \emph{C} because of the movement of the wire, but we assume that $C(t)$ is a closed curve for all times \emph{t}. Let $D(t)$ be a surface with $C(t)$ as its boundary, and orient $C(t)$ so that $D(t)$ has positive orientation. Suppose that $C(t)$ is in a magnetic field $\mathbf{\text{B}}(t)$ that can also change over time. In other words, \textbf{B} has the form
+
+\[
+\mathbf{\text{B}}(x,y,z)=\langle P(x,y,z),Q(x,y,z),R(x,y,z)\rangle ,
+\]
+
+where \emph{P, Q,} and \emph{R} can all vary continuously over time. We can produce current along the wire by changing field $\mathbf{\text{B}}(t)$ (this is a consequence of Ampere’s law). Flux $\phi (t)=\iint _{D(t)}\mathbf{\text{B}}(t)\cdot d\mathbf{\text{S}}$ creates electric field $\mathbf{\text{E}}(t)$ that does work. The integral form of Faraday’s law states that
+
+\[
+\text{Work}=\int _{C(t)}\mathbf{\text{E}}(t)\cdot d\mathbf{\text{r}}=-\dfrac{\partial \phi}{\partial t}.
+\]
+
+In other words, the work done by \textbf{E} is the line integral around the boundary, which is also equal to the rate of change of the flux with respect to time. The differential form of Faraday’s law states that
+
+\[
+\text{curl}\, \mathbf{\text{E}}=-\dfrac{\partial \mathbf{\text{B}}}{\partial t}.
+\]
+
+Using Stokes’ theorem, we can show that the differential form of Faraday’s law is a consequence of the integral form. By Stokes’ theorem, we can convert the line integral in the integral form into surface integral
+
+\[
+-\dfrac{\partial \phi}{\partial t}=\int _{C(t)}\mathbf{\text{E}}(t)\cdot d\mathbf{\text{r}}=\iint _{D(t)}\text{curl}\, \mathbf{\text{E}}(t)\cdot d\mathbf{\text{S}}.
+\]
+
+Since $\phi (t)=\iint _{D(t)}\mathbf{\text{B}}(t)\cdot d\mathbf{\text{S}},$ then as long as the integration of the surface does not vary with time we also have
+
+\[
+-\dfrac{\partial \phi}{\partial t}=\iint _{D(t)}-\dfrac{\partial \mathbf{\text{B}}}{\partial t}\cdot d\mathbf{\text{S}}.
+\]
+
+Therefore,
+
+\[
+\iint _{D(t)}-\dfrac{\partial \mathbf{\text{B}}}{\partial t}\cdot d\mathbf{\text{S}}=\iint _{D(t)}\text{curl}\, \mathbf{\text{E}}\cdot d\mathbf{\text{S}}.
+\]
+
+To derive the differential form of Faraday’s law, we would like to conclude that $\text{curl}\, \mathbf{\text{E}}=-\frac{\partial \mathbf{\text{B}}}{\partial t}.$ In general, the equation
+
+\[
+\iint _{D(t)}-\dfrac{\partial \mathbf{\text{B}}}{\partial t}\cdot d\mathbf{\text{S}}=\iint _{D(t)}\text{curl}\, \mathbf{\text{E}}\cdot d\mathbf{\text{S}}
+\]
+
+is not enough to conclude that $\text{curl}\, \mathbf{\text{E}}=-\frac{\partial \mathbf{\text{B}}}{\partial t}.$ The integral symbols do not simply “cancel out,” leaving equality of the integrands. To see why the integral symbol does not just cancel out in general, consider the two single-variable integrals $\int _{0}^{1}xdx$ and $\int _{0}^{1}f(x)dx,$ where
+
+\[
+f(x)=\{{}_{0,\ 1/2\le x\le 1.}^{1,\ 0\le x\le 1/2}
+\]
+
+Both of these integrals equal $\frac{1}{2},$ so $\int _{0}^{1}xdx=\int _{0}^{1}f(x)dx.$ However, $x\ne f(x).$ Analogously, with our equation $\iint _{D(t)}-\dfrac{\partial \mathbf{\text{B}}}{\partial t}\cdot d\mathbf{\text{S}}=\iint _{D(t)}\text{curl}\, \mathbf{\text{E}}\cdot d\mathbf{\text{S}},$ we cannot simply conclude that $\text{curl}\, \mathbf{\text{E}}=-\frac{\partial \mathbf{\text{B}}}{\partial t}$ just because their integrals are equal. However, in our context, equation $\iint _{D(t)}-\dfrac{\partial \mathbf{\text{B}}}{\partial t}\cdot d\mathbf{\text{S}}=\iint _{D(t)}\text{curl}\, \mathbf{\text{E}}\cdot d\mathbf{\text{S}}$ is true for \emph{any} region, however small (this is in contrast to the single-variable integrals just discussed). If \textbf{F} and \textbf{G} are three-dimensional vector fields such that $\iint _{s}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\iint _{s}\mathbf{\text{G}}\cdot d\mathbf{\text{S}}$ for any surface \emph{S}, then it is possible to show that $\mathbf{\text{F}}=\mathbf{\text{G}}$ by shrinking the area of \emph{S} to zero by taking a limit (the smaller the area of \emph{S}, the closer the value of $\iint _{s}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ to the value of \textbf{F} at a point inside \emph{S}). Therefore, we can let area $D(t)$ shrink to zero by taking a limit and obtain the differential form of Faraday’s law:
+
+\[
+\text{curl}\, \mathbf{\text{E}}=-\dfrac{\partial \mathbf{\text{B}}}{\partial t}.
+\]
+
+In the context of electric fields, the curl of the electric field can be interpreted as the negative of the rate of change of the corresponding magnetic field with respect to time.
+
+\begin{example}[Using Faraday’s Law]
+\boxnumber{6.76}
+\label{ex-6-76}
+Calculate the curl of electric field \textbf{E} if the corresponding magnetic field is constant field $\mathbf{\text{B}}(t)=\langle 1,-4,2\rangle .$
+\begin{solution}
+Since the magnetic field does not change with respect to time, $-\frac{\partial \mathbf{\text{B}}}{\partial t}=\mathbf{0}.$ By Faraday’s law, the curl of the electric field is therefore also zero.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.64}
+\label{cp-6-64}
+Calculate the curl of electric field \textbf{E} if the corresponding magnetic field is $\mathbf{\text{B}}(t)=\langle tx,ty,-2tz\rangle ,0\le t<\infty .$
+\begin{solution}
+$\text{curl}\, \mathbf{\text{E}}=\langle x,y,-2z\rangle$
+\end{solution}
+\end{exercise}

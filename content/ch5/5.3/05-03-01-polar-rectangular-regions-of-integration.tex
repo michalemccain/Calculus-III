@@ -1,0 +1,143 @@
+%---
+% chapter: 5
+% section: 3
+% subsection: 1
+% title: Polar Rectangular Regions of Integration
+%---
+% Source: OpenStax Calculus Volume 3, section 5.3, https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+When we defined the double integral for a continuous function in rectangular coordinates—say, $g$ over a region $R$ in the $xy$-plane—we divided $R$ into subrectangles with sides parallel to the coordinate axes. These sides have either constant $x$-values and/or constant $y$-values. In polar coordinates, the shape we work with is a \textbf{polar rectangle}, whose sides have constant $r$-values and/or constant $\theta$-values. This means we can describe a polar rectangle as in Figure \ref{fig-5-28}(a), with $R=\{(r,\theta )|a\le r\le b,\alpha \le \theta \le \beta \}.$
+
+In this section, we are looking to integrate over polar rectangles. Consider a function $f(r,\theta )$ over a polar rectangle $R.$ We divide the interval $[a,b]$ into $m$ subintervals $[r_{i-1},r_{i}]$ of length ${\Delta}r=(b-a)/m$ and divide the interval $[\alpha ,\beta ]$ into $n$ subintervals $[\theta _{j-1},\theta _{j}]$ of width ${\Delta}\theta =(\beta -\alpha )/n.$ This means that the circles $r=r_{i}$ and rays $\theta =\theta _{j}$ for $1\le i\le m$ and $1\le j\le n$ divide the polar rectangle $R$ into smaller polar subrectangles $R_{ij}$ (Figure \ref{fig-5-28}(b)).
+
+\rasterfigure{fig-5-28}{fig-5-28.jpg}{(a) A polar rectangle $R$ (b) divided into subrectangles $R_{ij}.$ (c) Close-up of a subrectangle.}{This figure consists of three figures labeled a, b, and c. In figure a, a sector of an annulus is shown in the polar coordinate plane with radii a and b and angles alpha and beta from the theta = 0 axis. In figure b, this sector of an annulus is cut up into subsectors in a manner similar to the way in which previous spaces were cut up into subrectangles. In figure c, one of these subsectors is shown with angle Delta theta, distance between inner and outer radii Delta r, and area Delta A = r* sub theta Delta r Delta theta, where the center point is given as (r* sub i j, theta* sub i j).}
+
+As before, we need to find the area ${\Delta}A$ of the polar subrectangle $R_{ij}$ and the “polar” volume of the thin box above $R_{ij}.$ Recall that, in a circle of radius $r,$ the length $s$ of an arc subtended by a central angle of $\theta$ radians is $s=r\theta .$ Notice that the polar rectangle $R_{ij}$ looks a lot like a trapezoid with parallel sides $r_{i-1}{\Delta}\theta$ and $r_{i}{\Delta}\theta$ and with a width ${\Delta}r.$ Hence the area of the polar subrectangle $R_{ij}$ is
+
+\[
+{\Delta}A=\dfrac{1}{2}{\Delta}r(r_{i-1}{\Delta}\theta +r_{i}{\Delta}\theta ).
+\]
+
+Simplifying and letting $r_{ij}^{*}=\frac{1}{2}(r_{i-1}+r_{i}),$ we have ${\Delta}A=r_{ij}^{*}{\Delta}r{\Delta}\theta .$ Therefore, the polar volume of the thin box above $R_{ij}$ (Figure \ref{fig-5-29}) is
+
+\[
+f(r_{ij}^{*},\theta _{ij}^{*}){\Delta}A=f(r_{ij}^{*},\theta _{ij}^{*})r_{ij}^{*}{\Delta}r{\Delta}\theta .
+\]
+
+\rasterfigure{fig-5-29}{fig-5-29.jpg}{Finding the volume of the thin box above polar rectangle $R_{ij}.$}{In x y z space, there is a surface f (r, theta). On the x y plane, a series of subsectors of annuli are drawn as in the previous figure with radius between annuli Delta r and angle between subsectors Delta theta. A subsector from the surface f(r, theta) is projected down onto one of these subsectors. This subsector has center point marked (r* sub i j, theta* sub i j).}
+
+Using the same idea for all the subrectangles and summing the volumes of the rectangular boxes, we obtain a double Riemann sum as
+
+\[
+\sum _{i=1}^{m}\sum _{j=1}^{n}f(r_{ij}^{*},\theta _{ij}^{*})r_{ij}^{*}{\Delta}r{\Delta}\theta .
+\]
+
+As we have seen before, we obtain a better approximation to the polar volume of the solid above the region $R$ when we let $m$ and $n$ become larger. Hence, we define the polar volume as the limit of the double Riemann sum,
+
+\[
+V=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(r_{ij}^{*},\theta _{ij}^{*})r_{ij}^{*}{\Delta}r{\Delta}\theta .
+\]
+
+This becomes the expression for the double integral.
+
+\begin{definition}
+\boxnumber{}
+The double integral of the function $f(r,\theta )$ over the polar rectangular region $R$ in the $r\theta$-plane is defined as
+
+\[
+\iint _{R}f(r,\theta )dA=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(r_{ij}^{*},\theta _{ij}^{*}){\Delta}A=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(r_{ij}^{*},\theta _{ij}^{*})r_{ij}^{*}{\Delta}r{\Delta}\theta .
+\]
+\end{definition}
+
+Again, just as in \href{https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions}{Double Integrals over Rectangular Regions}, the double integral over a polar rectangular region can be expressed as an iterated integral in polar coordinates. Hence,
+
+\[
+\iint _{R}f(r,\theta )dA=\iint _{R}f(r,\theta )r\, dr\, d\theta =\int _{\theta =\alpha}^{\theta =\beta}\, \int _{r=a}^{r=b}f(r,\theta )r\, dr\, d\theta .
+\]
+
+Notice that the expression for $dA$ is replaced by $r\, dr\, d\theta$ when working in polar coordinates. Another way to look at the polar double integral is to change the double integral in rectangular coordinates by substitution. When the function $f$ is given in terms of $x$ and $y,$ using $x=r\, \cos \, \theta ,y=r\, \sin \, \theta ,\, \text{and}\, dA=r\, dr\, d\theta$ changes it to
+
+\[
+\iint _{R}f(x,y)dA=\iint _{R}f(r\, \cos \, \theta ,r\, \sin \, \theta )r\, dr\, d\theta .
+\]
+
+Note that all the properties listed in \href{https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions}{Double Integrals over Rectangular Regions} for the double integral in rectangular coordinates hold true for the double integral in polar coordinates as well, so we can use them without hesitation.
+
+\begin{example}[Sketching a Polar Rectangular Region]
+\boxnumber{5.24}
+\label{ex-5-24}
+Sketch the polar rectangular region $R=\{(r,\theta )|1\le r\le 3,0\le \theta \le \pi \}.$
+\begin{solution}
+As we can see from Figure \ref{fig-5-30}, $r=1$ and $r=3$ are circles of radius $1\, \text{and}\, 3$ and $0\le \theta \le \pi$ covers the entire top half of the plane. Hence the region $R$ looks like a semicircular band.
+
+\rasterfigure{fig-5-30}{fig-5-30.jpg}{The polar region $\text{R}$ lies between two semicircles.}{Half an annulus R is drawn with inner radius 1 and outer radius 3. That is, the inner semicircle is given by x squared + y squared = 1, whereas the outer semicircle is given by x squared + y squared = 9.}
+\end{solution}
+\end{example}
+
+Now that we have sketched a polar rectangular region, let us demonstrate how to evaluate a double integral over this region by using polar coordinates.
+
+\begin{example}[Evaluating a Double Integral over a Polar Rectangular Region]
+\boxnumber{5.25}
+\label{ex-5-25}
+Evaluate the integral $\iint _{R}3x\, dA$ over the region $R=\{(r,\theta )|1\le r\le 2,0\le \theta \le \pi \}.$
+\begin{solution}
+First we sketch a figure similar to Figure \ref{fig-5-30} but with outer radius $2.$ From the figure we can see that we have
+
+\[
+\begin{array}{rlccl} \iint _{R}3x\, dA & =\int _{\theta =0}^{\theta =\pi}\, \int _{r=1}^{r=2}3r\, \cos \, \theta r\, dr\, d\theta & & & \begin{array}{l} \text{Use an iterated integral with correct limits} \\ \text{of integration.} \end{array} \\ & =\int _{\theta =0}^{\theta =\pi}\cos \, \theta [{r^{3}|}_{r=1}^{r=2}]d\theta & & & \text{Integrate first with respect to}\, r. \\ & =\int _{\theta =0}^{\theta =\pi}7\, \cos \, \theta \, d\theta ={7\, \sin \, \theta |}_{\theta =0}^{\theta =\pi}=0. & & & \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.17}
+\label{cp-5-17}
+Sketch the region $R=\left\{ (r,\theta )|1\le r\le 2,-\frac{\pi}{2}\le \theta \le \frac{\pi}{2} \right\} ,$ and evaluate $\iint _{R}x\, dA.$
+\begin{solution}
+$\frac{14}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Evaluating a Double Integral by Converting from Rectangular Coordinates]
+\boxnumber{5.26}
+\label{ex-5-26}
+Evaluate the integral $\iint _{R}(1-x^{2}-y^{2})dA$ where $R$ is the unit disk on the $xy$-plane.
+\begin{solution}
+The region $R$ is a unit disk, so we can describe it as $R=\{(r,\theta )|0\le r\le 1,0\le \theta \le 2\pi \}.$
+
+Using the conversion $x=r\, \cos \, \theta ,y=r\, \sin \, \theta ,$ and $dA=r\, dr\, d\theta ,$ we have
+
+\[
+\begin{array}{rl} \iint _{R}(1-x^{2}-y^{2})dA & =\int _{0}^{2\pi}\, \int _{0}^{1}(1-r^{2})r\, dr\, d\theta =\int _{0}^{2\pi}\, \int _{0}^{1}(r-r^{3})dr\, d\theta \\ & =\int _{0}^{2\pi}{\left[ \dfrac{r^{2}}{2}-\dfrac{r^{4}}{4} \right] }_{0}^{1}d\theta =\int _{0}^{2\pi}\dfrac{1}{4}d\theta =\dfrac{\pi}{2}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Evaluating a Double Integral by Converting from Rectangular Coordinates]
+\boxnumber{5.27}
+\label{ex-5-27}
+Evaluate the integral $\iint _{R}(x+y)dA$ where $R=\{(x,y)|1\le x^{2}+y^{2}\le 4,x\le 0\}.$
+\begin{solution}
+We can see that $R$ is an annular region that can be converted to polar coordinates and described as $R=\left\{ (r,\theta )|1\le r\le 2,\frac{\pi}{2}\le \theta \le \frac{3\pi}{2} \right\}$ (see the following graph).
+
+\rasterfigure{fig-5-31}{fig-5-31.jpg}{The annular region of integration $R.$}{Two semicircles are drawn in the second and third quadrants, with equations x squared + y squared = 1 and x squared + y squared = 2.}
+
+Hence, using the conversion $x=r\, \cos \, \theta ,y=r\, \sin \, \theta ,$ and $dA=r\, dr\, d\theta ,$ we have
+
+\[
+\begin{array}{rl} \iint _{R}(x+y)dA & =\int _{\theta =\pi /2}^{\theta =3\pi /2}\, \int _{r=1}^{r=2}(r\, \cos \, \theta +r\, \sin \, \theta )r\, dr\, d\theta \\ & =\left( \int _{r=1}^{r=2}r^{2}dr \right) \left( \int _{\pi /2}^{3\pi /2}(\cos \, \theta +\sin \, \theta )d\theta \right) \\ & ={\left[ \dfrac{r^{3}}{3} \right] }_{1}^{2}{[\sin \, \theta -\cos \, \theta ]|}_{\pi /2}^{3\pi /2} \\ & =-\dfrac{14}{3}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.18}
+\label{cp-5-18}
+Evaluate the integral $\iint _{R}(4-x^{2}-y^{2})dA$ where $R$ is the circle of radius $2$ on the $xy$-plane.
+\begin{solution}
+$8\pi$
+\end{solution}
+\end{exercise}

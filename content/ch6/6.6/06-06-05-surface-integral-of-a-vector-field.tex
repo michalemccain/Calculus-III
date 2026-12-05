@@ -1,0 +1,202 @@
+%---
+% chapter: 6
+% section: 6
+% subsection: 5
+% title: Surface Integral of a Vector Field
+%---
+% Source: OpenStax Calculus Volume 3, section 6.6, https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+With the idea of orientable surfaces in place, we are now ready to define a \textbf{surface integral of a vector field}. The definition is analogous to the definition of the flux of a vector field along a plane curve. Recall that if \textbf{F} is a two-dimensional vector field and \emph{C} is a plane curve, then the definition of the flux of \textbf{F} along \emph{C} involved chopping \emph{C} into small pieces, choosing a point inside each piece, and calculating $\mathbf{\text{F}}\cdot \mathbf{\text{N}}$ at the point (where \textbf{N} is the unit normal vector at the point). The definition of a surface integral of a vector field proceeds in the same fashion, except now we chop surface \emph{S} into small pieces, choose a point in the small (two-dimensional) piece, and calculate $\mathbf{\text{F}}\cdot \mathbf{\text{N}}$ at the point.
+
+To place this definition in a real-world setting, let \emph{S} be an oriented surface with unit normal vector \textbf{N}. Let \textbf{v} be a velocity field of a fluid flowing through \emph{S}, and suppose the fluid has density $\rho (x,y,z).$ Imagine the fluid flows through \emph{S}, but \emph{S} is completely permeable so that it does not impede the fluid flow (Figure \ref{fig-6-77}). The \textbf{mass flux} of the fluid is the rate of mass flow per unit area. The mass flux is measured in mass per unit time per unit area. How could we calculate the mass flux of the fluid across \emph{S}?
+
+\rasterfigure{fig-6-77}{fig-6-77.jpg}{Fluid flows across a completely permeable surface \emph{S}.}{A diagram showing fluid flowing across a completely permeable surface S. The surface S is a rectangle curving to the right. Arrows point out of the surface to the right.}
+
+The rate of flow, measured in mass per unit time per unit area, is $\rho \mathbf{\text{N}}.$ To calculate the mass flux across \emph{S}, chop \emph{S} into small pieces $S_{ij}.$ If $S_{ij}$ is small enough, then it can be approximated by a tangent plane at some point \emph{P} in $S_{ij}.$ Therefore, the unit normal vector at \emph{P} can be used to approximate $\mathbf{\text{N}}(x,y,z)$ across the entire piece $S_{ij},$ because the normal vector to a plane does not change as we move across the plane. The component of the vector $\rho \mathbf{\text{v}}$ at \emph{P} in the direction of \textbf{N} is $\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}}$ at \emph{P}. Since $S_{ij}$ is small, the dot product $\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}}$ changes very little as we vary across $S_{ij},$ and therefore $\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}}$ can be taken as approximately constant across $S_{ij}.$ To approximate the mass of fluid per unit time flowing across $S_{ij}$ (and not just locally at point \emph{P}), we need to multiply $(\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}})(P)$ by the area of $S_{ij}.$ Therefore, the mass of fluid per unit time flowing across $S_{ij}$ in the direction of \textbf{N} can be approximated by $(\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}}){\Delta}S_{ij},$ where \textbf{N}, $\rho ,$ and \textbf{v} are all evaluated at \emph{P} (Figure \ref{fig-6-78}). This is analogous to the flux of two-dimensional vector field \textbf{F} across plane curve \emph{C}, in which we approximated flux across a small piece of \emph{C} with the expression $(\mathbf{\text{F}}\cdot \mathbf{\text{N}}){\Delta}s.$ To approximate the mass flux across \emph{S}, form the sum $\sum _{i=1}^{m}\sum _{j=1}^{n}(\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}}){\Delta}\mathbf{\text{S}}_{ij}.$ As pieces $S_{ij}$ get smaller, the sum $\sum _{i=1}^{m}\sum _{j=1}^{n}(\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}}){\Delta}\mathbf{\text{S}}_{ij}$ gets arbitrarily close to the mass flux. Therefore, the mass flux is
+
+\[
+\iint _{s}\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}}dS=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}(\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}}){\Delta}\mathbf{\text{S}}_{ij}.
+\]
+
+This is a surface integral of a vector field. Letting the vector field $\rho \mathbf{\text{v}}$ be an arbitrary vector field \textbf{F} leads to the following definition.
+
+\rasterfigure{fig-6-78}{fig-6-78.jpg}{The mass of fluid per unit time flowing across $S_{ij}$ in the direction of \textbf{N} can be approximated by $(\rho \mathbf{\text{v}}\cdot \mathbf{\text{N}}){\Delta}S_{ij}.$}{A diagram in three dimensions of a surface S. A small section S\_ij is labeled. Coming out of this section are two vectors, labeled N and F = v. The latter points in the same direction as several other arrows with positive z and y components but negative x components.}
+
+\begin{definition}
+\boxnumber{}
+Let \textbf{F} be a continuous vector field with a domain that contains oriented surface \emph{S} with unit normal vector \textbf{N}. The \textbf{surface integral} of \textbf{F} over \emph{S} is
+
+\[
+\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS.
+\]
+\end{definition}
+
+Notice the parallel between this definition and the definition of vector line integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds.$ A surface integral of a vector field is defined in a similar way to a flux line integral across a curve, except the domain of integration is a surface (a two-dimensional object) rather than a curve (a one-dimensional object). Integral $\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS$ is called the \emph{flux of \textbf{F} across S}, just as integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds$ is the flux of \textbf{F} across curve \emph{C}. A surface integral over a vector field is also called a \textbf{flux integral}.
+
+Just as with vector line integrals, surface integral $\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS$ is easier to compute after surface \emph{S} has been parameterized. Let $\mathbf{\text{r}}(u,v)$ be a parameterization of \emph{S} with parameter domain \emph{D}. Then, the unit normal vector is given by $\mathbf{\text{N}}=\frac{\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}}{\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\|}$ and, from \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793385095}{Equation 6.20}, we have
+
+\[
+\begin{array}{rl} \iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}} & =\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS \\ & =\iint _{S}\mathbf{\text{F}}\cdot \dfrac{\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}}{\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\|}dS \\ & =\iint _{D}\left( \mathbf{\text{F}}(\mathbf{\text{r}}(u,v))\cdot \dfrac{\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}}{\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\|} \right) \| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\| dA \\ & =\iint _{D}(\mathbf{\text{F}}(\mathbf{\text{r}}(u,v))\cdot (\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}))dA. \end{array}
+\]
+
+Therefore, to compute a surface integral over a vector field we can use the equation
+
+\[
+\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS=\iint _{D}(\mathbf{\text{F}}(\mathbf{\text{r}}(u,v))\cdot (\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}))dA.
+\]
+
+\begin{example}[Calculating a Surface Integral]
+\boxnumber{6.70}
+\label{ex-6-70}
+Calculate the surface integral $\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS,$ where $\mathbf{\text{F}}=\langle -y,x,0\rangle$ and $S$ is the surface with parameterization $\mathbf{\text{r}}(u,v)=\langle u,v^{2}-u,u+v\rangle ,0\le u<3,0\le v\le 4.$
+\begin{solution}
+The tangent vectors are $\mathbf{\text{t}}_{u}=\langle 1,-1,1\rangle$ and $\mathbf{\text{t}}_{v}=\langle 0,2v,1\rangle .$ Therefore,
+
+\[
+\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}=\langle -1-2v,-1,2v\rangle .
+\]
+
+By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793617076}{Equation 6.21},
+
+\[
+\begin{array}{rl} \iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}} & =\int _{0}^{4}\int _{0}^{3}\mathbf{\text{F}}(\mathbf{\text{r}}(u,v))\cdot (\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v})dudv \\ & =\int _{0}^{4}\int _{0}^{3}\langle u-v^{2},u,0\rangle \cdot \langle -1-2v,-1,2v\rangle \, dudv \\ & =\int _{0}^{4}\int _{0}^{3}[(u-v^{2})(-1-2v)-u]dudv \\ & =\int _{0}^{4}\int _{0}^{3}(2v^{3}+v^{2}-2uv-2u)dudv \\ & ={\int _{0}^{4}[2v^{3}u+v^{2}u-vu^{2}-u^{2}]}_{0}^{3}dv \\ & =\int _{0}^{4}(6v^{3}+3v^{2}-9v-9)dv \\ & ={\left[ \dfrac{3v^{4}}{2}+v^{3}-\dfrac{9v^{2}}{2}-9v \right] }_{0}^{4} \\ & =340. \end{array}
+\]
+
+Therefore, the flux of \textbf{F} across \emph{S} is 340.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.58}
+\label{cp-6-58}
+Calculate surface integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}=\langle 0,-z,y\rangle$ and \emph{S} is the portion of the unit sphere in the first octant with outward orientation.
+\begin{solution}
+0
+\end{solution}
+\end{exercise}
+
+\begin{example}[Calculating Mass Flow Rate]
+\boxnumber{6.71}
+\label{ex-6-71}
+Let $\mathbf{\text{v}}(x,y,z)=\langle 2x,2y,z\rangle$ represent a velocity field (with units of meters per second) of a fluid with constant density 80 kg/m$^{\text{3}}$. Let \emph{S} be hemisphere $x^{2}+y^{2}+z^{2}=9$ with $z\ge 0$ such that \emph{S} is oriented outward. Find the mass flow rate of the fluid across \emph{S}.
+\begin{solution}
+A parameterization of the surface is
+
+\[
+\mathbf{\text{r}}(\phi ,\theta )=\langle 3\, \cos \, \theta \, \sin \, \phi ,3\, \sin \, \theta \, \sin \, \phi ,3\, \cos \, \phi \rangle ,0\le \theta \le 2\pi ,0\le \phi \le \pi /2.
+\]
+
+As in Example \ref{ex-6-64}, the tangent vectors are
+
+\[
+\mathbf{\text{t}}_{\theta}=\langle -3\, \sin \, \theta \, \sin \, \phi ,3\, \cos \, \theta \, \sin \, \phi ,0\rangle \, \text{and}\, \mathbf{\text{t}}_{\phi}=\langle 3\, \cos \, \theta \, \cos \, \phi ,3\, \sin \, \theta \, \cos \, \phi ,-3\, \sin \, \phi \rangle ,
+\]
+
+and their cross product is
+
+\[
+\mathbf{\text{t}}_{\phi}\, \times \, \mathbf{\text{t}}_{\theta}=\langle 9\, \cos \, \theta \, {\sin }^{2}\phi ,9\, \sin \, \theta \, {\sin }^{2}\phi ,9\, \sin \, \phi \, \cos \, \phi \rangle .
+\]
+
+Notice that each component of the cross product is positive, and therefore this vector gives the outward orientation. Therefore we use the orientation $\mathbf{\text{N}}=\langle 9\, \cos \, \theta \, {\sin }^{2}\phi ,9\, \sin \, \theta \, {\sin }^{2}\phi ,9\, \sin \, \phi \, \cos \, \phi \rangle$ for the sphere.
+
+By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167794209510}{[link]},
+
+\[
+\begin{array}{rl} \iint _{S}\rho \mathbf{\text{v}}\cdot d\mathbf{\text{S}} & =80\int _{0}^{2\pi}\int _{0}^{\pi /2}\mathbf{\text{v}}(\mathbf{\text{r}}(\phi ,\theta ))\cdot (\mathbf{\text{t}}_{\phi}\, \times \, \mathbf{\text{t}}_{\theta})d\phi d\theta \\ & =80\int _{0}^{2\pi}\int _{0}^{\pi /2} \\ & =80\int _{0}^{2\pi}\int _{0}^{\pi /2}\begin{array}{l} \langle 6\, \cos \, \theta \, \sin \, \phi ,6\, \sin \, \theta \, \sin \, \phi ,3\, \cos \, \phi \rangle \\ \cdot \langle 9\, \cos \, \theta \, {\sin }^{2}\phi ,9\, \sin \, \theta \, {\sin }^{2}\phi ,9\, \sin \, \phi \, \cos \, \phi \rangle d\phi d\theta \end{array} \\ & =80\int _{0}^{2\pi}\int _{0}^{\pi /2}54\, {\sin }^{3}\phi +27\, {\cos }^{2}\phi \, \sin \, \phi d\phi d\theta \\ & =80\int _{0}^{2\pi}\int _{0}^{\pi /2}54(1-{\cos }^{2}\phi )\sin \, \phi +27\, {\cos }^{2}\phi \, \sin \, \phi d\phi d\theta \\ & =80\int _{0}^{2\pi}\int _{0}^{\pi /2}54\, \sin \, \phi -27\, {\cos }^{2}\phi \, \sin \, \phi d\phi d\theta \\ & =80\int _{0}^{2\pi}{[-54\, \cos \, \phi +9\, {\cos }^{3}\phi ]}_{\phi =0}^{\phi =2\pi}d\theta \\ & =80\int _{0}^{2\pi}45d\theta =7200\pi . \end{array}
+\]
+
+Therefore, the mass flow rate is $7200\pi \, \text{kg}/\sec /\text{m}^{2}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.59}
+\label{cp-6-59}
+Let $\mathbf{\text{v}}(x,y,z)=\langle x^{2}+y^{2},z,4y\rangle$ m/sec represent a velocity field of a fluid with constant density 100 kg/m$^{\text{3}}$. Let \emph{S} be the half-cylinder $\mathbf{\text{r}}(u,v)=\langle \cos \, u,\sin \, u,v\rangle ,0\le u\le \pi ,0\le v\le 2$ oriented outward. Calculate the mass flux of the fluid across \emph{S}.
+\begin{solution}
+400 kg/sec/m
+\end{solution}
+\end{exercise}
+
+In Example \ref{ex-6-71}, we computed the mass flux, which is the rate of mass flow per unit area. If we want to find the flow rate (measured in volume per time) instead, we can use flux integral $\iint _{S}\mathbf{v}\cdot \mathbf{N}dS,$ which leaves out the density. Since the flow rate of a fluid is measured in volume per unit time, flow rate does not take mass into account. Therefore, we have the following characterization of the flow rate of a fluid with velocity \textbf{v} across a surface \emph{S}:
+
+\[
+\text{Flow rate of fluid across}\, S=\iint _{S}v\cdot d\mathbf{S}.
+\]
+
+To compute the flow rate of the fluid in Example \ref{ex-6-71}, we simply remove the density constant, which gives a flow rate of $90\pi {\, \text{m}}^{3}/\sec .$
+
+Both mass flux and flow rate are important in physics and engineering. Mass flux measures how much mass is flowing across a surface; flow rate measures how much volume of fluid is flowing across a surface.
+
+In addition to modeling fluid flow, surface integrals can be used to model heat flow. Suppose that the temperature at point $(x,y,z)$ in an object is $T(x,y,z).$ Then the \textbf{heat flow} is a vector field proportional to the negative temperature gradient in the object. To be precise, the heat flow is defined as vector field $\mathbf{\text{F}}=-k\nabla T,$ where the constant \emph{k} is the \emph{thermal conductivity} of the substance from which the object is made (this constant is determined experimentally). The rate of heat flow across surface \emph{S} in the object is given by the flux integral
+
+\[
+\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\iint _{S}-k\nabla T\cdot d\mathbf{\text{S}}.
+\]
+
+\begin{example}[Calculating Heat Flow]
+\boxnumber{6.72}
+\label{ex-6-72}
+A cast-iron solid cylinder is given by inequalities $x^{2}+y^{2}\le 1,$ $1\le z\le 4.$ The temperature at point $(x,y,z)$ in a region containing the cylinder is $T(x,y,z)=(x^{2}+y^{2})z.$ Given that the thermal conductivity of cast iron is 55, find the heat flow across the boundary of the solid if this boundary is oriented outward.
+\begin{solution}
+Let \emph{S} denote the boundary of the object. To find the heat flow, we need to calculate flux integral $\iint _{S}-k\nabla T\cdot d\mathbf{\text{S}}.$ Notice that \emph{S} is not a smooth surface but is piecewise smooth, since \emph{S} is the union of three smooth surfaces (the circular top and bottom, and the cylindrical side). Therefore, we calculate three separate integrals, one for each smooth piece of \emph{S}. Before calculating any integrals, note that the gradient of the temperature is $\nabla T=\langle 2xz,2yz,x^{2}+y^{2}\rangle .$
+
+First we consider the circular bottom of the object, which we denote $S_{1}.$ We can see that $S_{1}$ is a circle of radius 1 centered at point $(0,0,1),$ sitting in plane $z=1.$ This surface has parameterization $\mathbf{\text{r}}(u,v)=\langle v\, \cos \, u,v\, \sin \, u,1\rangle ,0\le u<2\pi ,0\le v\le 1.$ Therefore,
+
+\[
+\mathbf{\text{t}}_{u}=\langle -v\, \sin \, u,v\, \cos \, u,0\rangle \, \text{and}\, \mathbf{\text{t}}_{v}=\langle \cos \, u,v\, \sin \, u,0\rangle ,
+\]
+
+and
+
+\[
+\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}=\langle 0,0,-v\, {\sin }^{2}u-v\, {\cos }^{2}u\rangle =\langle 0,0,-v\rangle .
+\]
+
+Since the surface is oriented outward and $S_{1}$ is the bottom of the object, it makes sense that this vector points downward. By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793617076}{Equation 6.21}, the heat flow across $S_{1}$ is
+
+\[
+\begin{array}{rl} \iint _{S_{1}}-k\nabla T\cdot d\mathbf{\text{S}} & =-55\int _{0}^{2\pi}\int _{0}^{1}\nabla T(u,v)\cdot (\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v})dvdu \\ & =-55\int _{0}^{2\pi}\int _{0}^{1}\langle 2v\, \cos \, u,2v\, \sin \, u,v^{2}{\cos }^{2}u+v^{2}{\sin }^{2}u\rangle \cdot \langle 0,0,-v\rangle dvdu \\ & =-55\int _{0}^{2\pi}\int _{0}^{1}\langle 2v\, \cos \, u,2v\, \sin \, u,v^{2}\rangle \cdot \langle 0,0,-v\rangle dvdu \\ & =-55\int _{0}^{2\pi}\int _{0}^{1}-v^{3}dvdu=-55\int _{0}^{2\pi}-\dfrac{1}{4}du=\dfrac{55\pi}{2}. \end{array}
+\]
+
+Now let’s consider the circular top of the object, which we denote $S_{2}.$ We see that $S_{2}$ is a circle of radius 1 centered at point $(0,0,4),$ sitting in plane $z=4.$ This surface has parameterization $\mathbf{\text{r}}(u,v)=\langle v\, \cos \, u,v\, \sin \, u,4\rangle ,0\le u<2\pi ,0\le v\le 1.$ Therefore,
+
+\[
+\mathbf{\text{t}}_{u}=\langle -v\, \sin \, u,v\, \cos \, u,0\rangle \, \text{and}\, \mathbf{\text{t}}_{v}=\langle \cos \, u,v\, \sin \, u,0\rangle ,
+\]
+
+and
+
+\[
+\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}=\langle 0,0,-v\, {\sin }^{2}u-v\, {\cos }^{2}u\rangle =\langle 0,0,-v\rangle .
+\]
+
+Since the surface is oriented outward and $S_{1}$ is the top of the object, we instead take vector $\mathbf{\text{t}}_{v}\, \times \, \mathbf{\text{t}}_{u}=\langle 0,0,v\rangle .$ By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793617076}{Equation 6.21}, the heat flow across $S_{1}$ is
+
+\[
+\begin{array}{rl} \int \int _{S_{2}}-k\nabla T\cdot d\mathbf{\text{S}} & =-55\int _{0}^{2\pi}\int _{0}^{1}\nabla T(u,v)\cdot (\mathbf{\text{t}}_{v}\, \times \, \mathbf{\text{t}}_{u})dvdu \\ & =-55\int _{0}^{2\pi}\int _{0}^{1}\langle 8v\, \cos \, u,8v\, \sin \, u,v^{2}{\cos }^{2}u+v^{2}{\sin }^{2}u\rangle \cdot \langle 0,0,v\rangle dvdu \\ & =-55\int _{0}^{2\pi}\int _{0}^{1}\langle 8v\, \cos \, u,8v\, \sin \, u,v^{2}\rangle \cdot \langle 0,0,v\rangle dvdu \\ & =-55\int _{0}^{2\pi}\int _{0}^{1}v^{3}dvdu=-\dfrac{55\pi}{2}. \end{array}
+\]
+
+Last, let’s consider the cylindrical side of the object. This surface has parameterization $\mathbf{\text{r}}(u,v)=\langle \cos \, u,\sin \, u,v\rangle ,0\le u<2\pi ,1\le v\le 4.$ By Example \ref{ex-6-66}, we know that $\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}=\langle \cos \, u,\sin \, u,0\rangle .$ By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793617076}{Equation 6.21},
+
+\[
+\begin{array}{rl} \iint _{S_{3}}-k\nabla T\cdot d\mathbf{\text{S}} & =-55\int _{0}^{2\pi}\int _{1}^{4}\nabla T(u,v)\cdot (\mathbf{\text{t}}_{v}\, \times \, \mathbf{\text{t}}_{u})dvdu \\ & =-55\int _{0}^{2\pi}\int _{1}^{4}\langle 2v\, \cos \, u,2v\, \sin \, u,{\cos }^{2}u+{\sin }^{2}u\rangle \cdot \langle \cos \, u,\sin \, u,0\rangle dvdu \\ & =-55\int _{0}^{2\pi}\int _{0}^{1}\langle 2v\, \cos \, u,2v\, \sin \, u,1\rangle \cdot \langle \cos \, u,\sin \, u,0\rangle dvdu \\ & =-55\int _{0}^{2\pi}\int _{0}^{1}(2v\, {\cos }^{2}u+2v\, {\sin }^{2}u)dvdu \\ & =-55\int _{0}^{2\pi}\int _{0}^{1}2vdvdu=-55\int _{0}^{2\pi}du=-110\pi . \end{array}
+\]
+
+Therefore, the rate of heat flow across \emph{S} is $\frac{55\pi}{2}-\frac{55\pi}{2}-110\pi =-110\pi .$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.60}
+\label{cp-6-60}
+A cast-iron solid ball is given by inequality $x^{2}+y^{2}+z^{2}\le 1.$ The temperature at a point in a region containing the ball is $T(x,y,z)=\frac{1}{3}(x^{2}+y^{2}+z^{2}).$ Find the heat flow across the boundary of the solid if this boundary is oriented outward.
+\begin{solution}
+$-\frac{440\pi}{3}$
+\end{solution}
+\end{exercise}

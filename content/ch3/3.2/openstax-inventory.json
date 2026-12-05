@@ -1,0 +1,267 @@
+{
+  "figures": [
+    "3.5"
+  ],
+  "definitions": 3,
+  "rules": [],
+  "theorems": [
+    "3.2",
+    "3.3"
+  ],
+  "examples": [
+    {
+      "number": "3.4",
+      "title": "Finding the Derivative of a Vector-Valued Function",
+      "has_solution": true
+    },
+    {
+      "number": "3.5",
+      "title": "Calculating the Derivative of Vector-Valued Functions",
+      "has_solution": true
+    },
+    {
+      "number": "3.6",
+      "title": "Using the Properties of Derivatives of Vector-Valued Functions",
+      "has_solution": true
+    },
+    {
+      "number": "3.7",
+      "title": "Finding a Unit Tangent Vector",
+      "has_solution": true
+    },
+    {
+      "number": "3.8",
+      "title": "Integrating Vector-Valued Functions",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "3.4",
+    "3.5",
+    "3.6",
+    "3.7",
+    "3.8"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100",
+    "101"
+  ],
+  "exercises_with_answer": [
+    "41",
+    "43",
+    "45",
+    "47",
+    "49",
+    "51",
+    "53",
+    "55",
+    "57",
+    "59",
+    "61",
+    "63",
+    "65",
+    "67",
+    "69",
+    "71",
+    "73",
+    "75",
+    "77",
+    "79",
+    "81",
+    "83",
+    "85",
+    "87",
+    "89",
+    "91",
+    "93",
+    "95",
+    "97",
+    "99",
+    "101"
+  ],
+  "exercises_without_answer": [
+    "42",
+    "44",
+    "46",
+    "48",
+    "50",
+    "52",
+    "54",
+    "56",
+    "58",
+    "60",
+    "62",
+    "64",
+    "66",
+    "68",
+    "70",
+    "72",
+    "74",
+    "76",
+    "78",
+    "80",
+    "82",
+    "84",
+    "86",
+    "88",
+    "90",
+    "92",
+    "94",
+    "96",
+    "98",
+    "100"
+  ],
+  "equations": 29,
+  "inline_math": 192,
+  "images_unnumbered": [
+    "image-3-2-1.jpg",
+    "image-3-2-2.jpg",
+    "image-3-2-3.jpg",
+    "image-3-2-4.jpg",
+    "image-3-2-5.jpg",
+    "image-3-2-6.jpg",
+    "image-3-2-7.jpg",
+    "image-3-2-8.jpg",
+    "image-3-2-9.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Derivatives of Vector-Valued Functions",
+    "Tangent Vectors and Unit Tangent Vectors",
+    "Integrals of Vector-Valued Functions"
+  ],
+  "images": [
+    {
+      "file": "fig-3-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f6a916b3566493e14a33f30037235051e34f82fd",
+      "alt": "This figure is the graph of a circle represented by the vector-valued function r(t) = cost i + sint j. It is a circle centered at the origin with radius of 1, and counter-clockwise orientation. It has a vector from the origin pointing to the curve and labeled r(pi/6). At the same point on the circle there is a tangent vector labeled “r’(pi/6)”.",
+      "openstax_width": "342",
+      "openstax_height": "346"
+    },
+    {
+      "file": "image-3-2-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/367b50dcc82f2de5d7bb375e7be7b57e6dde0c3b",
+      "alt": "This figure is a 3 dimensional graph. It is a curve inside of a box. The curve starts at the bottom of the box and spirals around the middle, with upward orientation.",
+      "openstax_width": "187",
+      "openstax_height": "581"
+    },
+    {
+      "file": "image-3-2-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1316abc81c6fd6588edfeb29137aaeeb68ff2f51",
+      "alt": "This figure has two graphs. The first graph is inside a 3 dimensional box. It has a lattice-look to the graph in the middle of the box, crossing over itself. The second graph is the same as the first, with a different position of the box for a different perspective of the lattice-looking curve.",
+      "openstax_width": "399",
+      "openstax_height": "669"
+    },
+    {
+      "file": "image-3-2-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8cba493e64371ce772b9a087266f3211e5fc2fab",
+      "alt": "This figure is a 3 dimensional graph. It is inside of a box. The box represents an octant. The curve in the graph starts at the lower left corner of the box and bends upward and out towards the other end of the box.",
+      "openstax_width": "450",
+      "openstax_height": "455"
+    },
+    {
+      "file": "image-3-2-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7cb3dddfe5e68e9cf50ff793fd4f437b1fcacad9",
+      "alt": "This figure is a graph of a curve in 3 dimensions. The curve has asymptotes and from the above view, the curve resembles the secant function.",
+      "openstax_width": "406",
+      "openstax_height": "318"
+    },
+    {
+      "file": "image-3-2-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b09378d888935fcffab25a91f427c76a9d293aa4",
+      "alt": "This figure is the graph of a circle centered at the origin with radius of 3. The orientation of the circle is counter-clockwise. Also, in the fourth quadrant there are two vectors. The first starts on the circle and terminates at the origin. The second vector is tangent at the same point in the fourth quadrant towards the x-axis.",
+      "openstax_width": "319",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-3-2-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/08cfe2d8ed77893e0e514d084daf19dbaf3d2bb8",
+      "alt": "This figure is the graph of a curve in 3 dimensions. The curve is inside of a box. The box represents an octant. The curve begins at the bottom of the box to the left and curves upward to the top right corner.",
+      "openstax_width": "198",
+      "openstax_height": "396"
+    },
+    {
+      "file": "image-3-2-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/399450910ec277c381480443735a73abdac4397d",
+      "alt": "This figure is the graph of a curve in 3 dimensions. The curve is inside of a box. The box represents an octant. The curve is a helix and begins at the bottom of the box to the right and spirals upward.",
+      "openstax_width": "285",
+      "openstax_height": "610"
+    },
+    {
+      "file": "image-3-2-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d85d8d080ffc5b001d041abb943b66e9259dab06",
+      "alt": "This figure is the graph of a curve in 3 dimensions. The curve is inside of a box. The box represents an octant. The curve has asymptotes that are the diagonals of the box. The curve is hyperbolic.",
+      "openstax_width": "454",
+      "openstax_height": "321"
+    },
+    {
+      "file": "image-3-2-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/54c51de8ed1e853e8a23f27b3ebc8214bf72a7f5",
+      "alt": "This figure is the graph of a hyperbolic curve. The y-axis is a vertical asymptote and the x-axis is the horizontal asymptote.",
+      "openstax_width": "342",
+      "openstax_height": "498"
+    }
+  ],
+  "answers_found": 36,
+  "unmapped_mathml": []
+}

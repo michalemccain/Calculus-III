@@ -1,0 +1,544 @@
+%---
+% chapter: 5
+% section: 7
+% subsection: 5
+% title: Section 5.7 Exercises
+%---
+% Source: OpenStax Calculus Volume 3, section 5.7, https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In the following exercises, the function $T:S\to R,T(u,v)=(x,y)$ on the region $S=\{(u,v)|0\le u\le 1,0\le v\le 1\}$ bounded by the unit square is given, where $R\subset \mathbb{R}^{2}$ is the image of $S$ under $T.$
+
+\begin{enumerate}[a.]
+\item Justify that the function $T$ is a $C^{1}$ transformation.
+\item Find the images of the vertices of the unit square $S$ through the function $T.$
+\item Determine the image $R$ of the unit square $S$ and graph it.
+\end{enumerate}
+
+\begin{exercise}
+\boxnumber{356}
+\label{exr-5-7-356}
+$x=2u,y=3v$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{357}
+\label{exr-5-7-357}
+$x=\frac{u}{2},y=\frac{v}{3}$
+\begin{solution}
+a. $T(u,v)=(g(u,v),h(u,v)),x=g(u,v)=\frac{u}{2}$ and $y=h(u,v)=\frac{v}{3}.$ The functions $g$ and $h$ are continuous and differentiable, and the partial derivatives $g_{u}(u,v)=\frac{1}{2},$ $g_{v}(u,v)=0,h_{u}(u,v)=0\, \text{and}\, h_{v}(u,v)=\frac{1}{3}$ are continuous on $S;$ b. $T(0,0)=(0,0),$ $T(1,0)=\left( \frac{1}{2},0 \right) ,T(0,1)=\left( 0,\frac{1}{3} \right) ,$ and $T(1,1)=\left( \frac{1}{2},\frac{1}{3} \right) ;$ c. $R$ is the rectangle of vertices $(0,0),\left( \frac{1}{2},0 \right) ,\left( \frac{1}{2},\frac{1}{3} \right) ,\text{and}\, \left( 0,\frac{1}{3} \right)$ in the $xy\text{-plane;}$ the following figure.
+
+\rasterimage{image-5-7-1.jpg}{A rectangle with one corner at the origin, horizontal length 0.5, and vertical height 0.34.}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{358}
+\label{exr-5-7-358}
+$x=u-v,y=u+v$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{359}
+\label{exr-5-7-359}
+$x=2u-v,y=u+2v$
+\begin{solution}
+a. $T(u,v)=(g(u,v),h(u,v)),x=g(u,v)=2u-v,$ and $y=h(u,v)=u+2v.$ The functions $g$ and $h$ are continuous and differentiable, and the partial derivatives $g_{u}(u,v)=2,$ $g_{v}(u,v)=-1,$ $h_{u}(u,v)=1,$ and $h_{v}(u,v)=2$ are continuous on $S;$ b. $T(0,0)=(0,0),$ $T(1,0)=(2,1),$ $T(0,1)=(-1,2),$ and $T(1,1)=(1,3);$ c. $R$ is the sqaure of vertices $(0,0),(2,1),(1,3),\text{and}\, (-1,2)$ in the $xy\text{-plane;}$ see the following figure.
+
+\rasterimage{image-5-7-2.jpg}{A square of side length square root of 5 with one corner at the origin and another at (2, 1).}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{360}
+\label{exr-5-7-360}
+$x=u^{2},y=v^{2}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{361}
+\label{exr-5-7-361}
+$x=u^{3},y=v^{3}$
+\begin{solution}
+a. $T(u,v)=(g(u,v),h(u,v)),x=g(u,v)=u^{3},$ and $y=h(u,v)=v^{3}.$ The functions $g$ and $h$ are continuous and differentiable, and the partial derivatives $g_{u}(u,v)=3u^{2},$ $g_{v}(u,v)=0,$ $h_{u}(u,v)=0,$ and $h_{v}(u,v)=3v^{2}$ are continuous on $S;$ b. $T(0,0)=(0,0),$ $T(1,0)=(1,0),$ $T(0,1)=(0,1),$ and $T(1,1)=(1,1);$ c. $R$ is the unit square in the $xy\text{-plane;}$ see the following figure.
+
+\rasterimage{image-5-7-3.jpg}{A Cartesian coordinate graph with axes ranging from 0 to 1 on both x (horizontal) and y (vertical) axes, displaying an empty plot area with no data or functions presented.}
+\end{solution}
+\end{exercise}
+
+In the following exercises, determine whether the transformations $T:S\to R$ are one-to-one or not.
+
+\begin{exercise}
+\boxnumber{362}
+\label{exr-5-7-362}
+$x=u^{2},y=v^{2},\text{where}\, S$ is the rectangle of vertices $(-1,0),(1,0),(1,1),\text{and}\, (-1,1).$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{363}
+\label{exr-5-7-363}
+$x=u^{4},y=u^{2}+v,\text{where}\, S$ is the triangle of vertices $(-2,0),(2,0),\text{and}\, (0,2).$
+\begin{solution}
+$T$ is not one-to-one: two points of $S$ have the same image. Indeed, $T(-2,0)=T(2,0)=(16,4).$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{364}
+\label{exr-5-7-364}
+$x=2u,y=3v,\text{where}\, S$ is the square of vertices $(-1,1),(-1,-1),(1,-1),\text{and}\, (1,1).$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{365}
+\label{exr-5-7-365}
+$T(u,v)=(2u-v,u),$ where $S$ is the triangle of vertices $(-1,1),(-1,-1),\text{and}\, (1,-1).$
+\begin{solution}
+$T$ is one-to-one: We argue by contradiction. $T(u_{1},v_{1})=T(u_{2},v_{2})$ implies $2u_{1}-v_{1}=2u_{2}-v_{2}$ and $u_{1}=u_{2}.$ Thus, $u_{1}=u_{2}$ and $v_{1}=v_{2}.$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{366}
+\label{exr-5-7-366}
+$x=u+v+w,y=u+v,z=w,$ where $S=R=\mathbb{R}^{3}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{367}
+\label{exr-5-7-367}
+$x=u^{2}+v+w,y=u^{2}+v,z=w,$ where $S=R=\mathbb{R}^{3}.$
+\begin{solution}
+$T$ is not one-to-one: $T(1,v,w)=(-1,v,w)$
+\end{solution}
+\end{exercise}
+
+In the following exercises, the transformations $T:S\to R$ are one-to-one. Find their related inverse transformations $T^{-1}:R\to S.$
+
+\begin{exercise}
+\boxnumber{368}
+\label{exr-5-7-368}
+$x=4u,y=5v,$ where $S=R=\mathbb{R}^{2}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{369}
+\label{exr-5-7-369}
+$x=u+2v,y=-u+v,$ where $S=R=\mathbb{R}^{2}.$
+\begin{solution}
+$u=\frac{x-2y}{3},v=\frac{x+y}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{370}
+\label{exr-5-7-370}
+$x=e^{2u+v},y=e^{u-v},$ where $S=\mathbb{R}^{2}$ and $R=\{(x,y)|x>0,y>0\}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{371}
+\label{exr-5-7-371}
+$x=\ln \, u,y=\ln (uv),$ where $S=\{(u,v)|u>0,v>0\}$ and $R=\mathbb{R}^{2}.$
+\begin{solution}
+$u=e^{x},v=e^{-x+y}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{372}
+\label{exr-5-7-372}
+$x=u+v+w,y=3v,z=2w,$ where $S=R=\mathbb{R}^{3}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{373}
+\label{exr-5-7-373}
+$x=u+v,y=v+w,z=u+w,$ where $S=R=\mathbb{R}^{3}.$
+\begin{solution}
+$u=\frac{x-y+z}{2},v=\frac{x+y-z}{2},w=\frac{-x+y+z}{2}$
+\end{solution}
+\end{exercise}
+
+In the following exercises, the transformation $T:S\to R,T(u,v)=(x,y)$ and the region $R\subset \mathbb{R}^{2}$ are given. Find the region $S\subset \mathbb{R}^{2}.$
+
+\begin{exercise}
+\boxnumber{374}
+\label{exr-5-7-374}
+$x=au,y=bv,R=\{(x,y)|x^{2}+y^{2}\le a^{2}b^{2}\},$ where $a,b>0$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{375}
+\label{exr-5-7-375}
+$x=au,y=bv,R=\left\{ (x,y)|\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}\le 1 \right\} ,$ where $a,b>0$
+\begin{solution}
+$S=\{(u,v)|u^{2}+v^{2}\le 1\}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{376}
+\label{exr-5-7-376}
+$x=\frac{u}{a},y=\frac{v}{b},z=\frac{w}{c},$ $R=\{(x,y)|x^{2}+y^{2}+z^{2}\le 1\},$ where $a,b,c>0$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{377}
+\label{exr-5-7-377}
+$x=au,y=bv,z=cw,R=\left\{ (x,y)|\frac{x^{2}}{a^{2}}-\frac{y^{2}}{b^{2}}-\frac{z^{2}}{c^{2}}\le 1,z>0 \right\} ,$ where $a,b,c>0$
+\begin{solution}
+$R=\{(u,v,w)|u^{2}-v^{2}-w^{2}\le 1,w>0\}$
+\end{solution}
+\end{exercise}
+
+In the following exercises, find the Jacobian $J$ of the transformation.
+
+\begin{exercise}
+\boxnumber{378}
+\label{exr-5-7-378}
+$x=u+2v,y=-u+v$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{379}
+\label{exr-5-7-379}
+$x=\frac{u^{3}}{2},y=\frac{v}{u^{2}}$
+\begin{solution}
+$\frac{3}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{380}
+\label{exr-5-7-380}
+$x=e^{2u-v},y=e^{u+v}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{381}
+\label{exr-5-7-381}
+$x=ue^{v},y=e^{-v}$
+\begin{solution}
+$-1$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{382}
+\label{exr-5-7-382}
+$x=u\, \cos (e^{v}),y=u\, \sin (e^{v})$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{383}
+\label{exr-5-7-383}
+$x=v\, \sin (u^{2}),y=v\, \cos (u^{2})$
+\begin{solution}
+$2uv$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{384}
+\label{exr-5-7-384}
+$x=u\, \cosh \, v,y=u\, \sinh \, v,z=w$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{385}
+\label{exr-5-7-385}
+$x=v\, \cosh \left( \frac{1}{u} \right) ,y=v\, \sinh \left( \frac{1}{u} \right) ,z=u+w^{2}$
+\begin{solution}
+$\frac{2vw}{u^{2}}\text{or}\frac{2w(u+w^{2})}{u^{2}}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{386}
+\label{exr-5-7-386}
+$x=u+v,y=v+w,z=u$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{387}
+\label{exr-5-7-387}
+$x=u-v,y=u+v,z=u+v+w$
+\begin{solution}
+$2$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{388}
+\label{exr-5-7-388}
+The triangular region $R$ with the vertices $(0,0),(1,1),\text{and}\, (1,2)$ is shown in the following figure.
+
+\rasterimage{image-5-7-4.jpg}{A triangle with corners at the origin, (1, 1), and (1, 2).}
+
+\begin{enumerate}[a.]
+\item Find a transformation $T:S\to R,$ $T(u,v)=(x,y)=(au+bv,cu+dv),$ where $a,b,c,$ and $d$ are real numbers with $ad-bc\ne 0$ such that $T^{-1}(0,0)=(0,0),T^{-1}(1,1)=(1,0),$ and $T^{-1}(1,2)=(0,1).$
+\item Use the transformation $T$ to find the area $A(R)$ of the region $R.$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{389}
+\label{exr-5-7-389}
+The triangular region $R$ with the vertices $(0,0),(2,0),\text{and}\, (1,3)$ is shown in the following figure.
+
+\rasterimage{image-5-7-5.jpg}{A triangle with corners at the origin, (2, 0), and (1, 3).}
+
+\begin{enumerate}[a.]
+\item Find a transformation $T:S\to R,$ $T(u,v)=(x,y)=(au+bv,cu+dv),$ where $a,b,c$ and $d$ are real numbers with $ad-bc\ne 0$ such that $T^{-1}(0,0)=(0,0),$ $T^{-1}(2,0)=(1,0),$ and $T^{-1}(1,3)=(0,1).$
+\item Use the transformation $T$ to find the area $A(R)$ of the region $R.$
+\end{enumerate}
+\begin{solution}
+a. $T(u,v)=(2u+v,3v);$ b. The area of $R$ is \newline $A(R)=\int _{0}^{3}\, \int _{y/3}^{(6-y)/3}dx\, dy=\int _{0}^{1}\, \int _{0}^{1-u}\left| \dfrac{\partial (x,y)}{\partial (u,v)} \right| dv\, du=\int _{0}^{1}\, \int _{0}^{1-u}6dv\, du=3.$
+\end{solution}
+\end{exercise}
+
+In the following exercises, use the transformation $u=y-x,v=y,$ to evaluate the integrals on the parallelogram $R$ of vertices $(0,0),(1,0),(2,1),\text{and}\, (1,1)$ shown in the following figure.
+
+\rasterimage{image-5-7-6.jpg}{A rhombus with corners at the origin, (1, 0), (1, 1), and (2, 1).}
+
+\begin{exercise}
+\boxnumber{390}
+\label{exr-5-7-390}
+$\iint _{R}(y-x)dA$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{391}
+\label{exr-5-7-391}
+$\iint _{R}(y^{2}-xy)dA$
+\begin{solution}
+$-\frac{1}{4}$
+\end{solution}
+\end{exercise}
+
+In the following exercises, use the transformation $y-x=u,x+y=v$ to evaluate the integrals on the square $R$ determined by the lines $y=x,y=-x+2,y=x+2,$ and $y=-x$ shown in the following figure.
+
+\rasterimage{image-5-7-7.jpg}{A square with side lengths square root of 2 rotated 45 degrees with one corner at the origin and another at (1, 1).}
+
+\begin{exercise}
+\boxnumber{392}
+\label{exr-5-7-392}
+$\iint _{R}e^{x+y}dA$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{393}
+\label{exr-5-7-393}
+$\iint _{R}\sin (x-y)dA$
+\begin{solution}
+$-1+\cos \, 2$
+\end{solution}
+\end{exercise}
+
+In the following exercises, use the transformation $x=u,5y=v$ to evaluate the integrals on the region $R$ bounded by the ellipse $x^{2}+25y^{2}=1$ shown in the following figure.
+
+\rasterimage{image-5-7-8.jpg}{An ellipse with center at the origin, major axis 2, and minor 0.4.}
+
+\begin{exercise}
+\boxnumber{394}
+\label{exr-5-7-394}
+$\iint _{R}\sqrt{x^{2}+25y^{2}}\, dA$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{395}
+\label{exr-5-7-395}
+${\iint _{R}(x^{2}+25y^{2})}^{2}dA$
+\begin{solution}
+$\frac{\pi}{15}$
+\end{solution}
+\end{exercise}
+
+In the following exercises, use the transformation $u=x+y,v=x-y$ to evaluate the integrals on the trapezoidal region $R$ determined by the points $(1,0),(2,0),(0,2\text{)},\text{and}\, (0,1)$ shown in the following figure.
+
+\rasterimage{image-5-7-9.jpg}{A trapezoid with corners at (1, 0), (0, 1), (0, 2), and (2, 0).}
+
+\begin{exercise}
+\boxnumber{396}
+\label{exr-5-7-396}
+$\iint _{R}(x^{2}-2xy+y^{2})e^{x+y}dA$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{397}
+\label{exr-5-7-397}
+$\iint _{R}(x^{3}+3x^{2}y+3xy^{2}+y^{3})dA$
+\begin{solution}
+$\frac{31}{5}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{398}
+\label{exr-5-7-398}
+The circular annulus sector $R$ bounded by the circles $4x^{2}+4y^{2}=1$ and $9x^{2}+9y^{2}=64,$ the line $x=y\sqrt{3},$ and the $y\text{-axis}$ is shown in the following figure. Find a transformation $T$ from a rectangular region $S$ in the $r\theta \text{-plane}$ to the region $R$ in the $xy\text{-plane.}$ Graph $S.$
+
+\rasterimage{image-5-7-10.jpg}{In the first quadrant, a section of an annulus described by an inner radius of 0.5, outer radius slightly more than 2.5, and center the origin. There is a line dividing this annulus that comes from approximately a 30 degree angle. The portion corresponding to 60 degrees is shaded.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{399}
+\label{exr-5-7-399}
+The solid $R$ bounded by the circular cylinder $x^{2}+y^{2}=9$ and the planes $z=0,z=1,$ $x=0,\text{and}\, y=0$ is shown in the following figure. Find a transformation $T$ from a cylindrical box $S$ in $r\theta z\text{-space}$ to the solid $R$ in $xyz\text{-space}.$
+
+\rasterimage{image-5-7-11.jpg}{A quarter of a cylinder with height 1 and radius 3. The center axis is the z axis.}
+\begin{solution}
+$T(r,\theta ,z)=(r\, \cos \, \theta ,r\, \sin \, \theta ,z);S=[0,3]\, \times \, \left[ 0,\frac{\pi}{2} \right] \, \times \, [0,1]$ in the $r\theta z\text{-space}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{400}
+\label{exr-5-7-400}
+Show that $\iint _{R}f\left( \sqrt{\dfrac{x^{2}}{3}+\dfrac{y^{2}}{3}} \right) dA=2\pi \sqrt{15}\int _{0}^{1}f(\rho )\rho \, d\rho ,$ where $f$ is a continuous function on $[0,1]$ and $R$ is the region bounded by the ellipse $5x^{2}+3y^{2}=15.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{401}
+\label{exr-5-7-401}
+Show that $\iiint _{R}f\left( \sqrt{16x^{2}+4y^{2}+z^{2}} \right) dV=\frac{\pi}{2}\int _{0}^{1}f(\rho )\rho ^{2}d\rho ,$ where $f$ is a continuous function on $[0,1]$ and $R$ is the region bounded by the ellipsoid $16x^{2}+4y^{2}+z^{2}=1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{402}
+\label{exr-5-7-402}
+\textbf{[T]} Find the area of the region bounded by the curves $xy=1,xy=3,y=2x,$ and $y=3x$ by using the transformation $u=xy$ and $v=\frac{y}{x}.$ Use a computer algebra system (CAS) to graph the boundary curves of the region $R.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{403}
+\label{exr-5-7-403}
+\textbf{[T]} Find the area of the region bounded by the curves $xy=2,xy=3,y=x,$ and $y=2x$ by using the transformation $u=xy$ and $v=\frac{y}{x}.$
+\begin{solution}
+The area of the region is $\ \frac{\ln 2}{2}.\$ A graph of the region is:
+
+\rasterimage{image-5-7-12.jpg}{Four lines are drawn, namely, y = 3, y = 2, y = 3/(x squared), and y = 2/(x squared). The lines y = 3 and y = 2 are parallel to each other. The lines y = 3/(x squared) and y = 2/(x squared) are curves that run somewhat parallel to each other.}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{404}
+\label{exr-5-7-404}
+Evaluate the triple integral $\int _{0}^{1}\, \int _{1}^{2}\, \int _{z}^{z+1}(y+1)dx\, dy\, dz$ by using the transformation $u=x-z,$ $v=3y,\text{and}\, w=\frac{z}{2}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{405}
+\label{exr-5-7-405}
+Evaluate the triple integral $\int _{0}^{2}\, \int _{4}^{6}\, \int _{3z}^{3z+2}(5-4y)dx\, dz\, dy$ by using the transformation $u=x-3z,v=4y,\text{and}\, w=z.$
+\begin{solution}
+$8$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{406}
+\label{exr-5-7-406}
+A transformation $T:\mathbb{R}^{2}\to \mathbb{R}^{2},T(u,v)=(x,y)$ of the form $x=au+bv,y=cu+dv,$ where $a,b,c,\text{and}\, d$ are real numbers, is called linear. Show that a linear transformation for which $ad-bc\ne 0$ maps parallelograms to parallelograms.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{407}
+\label{exr-5-7-407}
+The transformation $T_{\theta}:\mathbb{R}^{2}\to \mathbb{R}^{2},T_{\theta}(u,v)=(x,y),$ where $x=u\, \cos \, \theta -v\, \sin \, \theta ,$ $y=u\, \sin \, \theta +v\, \cos \, \theta ,$ is called a rotation of angle $\theta .$ Show that the inverse transformation of $T_{\theta}$ satisfies $T_{\theta}{}^{-1}=T_{-\theta},$ where $T_{-\theta}$ is the rotation of angle $-\theta .$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{408}
+\label{exr-5-7-408}
+\textbf{[T]} Use the results of the previous exercise to find the region $S$ in the $uv\text{-plane}$ whose image through a rotation of angle $\frac{\pi}{4}$ is the region $R$ enclosed by the ellipse $x^{2}+4y^{2}=1.$ Use a CAS to answer the following questions.
+
+\begin{enumerate}[a.]
+\item Graph the region $S.$
+\item Evaluate the integral $\iint _{S}e^{-2uv}du\, dv.$ Round your answer to two decimal places.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{409}
+\label{exr-5-7-409}
+\textbf{[T]} The transformations $T_{i}:\mathbb{R}^{2}\to \mathbb{R}^{2},$ $i=1\text{,…,}\, 4,$ defined by $T_{1}(u,v)=(u,-v),$ $T_{2}(u,v)=(-u,v),T_{3}(u,v)=(-u,-v),$ and $T_{4}(u,v)=(v,u)$ are called reflections about the $x\text{-axis},y\text{-axis},$ origin, and the line $y=x,$ respectively.
+
+\begin{enumerate}[a.]
+\item Find the image of the region $S=\{(u,v)|u^{2}+v^{2}-2u-4v+1\le 0\}$ in the $xy\text{-plane}$ through the transformation $T_{1}\circ T_{2}\circ T_{3}\circ T_{4}.$
+\item Use a CAS to graph the image of $S.$
+\item Evaluate the integral $\iint _{S}\sin (u^{2})du\, dv$ by using a CAS. Round your answer to two decimal places.
+\end{enumerate}
+\begin{solution}
+a. $R=\{(x,y)|y^{2}+x^{2}-2y-4x+1\le 0\};$ b. $R$ is graphed in the following figure;
+
+\rasterimage{image-5-7-13.jpg}{A circle with radius 2 and center (2, 1).}
+
+c. $3.16$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{410}
+\label{exr-5-7-410}
+\textbf{[T]} The transformation $T_{k,1,1}:\mathbb{R}^{3}\to \mathbb{R}^{3},T_{k,1,1}(u,v,w)=(x,y,z)$ of the form $x=ku,$ $y=v,z=w,$ where $k\ne 1$ is a positive real number, is called a stretch if $k>1$ and a compression if $0<k<1$ in the $x\text{-direction}.$ Use a CAS to evaluate the integral $\iiint _{S}e^{-(4x^{2}+9y^{2}+25z^{2})}dx\, dy\, dz$ on the solid $S=\{(x,y,z)|4x^{2}+9y^{2}+25z^{2}\le 1\}$ by considering the compression $T_{2,3,5}(u,v,w)=(x,y,z)$ defined by $x=\frac{u}{2},y=\frac{v}{3},$ and $z=\frac{w}{5}.$ Round your answer to four decimal places.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{411}
+\label{exr-5-7-411}
+\textbf{[T]} The transformation $T_{a,0}:\mathbb{R}^{2}\to \mathbb{R}^{2},T_{a,0}(u,v)=(u+av,v),$ where $a\ne 0$ is a real number, is called a shear in the $x\text{-direction}.$ The transformation, $T_{0,b}:\mathbb{R}^{2}\to \mathbb{R}^{2},T_{0,b}(u,v)=(u,bu+v),$ where $b\ne 0$ is a real number, is called a shear in the $y\text{-direction}.$
+
+\begin{enumerate}[a.]
+\item Find transformations $T_{0,2}\circ T_{3,0}.$
+\item Find the image $R$ of the trapezoidal region $S$ bounded by $u=0,v=0,v=1,$ and $v=2-u$ through the transformation $T_{0,2}\circ T_{3,0}.$
+\item Use a CAS to graph the image $R$ in the $xy\text{-plane}.$
+\item Find the area of the region $R$ by using the area of region $S.$
+\end{enumerate}
+\begin{solution}
+a. $T_{0,2}\circ T_{3,0}(u,v)=(u+3v,2u+7v);$ b. The image $R$ is the quadrilateral of vertices $(0,0),(3,7),(2,4),\text{and}\, (4,9);$ c. $S$ is graphed in the following figure;
+
+\rasterimage{image-5-7-14.jpg}{A four-sided figure with points the origin, (2, 4), (4, 9), and (3, 7).}
+
+d. $\frac{3}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{412}
+\label{exr-5-7-412}
+Use the transformation, $x=au,y=av,z=cw$ and spherical coordinates to show that the volume of a region bounded by the spheroid $\frac{x^{2}+y^{2}}{a^{2}}+\frac{z^{2}}{c^{2}}=1$ is $\frac{4\pi a^{2}c}{3}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{413}
+\label{exr-5-7-413}
+Find the volume of a football whose shape is a spheroid $\frac{x^{2}+y^{2}}{a^{2}}+\frac{z^{2}}{c^{2}}=1$ whose length from tip to tip is $11$ inches and circumference at the center is $22$ inches. Round your answer to two decimal places.
+\begin{solution}
+$\frac{2662}{3\pi}≃282.45{\, \text{in}}^{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{414}
+\label{exr-5-7-414}
+\textbf{[T]} Lamé ovals (or superellipses) are plane curves of equations ${\left( \frac{x}{a} \right) }^{n}+{\left( \frac{y}{b} \right) }^{n}=1,$ where \emph{a}, \emph{b}, and \emph{n} are positive real numbers.
+
+\begin{enumerate}[a.]
+\item Use a CAS to graph the regions $R$ bounded by Lamé ovals for $a=1,b=2,n=4$ and $n=6,$ respectively.
+\item Find the transformations that map the region $R$ bounded by the Lamé oval $x^{4}+y^{4}=1,$ also called a squircle and graphed in the following figure, into the unit disk. \newline 
+
+\rasterimage{image-5-7-15.jpg}{A square of side length 2 with rounded corners.}
+\item Use a CAS to find an approximation of the area $A(R)$ of the region $R$ bounded by $x^{4}+y^{4}=1.$ Round your answer to two decimal places.
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{415}
+\label{exr-5-7-415}
+\textbf{[T]} Lamé ovals have been consistently used by designers and architects. For instance, Gerald Robinson, a Canadian architect, has designed a parking garage in a shopping center in Peterborough, Ontario, in the shape of a superellipse of the equation ${\left( \frac{x}{a} \right) }^{n}+{\left( \frac{y}{b} \right) }^{n}=1$ with $\frac{a}{b}=\frac{9}{7}$ and $n=e.$ Use a CAS to find an approximation of the area of the parking garage in the case $a=900$ yards, $b=700$ yards, and $n=2.72$.
+\begin{solution}
+$A(R)=2,177,216\ \text{yd}^{2}$
+\end{solution}
+\end{exercise}

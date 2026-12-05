@@ -1,0 +1,332 @@
+{
+  "figures": [
+    "5.40",
+    "5.41",
+    "5.42",
+    "5.43",
+    "5.44",
+    "5.45",
+    "5.46",
+    "5.47",
+    "5.48",
+    "5.49"
+  ],
+  "definitions": 1,
+  "rules": [],
+  "theorems": [
+    "5.9",
+    "5.10",
+    "5.11"
+  ],
+  "examples": [
+    {
+      "number": "5.36",
+      "title": "Evaluating a Triple Integral",
+      "has_solution": true
+    },
+    {
+      "number": "5.37",
+      "title": "Evaluating a Triple Integral",
+      "has_solution": true
+    },
+    {
+      "number": "5.38",
+      "title": "Evaluating a Triple Integral over a General Bounded Region",
+      "has_solution": true
+    },
+    {
+      "number": "5.39",
+      "title": "Finding a Volume by Evaluating a Triple Integral",
+      "has_solution": true
+    },
+    {
+      "number": "5.40",
+      "title": "Changing the Order of Integration",
+      "has_solution": true
+    },
+    {
+      "number": "5.41",
+      "title": "Changing Integration Order and Coordinate Systems",
+      "has_solution": true
+    },
+    {
+      "number": "5.42",
+      "title": "Finding an Average Temperature",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "5.23",
+    "5.24",
+    "5.25",
+    "5.26"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "181",
+    "182",
+    "183",
+    "184",
+    "185",
+    "186",
+    "187",
+    "188",
+    "189",
+    "190",
+    "191",
+    "192",
+    "193",
+    "194",
+    "195",
+    "196",
+    "197",
+    "198",
+    "199",
+    "200",
+    "201",
+    "202",
+    "203",
+    "204",
+    "205",
+    "206",
+    "207",
+    "208",
+    "209",
+    "210",
+    "211",
+    "212",
+    "213",
+    "214",
+    "215",
+    "216",
+    "217",
+    "218",
+    "219",
+    "220",
+    "221",
+    "222",
+    "223",
+    "224",
+    "225",
+    "226",
+    "227",
+    "228",
+    "229",
+    "230",
+    "231",
+    "232",
+    "233",
+    "234",
+    "235",
+    "236",
+    "237",
+    "238",
+    "239",
+    "240"
+  ],
+  "exercises_with_answer": [
+    "181",
+    "183",
+    "185",
+    "187",
+    "191",
+    "193",
+    "195",
+    "197",
+    "199",
+    "201",
+    "203",
+    "205",
+    "207",
+    "209",
+    "211",
+    "213",
+    "215",
+    "217",
+    "219",
+    "221",
+    "223",
+    "225",
+    "227",
+    "229",
+    "231",
+    "233",
+    "235"
+  ],
+  "exercises_without_answer": [
+    "182",
+    "184",
+    "186",
+    "188",
+    "189",
+    "190",
+    "192",
+    "194",
+    "196",
+    "198",
+    "200",
+    "202",
+    "204",
+    "206",
+    "208",
+    "210",
+    "212",
+    "214",
+    "216",
+    "218",
+    "220",
+    "222",
+    "224",
+    "226",
+    "228",
+    "230",
+    "232",
+    "234",
+    "236",
+    "237",
+    "238",
+    "239",
+    "240"
+  ],
+  "equations": 44,
+  "inline_math": 433,
+  "images_unnumbered": [
+    "image-5-4-1.jpg",
+    "image-5-4-2.jpg",
+    "image-5-4-3.jpg",
+    "image-5-4-4.jpg",
+    "image-5-4-5.jpg",
+    "image-5-4-6.jpg",
+    "image-5-4-7.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Integrable Functions of Three Variables",
+    "Triple Integrals over a General Bounded Region",
+    "Changing the Order of Integration",
+    "Average Value of a Function of Three Variables"
+  ],
+  "images": [
+    {
+      "file": "fig-5-40.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/71d9d2c2f35e36ba7cf83f8333221a241bf1858c",
+      "alt": "In x y z space, there is a box B with a subbox Bijk with sides of length Delta x, Delta y, and Delta z.",
+      "openstax_width": "590",
+      "openstax_height": "724"
+    },
+    {
+      "file": "fig-5-41.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7e316108b21ab936159b19d56e5d3b13079026a6",
+      "alt": "In x y z space, there is a box given with corners (1, 0, 5), (1, 0, 1), (1, 3, 1), (1, 3, 5), (negative 2, 0, 5), (negative 2, 0, 1), (negative 2, 3, 1), and (negative 2, 3, 5).",
+      "openstax_width": "375",
+      "openstax_height": "310"
+    },
+    {
+      "file": "fig-5-42.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4290acec89a470e76901accd03cd744f3493a10c",
+      "alt": "In x y z space, there is a shape E with top surface z = u2(x, y) and bottom surface z = u1(x, y). The bottom projects onto the x y plane as region D.",
+      "openstax_width": "429",
+      "openstax_height": "348"
+    },
+    {
+      "file": "fig-5-43.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/46d88261eac6ba57e1e083b36922e45c19a0ea4c",
+      "alt": "In x y z space, there is a complex shape E with top surface z = u2(x, y) and bottom surface z = u1(x, y). The bottom projects onto the xy plane as region D with boundaries x = a, x = b, y = g1(x), and y = g2(x).",
+      "openstax_width": "571",
+      "openstax_height": "443"
+    },
+    {
+      "file": "fig-5-44.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7efe26e6872a54d5de8d909720684032bfe90171",
+      "alt": "In x y z space, there is a complex shape E with top surface z = u2(x, y) and bottom surface z = u1(x, y). The bottom projects onto the xy plane as region D with boundaries y = c, y = d, x = h1(y), and x = h2(y).",
+      "openstax_width": "444",
+      "openstax_height": "397"
+    },
+    {
+      "file": "fig-5-45.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/185853a7eb01f996e5235c67719bbb0dfac1095e",
+      "alt": "In x y z space, there is a solid E with boundaries being the x y, z y, and x z planes and z = 1 minus x minus y. The points are the origin, (1, 0, 0), (0, 0, 1), and (0, 1, 0). Its surface on the x y plane is shown as being a rectangle marked D with line y = 1 minus x. Additionally, there is a vertical line shown on D.",
+      "openstax_width": "685",
+      "openstax_height": "357"
+    },
+    {
+      "file": "fig-5-46.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/640319cf8f67852d30206fbf962f6335a01ecdab",
+      "alt": "In x y z space, there is a pyramid with a square base centered at the origin. The apex of the pyramid is (0, 0, 1).",
+      "openstax_width": "543",
+      "openstax_height": "527"
+    },
+    {
+      "file": "fig-5-47.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/be9da9d4363c0269d30c4b78974e435a8993c585",
+      "alt": "Three similar versions of the following graph are shown: In the x y plane, a region D1 is bounded by the x axis, the line x = 1, and the curve y = x squared. In the second version, region D2 on the z y plane is shown with equation z = y squared. And in the third version, region D3 on the x z plane is shown with equation z = x cubed.",
+      "openstax_width": "899",
+      "openstax_height": "273"
+    },
+    {
+      "file": "fig-5-48.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/472a051f7f4db405d09ce86fc0875d6b07006569",
+      "alt": "The paraboloid y = x squared + z squared is shown opening up along the y axis to y = 4.",
+      "openstax_width": "577",
+      "openstax_height": "327"
+    },
+    {
+      "file": "fig-5-49.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/eeaa7a713862aac77a2e91f37d2592d98856f141",
+      "alt": "In the x y plane, the graph of y = x squared is shown with the line y = 4 intersecting the graph at (negative 2, 4) and (2, 4).",
+      "openstax_width": "417",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-5-4-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3dc5ace795181e7b8bddd390bd4fdd30f4669d51",
+      "alt": "A solid arching shape that reaches its maximum along the y axis with z = 3. The shape reach zero at y = plus or minus 3, and the graph is truncated at x = 0 and 5.",
+      "openstax_width": "465",
+      "openstax_height": "280"
+    },
+    {
+      "file": "image-5-4-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2ba276ccf890b204971058805d4d0fe86e1d92f5",
+      "alt": "A quarter section of an oval cylinder with z from negative 2 to positive 1. The solid is bounded by y = 0 and x = 4, and the top of the shape runs from (0, 0, 1) to (4, 2, 1) in a gentle arc.",
+      "openstax_width": "442",
+      "openstax_height": "423"
+    },
+    {
+      "file": "image-5-4-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e6bd4310ec5bb01c416854ff9ca58a03bffef40e",
+      "alt": "A complex shape that starts at the origin and reaches its maximum at (negative 2, negative 2, 8). The shape is truncated by the x = y plane, the x = 0 plane, the y = negative 2 plane, the z = 0 plane, and a complex triangular-like shape with curved edges and sides (negative 2, negative 2, 8), (0, 0, 0), and (0, negative 2, 4).",
+      "openstax_width": "407",
+      "openstax_height": "437"
+    },
+    {
+      "file": "image-5-4-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1ffdc5ee89a9a7ca3b7e8f11098b99935056acb2",
+      "alt": "The eighth of a sphere of radius 2 with center at the origin for positive x, y, and z.",
+      "openstax_width": "454",
+      "openstax_height": "406"
+    },
+    {
+      "file": "image-5-4-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/187d8df8d78cd80b3b1688c195bf5f46abd7bd11",
+      "alt": "In the first octant, a complex shape is shown that is roughly a solid ovoid with center the origin, height 1, width 0.5, and length 0.35.",
+      "openstax_width": "423",
+      "openstax_height": "374"
+    },
+    {
+      "file": "image-5-4-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/45bcf1a54a7668c6530cc5cb0722af05cab78003",
+      "alt": "A tetrahedron bounded by the x y, y z, and x z planes and a triangle with vertices (0, 0, 10), (5, 0, 0), and (0, 10, 0).",
+      "openstax_width": "392",
+      "openstax_height": "400"
+    },
+    {
+      "file": "image-5-4-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/78b6e2cd4c8164a35272779ef804d7cb5f3d9a29",
+      "alt": "A complex shape in the first octant with height 1, width 5, and length 1. The shape appears to be a slightly deformed quarter of a cylinder of radius 1 and width 5.",
+      "openstax_width": "436",
+      "openstax_height": "412"
+    }
+  ],
+  "answers_found": 31,
+  "unmapped_mathml": []
+}

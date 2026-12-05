@@ -1,0 +1,389 @@
+%---
+% chapter: 6
+% section: 1
+% subsection: 2
+% title: Drawing a Vector Field
+%---
+% Source: OpenStax Calculus Volume 3, section 6.1, https://openstax.org/books/calculus-volume-3/pages/6-1-vector-fields
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We can now represent a vector field in terms of its components of functions or unit vectors, but representing it visually by sketching it is more complex because the domain of a vector field is in $\mathbb{R}^{2},$ as is the range. Therefore the “graph” of a vector field in $\mathbb{R}^{2}$ lives in four-dimensional space. Since we cannot represent four-dimensional space visually, we instead draw vector fields in $\mathbb{R}^{2}$ in a plane itself. To do this, draw the vector associated with a given point at the point in a plane. For example, suppose the vector associated with point $(4,-1)$ is $\langle 3,1\rangle .$ Then, we would draw vector $\langle 3,1\rangle$ at point $(4,-1).$
+
+We should plot enough vectors to see the general shape, but not so many that the sketch becomes a jumbled mess. If we were to plot the image vector at each point in the region, it would fill the region completely and is useless. Instead, we can choose points at the intersections of grid lines and plot a sample of several vectors from each quadrant of a rectangular coordinate system in $\mathbb{R}^{2}.$
+
+There are two types of vector fields in $\mathbb{R}^{2}$ on which this chapter focuses: radial fields and rotational fields. Radial fields model certain gravitational fields and energy source fields, and rotational fields model the movement of a fluid in a vortex. In a \textbf{radial field}, all vectors either point directly toward or directly away from the origin. Furthermore, the magnitude of any vector depends only on its distance from the origin. In a radial field, the vector located at point $(x,y)$ is perpendicular to the circle centered at the origin that contains point $(x,y),$ and all other vectors on this circle have the same magnitude.
+
+\begin{example}[Drawing a Radial Vector Field]
+\boxnumber{6.2}
+\label{ex-6-2}
+Sketch the vector field $\mathbf{\text{F}}(x,y)=\frac{x}{2}\, \mathbf{\text{i}}+\frac{y}{2}\, \mathbf{\text{j}}.$
+\begin{solution}
+To sketch this vector field, choose a sample of points from each quadrant and compute the corresponding vector. The following table gives a representative sample of points in a plane and the corresponding vectors.
+
+$(x,y)$
+
+$\mathbf{\text{F}}(x,y)$
+
+$(x,y)$
+
+$\mathbf{\text{F}}(x,y)$
+
+$(x,y)$
+
+$\mathbf{\text{F}}(x,y)$
+
+$(1,0)$
+
+$\left\langle \frac{1}{2},0 \right\rangle$
+
+$(2,0)$
+
+$\langle 1,0\rangle$
+
+$(1,1)$
+
+$\left\langle \frac{1}{2},\frac{1}{2} \right\rangle$
+
+$(0,1)$
+
+$\left\langle 0,\frac{1}{2} \right\rangle$
+
+$(0,2)$
+
+$\langle 0,1\rangle$
+
+$(-1,1)$
+
+$\left\langle -\frac{1}{2},\frac{1}{2} \right\rangle$
+
+$(-1,0)$
+
+$\left\langle -\frac{1}{2},0 \right\rangle$
+
+$(-2,0)$
+
+$\langle -1,0\rangle$
+
+$(-1,-1)$
+
+$\left\langle -\frac{1}{2},-\frac{1}{2} \right\rangle$
+
+$(0,-1)$
+
+$\left\langle 0,-\frac{1}{2} \right\rangle$
+
+$(0,-2)$
+
+$\langle 0,-1\rangle$
+
+$(1,-1)$
+
+$\left\langle \frac{1}{2},-\frac{1}{2} \right\rangle$
+
+Figure \ref{fig-6-3}(a) shows the vector field. To see that each vector is perpendicular to the corresponding circle, Figure \ref{fig-6-3}(b) shows circles overlain on the vector field.
+
+\rasterfigure{fig-6-3}{fig-6-3.jpg}{(a) A visual representation of the radial vector field $\mathbf{\text{F}}(x,y)=\frac{x}{2}\, \mathbf{\text{i}}+\frac{y}{2}\, \mathbf{\text{j}}.$ (b) The radial vector field $\mathbf{\text{F}}(x,y)=\frac{x}{2}\, \mathbf{\text{i}}+\frac{y}{2}\, \mathbf{\text{j}}$ with overlaid circles. Notice that each vector is perpendicular to the circle on which it is located.}{Visual representations of a radial vector field on a coordinate field. The arrows are stretching away from the origin in a radial pattern. The magnitudes increase the further the arrows are from the origin, so the lines are longer. The second version shows concentric circles around the origin to highlight the radial pattern.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.2}
+\label{cp-6-2}
+Draw the radial field $\mathbf{\text{F}}(x,y)=-\frac{x}{3}\, \mathbf{\text{i}}-\frac{y}{3}\, \mathbf{\text{j}}.$
+\begin{solution}
+\rasterimage{image-6-1-1.jpg}{A visual representation of the given radial field in a coordinate plane. The magnitudes increase further from the origin. The arrow seem to be stretching away from the origin in a rectangular shape.}
+\end{solution}
+\end{exercise}
+
+In contrast to radial fields, in a \textbf{rotational field}, the vector at point $(x,y)$ is tangent (not perpendicular) to a circle with radius $r=\sqrt{x^{2}+y^{2}}.$ In a standard rotational field, all vectors point either in a clockwise direction or in a counterclockwise direction, and the magnitude of a vector depends only on its distance from the origin. Both of the following examples are clockwise rotational fields, and we see from their visual representations that the vectors appear to rotate around the origin.
+
+\begin{example}[Chapter Opener: Drawing a Rotational Vector Field]
+\boxnumber{6.3}
+\label{ex-6-3}
+\rasterfigure{fig-6-4}{fig-6-4.jpg}{(credit: modification of work by NASA)}{A photograph of a hurricane, showing the rotation around its eye.}
+
+Sketch the vector field $\mathbf{\text{F}}(x,y)=\langle y,-x\rangle .$
+\begin{solution}
+Create a table (see the one that follows) using a representative sample of points in a plane and their corresponding vectors. Figure \ref{fig-6-6} shows the resulting vector field.
+
+$(x,y)$
+
+$\mathbf{\text{F}}(x,y)$
+
+$(x,y)$
+
+$\mathbf{\text{F}}(x,y)$
+
+$(x,y)$
+
+$\mathbf{\text{F}}(x,y)$
+
+$(1,0)$
+
+$\langle 0,-1\rangle$
+
+$(2,0)$
+
+$\langle 0,-2\rangle$
+
+$(1,1)$
+
+$\langle 1,-1\rangle$
+
+$(0,1)$
+
+$\langle 1,0\rangle$
+
+$(0,2)$
+
+$\langle 2,0\rangle$
+
+$(-1,1)$
+
+$\langle 1,1\rangle$
+
+$(-1,0)$
+
+$\langle 0,1\rangle$
+
+$(-2,0)$
+
+$\langle 0,2\rangle$
+
+$(-1,-1)$
+
+$\langle -1,1\rangle$
+
+$(0,-1)$
+
+$\langle -1,0\rangle$
+
+$(0,-2)$
+
+$\langle -2,0\rangle$
+
+$(1,-1)$
+
+$\langle -1,-1\rangle$
+
+\rasterfigure{fig-6-5}{fig-6-5.jpg}{(a) A visual representation of vector field $\mathbf{\text{F}}(x,y)=\langle y,-x\rangle .$ (b) Vector field $\mathbf{\text{F}}(x,y)=\langle y,-x\rangle$ with circles centered at the origin. (c) Vector $\mathbf{\text{F}}(a,b)$ is perpendicular to radial vector $\langle a,b\rangle$ at point $(a,b).$}{A visual representation of the given vector field in a coordinate plane with two additional diagrams with notation. The first representation shows the vector field. The arrows are circling the origin in a clockwise motion. The second representation shows concentric circles, highlighting the radial pattern. The The third representation shows the concentric circles. It also shows arrows for the radial vector <a,b> for all points (a,b). Each is perpendicular to the arrows in the given vector field.}
+\end{solution}
+\end{example}
+
+\begin{example}[Sketching a Vector Field]
+\boxnumber{6.4}
+\label{ex-6-4}
+Sketch vector field $\mathbf{\text{F}}(x,y)=\frac{y}{x^{2}+y^{2}}\, \mathbf{\text{i}}-\frac{x}{x^{2}+y^{2}}\, \mathbf{\text{j}}.$
+\begin{solution}
+To visualize this vector field, first note that the dot product $\mathbf{\text{F}}(a,b)\cdot (a\mathbf{\text{i}}+b\mathbf{\text{j}})$ is zero for any point $(a,b).$ Therefore, each vector is tangent to the circle on which it is located. Also, as $(a,b)\to (0,0),$ the magnitude of $\mathbf{\text{F}}(a,b)$ goes to infinity. To see this, note that
+
+\[
+||\mathbf{\text{F}}(a,b)||=\sqrt{\dfrac{a^{2}+b^{2}}{{(a^{2}+b^{2})}^{2}}}=\sqrt{\dfrac{1}{a^{2}+b^{2}}}.
+\]
+
+Since $\frac{1}{a^{2}+b^{2}}\to \infty$ as $(a,b)\to (0,0),$ then $||\mathbf{\text{F}}(a,b)||\to \infty$ as $(a,b)\to (0,0).$ This vector field looks similar to the vector field in Example \ref{ex-6-3}, but in this case the magnitudes of the vectors close to the origin are large. The table below shows a sample of points and the corresponding vectors, and Figure \ref{fig-6-6} shows the vector field. Note that this vector field models the whirlpool motion of the river in Figure \ref{fig-6-2}(b). The domain of this vector field is all of $\mathbb{R}^{2}$ except for point $(0,0).$
+
+$(x,y)$
+
+$\mathbf{\text{F}}(x,y)$
+
+$(x,y)$
+
+$\mathbf{\text{F}}(x,y)$
+
+$(x,y)$
+
+$\mathbf{\text{F}}(x,y)$
+
+$(1,0)$
+
+$\langle 0,-1\rangle$
+
+$(2,0)$
+
+$\left\langle 0,-\frac{1}{2} \right\rangle$
+
+$(1,1)$
+
+$\left\langle \frac{1}{2},-\frac{1}{2} \right\rangle$
+
+$(0,1)$
+
+$\langle 1,0\rangle$
+
+$(0,2)$
+
+$\left\langle \frac{1}{2},0 \right\rangle$
+
+$(-1,1)$
+
+$\left\langle \frac{1}{2},\frac{1}{2} \right\rangle$
+
+$(-1,0)$
+
+$\langle 0,1\rangle$
+
+$(-2,0)$
+
+$\left\langle 0,\frac{1}{2} \right\rangle$
+
+$(-1,-1)$
+
+$\left\langle -\frac{1}{2},\frac{1}{2} \right\rangle$
+
+$(0,-1)$
+
+$\langle -1,0\rangle$
+
+$(0,-2)$
+
+$\left\langle -\frac{1}{2},0 \right\rangle$
+
+$(1,-1)$
+
+$\left\langle -\frac{1}{2},-\frac{1}{2} \right\rangle$
+
+\rasterfigure{fig-6-6}{fig-6-6.jpg}{A visual representation of vector field $\mathbf{\text{F}}(x,y)=\frac{y}{x^{2}+y^{2}}\, \mathbf{\text{i}}-\frac{x}{x^{2}+y^{2}}\, \mathbf{\text{j}}.$ This vector field could be used to model whirlpool motion of a fluid.}{A visual representation of the given vector field in a coordinate plane. The magnitude is larger closer to the origin. The arrows are rotating the origin clockwise. It could be use to model whirlpool motion of a fluid.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.3}
+\label{cp-6-3}
+Sketch vector field $\mathbf{\text{F}}(x,y)=\langle -2y,2x\rangle .$ Is the vector field radial, rotational, or neither?
+\begin{solution}
+Rotational
+
+\rasterimage{image-6-1-2.jpg}{A visual representation of a rotational vector field in a coordinate plane. The arrows circle the origin in a counterclockwise manner.}
+\end{solution}
+\end{exercise}
+
+\begin{example}[Velocity Field of a Fluid]
+\boxnumber{6.5}
+\label{ex-6-5}
+Suppose that $\mathbf{\text{v}}(x,y)=-\frac{2y}{x^{2}+y^{2}}\, \mathbf{\text{i}}+\frac{2x}{x^{2}+y^{2}}\, \mathbf{\text{j}}$ is the velocity field of a fluid. How fast is the fluid moving at point $(1,-1)?$ (Assume the units of speed are meters per second.)
+\begin{solution}
+To find the velocity of the fluid at point $(1,-1),$ substitute the point into \textbf{v}:
+
+\[
+\mathbf{\text{v}}(1,-1)=-\dfrac{2(-1)}{1+1}\, \mathbf{\text{i}}+\dfrac{2(1)}{1+1}\, \mathbf{\text{j}}=\mathbf{\text{i}}+\mathbf{\text{j}}.
+\]
+
+The speed of the fluid at $(1,-1)$ is the magnitude of this vector. Therefore, the speed is $||\mathbf{\text{i}}+\mathbf{\text{j}}||=\sqrt{2}$ m/sec.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.4}
+\label{cp-6-4}
+Vector field $v(x,y)=\langle 4|x|,1\rangle$ models the velocity of water on the surface of a river. What is the speed of the water at point $(2,3)?$ Use meters per second as the units.
+\begin{solution}
+$\sqrt{65}$ m/sec
+\end{solution}
+\end{exercise}
+
+We have examined vector fields that contain vectors of various magnitudes, but just as we have unit vectors, we can also have a unit vector field. A vector field \textbf{F} is a \textbf{unit vector field} if the magnitude of each vector in the field is 1. In a unit vector field, the only relevant information is the direction of each vector.
+
+\begin{example}[A Unit Vector Field]
+\boxnumber{6.6}
+\label{ex-6-6}
+Show that the vector field $\mathbf{\text{G}}(x,y)=\left\langle \frac{y}{\sqrt{x^{2}+y^{2}}},-\frac{x}{\sqrt{x^{2}+y^{2}}} \right\rangle$ is a unit vector field.
+\begin{solution}
+To show that \textbf{G} is a unit field, we must show that the magnitude of each vector is 1. Note that
+
+\[
+\begin{array}{rl} \sqrt{{\left( \dfrac{y}{\sqrt{x^{2}+y^{2}}} \right) }^{2}+{\left( -\dfrac{x}{\sqrt{x^{2}+y^{2}}} \right) }^{2}} & =\sqrt{\dfrac{y^{2}}{x^{2}+y^{2}}+\dfrac{x^{2}}{x^{2}+y^{2}}} \\ & =\sqrt{\dfrac{x^{2}+y^{2}}{x^{2}+y^{2}}} \\ & =1. \end{array}
+\]
+
+Therefore, \textbf{G} is a unit vector field.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.5}
+\label{cp-6-5}
+Is vector field $\mathbf{\text{F}}(x,y)=\langle -y,x\rangle$ a unit vector field?
+\begin{solution}
+No.
+\end{solution}
+\end{exercise}
+
+Why are unit vector fields important? Suppose we are studying the flow of a fluid, and we care only about the direction in which the fluid is flowing at a given point. In this case, the speed of the fluid (which is the magnitude of the corresponding velocity vector) is irrelevant, because all we care about is the direction of each vector. Therefore, the unit vector field associated with velocity is the field we would study.
+
+If $\mathbf{\text{F}}=\langle P,Q,R\rangle$ is a vector field, then the corresponding unit vector field is $\left\langle \frac{P}{||\mathbf{\text{F}}||},\frac{Q}{||\mathbf{\text{F}}||},\frac{R}{||\mathbf{\text{F}}||} \right\rangle .$ Notice that if $\mathbf{\text{F}}(x,y)=\langle y,-x\rangle$ is the vector field from Example \ref{ex-6-3}, then the magnitude of \textbf{F} is $\sqrt{x^{2}+y^{2}},$ and therefore the corresponding unit vector field is the field \textbf{G} from the previous example.
+
+If \textbf{F} is a vector field, then the process of dividing \textbf{F} by its magnitude to form unit vector field $\mathbf{\text{F}}/||\mathbf{\text{F}}||$ is called \emph{normalizing} the field \textbf{F}.
+
+\subsection*{Vector Fields in $\mathbb{R}^{3}$}
+
+We have seen several examples of vector fields in $\mathbb{R}^{2};$ let’s now turn our attention to vector fields in $\mathbb{R}^{3}.$ These vector fields can be used to model gravitational or electromagnetic fields, and they can also be used to model fluid flow or heat flow in three dimensions. A two-dimensional vector field can really only model the movement of water on a two-dimensional slice of a river (such as the river’s surface). Since a river flows through three spatial dimensions, to model the flow of the entire depth of the river, we need a vector field in three dimensions.
+
+The extra dimension of a three-dimensional field can make vector fields in $\mathbb{R}^{3}$ more difficult to visualize, but the idea is the same. To visualize a vector field in $\mathbb{R}^{3},$ plot enough vectors to show the overall shape. We can use a similar method to visualizing a vector field in $\mathbb{R}^{2}$ by choosing points in each octant.
+
+Just as with vector fields in $\mathbb{R}^{2},$ we can represent vector fields in $\mathbb{R}^{3}$ with component functions. We simply need an extra component function for the extra dimension. We write either
+
+\[
+\mathbf{\text{F}}(x,y,z)=\langle P(x,y,z),Q(x,y,z),R(x,y,z)\rangle
+\]
+
+or
+
+\[
+\mathbf{\text{F}}(x,y,z)=P(x,y,z)\mathbf{\text{i}}+Q(x,y,z)\mathbf{\text{j}}+R(x,y,z)\mathbf{\text{k}}.
+\]
+
+\begin{example}[Sketching a Vector Field in Three Dimensions]
+\boxnumber{6.7}
+\label{ex-6-7}
+Describe vector field $\mathbf{\text{F}}(x,y,z)=\langle 1,1,z\rangle .$
+\begin{solution}
+For this vector field, the \emph{x} and \emph{y} components are constant, so every point in $\mathbb{R}^{3}$ has an associated vector with \emph{x} and \emph{y} components equal to one. To visualize \textbf{F}, we first consider what the field looks like in the \emph{xy}-plane. In the \emph{xy}-plane, $z=0.$ Hence, each point of the form $(a,b,0)$ has vector $\langle 1,1,0\rangle$ associated with it. For points not in the \emph{xy}-plane but slightly above it, the associated vector has a small but positive \emph{z} component, and therefore the associated vector points slightly upward. For points that are far above the \emph{xy}-plane, the \emph{z} component is large, so the vector is almost vertical. Figure \ref{fig-6-7} shows this vector field.
+
+\rasterfigure{fig-6-7}{fig-6-7.jpg}{A visual representation of vector field $\mathbf{\text{F}}(x,y,z)=\langle 1,1,z\rangle .$}{A visual representation of the given vector field in three dimensions. The arrows always have x and y components of 1. The z component changes according to the height. The closer z comes to 0, the smaller the z component becomes, and the further away z is from 0, the larger the z component becomes.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.6}
+\label{cp-6-6}
+Sketch vector field $\mathbf{\text{G}}(x,y,z)=\left\langle 2,\frac{z}{2},1 \right\rangle .$
+\begin{solution}
+\rasterimage{image-6-1-3.jpg}{A visual representation of the given vector field in three dimensions. The x and z components are always 2 and 1, respectively. The y component is z/2. The closer z comes to zero, the smaller the y component is, and the further away z is from zero, the larger the y component is.}
+\end{solution}
+\end{exercise}
+
+In the next example, we explore one of the classic cases of a three-dimensional vector field: a gravitational field.
+
+\begin{example}[Describing a Gravitational Vector Field]
+\boxnumber{6.8}
+\label{ex-6-8}
+Newton’s law of gravitation states that $\mathbf{\text{F}}=-G\, \frac{m_{1}m_{2}}{r^{2}}\mathbf{\hat{r}},$ where \emph{G} is the universal gravitational constant. It describes the gravitational field exerted by an object (object 1) of mass $m_{1}$ located at the origin on another object (object 2) of mass $m_{2}$ located at point $(x,y,z).$ Field \textbf{F} denotes the gravitational force that object 1 exerts on object 2, \emph{r} is the distance between the two objects, and $\mathbf{\hat{r}}$ indicates the unit vector from the first object to the second. The minus sign shows that the gravitational force attracts toward the origin; that is, the force of object 1 is attractive. Sketch the vector field associated with this equation.
+\begin{solution}
+Since object 1 is located at the origin, the distance between the objects is given by $r=\sqrt{x^{2}+y^{2}+z^{2}}.$ The unit vector from object 1 to object 2 is $\mathbf{\hat{r}}=\frac{\langle x,y,z\rangle}{||\langle x,y,z\rangle ||},$ and hence $\mathbf{\hat{r}}=\left\langle \frac{x}{r},\frac{y}{r},\frac{z}{r} \right\rangle .$ Therefore, gravitational vector field \textbf{F} exerted by object 1 on object 2 is
+
+\[
+\mathbf{\text{F}}=-Gm_{1}m_{2}\left\langle \dfrac{x}{r^{3}},\dfrac{y}{r^{3}},\dfrac{z}{r^{3}} \right\rangle .
+\]
+
+This is an example of a radial vector field in $\mathbb{R}^{3}.$
+
+Figure \ref{fig-6-8} shows what this gravitational field looks like for a large mass at the origin. Note that the magnitudes of the vectors increase as the vectors get closer to the origin.
+
+\rasterfigure{fig-6-8}{fig-6-8.jpg}{A visual representation of gravitational vector field $\mathbf{\text{F}}=-Gm_{1}m_{2}\left\langle \frac{x}{r^{3}},\frac{y}{r^{3}},\frac{z}{r^{3}} \right\rangle$ for a large mass at the origin.}{A visual representation of the given gravitational vector field in three dimensions. The magnitudes of the vectors increase as the vectors get closer to the origin. The arrows point in, towards the mass at the origin.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.7}
+\label{cp-6-7}
+The mass of asteroid 1 is 750,000 kg and the mass of asteroid 2 is 130,000 kg. Assume asteroid 1 is located at the origin, and asteroid 2 is located at $(15,-5,10),$ measured in units of 10 to the eighth power kilometers. Given that the universal gravitational constant is $G=6.67384\, \times \, {10}^{-11}{\, \text{m}}^{3}{\text{kg}}^{-1}\text{s}^{-2},$ find the gravitational force vector that asteroid 1 exerts on asteroid 2.
+\begin{solution}
+$-1.49063\, \times \, {10}^{-18},4.96876\, \times \, {10}^{-19},-9.93752\, \times \, {10}^{-19}\text{N}$
+\end{solution}
+\end{exercise}

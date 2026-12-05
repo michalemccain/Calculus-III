@@ -1,0 +1,281 @@
+%---
+% chapter: 2
+% section: 3
+% subsection: 2
+% title: Using the Dot Product to Find the Angle between Two Vectors
+%---
+% Source: OpenStax Calculus Volume 3, section 2.3, https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+When two nonzero vectors are placed in standard position, whether in two dimensions or three dimensions, they form an angle between them (Figure \ref{fig-2-44}). The dot product provides a way to find the measure of this angle. This property is a result of the fact that we can express the dot product in terms of the cosine of the angle formed by two vectors.
+
+\rasterfigure{fig-2-44}{fig-2-44.jpg}{Let \emph{θ} be the angle between two nonzero vectors $\mathbf{u}$ and $\mathbf{v}$ such that $0\le \theta \le \pi .$}{This figure is two vectors with the same initial point. The first vector is labeled “u,” and the second vector is labeled “v.” The angle between the two vectors is labeled “theta.”}
+
+\begin{theorem}[Evaluating a Dot Product]
+\boxnumber{2.4}
+\label{thm-2-4}
+The dot product of two vectors is the product of the magnitude of each vector and the cosine of the angle between them:
+
+\[
+\mathbf{\text{u}}\cdot \mathbf{\text{v}}=\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \cos \, \theta .
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+Place vectors $\mathbf{u}$ and $\mathbf{v}$ in standard position and consider the vector $\mathbf{\text{v}}-\mathbf{\text{u}}$ (Figure \ref{fig-2-45}). These three vectors form a triangle with side lengths $\| \mathbf{\text{u}}\| ,\| \mathbf{\text{v}}\| ,\, \text{and}\, \| \mathbf{\text{v}}-\mathbf{\text{u}}\| .$
+
+\rasterfigure{fig-2-45}{fig-2-45.jpg}{The lengths of the sides of the triangle are given by the magnitudes of the vectors that form the triangle.}{This figure is two vectors with the same initial point. The first vector is labeled “u,” and the second vector is labeled “v.” The angle between the two vectors is labeled “theta.” There is also a third vector from the terminal point of vector u to the terminal point of vector v. It is labeled “v – u.”}
+
+Recall from trigonometry that the law of cosines describes the relationship among the side lengths of the triangle and the angle \emph{θ}. Applying the law of cosines here gives
+
+\[
+{\| \mathbf{\text{v}}-\mathbf{\text{u}}\| }^{2}={\| \mathbf{\text{u}}\| }^{2}+{\| \mathbf{\text{v}}\| }^{2}-2\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \cos \, \theta .
+\]
+
+The dot product provides a way to rewrite the left side of this equation:
+
+\[
+\begin{array}{rl} {\| \mathbf{\text{v}}-\mathbf{\text{u}}\| }^{2} & =(\mathbf{\text{v}}-\mathbf{\text{u}})\cdot (\mathbf{\text{v}}-\mathbf{\text{u}}) \\ & =(\mathbf{\text{v}}-\mathbf{\text{u}})\cdot \mathbf{\text{v}}-(\mathbf{\text{v}}-\mathbf{\text{u}})\cdot \mathbf{\text{u}} \\ & =\mathbf{\text{v}}\cdot \mathbf{\text{v}}-\mathbf{\text{u}}\cdot \mathbf{\text{v}}-\mathbf{\text{v}}\cdot \mathbf{\text{u}}+\mathbf{\text{u}}\cdot \mathbf{\text{u}} \\ & =\mathbf{\text{v}}\cdot \mathbf{\text{v}}-\mathbf{\text{u}}\cdot \mathbf{\text{v}}-\mathbf{\text{u}}\cdot \mathbf{\text{v}}+\mathbf{\text{u}}\cdot \mathbf{\text{u}} \\ & ={\| \mathbf{\text{v}}\| }^{2}-2\mathbf{\text{u}}\cdot \mathbf{\text{v}}+{\| \mathbf{\text{u}}\| }^{2}. \end{array}
+\]
+
+Substituting into the law of cosines yields
+
+\[
+\begin{array}{rll} {\| \mathbf{\text{v}}-\mathbf{\text{u}}\| }^{2} & = & {\| \mathbf{\text{u}}\| }^{2}+{\| \mathbf{\text{v}}\| }^{2}-2\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \cos \, \theta \\ {\| \mathbf{\text{v}}\| }^{2}-2\mathbf{\text{u}}\cdot \mathbf{\text{v}}+{\| \mathbf{\text{u}}\| }^{2} & = & {\| \mathbf{\text{u}}\| }^{2}+{\| \mathbf{\text{v}}\| }^{2}-2\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \cos \, \theta \\ -2\mathbf{\text{u}}\cdot \mathbf{\text{v}} & = & -2\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \cos \, \theta \\ \mathbf{\text{u}}\cdot \mathbf{\text{v}} & = & \| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \cos \, \theta . \end{array}
+\]
+
+□
+
+We can use this form of the dot product to find the measure of the angle between two nonzero vectors. The following equation rearranges \href{https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product#fs-id1163723335787}{Equation 2.3} to solve for the cosine of the angle:
+
+\[
+\cos \, \theta =\dfrac{\mathbf{\text{u}}\cdot \mathbf{\text{v}}}{\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\|}.
+\]
+
+Using this equation, we can find the cosine of the angle between two nonzero vectors. Since we are considering the smallest angle between the vectors, we assume $0\text{°}\le \theta \le 180\text{°}$ (or $0\le \theta \le \pi$ if we are working in radians). The inverse cosine is unique over this range, so we are then able to determine the measure of the angle $\theta .$
+
+\begin{example}[Finding the Angle between Two Vectors]
+\boxnumber{2.23}
+\label{ex-2-23}
+Find the measure of the angle between each pair of vectors.
+
+\begin{enumerate}[a.]
+\item \textbf{i} + \textbf{j} + \textbf{k} and 2\textbf{i} – \textbf{j} – 3\textbf{k}
+\item $\langle 2,5,6\rangle$ and $\langle -2,-4,4\rangle$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item To find the cosine of the angle formed by the two vectors, substitute the components of the vectors into \href{https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product#fs-id1163723122506}{Equation 2.5}: \newline
+
+\[
+\begin{array}{rl} \cos \, \theta & =\dfrac{(\mathbf{\text{i}}+\mathbf{\text{j}}+\mathbf{\text{k}})\cdot (2\mathbf{\text{i}}-\mathbf{\text{j}}-3\mathbf{\text{k}})}{\| \mathbf{\text{i}}+\mathbf{\text{j}}+\mathbf{\text{k}}\| \cdot \| 2\mathbf{\text{i}}-\mathbf{\text{j}}-3\mathbf{\text{k}}\|} \\ & =\dfrac{1(2)+(1)(-1)+(1)(-3)}{\sqrt{1^{2}+1^{2}+1^{2}}\, \sqrt{2^{2}+{(-1)}^{2}+{(-3)}^{2}}} \\ & =\dfrac{-2}{\sqrt{3}\, \sqrt{14}}=\dfrac{-2}{\sqrt{42}}. \end{array}
+\]
+
+\newline  Therefore, $\theta =\arccos \, \frac{-2}{\sqrt{42}}$.
+\item Start by finding the value of the cosine of the angle between the vectors: \newline
+
+\[
+\begin{array}{rl} \cos \, \theta & =\dfrac{\langle 2,5,6\rangle \cdot \langle -2,-4,4\rangle}{\| \langle 2,5,6\rangle \| \cdot \| \langle -2,-4,4\rangle \|} \\ & =\dfrac{2(-2)+(5)(-4)+(6)(4)}{\sqrt{2^{2}+5^{2}+6^{2}}\, \sqrt{{(-2)}^{2}+{(-4)}^{2}+4^{2}}} \\ & =\dfrac{0}{\sqrt{65}\, \sqrt{36}}=0. \end{array}
+\]
+
+\newline  Now, $\cos \, \theta =0$ and $0\le \theta \le \pi ,$ so $\theta =\pi /2.$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.23}
+\label{cp-2-23}
+Find the measure of the angle, in radians, formed by vectors $\mathbf{\text{a}}=\langle 1,2,0\rangle$ and $\mathbf{\text{b}}=\langle 2,4,1\rangle .$ Round to the nearest hundredth.
+\begin{solution}
+$\theta \approx 0.22$ rad
+\end{solution}
+\end{exercise}
+
+The angle between two vectors can be acute $(0<\cos \, \theta <1),$ obtuse $(-1<\cos \, \theta <0),$ or straight $(\cos \, \theta =-1).$ If $\cos \, \theta =1,$ then both vectors have the same direction. If $\cos \, \theta =0,$ then the vectors, when placed in standard position, form a right angle (Figure \ref{fig-2-46}). We can formalize this result into a theorem regarding orthogonal (perpendicular) vectors.
+
+\rasterfigure{fig-2-46}{fig-2-46.jpg}{(a) An acute angle has $0<\cos \, \theta <1.$ (b) An obtuse angle has $-1<\cos \, \theta <0.$ (c) A straight line has $\cos \, \theta =-1.$ (d) If the vectors have the same direction, $\cos \, \theta =1.$ (e) If the vectors are orthogonal (perpendicular), $\cos \, \theta =0.$}{This figure has 5 images. The first image has two vectors u and v. The angle between these two vectors is theta. Theta is an acute angle. The second image is has two vectors u and v. The angle between these vectors is theta. Theta is an obtuse angle. The third image is vectors u and v in opposite directions. The angle between u and v is a straight angle. The fourth image is u and v in the same direction. The fifth image is u and v with angle theta between them as a right angle.}
+
+\begin{theorem}[Orthogonal Vectors]
+\boxnumber{2.5}
+\label{thm-2-5}
+The nonzero vectors $\mathbf{u}$ and $\mathbf{v}$ are \textbf{orthogonal vectors} if and only if $\mathbf{\text{u}}\cdot \mathbf{\text{v}}=0.$
+\end{theorem}
+
+\subsection*{Proof}
+
+Let $\mathbf{u}$ and $\mathbf{v}$ be nonzero vectors, and let $\theta$ denote the angle between them. First, assume $\mathbf{\text{u}}\cdot \mathbf{\text{v}}=0.$ Then
+
+\[
+\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \cos \, \theta =0.
+\]
+
+However, $\| \mathbf{\text{u}}\| \ne 0$ and $\| \mathbf{\text{v}}\| \ne 0,$ so we must have $\cos \, \theta =0.$ Hence, $\theta =90\text{°},$ and the vectors are orthogonal.
+
+Now assume $\mathbf{u}$ and $\mathbf{v}$ are orthogonal. Then $\theta =90\text{°}$ and we have
+
+\[
+\mathbf{\text{u}}\cdot \mathbf{\text{v}}=\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \cos \, \theta =\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| \cos \, 90\text{°}=\| \mathbf{\text{u}}\| \| \mathbf{\text{v}}\| (0)=0.
+\]
+
+□
+
+The terms \emph{orthogonal}, \emph{perpendicular}, and \emph{normal} each indicate that mathematical objects are intersecting at right angles. The use of each term is determined mainly by its context. We say that vectors are orthogonal and lines are perpendicular. The term \emph{normal} is used most often when measuring the angle made with a plane or other surface.
+
+\begin{example}[Identifying Orthogonal Vectors]
+\boxnumber{2.24}
+\label{ex-2-24}
+Determine whether $\mathbf{\text{p}}=\langle 1,0,5\rangle$ and $\mathbf{\text{q}}=\langle 10,3,-2\rangle$ are orthogonal vectors.
+\begin{solution}
+Using the definition, we need only check the dot product of the vectors:
+
+\[
+\mathbf{\text{p}}\cdot \mathbf{\text{q}}=1(10)+(0)(3)+(5)(-2)=10+0-10=0.
+\]
+
+Because $\mathbf{\text{p}}\cdot \mathbf{\text{q}}=0,$ the vectors are orthogonal (Figure \ref{fig-2-47}).
+
+\rasterfigure{fig-2-47}{fig-2-47.jpg}{Vectors \textbf{p} and $\mathbf{q}$ form a right angle when their initial points are aligned.}{This figure is the 3-dimensional coordinate system. There are two vectors in standard position. The vectors are labeled “p” and “q.” The angle between the vectors is a right angle.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.24}
+\label{cp-2-24}
+For which value of \emph{x} is $\mathbf{\text{p}}=\langle 2,8,-1\rangle$ orthogonal to $\mathbf{\text{q}}=\langle x,-1,2\rangle ?$
+\begin{solution}
+$x=5$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Measuring the Angle Formed by Two Vectors]
+\boxnumber{2.25}
+\label{ex-2-25}
+Let $\mathbf{\text{v}}=\langle 2,3,3\rangle .$ Find the measures of the angles formed by the following vectors.
+
+\begin{enumerate}[a.]
+\item $\mathbf{v}$ and \textbf{i}
+\item $\mathbf{v}$ and \textbf{j}
+\item $\mathbf{v}$ and \textbf{k}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Let \emph{α} be the angle formed by $\mathbf{v}$ and \textbf{i:} \newline
+
+\[
+\begin{array}{rl} \cos \, \alpha & =\dfrac{\mathbf{\text{v}}\cdot \mathbf{\text{i}}}{\| \mathbf{\text{v}}\| \cdot \| \mathbf{\text{i}}\|} \\ & =\dfrac{\langle 2,3,3\rangle \cdot \langle 1,0,0\rangle}{\sqrt{2^{2}+3^{2}+3^{2}}\, \sqrt{1}} \\ & =\dfrac{2}{\sqrt{22}}. \end{array}
+\]
+
+\newline
+
+\[
+\alpha =\arccos \, \dfrac{2}{\sqrt{22}}\approx 1.130\, \text{rad}.
+\]
+\item Let \emph{β} represent the angle formed by $\mathbf{v}$ and \textbf{j}: \newline
+
+\[
+\begin{array}{rl} \cos \, \beta & =\dfrac{\mathbf{\text{v}}\cdot \mathbf{\text{j}}}{\| \mathbf{\text{v}}\| \cdot \| \mathbf{\text{j}}\|} \\ & =\dfrac{\langle 2,3,3\rangle \cdot \langle 0,1,0\rangle}{\sqrt{2^{2}+3^{2}+3^{2}}\, \sqrt{1}} \\ & =\dfrac{3}{\sqrt{22}}. \end{array}
+\]
+
+\newline
+
+\[
+\beta =\arccos \, \dfrac{3}{\sqrt{22}}\approx 0.877\, \text{rad.}
+\]
+\item Let \emph{γ} represent the angle formed by $\mathbf{v}$ and \textbf{k}: \newline
+
+\[
+\begin{array}{rl} \cos \, \gamma & =\dfrac{\mathbf{\text{v}}\cdot \mathbf{\text{k}}}{\| \mathbf{\text{v}}\| \cdot \| \mathbf{\text{k}}\|} \\ & =\dfrac{\langle 2,3,3\rangle \cdot \langle 0,0,1\rangle}{\sqrt{2^{2}+3^{2}+3^{2}}\, \sqrt{1}} \\ & =\dfrac{3}{\sqrt{22}}. \end{array}
+\]
+
+\newline
+
+\[
+\gamma =\arccos \, \dfrac{3}{\sqrt{22}}\approx 0.877\, \text{rad.}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.25}
+\label{cp-2-25}
+Let $\mathbf{\text{v}}=\langle 3,-5,1\rangle .$ Find the measure of the angles formed by each pair of vectors.
+
+\begin{enumerate}[a.]
+\item $\mathbf{v}$ and \textbf{i}
+\item $\mathbf{v}$ and \textbf{j}
+\item $\mathbf{v}$ and \textbf{k}
+\end{enumerate}
+\begin{solution}
+a. $\alpha \approx 1.04$ rad; b. $\beta \approx 2.58$ rad; c. $\gamma \approx 1.40$ rad
+\end{solution}
+\end{exercise}
+
+The angle a vector makes with each of the coordinate axes, called a direction angle, is very important in practical computations, especially in a field such as engineering. For example, in astronautical engineering, the angle at which a rocket is launched must be determined very precisely. A very small error in the angle can lead to the rocket going hundreds of miles off course. Direction angles are often calculated by using the dot product and the cosines of the angles, called the direction cosines. Therefore, we define both these angles and their cosines.
+
+\begin{definition}
+\boxnumber{}
+The angles formed by a nonzero vector and the coordinate axes are called the \textbf{direction angles} for the vector (Figure \ref{fig-2-48}). The cosines for these angles are called the \textbf{direction cosines}.
+\end{definition}
+
+\rasterfigure{fig-2-48}{fig-2-48.jpg}{Angle \emph{α} is formed by vector $\mathbf{v}$ and unit vector \textbf{i}. Angle \emph{β} is formed by vector $\mathbf{v}$ and unit vector \textbf{j}. Angle \emph{γ} is formed by vector $\mathbf{v}$ and unit vector \textbf{k}.}{This figure is the first octant of the 3-dimensional coordinate system. It has the standard unit vectors drawn on axes x, y, and z. There is also a vector drawn in the first octant labeled “v.” The angle between the x-axis and v is labeled “alpha.” The angle between the y-axis and vector v is labeled “beta.” The angle between the z-axis and vector v is labeled “gamma.”}
+
+In Example \ref{ex-2-25}, the direction cosines of $\mathbf{\text{v}}=\langle 2,3,3\rangle$ are $\cos \, \alpha =\frac{2}{\sqrt{22}},$ $\cos \, \beta =\frac{3}{\sqrt{22}},$ and $\cos \, \gamma =\frac{3}{\sqrt{22}}.$ The direction angles of $\mathbf{v}$ are $\alpha =1.130\, \text{rad},$ $\beta =0.877\, \text{rad},$ and $\gamma =0.877\, \text{rad}.$
+
+So far, we have focused mainly on vectors related to force, movement, and position in three-dimensional physical space. However, vectors are often used in more abstract ways. For example, suppose a fruit vendor sells apples, bananas, and oranges. On a given day, he sells 30 apples, 12 bananas, and 18 oranges. He might use a quantity vector, $\mathbf{\text{q}}=\langle 30,12,18\rangle ,$ to represent the quantity of fruit he sold that day. Similarly, he might want to use a price vector, $\mathbf{\text{p}}=\langle 0.50,0.25,1\rangle ,$ to indicate that he sells his apples for 50¢ each, bananas for 25¢ each, and oranges for \$1 apiece. In this example, although we could still graph these vectors, we do not interpret them as literal representations of position in the physical world. We are simply using vectors to keep track of particular pieces of information about apples, bananas, and oranges.
+
+This idea might seem a little strange, but if we simply regard vectors as a way to order and store data, we find they can be quite a powerful tool. Going back to the fruit vendor, let’s think about the dot product, $\mathbf{\text{q}}\cdot \mathbf{\text{p}}.$ We compute it by multiplying the number of apples sold (30) by the price per apple (50¢), the number of bananas sold by the price per banana, and the number of oranges sold by the price per orange. We then add all these values together. So, in this example, the dot product tells us how much money the fruit vendor had in sales on that particular day.
+
+When we use vectors in this more general way, there is no reason to limit the number of components to three. What if the fruit vendor decides to start selling grapefruit? In that case, he would want to use four-dimensional quantity and price vectors to represent the number of apples, bananas, oranges, and grapefruit sold, and their unit prices. As you might expect, to calculate the dot product of four-dimensional vectors, we simply add the products of the components as before, but the sum has four terms instead of three.
+
+\begin{example}[Using Vectors in an Economic Context]
+\boxnumber{2.26}
+\label{ex-2-26}
+AAA Party Supply Store sells invitations, party favors, decorations, and food service items such as paper plates and napkins. When AAA buys its inventory, it pays 25¢ per package for invitations and party favors. Decorations cost AAA 50¢ each, and food service items cost 20¢ per package. AAA sells invitations for \$2.50 per package and party favors for \$1.50 per package. Decorations sell for \$4.50 each and food service items for \$1.25 per package.
+
+During the month of May, AAA Party Supply Store sells 1258 invitations, 342 party favors, 2426 decorations, and 1354 food service items. Use vectors and dot products to calculate how much money AAA made in sales during the month of May. How much did the store make in profit?
+\begin{solution}
+The cost, price, and quantity vectors are
+
+\[
+\begin{array}{l} \mathbf{\text{c}}=\langle 0.25,0.25,0.50,0.20\rangle \\ \mathbf{\text{p}}=\langle 2.50,1.50,4.50,1.25\rangle \\ \mathbf{\text{q}}=\langle 1258,342,2426,1354\rangle . \end{array}
+\]
+
+AAA sales for the month of May can be calculated using the dot product $\mathbf{\text{p}}\cdot \mathbf{\text{q}}.$ We have
+
+\[
+\begin{array}{rl} \mathbf{\text{p}}\cdot \mathbf{\text{q}} & =\langle 2.50,1.50,4.50,1.25\rangle \cdot \langle 1258,342,2426,1354\rangle \\ & =3145+513+10917+1692.5 \\ & =16267.5. \end{array}
+\]
+
+So, AAA took in \$16,267.50 during the month of May.
+
+To calculate the profit, we must first calculate how much AAA paid for the items sold. We use the dot product $\mathbf{\text{c}}\cdot \mathbf{\text{q}}$ to get
+
+\[
+\begin{array}{rl} \mathbf{\text{c}}\cdot \mathbf{\text{q}} & =\langle 0.25,0.25,0.50,0.20\rangle \cdot \langle 1258,342,2426,1354\rangle \\ & =314.5+85.5+1213+270.8 \\ & =1883.8. \end{array}
+\]
+
+So, AAA paid \$1,883.80 for the items they sold. Their profit, then, is given by
+
+\[
+\begin{array}{rl} \mathbf{\text{p}}\cdot \mathbf{\text{q}}-\mathbf{\text{c}}\cdot \mathbf{\text{q}} & =16267.5-1883.8 \\ & =14383.7. \end{array}
+\]
+
+Therefore, AAA Party Supply Store made \$14,383.70 in May.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.26}
+\label{cp-2-26}
+On June 1, AAA Party Supply Store decided to increase the price they charge for party favors to \$2 per package. They also changed suppliers for their invitations, and are now able to purchase invitations for only 10¢ per package. All their other costs and prices remain the same. If AAA sells 1408 invitations, 147 party favors, 2112 decorations, and 1894 food service items in the month of June, use vectors and dot products to calculate their total sales and profit for June.
+\begin{solution}
+Sales = \$15,685.50; profit = \$14,073.15
+\end{solution}
+\end{exercise}

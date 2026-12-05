@@ -1,0 +1,242 @@
+%---
+% chapter: 1
+% section: 2
+% subsection: 1
+% title: Derivatives of Parametric Equations
+%---
+% Source: OpenStax Calculus Volume 3, section 1.2, https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We start by asking how to calculate the slope of a line tangent to a parametric curve at a point. Consider the plane curve defined by the parametric equations
+
+\[
+x(t)=2t+3,\quad y(t)=3t-4,\quad -2\le t\le 3.
+\]
+
+The graph of this curve appears in Figure \ref{fig-1-16}. It is a line segment starting at $(-1,-10)$ and ending at $(9,5).$
+
+\rasterfigure{fig-1-16}{fig-1-16.jpg}{Graph of the line segment described by the given parametric equations.}{A straight line from (−1, −10) to (9, 5). The point (−1, −10) is marked t = −2, the point (3, −4) is marked t = 0, and the point (9, 5) is marked t = 3. There are three equations marked: x(t) = 2t + 3, y(t) = 3t – 4, and −2 ≤ t ≤ 3}
+
+We can eliminate the parameter by first solving the equation $x(t)=2t+3$ for \emph{t}:
+
+\[
+\begin{array}{rll} x(t) & = & 2t+3 \\ x-3 & = & 2t \\ t & = & \dfrac{x-3}{2}. \end{array}
+\]
+
+Substituting this into $y(t),$ we obtain
+
+\[
+\begin{array}{rll} y(t) & = & 3t-4 \\ y & = & 3\left( \dfrac{x-3}{2} \right) -4 \\ y & = & \dfrac{3x}{2}-\dfrac{9}{2}-4 \\ y & = & \dfrac{3x}{2}-\dfrac{17}{2}. \end{array}
+\]
+
+The slope of this line is given by $\frac{dy}{dx}=\frac{3}{2}.$ Next we calculate $x'(t)$ and $y'(t).$ This gives $x'(t)=2$ and $y'(t)=3.$ Notice that $\frac{dy}{dx}=\frac{dy/dt}{dx/dt}=\frac{3}{2}.$ This is no coincidence, as outlined in the following theorem.
+
+\begin{theorem}[Derivative of Parametric Equations]
+\boxnumber{1.1}
+\label{thm-1-1}
+Consider the plane curve defined by the parametric equations $x=x(t)$ and $y=y(t).$ Suppose that $x'(t)$ and $y'(t)$ exist, and assume that $x'(t)\ne 0.$ Then the derivative $\frac{dy}{dx}$ is given by
+
+\[
+\dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt}=\dfrac{y'(t)}{x'(t)}.
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+This theorem can be proven using the Chain Rule. In particular, assume that the parameter \emph{t} can be eliminated, yielding a differentiable function $y=F(x).$ Then $y(t)=F(x(t)).$ Differentiating both sides of this equation using the Chain Rule yields
+
+\[
+y'(t)=F'(x(t))x'(t),
+\]
+
+so
+
+\[
+F'(x(t))=\dfrac{y'(t)}{x'(t)}.
+\]
+
+But $F'(x(t))=\frac{dy}{dx},$ which proves the theorem.
+
+□
+
+\href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167793881791}{Equation 1.1} can be used to calculate derivatives of plane curves, as well as critical points. Recall that a critical point of a differentiable function $y=f(x)$ is any point $x=x_{0}$ such that either $f'(x_{0})=0$ or $f'(x_{0})$ does not exist. \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167793881791}{Equation 1.1} gives a formula for the slope of a tangent line to a curve defined parametrically regardless of whether the curve can be described by a function $y=f(x)$ or not.
+
+\begin{example}[Finding the Derivative of a Parametric Curve]
+\boxnumber{1.4}
+\label{ex-1-4}
+Calculate the derivative $\frac{dy}{dx}$ for each of the following parametrically defined plane curves, and locate any critical points on their respective graphs.
+
+\begin{enumerate}[a.]
+\item $x(t)=t^{2}-3,\quad y(t)=2t-1,\quad -3\le t\le 4$
+\item $x(t)=2t+1,\quad y(t)=t^{3}-3t+4,\quad -2\le t\le 2$
+\item $x(t)=5\, \cos \, t,\quad y(t)=5\, \sin \, t,\quad 0\le t\le 2\pi$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item To apply \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167793881791}{Equation 1.1}, first calculate $x'(t)$ and $y'(t):$ \newline
+
+\[
+\begin{array}{l} x'(t)=2t \\ y'(t)=2. \end{array}
+\]
+
+\newline  Next substitute these into the equation: \newline
+
+\[
+\begin{array}{l} \dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt} \\ \dfrac{dy}{dx}=\dfrac{2}{2t} \\ \dfrac{dy}{dx}=\dfrac{1}{t}. \end{array}
+\]
+
+\newline  This derivative is undefined when $t=0.$ Calculating $x(0)$ and $y(0)$ gives $x(0)={(0)}^{2}-3=-3$ and $y(0)=2(0)-1=-1,$ which corresponds to the point $(-3,-1)$ on the graph. The graph of this curve is a parabola opening to the right, and the point $(-3,-1)$ is its vertex as shown. \newline
+
+\rasterfigure{fig-1-17}{fig-1-17.jpg}{Graph of the parabola described by parametric equations in part a.}{A curved line going from (6, −7) through (−3, −1) to (13, 7) with arrow pointing in that order. The point (6, −7) is marked t = −3, the point (−3, −1) is marked t = 0, and the point (13, 7) is marked t = 4. On the graph there are also written three equations: x(t) = t2 − 3, y(t) = 2t − 1, and −3 ≤ t ≤ 4.}
+\item To apply \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167793881791}{Equation 1.1}, first calculate $x'(t)$ and $y'(t):$ \newline
+
+\[
+\begin{array}{l} x'(t)=2 \\ y'(t)=3t^{2}-3. \end{array}
+\]
+
+\newline  Next substitute these into the equation: \newline
+
+\[
+\begin{array}{l} \dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt} \\ \dfrac{dy}{dx}=\dfrac{3t^{2}-3}{2}. \end{array}
+\]
+
+\newline  This derivative is zero when $t={\pm}1.$ When $t=-1$ we have \newline
+
+\[
+x(-1)=2(-1)+1=-1\, \text{and}\, y(-1)={(-1)}^{3}-3(-1)+4=-1+3+4=6,
+\]
+
+\newline  which corresponds to the point $(-1,6)$ on the graph. When $t=1$ we have \newline
+
+\[
+x(1)=2(1)+1=3\, \text{and}\, y(1)={(1)}^{3}-3(1)+4=1-3+4=2,
+\]
+
+\newline  which corresponds to the point $(3,2)$ on the graph. The point $(3,2)$ is a relative minimum and the point $(-1,6)$ is a relative maximum, as seen in the following graph. \newline
+
+\rasterfigure{fig-1-18}{fig-1-18.jpg}{Graph of the curve described by parametric equations in part b.}{A vaguely sinusoidal curve going from (−3, 2) through (−1, 6) and (3, 2) to (5, 6). The point (−3, 2) is marked t = −2, the point (−1, 6) is marked t = −1, the point (3, 2) is marked t = 1, and the point (5, 6) is marked t = 2. On the graph there are also written three equations: x(t) = 2t + 1, y(t) = t3 – 3t + 4, and −2 ≤ t ≤ 2.}
+\item To apply \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167793881791}{Equation 1.1}, first calculate $x'(t)$ and $y'(t):$ \newline
+
+\[
+\begin{array}{l} x'(t)=-5\, \sin \, t \\ y'(t)=5\, \cos \, t. \end{array}
+\]
+
+\newline  Next substitute these into the equation: \newline
+
+\[
+\begin{array}{l} \dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt} \\ \dfrac{dy}{dx}=\dfrac{5\, \cos \, t}{-5\, \sin \, t} \\ \dfrac{dy}{dx}=-\cot \, t. \end{array}
+\]
+
+\newline  This derivative is zero when $\cos \, t=0$ and is undefined when $\sin \, t=0.$ This gives $t=0,\frac{\pi}{2},\pi ,\frac{3\pi}{2},\text{and}\, 2\pi$ as critical points for \emph{t.} Substituting each of these into $x(t)$ and $y(t),$ we obtain \newline
+
+$t$
+
+$x(t)$
+
+$y(t)$
+
+0
+
+5
+
+0
+
+$\frac{\pi}{2}$
+
+0
+
+5
+
+$\pi$
+
+−5
+
+0
+
+$\frac{3\pi}{2}$
+
+0
+
+−5
+
+$2\pi$
+
+5
+
+0
+
+\newline  These points correspond to the sides, top, and bottom of the circle that is represented by the parametric equations (Figure \ref{fig-1-19}). On the left and right edges of the circle, the derivative is undefined, and on the top and bottom, the derivative equals zero. \newline
+
+\rasterfigure{fig-1-19}{fig-1-19.jpg}{Graph of the curve described by parametric equations in part c.}{A circle with radius 5 centered at the origin is graphed with arrow going counterclockwise. The point (5, 0) is marked t = 0, the point (0, 5) is marked t = π/2, the point (−5, 0) is marked t = π, and the point (0, −5) is marked t = 3π/2. On the graph there are also written three equations: x(t) = 5 cos(t), y(t) = 5 sin(t), and 0 ≤ t ≤ 2π.}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.4}
+\label{cp-1-4}
+Calculate the derivative $dy/dx$ for the plane curve defined by the equations
+
+\[
+x(t)=t^{2}-4t,\quad y(t)=2t^{3}-6t,\quad -2\le t\le 3
+\]
+
+and locate any critical points on its graph.
+\begin{solution}
+$x'(t)=2t-4$ and $y'(t)=6t^{2}-6,$ so $\frac{dy}{dx}=\frac{6t^{2}-6}{2t-4}=\frac{3t^{2}-3}{t-2}.$ \newline This expression is undefined when $t=2$ and equal to zero when $t={\pm}1.$
+
+\rasterimage{image-1-2-1.jpg}{A curve going from (12, −4) through the origin and (−4, 0) to (−3, 36) with arrows in that order. The point (12, −4) is marked t = −2 and the point (−3, 36) is marked t = 3. On the graph there are also written three equations: x(t) = t2 – 4t, y(t) = 2t3 – 6t, and −2 ≤ t ≤ 3.}
+\end{solution}
+\end{exercise}
+
+\begin{example}[Finding a Tangent Line]
+\boxnumber{1.5}
+\label{ex-1-5}
+Find an equation of the tangent line to the curve defined by the equations
+
+\[
+x(t)=t^{2}-3,\quad y(t)=2t-1,\quad -3\le t\le 4\, \text{when}\, t=2.
+\]
+\begin{solution}
+First find the slope of the tangent line using \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167793881791}{Equation 1.1}, which means calculating $x'(t)$ and $y'(t):$
+
+\[
+\begin{array}{l} x'(t)=2t \\ y'(t)=2. \end{array}
+\]
+
+Next substitute these into the equation:
+
+\[
+\begin{array}{l} \dfrac{dy}{dx}=\dfrac{dy/dt}{dx/dt} \\ \dfrac{dy}{dx}=\dfrac{2}{2t} \\ \dfrac{dy}{dx}=\dfrac{1}{t}. \end{array}
+\]
+
+When $t=2,$ $\frac{dy}{dx}=\frac{1}{2},$ so this is the slope of the tangent line. Calculating $x(2)$ and $y(2)$ gives
+
+\[
+x(2)={(2)}^{2}-3=1\, \text{and}\, y(2)=2(2)-1=3,
+\]
+
+which corresponds to the point $(1,3)$ on the graph (Figure \ref{fig-1-20}). Now use the point-slope form of the equation of a line to find an equation of the tangent line:
+
+\[
+\begin{array}{rll} y-y_{0} & = & m(x-x_{0}) \\ y-3 & = & \dfrac{1}{2}(x-1) \\ y-3 & = & \dfrac{1}{2}x-\dfrac{1}{2} \\ y & = & \dfrac{1}{2}x+\dfrac{5}{2}. \end{array}
+\]
+
+\rasterfigure{fig-1-20}{fig-1-20.jpg}{Tangent line to the parabola described by the given parametric equations when $t=2.$}{A curved line going from (6, −7) through (−3, −1) to (13, 7) with arrow pointing in that order. The point (6, −7) is marked t = −3, the point (−3, −1) is marked t = 0, and the point (13, 7) is marked t = 4. On the graph there are also written three equations: x(t) = t2 − 3, y(t) = 2t − 1, and −3 ≤ t ≤ 4. At the point (1, 3), which is marked t = 2, there is a tangent line with equation y = x/2 + 5/2.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.5}
+\label{cp-1-5}
+Find an equation of the tangent line to the curve defined by the equations
+
+\[
+x(t)=t^{2}-4t,\quad y(t)=2t^{3}-6t,\quad -2\le t\le 10\, \text{when}\, t=5.
+\]
+\begin{solution}
+The equation of the tangent line is $y=24x+100.$
+\end{solution}
+\end{exercise}

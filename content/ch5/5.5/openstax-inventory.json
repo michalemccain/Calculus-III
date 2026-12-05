@@ -1,0 +1,408 @@
+{
+  "figures": [
+    "5.50",
+    "5.51",
+    "5.52",
+    "5.53",
+    "5.54",
+    "5.55",
+    "5.56",
+    "5.57",
+    "5.58",
+    "5.59",
+    "5.60",
+    "5.61",
+    "5.62",
+    "5.63"
+  ],
+  "definitions": 2,
+  "rules": [],
+  "theorems": [
+    "5.12",
+    "5.13"
+  ],
+  "examples": [
+    {
+      "number": "5.43",
+      "title": "Evaluating a Triple Integral over a Cylindrical Box",
+      "has_solution": true
+    },
+    {
+      "number": "5.44",
+      "title": "Setting up a Triple Integral in Cylindrical Coordinates over a General Region",
+      "has_solution": true
+    },
+    {
+      "number": "5.45",
+      "title": "Setting up a Triple Integral in Two Ways",
+      "has_solution": true
+    },
+    {
+      "number": "5.46",
+      "title": "Finding a Volume with Triple Integrals in Two Ways",
+      "has_solution": true
+    },
+    {
+      "number": "5.47",
+      "title": "Evaluating a Triple Integral in Spherical Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.48",
+      "title": "Setting up a Triple Integral in Spherical Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.49",
+      "title": "Interchanging Order of Integration in Spherical Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.50",
+      "title": "Converting from Rectangular Coordinates to Cylindrical Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.51",
+      "title": "Converting from Rectangular Coordinates to Spherical Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.52",
+      "title": "Chapter Opener: Finding the Volume of l’Hemisphèric",
+      "has_solution": true
+    },
+    {
+      "number": "5.53",
+      "title": "Finding the Volume of an Ellipsoid",
+      "has_solution": true
+    },
+    {
+      "number": "5.54",
+      "title": "Finding the Volume of the Space Inside an Ellipsoid and Outside a Sphere",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "5.27",
+    "5.28",
+    "5.29",
+    "5.30",
+    "5.31",
+    "5.32"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "241",
+    "242",
+    "243",
+    "244",
+    "245",
+    "246",
+    "247",
+    "248",
+    "249",
+    "250",
+    "251",
+    "252",
+    "253",
+    "254",
+    "255",
+    "256",
+    "257",
+    "258",
+    "259",
+    "260",
+    "261",
+    "262",
+    "263",
+    "264",
+    "265",
+    "266",
+    "267",
+    "268",
+    "269",
+    "270",
+    "271",
+    "272",
+    "273",
+    "274",
+    "275",
+    "276",
+    "277",
+    "278",
+    "279",
+    "280",
+    "281",
+    "282",
+    "283",
+    "284",
+    "285",
+    "286",
+    "287",
+    "288",
+    "289",
+    "290",
+    "291",
+    "292",
+    "293",
+    "294",
+    "295",
+    "296"
+  ],
+  "exercises_with_answer": [
+    "241",
+    "243",
+    "245",
+    "249",
+    "251",
+    "253",
+    "255",
+    "257",
+    "259",
+    "261",
+    "263",
+    "265",
+    "267",
+    "269",
+    "271",
+    "277",
+    "279",
+    "281",
+    "283",
+    "285",
+    "287",
+    "289",
+    "291",
+    "293",
+    "295"
+  ],
+  "exercises_without_answer": [
+    "242",
+    "244",
+    "246",
+    "247",
+    "248",
+    "250",
+    "252",
+    "254",
+    "256",
+    "258",
+    "260",
+    "262",
+    "264",
+    "266",
+    "268",
+    "270",
+    "272",
+    "273",
+    "274",
+    "275",
+    "276",
+    "278",
+    "280",
+    "282",
+    "284",
+    "286",
+    "288",
+    "290",
+    "292",
+    "294",
+    "296"
+  ],
+  "equations": 64,
+  "inline_math": 526,
+  "images_unnumbered": [
+    "image-5-5-1.jpg",
+    "image-5-5-2.jpg",
+    "image-5-5-3.jpg",
+    "image-5-5-4.jpg",
+    "image-5-5-5.jpg",
+    "image-5-5-6.jpg",
+    "image-5-5-7.jpg"
+  ],
+  "warnings": [
+    "unhandled block <table None []>",
+    "unhandled block <thead None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <th None []>",
+    "unhandled block <th None []>",
+    "unhandled block <th None []>",
+    "unhandled block <th None []>",
+    "unhandled block <th None []>",
+    "unhandled block <tbody None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled note 'Student Project'",
+    "unhandled block <h4 title ['os-subtitle']>"
+  ],
+  "subsections": [
+    "Review of Cylindrical Coordinates",
+    "Integration in Cylindrical Coordinates",
+    "Review of Spherical Coordinates",
+    "Integration in Spherical Coordinates"
+  ],
+  "images": [
+    {
+      "file": "fig-5-50.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3467573842aa915eac20c467daca06e2f2ba703c",
+      "alt": "In xyz space, a point is shown (x, y, z). There is also a depiction of it in polar coordinates as (r, theta, z).",
+      "openstax_width": "391",
+      "openstax_height": "391"
+    },
+    {
+      "file": "fig-5-51.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/99319fdc5a002c24e9f585e5228f4640370cdf28",
+      "alt": "In cylindrical box is shown with its projection onto the polar coordinate plane with inner radius a, outer radius b, and sides defined by theta = alpha and beta. The cylindrical box B starts at height c and goes to height d with the rest of the values the same as the projection onto the plane.",
+      "openstax_width": "390",
+      "openstax_height": "440"
+    },
+    {
+      "file": "fig-5-52.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c0fb117fc2b9e2f601aa092422a75b044def80f0",
+      "alt": "In polar coordinate space, a sphere of radius 4 is shown with equation r squared + z squared = 16 and center being the origin. There is also a cylinder described by r = 2 sin theta inside the sphere.",
+      "openstax_width": "485",
+      "openstax_height": "399"
+    },
+    {
+      "file": "fig-5-53.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0b37e6fc4030683fa1ea3b56310dfbc5c4e0ea68",
+      "alt": "A paraboloid with equation z = 2 minus x squared minus y squared opening down, and within it, a cone with equation z = the square root of (x squared + y squared) pointing down.",
+      "openstax_width": "524",
+      "openstax_height": "340"
+    },
+    {
+      "file": "fig-5-54.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a464df821d6159ee5497b9e5d82152f9f806d08b",
+      "alt": "A hemisphere with equation x squared + y squared + z squared = 4 in the upper half plane, and within it, a cylinder with equation x squared + y squared = 1.",
+      "openstax_width": "478",
+      "openstax_height": "393"
+    },
+    {
+      "file": "fig-5-55.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a4b3847775f2328aa88e2a2f6aedcf0575337e9d",
+      "alt": "A depiction of the spherical coordinate system: a point (x, y, z) is shown, which is equal to (rho, theta, phi) in spherical coordinates. Rho serves as the spherical radius, theta serves as the angle from the x axis in the xy plane, and phi serves as the angle from the z axis.",
+      "openstax_width": "394",
+      "openstax_height": "371"
+    },
+    {
+      "file": "fig-5-56.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/12fe3dbd4eaa9fe585a02fd3331d07d96d34f024",
+      "alt": "This figure consists of four figures. In the first, a sphere is shown with the note Sphere rho = c (constant). In the second, a half plane is drawn from the z axis with the note Half plane theta = c (constant). In the last two figures, a half cone is drawn in each with the note Half cone phi = c (constant). In the first of these, the cone opens up and it is marked 0 < c < pi/2. In the second of these, the cone opens down and it is marked pi/2 < c < pi.",
+      "openstax_width": "923",
+      "openstax_height": "290"
+    },
+    {
+      "file": "fig-5-57.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/142c7c29c3ed78d27c1a63ccad6916cc7b3fe236",
+      "alt": "In the spherical coordinate space, a box is projected onto the polar coordinate plane. On the polar coordinate plane, the projection has area rho sin phi Delta theta. On the z axis, a distance Delta rho is indicated, and from these boundaries, angles are made that project through the edges of the box. There is also a blown up version of the box that shows it has sides Delta rho, rho Delta phi, and rho sin phi Delta theta, with overall volume Delta V = rho squared sin phi Delta rho Delta phi Delta theta.",
+      "openstax_width": "756",
+      "openstax_height": "361"
+    },
+    {
+      "file": "fig-5-58.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5454243118da6be5563c6ca14068babb1c889f4f",
+      "alt": "A hemisphere with equation z = the square root of (4 minus x squared minus y squared) in the upper half plane, and within it, a cone with equation z = the square root of (3 times (x squared + y squared)) that is pointing down, with vertex at the origin.",
+      "openstax_width": "490",
+      "openstax_height": "340"
+    },
+    {
+      "file": "fig-5-59.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/deb5f75296cf1b1532b2233118a0c0dc5616c5c1",
+      "alt": "A sphere with equation z = x squared + y squared + z squared, and within it, a cone with equation z = the square root of (x squared + y squared) that is pointing down, with vertex at the origin.",
+      "openstax_width": "480",
+      "openstax_height": "341"
+    },
+    {
+      "file": "image-5-5-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4da2dd8a1b568a04c3ec5e8a21d176e3c0cec624",
+      "alt": "A sphere with equation x squared + y squared + z squared = 4, and within it, a cylinder with equation x squared + y squared = 1.",
+      "openstax_width": "493",
+      "openstax_height": "402"
+    },
+    {
+      "file": "fig-5-60.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/fae5762d2e7e271c0515e984861cc0f559b8210b",
+      "alt": "A picture of l’Hemisphèric, which is a giant glass structure that is in the shape of an ellipsoid.",
+      "openstax_width": "325",
+      "openstax_height": "219"
+    },
+    {
+      "file": "fig-5-61.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c18dd4ef476cdba5fb14329151ef09f9daddfec8",
+      "alt": "A picture of many hot air balloons.",
+      "openstax_width": "900",
+      "openstax_height": "600"
+    },
+    {
+      "file": "fig-5-62.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cd6097d39cdcfc56590ca812a55b1cf91afbbae4",
+      "alt": "This figure consists of two parts, a and b. Figure a shows a representation of a hot air balloon in xyz space as a half sphere on top of a frustrum of a cone. Figure b shows the dimensions, namely, the radius of the half sphere is 28 ft, the distance from the bottom to the top of the frustrum is 44 ft, and the diameter of the circle at the top of the frustrum is 12 ft.",
+      "openstax_width": "801",
+      "openstax_height": "458"
+    },
+    {
+      "file": "fig-5-63.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/347352d5dc018ff3a01d8331d95389d56d127158",
+      "alt": "This figure shows the dimensions of the balloon and the hot air, namely, the radius of the half sphere is 28 ft, the distance from the bottom to the top of the frustrum is 44 ft, the diameter of the circle at the top of the frustrum is 12 ft, and the inner column of hot air has height 20 ft and diameter 12 ft.",
+      "openstax_width": "385",
+      "openstax_height": "385"
+    },
+    {
+      "file": "image-5-5-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5b1faca233dc46426e23b49594634ba092847ecd",
+      "alt": "A quarter section of a cylinder with height 1 and radius 3.",
+      "openstax_width": "423",
+      "openstax_height": "425"
+    },
+    {
+      "file": "image-5-5-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/902cc806a3aa8d88384a55e223f2dc84dffa1d7e",
+      "alt": "A wedge with radius 1, height 1, and angle pi/4.",
+      "openstax_width": "437",
+      "openstax_height": "409"
+    },
+    {
+      "file": "image-5-5-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e4716b7d5168c33e6bf7ca35c76d3f220ec5b283",
+      "alt": "A quarter section of an ellipsoid with width 2, height 1, and depth 1.",
+      "openstax_width": "436",
+      "openstax_height": "368"
+    },
+    {
+      "file": "image-5-5-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e2c4aa5fec4305a25a573ea8760862cb7b157df4",
+      "alt": "A filled-in half-sphere with radius 3 times the square root of 10.",
+      "openstax_width": "417",
+      "openstax_height": "260"
+    },
+    {
+      "file": "image-5-5-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/abced4f3c1822b4e2d34a07eaed1df2a3180bf44",
+      "alt": "A quarter section of an ovoid with height 8, width 8 and length 18.",
+      "openstax_width": "419",
+      "openstax_height": "396"
+    },
+    {
+      "file": "image-5-5-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/71e4b82b683ac2bbe6e1780352f0fa17a1f795d6",
+      "alt": "A quarter section of an ellipsoid with width 2, height 2, and depth 1",
+      "openstax_width": "367",
+      "openstax_height": "448"
+    }
+  ],
+  "answers_found": 31,
+  "unmapped_mathml": [
+    "Ε"
+  ]
+}

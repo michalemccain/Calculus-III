@@ -1,0 +1,173 @@
+%---
+% chapter: 1
+% section: 2
+% subsection: 4
+% title: Arc Length of a Parametric Curve
+%---
+% Source: OpenStax Calculus Volume 3, section 1.2, https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In addition to finding the area under a parametric curve, we sometimes need to find the arc length of a parametric curve. In the case of a line segment, arc length is the same as the distance between the endpoints. If a particle travels from point \emph{A} to point \emph{B} along a curve, then the distance that particle travels is the arc length. To develop a formula for arc length, we start with an approximation by line segments as shown in the following graph.
+
+\rasterfigure{fig-1-23}{fig-1-23.jpg}{Approximation of a curve by line segments.}{A curved line in the first quadrant with points marked for x = 1, 2, 3, 4, and 5. These points have values roughly 2.1, 2.7, 3, 2.7, and 2.1, respectively. The points for x = 1 and 5 are marked A and B, respectively.}
+
+Given a plane curve defined by the functions $x=x(t),y=y(t),a\le t\le b,$ we start by partitioning the interval $[a,b]$ into \emph{n} equal subintervals: $t_{0}=a<t_{1}<t_{2}<{\cdots}<t_{n}=b.$ The width of each subinterval is given by ${\Delta}t=(b-a)/n.$ We can calculate the length of each line segment:
+
+\[
+\begin{array}{l} d_{1}=\sqrt{{(x(t_{1})-x(t_{0}))}^{2}+{(y(t_{1})-y(t_{0}))}^{2}} \\ d_{2}=\sqrt{{(x(t_{2})-x(t_{1}))}^{2}+{(y(t_{2})-y(t_{1}))}^{2}}\, \text{etc}. \end{array}
+\]
+
+Then add these up. We let \emph{s} denote the exact arc length and $s_{n}$ denote the approximation by \emph{n} line segments:
+
+\[
+s\approx \sum _{k=1}^{n}s_{k}=\sum _{k=1}^{n}\sqrt{{(x(t_{k})-x(t_{k-1}))}^{2}+{(y(t_{k})-y(t_{k-1}))}^{2}}.
+\]
+
+If we assume that $x(t)$ and $y(t)$ are differentiable functions of \emph{t,} then the Mean Value Theorem (\href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/4-introduction}{Introduction to the Applications of Derivatives}) applies, so in each subinterval $[t_{k-1},t_{k}]$ there exist $\hat{t}_{k}$ and $\tilde{t}_{k}$ such that
+
+\[
+\begin{array}{l} x(t_{k})-x(t_{k-1})=x'(\hat{t}_{k})(t_{k}-t_{k-1})=x'(\hat{t}_{k}){\Delta}t \\ y(t_{k})-y(t_{k-1})=y'(\tilde{t}_{k})(t_{k}-t_{k-1})=y'(\tilde{t}_{k}){\Delta}t. \end{array}
+\]
+
+Therefore \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167794027155}{Equation 1.4} becomes
+
+\[
+\begin{array}{rl} s & \approx \sum _{k=1}^{n}s_{k} \\ & =\sum _{k=1}^{n}\sqrt{{(x'(\hat{t}_{k}){\Delta}t)}^{2}+{(y'(\tilde{t}_{k}){\Delta}t)}^{2}} \\ & =\sum _{k=1}^{n}\sqrt{{(x'(\hat{t}_{k}))}^{2}{({\Delta}t)}^{2}+{(y'(\tilde{t}_{k}))}^{2}{({\Delta}t)}^{2}} \\ & =\left( \sum _{k=1}^{n}\sqrt{{(x'(\hat{t}_{k}))}^{2}+{(y'(\tilde{t}_{k}))}^{2}} \right) {\Delta}t. \end{array}
+\]
+
+This is a Riemann sum that approximates the arc length over a partition of the interval $[a,b].$ If we further assume that the derivatives are continuous and let the number of points in the partition increase without bound, the approximation approaches the exact arc length. This gives
+
+\[
+\begin{array}{rl} s & =\lim _{n\to \infty}\sum _{k=1}^{n}s_{k} \\ & =\lim _{n\to \infty}\left( \sum _{k=1}^{n}\sqrt{{(x'(\hat{t}_{k}))}^{2}+{(y'(\tilde{t}_{k}))}^{2}} \right) {\Delta}t \\ & =\int _{a}^{b}\sqrt{{(x'(t))}^{2}+{(y'(t))}^{2}}dt. \end{array}
+\]
+
+When taking the limit, the values of $\hat{t}_{k}$ and $\tilde{t}_{k}$ are both contained within the same ever-shrinking interval of width ${\Delta}t,$ so they must converge to the same value.
+
+We can summarize this method in the following theorem.
+
+\begin{theorem}[Arc Length of a Parametric Curve]
+\boxnumber{1.3}
+\label{thm-1-3}
+Consider the plane curve defined by the parametric equations
+
+\[
+x=x(t),\quad y=y(t),\quad t_{1}\le t\le t_{2}
+\]
+
+and assume that $x(t)$ and $y(t)$ are differentiable functions of \emph{t.} Then the arc length of this curve is given by
+
+\[
+s=\int _{t_{1}}^{t_{2}}\sqrt{{\left( \dfrac{dx}{dt} \right) }^{2}+{\left( \dfrac{dy}{dt} \right) }^{2}}dt.
+\]
+\end{theorem}
+
+At this point a side derivation leads to a previous formula for arc length. In particular, suppose the parameter can be eliminated, leading to a function $y=F(x).$ Then $y(t)=F(x(t))$ and the Chain Rule gives $y'(t)=F'(x(t))x'(t).$ Substituting this into \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167794023197}{Equation 1.5} gives
+
+\[
+\begin{array}{rl} s & =\int _{t_{1}}^{t_{2}}\sqrt{{\left( \dfrac{dx}{dt} \right) }^{2}+{\left( \dfrac{dy}{dt} \right) }^{2}}dt \\ & =\int _{t_{1}}^{t_{2}}\sqrt{{\left( \dfrac{dx}{dt} \right) }^{2}+{\left( F'(x)\dfrac{dx}{dt} \right) }^{2}}dt \\ & =\int _{t_{1}}^{t_{2}}\sqrt{{\left( \dfrac{dx}{dt} \right) }^{2}(1+{(F'(x))}^{2})}dt \\ & =\int _{t_{1}}^{t_{2}}x'(t)\sqrt{1+{\left( \dfrac{dy}{dx} \right) }^{2}}dt. \end{array}
+\]
+
+Here we have assumed that $x'(t)>0,$ which is a reasonable assumption. The Chain Rule gives $dx=x'(t)\, dt,$ and letting $a=x(t_{1})$ and $b=x(t_{2})$ we obtain the formula
+
+\[
+s=\int _{a}^{b}\sqrt{1+{\left( \dfrac{dy}{dx} \right) }^{2}}dx,
+\]
+
+which is the formula for arc length obtained in the \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-2/pages/2-introduction}{Introduction to the Applications of Integration}.
+
+\begin{example}[Finding the Arc Length of a Parametric Curve]
+\boxnumber{1.8}
+\label{ex-1-8}
+Find the arc length of the semicircle defined by the equations
+
+\[
+x(t)=3\, \cos \, t,\quad y(t)=3\, \sin \, t,\quad 0\le t\le \pi .
+\]
+\begin{solution}
+The values $t=0$ to $t=\pi$ trace out the red curve in Figure \ref{fig-1-23}. To determine its length, use \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167794023197}{Equation 1.5}:
+
+\[
+\begin{array}{rl} s & =\int _{t_{1}}^{t_{2}}\sqrt{{\left( \dfrac{dx}{dt} \right) }^{2}+{\left( \dfrac{dy}{dt} \right) }^{2}}dt \\ & =\int _{0}^{\pi}\sqrt{{(-3\, \sin \, t)}^{2}+{(3\, \cos \, t)}^{2}}dt \\ & =\int _{0}^{\pi}\sqrt{9\, {\sin }^{2}t+9\, {\cos }^{2}t}\, dt \\ & =\int _{0}^{\pi}\sqrt{9({\sin }^{2}t+{\cos }^{2}t)}dt \\ & =\int _{0}^{\pi}3dt={3t|}_{0}^{\pi}=3\pi . \end{array}
+\]
+
+Note that the formula for the arc length of a semicircle is $\pi r$ and the radius of this circle is 3. This is a great example of using calculus to derive a known formula of a geometric quantity.
+
+\rasterfigure{fig-1-24}{fig-1-24.jpg}{The arc length of the semicircle is equal to its radius times ${\pi}\text{.}$}{A semicircle is drawn with radius 3. There is an arrow pointing counterclockwise. On the graph there are also written three equations: x(t) = 3 cos(t), y(t) = 3 sin(t), and 0 ≤ t ≤ π.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.8}
+\label{cp-1-8}
+Find the arc length of the curve defined by the equations
+
+\[
+x(t)=3t^{2},\quad y(t)=2t^{3},\quad 1\le t\le 3.
+\]
+\begin{solution}
+$s=2({10}^{3/2}-2^{3/2})\approx 57.589$
+\end{solution}
+\end{exercise}
+
+We now return to the problem posed at the beginning of the section about a baseball leaving a pitcher’s hand. Ignoring the effect of air resistance (unless it is a curve ball!), the ball travels a parabolic path. Assuming the pitcher’s hand is at the origin and the ball travels left to right in the direction of the positive \emph{x}-axis, the parametric equations for this curve can be written as
+
+\[
+x(t)=140t,\quad y(t)=-16t^{2}+2t
+\]
+
+where \emph{t} represents time. We first calculate the distance the ball travels as a function of time. This distance is represented by the arc length. We can modify the arc length formula slightly. First rewrite the functions $x(t)$ and $y(t)$ using \emph{v} as an independent variable, so as to eliminate any confusion with the parameter \emph{t}:
+
+\[
+x(v)=140v,\quad y(v)=-16v^{2}+2v.
+\]
+
+Then we write the arc length formula as follows:
+
+\[
+\begin{array}{rl} s(t) & =\int _{0}^{t}\sqrt{{\left( \dfrac{dx}{dv} \right) }^{2}+{\left( \dfrac{dy}{dv} \right) }^{2}}dv \\ & =\int _{0}^{t}\sqrt{{140}^{2}+{(-32v+2)}^{2}}dv. \end{array}
+\]
+
+The variable \emph{v} acts as a dummy variable that disappears after integration, leaving the arc length as a function of time \emph{t.} To integrate this expression we can use a formula from \href{https://openstax.org/books/calculus-volume-3/pages/a-table-of-integrals}{Appendix A},
+
+\[
+\int \sqrt{a^{2}+u^{2}}du=\dfrac{u}{2}\sqrt{a^{2}+u^{2}}+\dfrac{a^{2}}{2}\ln \left| u+\sqrt{a^{2}+u^{2}} \right| +C.
+\]
+
+We set $a=140$ and $u=-32v+2.$ This gives $du=-32dv,$ so $dv=-\frac{1}{32}du.$ Therefore
+
+\[
+\begin{array}{rl} \int \sqrt{{140}^{2}+{(-32v+2)}^{2}}dv & =-\dfrac{1}{32}\int \sqrt{a^{2}+u^{2}}du \\ & =-\dfrac{1}{32}\left[ \begin{array}{l} \dfrac{(-32v+2)}{2}\sqrt{{140}^{2}+{(-32v+2)}^{2}} \\ +\dfrac{{140}^{2}}{2}\ln \left| (-32v+2)+\sqrt{{140}^{2}+{(-32v+2)}^{2}} \right| \end{array} \right] +C \end{array}
+\]
+
+and
+
+\[
+\begin{array}{rl} s(t) & =-\dfrac{1}{32}\left[ \dfrac{(-32t+2)}{2}\sqrt{{140}^{2}+{(-32t+2)}^{2}}+\dfrac{{140}^{2}}{2}\ln \left| (-32t+2)+\sqrt{{140}^{2}+{(-32t+2)}^{2}} \right| \right] \\ & \ +\dfrac{1}{32}\left[ \sqrt{{140}^{2}+2^{2}}+\dfrac{{140}^{2}}{2}\ln \left| 2+\sqrt{{140}^{2}+2^{2}} \right| \right] \\ & =\left( \dfrac{t}{2}-\dfrac{1}{32} \right) \sqrt{1024t^{2}-128t+19604}-\dfrac{1225}{4}\ln \left| (-32t+2)+\sqrt{1024t^{2}-128t+19604} \right| \\ & \ +\dfrac{\sqrt{19604}}{32}+\dfrac{1225}{4}\ln \left( 2+\sqrt{19604} \right) . \end{array}
+\]
+
+This function represents the distance traveled by the ball as a function of time. To calculate the speed, take the derivative of this function with respect to \emph{t.} While this may seem like a daunting task, it is possible to obtain the answer directly from the Fundamental Theorem of Calculus:
+
+\[
+\dfrac{d}{dx}\int _{a}^{x}f(u)\, du=f(x).
+\]
+
+Therefore
+
+\[
+\begin{array}{rl} s'(t) & =\dfrac{d}{dt}[s(t)] \\ & =\dfrac{d}{dt}\left[ \int _{0}^{t}\sqrt{{140}^{2}+{(-32v+2)}^{2}}dv \right] \\ & =\sqrt{{140}^{2}+{(-32t+2)}^{2}} \\ & =\sqrt{1024t^{2}-128t+19604} \\ & =2\sqrt{256t^{2}-32t+4901}. \end{array}
+\]
+
+One third of a second after the ball leaves the pitcher’s hand, the distance it travels is equal to
+
+\[
+\begin{array}{rl} s\left( \dfrac{1}{3} \right) & =\left( \dfrac{1/3}{2}-\dfrac{1}{32} \right) \sqrt{1024{\left( \dfrac{1}{3} \right) }^{2}-128\left( \dfrac{1}{3} \right) +19604} \\ & \ -\dfrac{1225}{4}\ln \left| \left( -32\left( \dfrac{1}{3} \right) +2 \right) +\sqrt{1024{\left( \dfrac{1}{3} \right) }^{2}-128\left( \dfrac{1}{3} \right) +19604} \right| \\ & \ +\dfrac{\sqrt{19604}}{32}+\dfrac{1225}{4}\ln \left( 2+\sqrt{19604} \right) \\ & \approx 46.69\, \text{feet}. \end{array}
+\]
+
+This value is just over three quarters of the way to home plate. The speed of the ball is
+
+\[
+s'\left( \dfrac{1}{3} \right) =2\sqrt{256{\left( \dfrac{1}{3} \right) }^{2}-16\left( \dfrac{1}{3} \right) +4901}\approx 140.34\, \text{ft/s}.
+\]
+
+This speed translates to approximately 95 mph—a major-league fastball.

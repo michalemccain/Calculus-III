@@ -1,0 +1,370 @@
+%---
+% chapter: 5
+% section: 5
+% subsection: 4
+% title: Integration in Spherical Coordinates
+%---
+% Source: OpenStax Calculus Volume 3, section 5.5, https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We now establish a triple integral in the spherical coordinate system, as we did before in the cylindrical coordinate system. Let the function $f(\rho ,\theta ,\varphi )$ be continuous in a bounded spherical box, $B=\{(\rho ,\theta ,\varphi )|a\le \rho \le b,\alpha \le \theta \le \beta ,\gamma \le \varphi \le \psi \}.$ We then divide each interval into $l,m\, \text{and}\, n$ subdivisions such that ${\Delta}\rho =\frac{b-a}{l},{\Delta}\theta =\frac{\beta -\alpha}{m},{\Delta}\varphi =\frac{\psi -\gamma}{n}.$
+
+Now we can illustrate the following theorem for triple integrals in spherical coordinates with $(\rho _{ijk}^{*},\theta _{ijk}^{*},\varphi _{ijk}^{*})$ being any sample point in the spherical subbox $B_{ijk}.$ For the volume element of the subbox ${\Delta}V$ in spherical coordinates, we have ${\Delta}V=({\Delta}\rho )(\rho {\Delta}\varphi )(\rho \, \sin \, \varphi {\Delta}\theta ),,$ as shown in the following figure.
+
+\rasterfigure{fig-5-57}{fig-5-57.jpg}{The volume element of a box in spherical coordinates.}{In the spherical coordinate space, a box is projected onto the polar coordinate plane. On the polar coordinate plane, the projection has area rho sin phi Delta theta. On the z axis, a distance Delta rho is indicated, and from these boundaries, angles are made that project through the edges of the box. There is also a blown up version of the box that shows it has sides Delta rho, rho Delta phi, and rho sin phi Delta theta, with overall volume Delta V = rho squared sin phi Delta rho Delta phi Delta theta.}
+
+\begin{definition}
+\boxnumber{}
+The \textbf{triple integral in spherical coordinates} is the limit of a triple Riemann sum,
+
+\[
+\lim _{l,m,n\to \infty}\sum _{i=1}^{l}\sum _{j=1}^{m}\sum _{k=1}^{n}f(\rho _{ijk}^{*},\theta _{ijk}^{*},\varphi _{ijk}^{*}){(\rho _{ijk}^{*})}^{2}\sin \, \varphi _{ijk}^{*}{\Delta}\rho {\Delta}\theta {\Delta}\varphi
+\]
+
+provided the limit exists.
+\end{definition}
+
+As with the other multiple integrals we have examined, all the properties work similarly for a triple integral in the spherical coordinate system, and so do the iterated integrals. Fubini’s theorem takes the following form.
+
+\begin{theorem}[Fubini’s Theorem for Spherical Coordinates]
+\boxnumber{5.13}
+\label{thm-5-13}
+If $f(\rho ,\theta ,\varphi )$ is continuous on a spherical solid box $B=[a,b]\, \times \, [\alpha ,\beta ]\, \times \, [\gamma ,\psi ],$ then
+
+\[
+\iiint _{B}f(\rho ,\theta ,\varphi )\rho ^{2}\sin \, \varphi \, d\rho \, d\varphi \, d\theta =\int _{\theta =\alpha}^{\theta =\beta}\ \int _{\varphi =\gamma}^{\varphi =\psi}\, \int _{\rho =a}^{\rho =b}f(\rho ,\theta ,\varphi )\rho ^{2}\sin \, \varphi \, d\rho \, d\varphi \, d\theta .
+\]
+
+This iterated integral may be replaced by other iterated integrals by integrating with respect to the three variables in other orders.
+\end{theorem}
+
+As stated before, spherical coordinate systems work well for solids that are symmetric around a point, such as spheres and cones. Let us look at some examples before we consider triple integrals in spherical coordinates on general spherical regions.
+
+\begin{example}[Evaluating a Triple Integral in Spherical Coordinates]
+\boxnumber{5.47}
+\label{ex-5-47}
+Evaluate the iterated triple integral $\int _{\theta =0}^{\theta =2\pi}\, \int _{\varphi =0}^{\varphi =\pi /2}\, \int _{p=0}^{\rho =1}\rho ^{2}\sin \, \varphi \, d\rho \, d\varphi \, d\theta .$
+\begin{solution}
+As before, in this case the variables in the iterated integral are actually independent of each other and hence we can integrate each piece and multiply:
+
+\[
+\int _{0}^{2\pi}\, \int _{0}^{\pi /2}\, \int _{0}^{1}\rho ^{2}\sin \, \varphi \, d\rho \, d\varphi \, d\theta =\int _{0}^{2\pi}d\theta \int _{0}^{\pi /2}\sin \, \varphi \, d\varphi \int _{0}^{1}\rho ^{2}d\rho =(2\pi )(1)\left( \dfrac{1}{3} \right) =\dfrac{2\pi}{3}.
+\]
+\end{solution}
+\end{example}
+
+The concept of triple integration in spherical coordinates can be extended to integration over a general solid, using the projections onto the coordinate planes. Note that $dV$ and $dA$ mean the increments in volume and area, respectively. The variables $V$ and $A$ are used as the variables for integration to express the integrals.
+
+The triple integral of a continuous function $f(\rho ,\theta ,\varphi )$ over a general solid region
+
+\[
+E=\{(\rho ,\theta ,\varphi )|(\rho ,\theta )\in D,u_{1}(\rho ,\theta )\le \varphi \le u_{2}(\rho ,\theta )\}
+\]
+
+in $\mathbb{R}^{3},$ where $D$ is the projection of $E$ onto the $\rho \theta$-plane, is
+
+\[
+\iiint _{E}f(\rho ,\theta ,\varphi )dV=\iint _{D}\left[ \int _{u_{1}(\rho ,\theta )}^{u_{2}(\rho ,\theta )}f(\rho ,\theta ,\varphi )d\varphi \right] dA.
+\]
+
+In particular, if $D=\{(\rho ,\theta )|g_{1}(\theta )\le \rho \le g_{2}(\theta ),\alpha \le \theta \le \beta \},$ then we have
+
+\[
+\iiint _{E}f(\rho ,\theta ,\varphi )dV=\int _{\alpha}^{\beta}\, \int _{g_{1}(\theta )}^{g_{2}(\theta )}\, \int _{u_{1}(\rho ,\theta )}^{u_{2}(\rho ,\theta )}f(\rho ,\theta ,\varphi )\rho ^{2}\sin \, \varphi \, d\varphi \, d\rho \, d\theta .
+\]
+
+Similar formulas occur for projections onto the other coordinate planes.
+
+\begin{example}[Setting up a Triple Integral in Spherical Coordinates]
+\boxnumber{5.48}
+\label{ex-5-48}
+Set up an integral for the volume of the region bounded by the cone $z=\sqrt{3(x^{2}+y^{2})}$ and the hemisphere $z=\sqrt{4-x^{2}-y^{2}}$ (see the figure below).
+
+\rasterfigure{fig-5-58}{fig-5-58.jpg}{A region bounded below by a cone and above by a hemisphere.}{A hemisphere with equation z = the square root of (4 minus x squared minus y squared) in the upper half plane, and within it, a cone with equation z = the square root of (3 times (x squared + y squared)) that is pointing down, with vertex at the origin.}
+\begin{solution}
+Using the conversion formulas from rectangular coordinates to spherical coordinates, we have:
+
+For the cone: $z=\sqrt{3(x^{2}+y^{2})}$ or $\rho \, \cos \, \varphi =\sqrt{3}\rho \, \sin \, \varphi$ or $\tan \, \varphi =\frac{1}{\sqrt{3}}$ or $\varphi =\frac{\pi}{6}.$
+
+For the sphere: $z=\sqrt{4-x^{2}-y^{2}}$ or $z^{2}=x^{2}+y^{2}=4$ or $\rho ^{2}=4$ or $\rho =2.$
+
+Thus, the triple integral for the volume is $V(E)=\int _{\theta =0}^{\theta =2\pi}\, \int _{\varphi =0}^{\varphi =\pi /6}\, \int _{\rho =0}^{\rho =2}\rho ^{2}\sin \, \varphi \, d\rho \, d\varphi \, d\theta .$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.31}
+\label{cp-5-31}
+Set up a triple integral for the volume of the solid region bounded above by the sphere $\rho =2$ and bounded below by the cone $\varphi =\pi /3.$
+\begin{solution}
+$V(E)=\int _{\theta =0}^{\theta =2\pi}\, \int _{\phi =0}^{\varphi =\pi /3}\, \int _{\rho =0}^{\rho =2}\rho ^{2}\sin \, \varphi \, d\rho \, d\varphi \, d\theta$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Interchanging Order of Integration in Spherical Coordinates]
+\boxnumber{5.49}
+\label{ex-5-49}
+Let $E$ be the region bounded below by the cone $z=\sqrt{x^{2}+y^{2}}$ and above by the sphere $z=x^{2}+y^{2}+z^{2}$ (Figure \ref{fig-5-59}). Set up a triple integral in spherical coordinates and find the volume of the region using the following orders of integration:
+
+\begin{enumerate}[a.]
+\item $d\rho \, d\theta \, d\theta ,$
+\item $d\varphi \, d\rho \, d\theta .$ \newline
+
+\rasterfigure{fig-5-59}{fig-5-59.jpg}{A region bounded below by a cone and above by a sphere.}{A sphere with equation z = x squared + y squared + z squared, and within it, a cone with equation z = the square root of (x squared + y squared) that is pointing down, with vertex at the origin.}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Use the conversion formulas to write the equations of the sphere and cone in spherical coordinates. \newline  For the sphere: \newline
+
+\[
+\begin{array}{rll} x^{2}+y^{2}+z^{2} & = & z \\ \rho ^{2} & = & \rho \, \cos \, \varphi \\ \rho & = & \cos \, \varphi . \end{array}
+\]
+
+\newline  For the cone: \newline
+
+\[
+\begin{array}{ccc} z & = & \sqrt{x^{2}+y^{2}} \\ \rho \, \cos \, \varphi & = & \sqrt{\rho ^{2}\sin ^{2}\varphi \, \cos ^{2}\text{θ}+\rho ^{2}\sin ^{2}\varphi \, \sin ^{2}\text{θ}} \\ \rho \, \cos \, \varphi & = & \sqrt{\rho ^{2}\sin ^{2}\varphi (\cos ^{2}\text{θ}+\sin ^{2}\text{θ})} \\ \rho \, \cos \, \varphi & = & \rho \, \sin \, \varphi \\ \cos \, \varphi & = & \sin \, \varphi \\ \varphi & = & \pi /4. \end{array}
+\]
+
+\newline  Hence the integral for the volume of the solid region $E$ becomes \newline
+
+\[
+V(E)=\int _{\theta =0}^{\theta =2\pi}\, \int _{\varphi =0}^{\varphi =\pi /4}\, \int _{\rho =0}^{\rho =\cos \, \varphi}\rho ^{2}\sin \, \varphi \, d\rho \, d\varphi \, d\theta .
+\]
+\item Consider the $\varphi \rho$-plane. Note that the ranges for $\varphi$ and $\rho$ (from part a.) are \newline
+
+\[
+\begin{array}{l} 0\le \varphi \le \pi /4 \\ 0\le \rho \le \cos \, \varphi . \end{array}
+\]
+
+\newline  The curve $\rho =\cos \, \varphi$ meets the line $\varphi =\pi /4$ at the point $\left( \pi /4,\sqrt{2}/2 \right) .$ Thus, to change the order of integration, we need to use two pieces: \newline
+
+\[
+\begin{array}{lcclccl} \begin{array}{l} 0\le \rho \le \sqrt{2}/2 \\ 0\le \varphi \le \pi /4 \end{array} & & & \text{and} & & & \begin{array}{rll} \sqrt{2}/2 & \le & \rho \le 1 \\ 0 & \le & \varphi \le \cos ^{-1}\rho . \end{array} \end{array}
+\]
+
+\newline  Hence the integral for the volume of the solid region $E$ becomes \newline
+
+\[
+V(E)=\int _{\theta =0}^{\theta =2\pi}\, \int _{\rho =0}^{\rho =\sqrt{2}/2}\, \int _{\varphi =0}^{\varphi =\pi /4}\rho ^{2}\sin \, \varphi \, d\varphi \, d\rho \, d\theta +\int _{\theta =0}^{\theta =2\pi}\, \int _{\rho =\sqrt{2}/2}^{\rho =1}\, \int _{\varphi =0}^{\varphi ={\cos }^{-1}\rho}\rho ^{2}\sin \, \varphi \, d\varphi \, d\rho \, d\theta .
+\]
+
+\newline  In each case, the integration results in $V(E)=\frac{\pi}{8}.$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+Before we end this section, we present a couple of examples that can illustrate the conversion from rectangular coordinates to cylindrical coordinates and from rectangular coordinates to spherical coordinates.
+
+\begin{example}[Converting from Rectangular Coordinates to Cylindrical Coordinates]
+\boxnumber{5.50}
+\label{ex-5-50}
+Convert the following integral into cylindrical coordinates:
+
+\[
+\int _{y=-1}^{y=1}\, \int _{x=0}^{x=\sqrt{1-y^{2}}}\, \int _{z=x^{2}+y^{2}}^{z=\sqrt{x^{2}+y^{2}}}xyz\, dz\, dx\, dy.
+\]
+\begin{solution}
+The ranges of the variables are
+
+\[
+\begin{array}{rll} -1 & \le & y\le 1 \\ 0 & \le & x\le \sqrt{1-y^{2}} \\ x^{2}+y^{2} & \le & z\le \sqrt{x^{2}+y^{2}}. \end{array}
+\]
+
+The first two inequalities describe the right half of a circle of radius $1.$ Therefore, the ranges for $\theta$ and $r$ are
+
+\[
+-\dfrac{\pi}{2}\le \theta \le \dfrac{\pi}{2}\, \text{and}\, 0\le r\le 1.
+\]
+
+The limits of $z$ are $r^{2}\le z\le r,$ hence
+
+\[
+\int _{y=-1}^{y=1}\, \int _{x=0}^{x=\sqrt{1-y^{2}}}\, \int _{z=x^{2}+y^{2}}^{z=\sqrt{x^{2}+y^{2}}}xyz\, dz\, dx\, dy=\int _{\theta =-\pi /2}^{\theta =\pi /2}\, \int _{r=0}^{r=1}\, \int _{z=r^{2}}^{z=r}r(r\, \cos \, \theta )(r\, \sin \, \theta )z\, dz\, dr\, d\theta .
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Converting from Rectangular Coordinates to Spherical Coordinates]
+\boxnumber{5.51}
+\label{ex-5-51}
+Convert the following integral into spherical coordinates:
+
+\[
+\int _{y=0}^{y=3}\, \int _{x=0}^{x=\sqrt{9-y^{2}}}\, \int _{z=\sqrt{x^{2}+y^{2}}}^{z=\sqrt{18-x^{2}-y^{2}}}(x^{2}+y^{2}+z^{2})dz\, dx\, dy.
+\]
+\begin{solution}
+The ranges of the variables are
+
+\[
+\begin{array}{rll} 0 & \le & y\le 3 \\ 0 & \le & x\le \sqrt{9-y^{2}} \\ \sqrt{x^{2}+y^{2}} & \le & z\le \sqrt{18-x^{2}-y^{2}}. \end{array}
+\]
+
+The first two ranges of variables describe a quarter disk in the first quadrant of the $xy$-plane. Hence the range for $\theta$ is $0\le \theta \le \frac{\pi}{2}.$
+
+The lower bound $z=\sqrt{x^{2}+y^{2}}$ is the upper half of a cone and the upper bound $z=\sqrt{18-x^{2}-y^{2}}$ is the upper half of a sphere. Therefore, we have $0\le \rho \le \sqrt{18},$ which is $0\le \rho \le 3\sqrt{2}.$
+
+For the ranges of $\varphi ,$ we need to find where the cone and the sphere intersect, so solve the equation
+
+\[
+\begin{array}{rll} r^{2}+z^{2} & = & 18 \\ {\left( \sqrt{x^{2}+y^{2}} \right) }^{2}+z^{2} & = & 18 \\ z^{2}+z^{2} & = & 18 \\ 2z^{2} & = & 18 \\ z^{2} & = & 9 \\ z & = & 3. \end{array}
+\]
+
+This gives
+
+\[
+\begin{array}{rll} 3\sqrt{2}\, \cos \, \varphi & = & 3 \\ \cos \, \varphi & = & \dfrac{1}{\sqrt{2}} \\ \varphi & = & \dfrac{\pi}{4}. \end{array}
+\]
+
+Putting this together, we obtain
+
+\[
+\int _{y=0}^{y=3}\, \int _{x=0}^{x=\sqrt{9-y^{2}}}\, \int _{z=\sqrt{x^{2}+y^{2}}}^{z=\sqrt{18-x^{2}-y^{2}}}(x^{2}+y^{2}+z^{2})dz\, dx\, dy=\int _{\varphi =0}^{\varphi =\pi /4}\, \int _{\theta =0}^{\theta =\pi /2}\, \int _{\rho =0}^{\rho =3\sqrt{2}}\rho ^{4}\sin \, \varphi \, d\rho \, d\theta \, d\varphi .
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.32}
+\label{cp-5-32}
+Use rectangular, cylindrical, and spherical coordinates to set up triple integrals for finding the volume of the region inside the sphere $x^{2}+y^{2}+z^{2}=4$ but outside the cylinder $x^{2}+y^{2}=1.$
+
+\rasterimage{image-5-5-1.jpg}{A sphere with equation x squared + y squared + z squared = 4, and within it, a cylinder with equation x squared + y squared = 1.}
+\begin{solution}
+Rectangular: $\int _{x=-2}^{x=2}\, \int _{y=-\sqrt{4-x^{2}}}^{y=\sqrt{4-x^{2}}}\, \int _{z=-\sqrt{4-x^{2}-y^{2}}}^{z=\sqrt{4-x^{2}-y^{2}}}dz\, dy\, dx-\int _{x=-1}^{x=1}\, \int _{y=-\sqrt{1-x^{2}}}^{y=\sqrt{1-x^{2}}}\, \int _{z=-\sqrt{4-x^{2}-y^{2}}}^{z=\sqrt{4-x^{2}-y^{2}}}dz\, dy\, dx.$ \newline Cylindrical: $\int _{\theta =0}^{\theta =2\pi}\, \int _{r=1}^{r=2}\, \int _{z=-\sqrt{4-r^{2}}}^{z=\sqrt{4-r^{2}}}r\, dz\, dr\, d\theta .$ \newline Spherical: $\int _{\varphi =\pi /6}^{\varphi =5\pi /6}\, \int _{\theta =0}^{\theta =2\pi}\, \int _{\rho =\csc \, \varphi}^{\rho =2}\rho ^{2}\sin \, \varphi \, d\rho \, d\theta \, d\varphi .$
+\end{solution}
+\end{exercise}
+
+Now that we are familiar with the spherical coordinate system, let’s find the volume of some known geometric figures, such as spheres and ellipsoids.
+
+\begin{example}[Chapter Opener: Finding the Volume of l’Hemisphèric]
+\boxnumber{5.52}
+\label{ex-5-52}
+Find the volume of the spherical planetarium in l’Hemisphèric in Valencia, Spain, which is five stories tall and has a radius of approximately $50$ ft, using the equation $x^{2}+y^{2}+z^{2}=r^{2}.$
+
+\rasterfigure{fig-5-60}{fig-5-60.jpg}{(credit: modification of work by Javier Yaya Tur, Wikimedia Commons)}{A picture of l’Hemisphèric, which is a giant glass structure that is in the shape of an ellipsoid.}
+\begin{solution}
+We calculate the volume of the ball in the first octant, where $x\ge 0,y\ge 0,$ and $z\ge 0,$ using spherical coordinates, and then multiply the result by $8$ for symmetry. Since we consider the region $D$ as the first octant in the integral, the ranges of the variables are
+
+\[
+0\le \varphi \le \dfrac{\pi}{2},0\le \rho \le r,0\le \theta \le \dfrac{\pi}{2}.
+\]
+
+Therefore,
+
+\[
+\begin{array}{rl} V & =\iiint _{D}dx\, dy\, dz=8\int _{\theta =0}^{\theta =\pi /2}\, \int _{\rho =0}^{\rho =r}\, \int _{\varphi =0}^{\varphi =\pi /2}\rho ^{2}\sin \, \theta \, d\varphi \, d\rho \, d\theta \\ & =8\int _{\varphi =0}^{\varphi =\pi /2}d\varphi \int _{\rho =0}^{\rho =r}\rho ^{2}d\rho \int _{\theta =0}^{\theta =\pi /2}\sin \, \theta \, d\theta \\ & =8\left( \dfrac{\pi}{2} \right) \left( \dfrac{r^{3}}{3} \right) (1) \\ & =\dfrac{4}{3}\pi r^{3}. \end{array}
+\]
+
+This exactly matches with what we knew. So for a sphere with a radius of approximately $50$ ft, the volume is $\frac{4}{3}\pi {(50)}^{3}\approx 523,600{\, \text{ft}}^{3}.$
+\end{solution}
+\end{example}
+
+For the next example we find the volume of an ellipsoid.
+
+\begin{example}[Finding the Volume of an Ellipsoid]
+\boxnumber{5.53}
+\label{ex-5-53}
+Find the volume of the ellipsoid $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}+\frac{z^{2}}{c^{2}}=1.$
+\begin{solution}
+We again use symmetry and evaluate the volume of the ellipsoid using spherical coordinates. As before, we use the first octant $x\ge 0,y\ge 0,$ and $z\ge 0$ and then multiply the result by $8.$
+
+In this case the ranges of the variables are
+
+\[
+0\le \varphi \le \dfrac{\pi}{2},0,0\le \rho \le 1,\, \text{and}\, 0\le \theta \le \dfrac{\pi}{2}.
+\]
+
+Also, we need to change the rectangular to spherical coordinates in this way:
+
+\[
+x=a\rho \, \cos \, \varphi \, \sin \, \theta ,y=b\rho \, \sin \, \varphi \, \sin \, \theta ,\, \text{and}\, z=c\rho \, \cos \, \theta .
+\]
+
+Then the volume of the ellipsoid becomes
+
+\[
+\begin{array}{rl} V & =\iiint _{D}dx\, dy\, dz \\ & =8\int _{\theta =0}^{\theta =\pi /2}\, \int _{\rho =0}^{\rho =1}\, \int _{\varphi =0}^{\varphi =\pi /2}abc\rho ^{2}\sin \, \theta \, d\varphi \, d\rho \, d\theta \\ & =8abc\int _{\varphi =0}^{\varphi =\pi /2}d\varphi \int _{\rho =0}^{\rho =1}\rho ^{2}d\rho \int _{\theta =0}^{\theta =\pi /2}\sin \, \theta \, d\theta \\ & =8abc\left( \dfrac{\pi}{2} \right) \left( \dfrac{1}{3} \right) (1) \\ & =\dfrac{4}{3}\pi abc. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Finding the Volume of the Space Inside an Ellipsoid and Outside a Sphere]
+\boxnumber{5.54}
+\label{ex-5-54}
+Find the volume of the space inside the ellipsoid $\frac{x^{2}}{{75}^{2}}+\frac{y^{2}}{{80}^{2}}+\frac{z^{2}}{{90}^{2}}=1$ and outside the sphere $x^{2}+y^{2}+z^{2}={50}^{2}.$
+\begin{solution}
+This problem is directly related to the l’Hemisphèric structure. The volume of space inside the ellipsoid and outside the sphere might be useful to find the expense of heating or cooling that space. We can use the preceding two examples for the volume of the sphere and ellipsoid and then substract.
+
+First we find the volume of the ellipsoid using $a=75\, \text{ft,}$ $b=80\, \text{ft,}$ and $c=90\, \text{ft}$ in the result from Example \ref{ex-5-53}. Hence the volume of the ellipsoid is
+
+\[
+V_{\text{ellipsoid}}=\dfrac{4}{3}\pi (75)(80)(90)\approx 2,262,000{\, \text{ft}}^{3}.
+\]
+
+From Example \ref{ex-5-52}, the volume of the sphere is
+
+\[
+V_{\text{sphere}}\approx 523,600{\, \text{ft}}^{3}.
+\]
+
+Therefore, the volume of the space inside the ellipsoid $\frac{x^{2}}{{75}^{2}}+\frac{y^{2}}{{80}^{2}}+\frac{z^{2}}{{90}^{2}}=1$ and outside the sphere $x^{2}+y^{2}+z^{2}={50}^{2}$ is approximately
+
+\[
+V_{\text{Hemisferic}}=V_{\text{ellipsoid}}-V_{\text{sphere}}=1,738,400{\, \text{ft}}^{3}.
+\]
+\end{solution}
+\end{example}
+
+Hot air balloons
+
+Hot air ballooning is a relaxing, peaceful pastime that many people enjoy. Many balloonist gatherings take place around the world, such as the Albuquerque International Balloon Fiesta. The Albuquerque event is the largest hot air balloon festival in the world, with over $500$ balloons participating each year.
+
+\rasterfigure{fig-5-61}{fig-5-61.jpg}{Balloons lift off at the $2001$ Albuquerque International Balloon Fiesta. (credit: David Herrera, Flickr)}{A picture of many hot air balloons.}
+
+As the name implies, hot air balloons use hot air to generate lift. (Hot air is less dense than cooler air, so the balloon floats as long as the hot air stays hot.) The heat is generated by a propane burner suspended below the opening of the basket. Once the balloon takes off, the pilot controls the altitude of the balloon, either by using the burner to heat the air and ascend or by using a vent near the top of the balloon to release heated air and descend. The pilot has very little control over where the balloon goes, however—balloons are at the mercy of the winds. The uncertainty over where we will end up is one of the reasons balloonists are attracted to the sport.
+
+In this project we use triple integrals to learn more about hot air balloons. We model the balloon in two pieces. The top of the balloon is modeled by a half sphere of radius $28$ feet. The bottom of the balloon is modeled by a frustum of a cone (think of an ice cream cone with the pointy end cut off). The radius of the large end of the frustum is $28$ feet and the radius of the small end of the frustum is $6$ feet. A graph of our balloon model and a cross-sectional diagram showing the dimensions are shown in the following figure.
+
+\rasterfigure{fig-5-62}{fig-5-62.jpg}{(a) Use a half sphere to model the top part of the balloon and a frustum of a cone to model the bottom part of the balloon. (b) A cross section of the balloon showing its dimensions.}{This figure consists of two parts, a and b. Figure a shows a representation of a hot air balloon in xyz space as a half sphere on top of a frustrum of a cone. Figure b shows the dimensions, namely, the radius of the half sphere is 28 ft, the distance from the bottom to the top of the frustrum is 44 ft, and the diameter of the circle at the top of the frustrum is 12 ft.}
+
+We first want to find the volume of the balloon. If we look at the top part and the bottom part of the balloon separately, we see that they are geometric solids with known volume formulas. However, it is still worthwhile to set up and evaluate the integrals we would need to find the volume. If we calculate the volume using integration, we can use the known volume formulas to check our answers. This will help ensure that we have the integrals set up correctly for the later, more complicated stages of the project.
+
+\begin{enumerate}
+\item Find the volume of the balloon in two ways.
+
+\begin{enumerate}[a.]
+\item Use triple integrals to calculate the volume. Consider each part of the balloon separately. (Consider using spherical coordinates for the top part and cylindrical coordinates for the bottom part.)
+\item Verify the answer using the formulas for the volume of a sphere, $V=\frac{4}{3}\pi r^{3},$ and for the volume of a cone, $V=\frac{1}{3}\pi r^{2}h.$
+\end{enumerate}
+
+In reality, calculating the temperature at a point inside the balloon is a tremendously complicated endeavor. In fact, an entire branch of physics (thermodynamics) is devoted to studying heat and temperature. For the purposes of this project, however, we are going to make some simplifying assumptions about how temperature varies from point to point within the balloon. Assume that just prior to liftoff, the temperature (in degrees Fahrenheit) of the air inside the balloon varies according to the function \newline
+
+\[
+T_{0}(r,\theta ,z)=\dfrac{z-r}{10}+210.
+\]
+\item What is the average temperature of the air in the balloon just prior to liftoff? (Again, look at each part of the balloon separately, and do not forget to convert the function into spherical coordinates when looking at the top part of the balloon.) \newline  Now the pilot activates the burner for $10$ seconds. This action affects the temperature in a $12$-foot-wide column $20$ feet high, directly above the burner. A cross section of the balloon depicting this column in shown in the following figure. \newline
+
+\rasterfigure{fig-5-63}{fig-5-63.jpg}{Activating the burner heats the air in a $20$-foot-high, $12$-foot-wide column directly above the burner.}{This figure shows the dimensions of the balloon and the hot air, namely, the radius of the half sphere is 28 ft, the distance from the bottom to the top of the frustrum is 44 ft, the diameter of the circle at the top of the frustrum is 12 ft, and the inner column of hot air has height 20 ft and diameter 12 ft.}
+
+\newline  Assume that after the pilot activates the burner for $10$ seconds, the temperature of the air in the column described above \emph{increases} according to the formula \newline
+
+\[
+H(r,\theta ,z)=-2z-48.
+\]
+
+\newline  Then the temperature of the air in the column is given by \newline
+
+\[
+T_{1}(r,\theta ,z)=\dfrac{z-r}{10}+210+(-2z-48),
+\]
+
+\newline  while the temperature in the remainder of the balloon is still given by \newline
+
+\[
+T_{0}(r,\theta ,z)=\dfrac{z-r}{10}+210.
+\]
+\item Find the average temperature of the air in the balloon after the pilot has activated the burner for $10$ seconds.
+\end{enumerate}

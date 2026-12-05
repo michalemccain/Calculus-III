@@ -1,0 +1,109 @@
+%---
+% chapter: 5
+% section: 7
+% subsection: 2
+% title: Jacobians
+%---
+% Source: OpenStax Calculus Volume 3, section 5.7, https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall that we mentioned near the beginning of this section that each of the component functions must have continuous first partial derivatives, which means that $g_{u},g_{v},h_{u},$ and $h_{v}$ exist and are also continuous. A transformation that has this property is called a $C^{1}$ transformation (here $C$ denotes continuous). Let $T(u,v)=(g(u,v),h(u,v)),$ where $x=g(u,v)$ and $y=h(u,v),$ be a one-to-one $C^{1}$ transformation. We want to see how it transforms a small rectangular region $S,$ ${\Delta}u$ units by ${\Delta}v$ units, in the $uv\text{-plane}$ (see the following figure).
+
+\rasterfigure{fig-5-74}{fig-5-74.jpg}{A small rectangle $S$ in the $uv\text{-plane}$ is transformed into a region $R$ in the $xy\text{-plane}.$}{On the left-hand side of this figure, there is a region S with lower right corner point (u sub 0, v sub 0), height Delta v, and length Delta u given in the Cartesian u v-plane. Then there is an arrow from this graph to the right-hand side of the figure marked with T. On the right-hand side of this figure there is a region R with point (x sub 0, y sub 0) given in the Cartesian x y-plane with sides r(u, v sub 0) along the bottom and r(u sub 0, v) along the left.}
+
+Since $x=g(u,v)$ and $y=h(u,v),$ we have the position vector $\mathbf{r}(u,v)=g(u,v)\mathbf{i}+h(u,v)\mathbf{j}$ of the image of the point $(u,v).$ Suppose that $(u_{0},v_{0})$ is the coordinate of the point at the lower left corner that mapped to $(x_{0},y_{0})=T(u_{0},v_{0}).$ The line $v=v_{0}$ maps to the image curve with vector function $\text{r}(u,v_{0}),$ and the tangent vector at $(x_{0},y_{0})$ to the image curve is
+
+\[
+\mathbf{r}_{u}=g_{u}(u_{0},v_{0})\mathbf{i}+h_{u}(u_{0},v_{0})\mathbf{j}=\dfrac{\partial x}{\partial u}\mathbf{i}+\dfrac{\partial y}{\partial u}\mathbf{j}.
+\]
+
+Similarly, the line $u=u_{0}$ maps to the image curve with vector function $\mathbf{r}(u_{0},v),$ and the tangent vector at $(x_{0},y_{0})$ to the image curve is
+
+\[
+\mathbf{r}_{v}=g_{v}(u_{0},v_{0})\mathbf{i}+h_{v}(u_{0},v_{0})\mathbf{j}=\dfrac{\partial x}{\partial v}\mathbf{i}+\dfrac{\partial y}{\partial v}\mathbf{j}.
+\]
+
+Now, note that
+
+\[
+\mathbf{r}_{u}=\lim _{{\Delta}u\to 0}\dfrac{\mathbf{r}(u_{0}+{\Delta}u,v_{0})-\mathbf{r}(u_{0},v_{0})}{{\Delta}u}\, \text{so}\, \mathbf{r}(u_{0}+{\Delta}u,v_{0})-\mathbf{r}(u_{0},v_{0})\approx {\Delta}u\mathbf{r}_{u}.
+\]
+
+Similarly,
+
+\[
+\mathbf{r}_{v}=\lim _{{\Delta}v\to 0}\dfrac{\mathbf{r}(u_{0},v_{0}+{\Delta}v)-\mathbf{r}(u_{0},v_{0})}{{\Delta}v}\, \text{so}\, \mathbf{r}(u_{0},v_{0}+{\Delta}v)-\mathbf{r}(u_{0},v_{0})\approx {\Delta}v\mathbf{r}_{v}.
+\]
+
+This allows us to estimate the area ${\Delta}A$ of the image $R$ by finding the area of the parallelogram formed by the sides ${\Delta}v\mathbf{r}_{v}$ and ${\Delta}u\mathbf{r}_{u}.$ By using the cross product of these two vectors by adding the \textbf{k} component as $0,$ the area ${\Delta}A$ of the image $R$ (refer to \href{https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product}{The Cross Product}) is approximately $\mathbf{||{\Delta}\mathrm{ur}_{u}\, \times \, {\Delta}\mathrm{vr}_{v}||}=\mathbf{||r_{u}\, \times \, r_{v}||}{\Delta}u{\Delta}v.$ In determinant form, the cross product is
+
+\[
+\mathbf{r}_{u}\, \times \, \mathbf{r}_{v}=\begin{vmatrix} \mathbf{i} & & \mathbf{j} & & \mathbf{k} \\ \dfrac{\partial x}{\partial u} & & \dfrac{\partial y}{\partial u} & & 0 \\ \dfrac{\partial x}{\partial v} & & \dfrac{\partial y}{\partial v} & & 0 \end{vmatrix}=\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial y}{\partial u} \\ \dfrac{\partial x}{\partial v} & & \dfrac{\partial y}{\partial v} \end{vmatrix}\mathbf{k}=\left( \dfrac{\partial x}{\partial u}\, \dfrac{\partial y}{\partial v}-\dfrac{\partial x}{\partial v}\, \dfrac{\partial y}{\partial u} \right) \mathbf{k}.
+\]
+
+Since $\mathbf{||k||}=1,$ we have ${\Delta}A\approx \mathbf{||r_{u}\, \times \, r_{v}||}{\Delta}u{\Delta}v=\left( \frac{\partial x}{\partial u}\, \frac{\partial y}{\partial v}-\frac{\partial x}{\partial v}\, \frac{\partial y}{\partial u} \right) {\Delta}u{\Delta}v.$
+
+\begin{definition}
+\boxnumber{}
+The \textbf{Jacobian} of the $C^{1}$ transformation $T(u,v)=(g(u,v),h(u,v))$ is denoted by $J(u,v)$ and is defined by the $2\, \times \, 2$ determinant
+
+\[
+J(u,v)=\left| \dfrac{\partial (x,y)}{\partial (u,v)} \right| =\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial y}{\partial u} \\ \dfrac{\partial x}{\partial v} & & \dfrac{\partial y}{\partial v} \end{vmatrix}=\left( \dfrac{\partial x}{\partial u}\, \dfrac{\partial y}{\partial v}-\dfrac{\partial x}{\partial v}\, \dfrac{\partial y}{\partial u} \right) .
+\]
+\end{definition}
+
+Using the definition, we have
+
+\[
+{\Delta}A\approx J(u,v){\Delta}u{\Delta}v=\left| \dfrac{\partial (x,y)}{\partial (u,v)} \right| {\Delta}u{\Delta}v.
+\]
+
+Note that the Jacobian is frequently denoted simply by
+
+\[
+J(u,v)=\dfrac{\partial (x,y)}{\partial (u,v)}.
+\]
+
+Note also that
+
+\[
+\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial y}{\partial u} \\ \dfrac{\partial x}{\partial v} & & \dfrac{\partial y}{\partial v} \end{vmatrix}=\left( \dfrac{\partial x}{\partial u}\, \dfrac{\partial y}{\partial v}-\dfrac{\partial x}{\partial v}\, \dfrac{\partial y}{\partial u} \right) =\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial x}{\partial v} \\ \dfrac{\partial y}{\partial u} & & \dfrac{\partial y}{\partial v} \end{vmatrix}.
+\]
+
+Hence the notation $J(u,v)=\frac{\partial (x,y)}{\partial (u,v)}$ suggests that we can write the Jacobian determinant with partials of $x$ in the first row and partials of $y$ in the second row.
+
+\begin{example}[Finding the Jacobian]
+\boxnumber{5.67}
+\label{ex-5-67}
+Find the Jacobian of the transformation given in Example \ref{ex-5-65}.
+\begin{solution}
+The transformation in the example is $T(r,\theta )=(r\, \cos \, \theta ,r\, \sin \, \theta )$ where $x=r\, \cos \, \theta$ and $y=r\, \sin \, \theta .$ Thus the Jacobian is
+
+\[
+\begin{array}{rl} J(r,\theta ) & =\dfrac{\partial (x,y)}{\partial (r,\theta )}=\begin{vmatrix} \dfrac{\partial x}{\partial r} & & \dfrac{\partial x}{\partial \theta} \\ \dfrac{\partial y}{\partial r} & & \dfrac{\partial y}{\partial \theta} \end{vmatrix}=\begin{vmatrix} \cos \, \theta & & -r\, \sin \, \theta \\ \sin \, \theta & & r\, \cos \, \theta \end{vmatrix} \\ & =r\, \cos ^{2}\theta +r\, \sin ^{2}\theta =r({\cos }^{2}\theta +{\sin }^{2}\theta )=r. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Finding the Jacobian]
+\boxnumber{5.68}
+\label{ex-5-68}
+Find the Jacobian of the transformation given in Example \ref{ex-5-66}.
+\begin{solution}
+The transformation in the example is $T(u,v)=(u^{2}-v^{2},uv)$ where $x=u^{2}-v^{2}$ and $y=uv.$ Thus the Jacobian is
+
+\[
+J(u,v)=\dfrac{\partial (x,y)}{\partial (u,v)}=\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial x}{\partial v} \\ \dfrac{\partial y}{\partial u} & & \dfrac{\partial y}{\partial v} \end{vmatrix}=\begin{vmatrix} 2u & & v \\ -2v & & u \end{vmatrix}=2u^{2}+2v^{2}.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.44}
+\label{cp-5-44}
+Find the Jacobian of the transformation: $T(u,v)=(u+v,2v).$
+\begin{solution}
+$J(u,v)=\frac{\partial (x,y)}{\partial (u,v)}=\begin{vmatrix} \frac{\partial x}{\partial u} & & \frac{\partial x}{\partial v} \\ \frac{\partial y}{\partial u} & & \frac{\partial y}{\partial v} \end{vmatrix}=\begin{vmatrix} 1 & & 1 \\ 0 & & 2 \end{vmatrix}=2$
+\end{solution}
+\end{exercise}

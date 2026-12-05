@@ -1,0 +1,457 @@
+{
+  "figures": [
+    "2.89",
+    "2.90",
+    "2.91",
+    "2.92",
+    "2.93",
+    "2.94",
+    "2.95",
+    "2.96",
+    "2.97",
+    "2.98",
+    "2.99",
+    "2.100",
+    "2.101",
+    "2.102",
+    "2.103",
+    "2.104",
+    "2.105"
+  ],
+  "definitions": 2,
+  "rules": [],
+  "theorems": [
+    "2.15",
+    "2.16"
+  ],
+  "examples": [
+    {
+      "number": "2.60",
+      "title": "Converting from Cylindrical to Rectangular Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "2.61",
+      "title": "Converting from Rectangular to Cylindrical Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "2.62",
+      "title": "Identifying Surfaces in the Cylindrical Coordinate System",
+      "has_solution": true
+    },
+    {
+      "number": "2.63",
+      "title": "Converting from Spherical Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "2.64",
+      "title": "Converting from Rectangular Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "2.65",
+      "title": "Identifying Surfaces in the Spherical Coordinate System",
+      "has_solution": true
+    },
+    {
+      "number": "2.66",
+      "title": "Converting Latitude and Longitude to Spherical Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "2.67",
+      "title": "Choosing the Best Coordinate System",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "2.55",
+    "2.56",
+    "2.57",
+    "2.58",
+    "2.59",
+    "2.60",
+    "2.61"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "363",
+    "364",
+    "365",
+    "366",
+    "367",
+    "368",
+    "369",
+    "370",
+    "371",
+    "372",
+    "373",
+    "374",
+    "375",
+    "376",
+    "377",
+    "378",
+    "379",
+    "380",
+    "381",
+    "382",
+    "383",
+    "384",
+    "385",
+    "386",
+    "387",
+    "388",
+    "389",
+    "390",
+    "391",
+    "392",
+    "393",
+    "394",
+    "395",
+    "396",
+    "397",
+    "398",
+    "399",
+    "400",
+    "401",
+    "402",
+    "403",
+    "404",
+    "405",
+    "406",
+    "407",
+    "408",
+    "409",
+    "410",
+    "411",
+    "412",
+    "413",
+    "414",
+    "415",
+    "416",
+    "417",
+    "418",
+    "419",
+    "420",
+    "421",
+    "422"
+  ],
+  "exercises_with_answer": [
+    "363",
+    "365",
+    "367",
+    "369",
+    "371",
+    "373",
+    "375",
+    "377",
+    "379",
+    "381",
+    "383",
+    "385",
+    "387",
+    "389",
+    "391",
+    "393",
+    "395",
+    "397",
+    "399",
+    "401",
+    "403",
+    "405",
+    "407",
+    "409",
+    "411",
+    "413",
+    "415",
+    "417",
+    "419",
+    "421"
+  ],
+  "exercises_without_answer": [
+    "364",
+    "366",
+    "368",
+    "370",
+    "372",
+    "374",
+    "376",
+    "378",
+    "380",
+    "382",
+    "384",
+    "386",
+    "388",
+    "390",
+    "392",
+    "394",
+    "396",
+    "398",
+    "400",
+    "402",
+    "404",
+    "406",
+    "408",
+    "410",
+    "412",
+    "414",
+    "416",
+    "418",
+    "420",
+    "422"
+  ],
+  "equations": 15,
+  "inline_math": 340,
+  "images_unnumbered": [
+    "image-2-7-1.jpg",
+    "image-2-7-2.jpg",
+    "image-2-7-3.jpg",
+    "image-2-7-4.jpg",
+    "image-2-7-5.jpg",
+    "image-2-7-6.jpg",
+    "image-2-7-7.jpg",
+    "image-2-7-8.jpg",
+    "image-2-7-9.jpg",
+    "image-2-7-10.jpg",
+    "image-2-7-11.jpg",
+    "image-2-7-12.jpg",
+    "image-2-7-13.jpg",
+    "image-2-7-14.jpg",
+    "image-2-7-15.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Cylindrical Coordinates",
+    "Spherical Coordinates"
+  ],
+  "images": [
+    {
+      "file": "fig-2-89.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c2631da4e4aceba17b20456dc0e74127d91f9b20",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. There is a point labeled “(x, y, z) = (r, theta, z).” In the x y-plane, there is a line segment extending to underneath the point. This line segment is labeled “r.” The angle between the line segment and the x-axis is theta. There is a line segment perpendicular to the x-axis. Along with the line segment labeled r, this line segment and the x-axis form a right triangle.",
+      "openstax_width": "427",
+      "openstax_height": "421"
+    },
+    {
+      "file": "fig-2-90.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2e3f9a9c16f998e0d985a38fb7792398163dae9e",
+      "alt": "This figure is the first quadrant of the rectangular coordinate system. There is a point labeled “P = (x, y, 0) = (r, theta, 0).” There is a line segment from the origin to point P. This line segment is labeled “r.” The angle between the x-axis and the line segment r is labeled “theta.” There is also a vertical line segment labeled “y” from P to the x-axis. It forms a right triangle.",
+      "openstax_width": "344",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-2-91.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/dc36b0a9921602c94de13d90d3b77301d88dd72e",
+      "alt": "This figure has 3 images. The first image is a plane in the 3-dimensional coordinate system. It is parallel to the y z-plane where x = c. The second image is a plane in the 3-dimensional coordinate system. It is parallel to the x z-plane where y = c. the third image is a plane in the 3-dimensional coordinate system where z = c.",
+      "openstax_width": "712",
+      "openstax_height": "262"
+    },
+    {
+      "file": "fig-2-92.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/88a96709e8167d24caafe6158bb6f1ddd5d1525a",
+      "alt": "This figure has 3 images. The first image is a right circular cylinder in the 3-dimensional coordinate system. It has the z-axis in the middle. The second image is a plane in the 3-dimensional coordinate system. It is vertical with the z-axis on one edge. The third image is a plane in the 3-dimensional coordinate system where z = c.",
+      "openstax_width": "712",
+      "openstax_height": "262"
+    },
+    {
+      "file": "fig-2-93.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5343c2181c2adbad840af6edb6dfbfa9689022df",
+      "alt": "This figure is the 3-dimensional coordinate system. It has a point where r = 4, z = -2 and theta = 2 pi /3.",
+      "openstax_width": "485",
+      "openstax_height": "349"
+    },
+    {
+      "file": "image-2-7-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/24e4a2f06e54d64aadfdb294b950b3d83f2ded79",
+      "alt": "This figure is the 3-dimensional coordinate system. There is a point labeled “(5, pi/6, 4).” The point is located above a line segment in the x y-plane labeled r = 5 that is pi/6 degrees from the x-axis. The distance from the x y-plane to the point is labeled “z = 4.”",
+      "openstax_width": "462",
+      "openstax_height": "370"
+    },
+    {
+      "file": "fig-2-94.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5f1f308c7094bb98f380907124470c4c872451c7",
+      "alt": "This figure is the first quadrant of the 3-dimensional coordinate system. There is a plane attached to the z-axis, dividing the x y-plane with a diagonal line. The angle between the x-axis and this plane is pi/4.",
+      "openstax_width": "447",
+      "openstax_height": "635"
+    },
+    {
+      "file": "fig-2-95.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bcff119ec56d55f6d2f032a4faab179c20457e67",
+      "alt": "This figure is a sphere. It has the z-axis through the center vertically. The point of intersection with the z-axis and the sphere is (0, 0, 3). There is also the y-axis through the center of the sphere horizontally. The intersection of the sphere and the y-axis is the point (0, 3, 0).",
+      "openstax_width": "473",
+      "openstax_height": "437"
+    },
+    {
+      "file": "fig-2-96.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cd671f16b8159296e42d22515f99539bc4e08f52",
+      "alt": "This figure is the 3-dimensional coordinate system. It has an elliptic cone with the z-axis down the center. The two cones, one right side up, the other upside down, meet at the origin.",
+      "openstax_width": "421",
+      "openstax_height": "490"
+    },
+    {
+      "file": "image-2-7-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0d9389a224d79789c0730e419ed38839ca7c6d07",
+      "alt": "This figure is a right circular cylinder. It is upright with the z-axis through the center. It is on top of the x y plane.",
+      "openstax_width": "276",
+      "openstax_height": "380"
+    },
+    {
+      "file": "fig-2-97.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/949bd6ae986b3a1c21e526bf17a9540081bd49f0",
+      "alt": "This figure is the first quadrant of the 3-dimensional coordinate system. It has a point labeled “(x, y, z) = (rho, theta, phi).” There is a line segment from the origin to the point. It is labeled “rho.” The angle between this line segment and the z-axis is phi. There is a line segment in the x y-plane from the origin to the shadow of the point. This segment is labeled “r.” The angle between the x-axis and r is theta.",
+      "openstax_width": "437",
+      "openstax_height": "457"
+    },
+    {
+      "file": "fig-2-98.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/27327e3fd6c1b46d2cd1dccc5c0f12f66497e188",
+      "alt": "This figure is the first quadrant of the 3-dimensional coordinate system. It has a point labeled “(x, y, z) = (r, theta, z) = (rho, theta, phi).” There is a line segment from the origin to the point. It is labeled “rho.” The angle between this line segment and the z-axis is phi. There is a line segment in the x y-plane from the origin to the shadow of the point. This segment is labeled “r.” The angle between the x-axis and r is theta.The distance from r to the point is labeled “z.”",
+      "openstax_width": "437",
+      "openstax_height": "457"
+    },
+    {
+      "file": "fig-2-99.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3006edc9e45030fb1007ade9836ef9ee0f808af7",
+      "alt": "This figure has three images. The first image is a sphere centered in the 3-dimensional coordinate system. The second figure is a vertical plane with an edge on the z-axis in the 3-dimensional coordinate system. The third image is an elliptical cone with the center at the origin of the 3-dimensional coordinate system.",
+      "openstax_width": "623",
+      "openstax_height": "262"
+    },
+    {
+      "file": "fig-2-100.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9e41783dadcb6e0a855d174584644195e1410f61",
+      "alt": "This figure is the first quadrant of the 3-dimensional coordinate system. It has a point labeled “(8, pi/3, pi/6).” There is a line segment from the origin to the point. It is labeled “rho = 8.” The angle between this line segment and the z-axis is labeled “phi = pi/6.” There is a line segment in the x y-plane from the origin to the shadow of the point. The angle between the x-axis and r is labeled “theta = pi/3.”",
+      "openstax_width": "676",
+      "openstax_height": "538"
+    },
+    {
+      "file": "image-2-7-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/587722761ec1aa22175aba34f53356c5291bcaa2",
+      "alt": "This figure is of the 3-dimensional coordinate system. It has a point. There is a line segment from the origin to the point. The angle between this line segment and the z-axis is phi. There is a line segment in the x y-plane from the origin to the shadow of the point.The angle between the x-axis and rho is theta.",
+      "openstax_width": "657",
+      "openstax_height": "392"
+    },
+    {
+      "file": "fig-2-101.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/438e5b5e76b77bd2a977db9cdbdf942e7d6c4c5b",
+      "alt": "This figure is the first quadrant of the 3-dimensional coordinate system. There is a plane attached to the z-axis, dividing the x y-plane with a diagonal line. The angle between the x-axis and this plane is theta = pi/3.",
+      "openstax_width": "279",
+      "openstax_height": "431"
+    },
+    {
+      "file": "fig-2-102.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3536e19c4ee10e068f6d45bca0284c25d9e2dfbf",
+      "alt": "This figure is the upper part of an elliptical cone. The bottom point of the cone is at the origin of the 3-dimensional coordinate system.",
+      "openstax_width": "437",
+      "openstax_height": "421"
+    },
+    {
+      "file": "fig-2-103.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/aa865076b04415786213a2af9b67d7b7d15fa49d",
+      "alt": "This figure is a sphere. The z-axis is vertically through the center and intersects the sphere at (0, 0, 6). The y-axis is horizontally through the center and intersects the sphere at (0, 6, 0).",
+      "openstax_width": "461",
+      "openstax_height": "437"
+    },
+    {
+      "file": "fig-2-104.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7b2e81ee288c4485b1602a9f79ec18aac188ba15",
+      "alt": "This figure is an image of the Earth. It has the prime meridian labeled, which is a circle on the surface circumnavigating the Earth vertically through the poles. The equator is also labeled which is a horizontal circle circumnavigating the Earth. Three vectors extend out from the center of Earth. Two of them extend to the equator and indicate a measurement of longitude. Two of them extend to a vertical polar circle and indicate a measurement of latitude.",
+      "openstax_width": "483",
+      "openstax_height": "436"
+    },
+    {
+      "file": "fig-2-105.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8862fdce204fa75f41242abc56be5e70d5fbc7d6",
+      "alt": "This figure has 5 images. The first image shows bowling balls. The second image is a submarine traveling on an ocean surface. The third image is a traffic cone. The fourth image is a pipeline across some barren land. The fifth image is a football.",
+      "openstax_width": "731",
+      "openstax_height": "492"
+    },
+    {
+      "file": "image-2-7-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7431e3cd4bfbcacf81d4cb21879cff5b1561d3cf",
+      "alt": "This figure is a circle with a star chart in the middle.",
+      "openstax_width": "731",
+      "openstax_height": "731"
+    },
+    {
+      "file": "image-2-7-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/88ae451343bc1c10a54c3f220492dbb589a58cf7",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. There is a line segment from the origin upwards. It is labeled “rho.” The angle between this line segment and the z-axis is labeled “phi.” There is also a broken line from the origin to the shadow of the point. This line segment is in the x y-plane and is labeled “r.” The angle between r and the x-axis is labeled “theta.”",
+      "openstax_width": "381",
+      "openstax_height": "380"
+    },
+    {
+      "file": "image-2-7-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/643faf333b2d016be8a333d9d47a53f536d3df8c",
+      "alt": "This figure is a right circular cylinder, vertical. It is inside of a box. The edges of the box represent the x, y, and z axes.",
+      "openstax_width": "322",
+      "openstax_height": "322"
+    },
+    {
+      "file": "image-2-7-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/acb608e0523ee9e1e3409c1e5eff9e1475cdca2b",
+      "alt": "This figure is a elliptic cone surface that is horizontal. It is inside of a box. The edges of the box represent the x, y, and z axes.",
+      "openstax_width": "311",
+      "openstax_height": "302"
+    },
+    {
+      "file": "image-2-7-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/81ef1ee8811adcd1ab160a6563b3d003a8decc54",
+      "alt": "This figure is a right circular cylinder, vertical. It is inside of a box. The edges of the box represent the x, y, and z axes.",
+      "openstax_width": "313",
+      "openstax_height": "322"
+    },
+    {
+      "file": "image-2-7-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/54571a90ce1ea3e5c975ff1b0b6bea5334bfeab7",
+      "alt": "This figure is a vertical parallelogram where x = 2 and parallel to the y z-plane. It is inside of a box. The edges of the box represent the x, y, and z axes.",
+      "openstax_width": "318",
+      "openstax_height": "308"
+    },
+    {
+      "file": "image-2-7-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/40d98fb520d309f72e4a7d0b799de5b1922267eb",
+      "alt": "This figure is a sphere. It is inside of a box. The edges of the box represent the x, y, and z axes.",
+      "openstax_width": "315",
+      "openstax_height": "289"
+    },
+    {
+      "file": "image-2-7-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0301fbc02b9ac74c28591a39d82907fafc29001d",
+      "alt": "This figure is a sphere of radius 1 centered in a box. The center of the sphere is the point (0, 0, 1).",
+      "openstax_width": "318",
+      "openstax_height": "268"
+    },
+    {
+      "file": "image-2-7-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7267586104212deae32d840ec00aa170fe3452b2",
+      "alt": "This figure is a parallelogram representing a plane. It is parallel to the x y-plane at z = 0. It is inside of a box. The edges of the box represent the x, y, and z axes.",
+      "openstax_width": "313",
+      "openstax_height": "291"
+    },
+    {
+      "file": "image-2-7-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1c876f28da7a8422095a9bda8b7505fd6de7212c",
+      "alt": "This figure is a paraboloid, vertical. It is inside of a box. The edges of the box represent the x, y, and z axes.",
+      "openstax_width": "301",
+      "openstax_height": "264"
+    },
+    {
+      "file": "image-2-7-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f9b78f856973f9a53fd31d13544149a54b0e36a1",
+      "alt": "This figure is an image of a globe. On the globe there is a point labeled where Washington, DC is located. It is labeled with 39 degrees north latitude and 77 degrees west longitude.",
+      "openstax_width": "288",
+      "openstax_height": "288"
+    },
+    {
+      "file": "image-2-7-15.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/98400fb69f71c56829f6878b52755b86afe4b1b2",
+      "alt": "This figure is a torus. It is inside of a box. The edges of the box represent the x, y, and z axes.",
+      "openstax_width": "303",
+      "openstax_height": "203"
+    }
+  ],
+  "answers_found": 37,
+  "unmapped_mathml": []
+}

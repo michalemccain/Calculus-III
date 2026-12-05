@@ -1,0 +1,132 @@
+%---
+% chapter: 5
+% section: 6
+% subsection: 3
+% title: Center of Mass and Moments of Inertia in Three Dimensions
+%---
+% Source: OpenStax Calculus Volume 3, section 5.6, https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+All the expressions of double integrals discussed so far can be modified to become triple integrals.
+
+\begin{definition}
+\boxnumber{}
+If we have a solid object $Q$ with a density function $\rho (x,y,z)$ at any point $(x,y,z)$ in space, then its mass is
+
+\[
+m=\iiint _{Q}\rho (x,y,z)dV.
+\]
+
+Its moments about the $xy\text{-plane,}$ the $xz\text{-plane,}$ and the $yz\text{-plane}$ are
+
+\[
+\begin{array}{l} M_{xy}=\iiint _{Q}z\rho (x,y,z)dV,\, M_{xz}=\iiint _{Q}y\rho (x,y,z)dV, \\ M_{yz}=\iiint _{Q}x\rho (x,y,z)dV. \end{array}
+\]
+
+If the center of mass of the object is the point $(\overline{x},\overline{y},\overline{z}),$ then
+
+\[
+\overline{x}=\dfrac{M_{yz}}{m},\ \, \overline{y}=\dfrac{M_{xz}}{m},\overline{z}=\dfrac{M_{xy}}{m}.
+\]
+
+Also, if the solid object is homogeneous (with constant density), then the center of mass becomes the centroid of the solid. Finally, the moments of inertia about the $yz\text{-plane,}$ the $xz\text{-plane,}$ and the $xy\text{-plane}$ are
+
+\[
+\begin{array}{l} I_{x}=\iiint _{Q}(y^{2}+z^{2})\rho (x,y,z)dV, \\ I_{y}=\iiint _{Q}(x^{2}+z^{2})\rho (x,y,z)dV, \\ I_{z}=\iiint _{Q}(x^{2}+y^{2})\rho (x,y,z)dV. \end{array}
+\]
+\end{definition}
+
+\begin{example}[Finding the Mass of a Solid]
+\boxnumber{5.62}
+\label{ex-5-62}
+Suppose that $Q$ is a solid region bounded by $x+2y+3z=6$ and the coordinate planes and has density $\rho (x,y,z)=x^{2}yz.$ Find the total mass.
+\begin{solution}
+The region $Q$ is a tetrahedron (Figure \ref{fig-5-70}) meeting the axes at the points $(6,0,0),(0,3,0),$ and $(0,0,2).$ To find the limits of integration, let $z=0$ in the slanted plane $z=\frac{1}{3}(6-x-2y).$ Then for $x$ and $y$ find the projection of $Q$ onto the $xy\text{-plane,}$ which is bounded by the axes and the line $x+2y=6.$ Hence the mass is
+
+\[
+m=\iiint _{Q}\rho (x,y,z)dV=\int _{x=0}^{x=6}\, \int _{y=0}^{y=1/2(6-x)}\, \int _{z=0}^{z=1/3(6-x-2y)}x^{2}yz\, dz\, dy\, dx=\dfrac{108}{35}\approx 3.086.
+\]
+
+\rasterfigure{fig-5-70}{fig-5-70.jpg}{Finding the mass of a three-dimensional solid $Q.$}{In x y z space, the solid Q is shown with corners (0, 0, 0), (0, 0, 2), (0, 3, 0), and (6, 0, 0). Alternatively, you could consider the solid as being bounded by the x y, x z, and y z planes and the plane x + 2y + 3z = 6, forming an irregular tetrahedron.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.40}
+\label{cp-5-40}
+Consider the same region $Q$ (Figure \ref{fig-5-70}), and use the density function $\rho (x,y,z)=xy^{2}z.$ Find the mass.
+\begin{solution}
+$\frac{54}{35}=1.543$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Finding the Center of Mass of a Solid]
+\boxnumber{5.63}
+\label{ex-5-63}
+Suppose $Q$ is a solid region bounded by the plane $x+2y+3z=6$ and the coordinate planes with density $\rho (x,y,z)=x^{2}yz$ (see Figure \ref{fig-5-70}). Find the center of mass using decimal approximation. Use the mass found in Example \ref{ex-5-62}
+\begin{solution}
+We have used this tetrahedron before and know the limits of integration, so we can proceed to the computations right away. First, we need to find the moments about the $xy\text{-plane,}$ the $xz\text{-plane,}$ and the $yz\text{-plane:}$
+
+\[
+\begin{array}{l} M_{xy}=\iiint _{Q}z\rho (x,y,z)dV=\int _{x=0}^{x=6}\, \int _{y=0}^{y=1/2(6-x)}\, \int _{z=0}^{z=1/3(6-x-2y)}x^{2}yz^{2}dz\, dy\, dx=\dfrac{54}{35}\approx 1.543, \\ M_{xz}=\iiint _{Q}y\rho (x,y,z)dV=\int _{x=0}^{x=6}\, \int _{y=0}^{y=1/2(6-x)}\, \int _{z=0}^{z=1/3(6-x-2y)}x^{2}y^{2}z\, dz\, dy\, dx=\dfrac{81}{35}\approx 2.314, \\ M_{yz}=\iiint _{Q}x\rho (x,y,z)dV=\int _{x=0}^{x=6}\, \int _{y=0}^{y=1/2(6-x)}\, \int _{z=0}^{z=1/3(6-x-2y)}x^{3}yz\, dz\, dy\, dx=\dfrac{243}{35}\approx 6.943. \end{array}
+\]
+
+Hence the center of mass is
+
+\[
+\begin{array}{l} \overline{x}=\dfrac{M_{yz}}{m},\overline{y}=\dfrac{M_{xz}}{m},\overline{z}=\dfrac{M_{xy}}{m}, \\ \overline{x}=\dfrac{M_{yz}}{m}=\dfrac{243/35}{108/35}=\dfrac{243}{108}=2.25, \\ \overline{y}=\dfrac{M_{xz}}{m}=\dfrac{81/35}{108/35}=\dfrac{81}{108}=0.75, \\ \overline{z}=\dfrac{M_{xy}}{m}=\dfrac{54/35}{108/35}=\dfrac{54}{108}=0.5. \end{array}
+\]
+
+The center of mass for the tetrahedron $Q$ is the point $(2.25,0.75,0.5).$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.41}
+\label{cp-5-41}
+Consider the same region $Q$ (Figure \ref{fig-5-70}) and use the density function $\rho (x,y,z)=xy^{2}z.$ Find the center of mass.
+\begin{solution}
+$\left( \frac{3}{2},\frac{9}{8},\frac{1}{2} \right)$
+\end{solution}
+\end{exercise}
+
+We conclude this section with an example of finding moments of inertia $I_{x},I_{y},$ and $I_{z}.$
+
+\begin{example}[Finding the Moments of Inertia of a Solid]
+\boxnumber{5.64}
+\label{ex-5-64}
+Suppose that $Q$ is a solid region and is bounded by $x+2y+3z=6$ and the coordinate planes with density $\rho (x,y,z)=x^{2}yz$ (see Figure \ref{fig-5-70}). Find the moments of inertia of the tetrahedron $Q$ about the $yz\text{-plane,}$ the $xz\text{-plane,}$ and the $xy\text{-plane}.$
+\begin{solution}
+Once again, we can almost immediately write the limits of integration and hence we can quickly proceed to evaluating the moments of inertia. Using the formula stated before, the moments of inertia of the tetrahedron $Q$ about the $xy\text{-plane,}$ the $xz\text{-plane,}$ and the $yz\text{-plane}$ are
+
+\[
+\begin{array}{r} I_{x}=\iiint _{Q}(y^{2}+z^{2})\rho (x,y,z)dV, \\ I_{y}=\iiint _{Q}(x^{2}+z^{2})\rho (x,y,z)dV, \end{array}
+\]
+
+and
+
+\[
+I_{z}=\iiint _{Q}(x^{2}+y^{2})\rho (x,y,z)dV\, \text{with}\, \rho (x,y,z)=x^{2}yz.
+\]
+
+Proceeding with the computations, we have
+
+\[
+\begin{array}{l} I_{x}=\iiint _{Q}(y^{2}+z^{2})x^{2}yz\, dV=\int _{x=0}^{x=6}\, \int _{y=0}^{y=\frac{1}{2}(6-x)}\, \int _{z=0}^{z=\frac{1}{3}(6-x-2y)}(y^{2}+z^{2})x^{2}yz\, dz\, dy\, dx=\dfrac{117}{35}\approx 3.343, \\ I_{y}=\iiint _{Q}(x^{2}+z^{2})x^{2}yz\, dV=\int _{x=0}^{x=6}\, \int _{y=0}^{y=\frac{1}{2}(6-x)}\, \int _{z=0}^{z=\frac{1}{3}(6-x-2y)}(x^{2}+z^{2})x^{2}yz\, dz\, dy\, dx=\dfrac{684}{35}\approx 19.543, \\ I_{z}=\iiint _{Q}(x^{2}+y^{2})x^{2}yz\, dV=\int _{x=0}^{x=6}\, \int _{y=0}^{y=\frac{1}{2}(6-x)}\, \int _{z=0}^{z=\frac{1}{3}(6-x-2y)}(x^{2}+y^{2})x^{2}yz\, dz\, dy\, dx=\dfrac{729}{35}\approx 20.829. \end{array}
+\]
+
+Thus, the moments of inertia of the tetrahedron $Q$ about the $yz\text{-plane,}$ the $xz\text{-plane,}$ and the $xy\text{-plane}$ are $117/35,684/35,\text{and}\, 729/35,$ respectively.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.42}
+\label{cp-5-42}
+Consider the same region $Q$ (Figure \ref{fig-5-70}), and use the density function $\rho (x,y,z)=xy^{2}z.$ Find the moments of inertia about the three coordinate planes.
+\begin{solution}
+The moments of inertia of the tetrahedron $Q$ about the $yz\text{-plane,}$ the $xz\text{-plane,}$ and the $xy\text{-plane}$ are $99/35,36/7,\text{and}\, 243/35,$ respectively.
+\end{solution}
+\end{exercise}

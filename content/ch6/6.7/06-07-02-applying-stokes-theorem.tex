@@ -1,0 +1,90 @@
+%---
+% chapter: 6
+% section: 7
+% subsection: 2
+% title: Applying Stokes’ Theorem
+%---
+% Source: OpenStax Calculus Volume 3, section 6.7, https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Stokes’ theorem translates between the flux integral of surface \emph{S} to a line integral around the boundary of \emph{S}. Therefore, the theorem allows us to compute surface integrals or line integrals that would ordinarily be quite difficult by translating the line integral into a surface integral or vice versa. We now study some examples of each kind of translation.
+
+\begin{example}[Calculating a Surface Integral]
+\boxnumber{6.74}
+\label{ex-6-74}
+Calculate surface integral $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where \emph{S} is the surface, oriented outward, in Figure \ref{fig-6-84} and $\mathbf{\text{F}}=\langle z,2xy,x+y\rangle .$
+
+\rasterfigure{fig-6-84}{fig-6-84.jpg}{A complicated surface in a vector field.}{A diagram of a complicated surface S in a three dimensional vector field. The surface is a cylindrical tube that twists about in the three-dimensional space arbitrarily. The upper end of the tube is an open circle leading to inside the tube. It is centered on the z-axis at a height of z=1 and has a radius of 1. The bottom end of the tube is closed with a hemispherical cap on the end. The vector arrows are best described by their components. The x component is positive everywhere and becomes larger as z increases. The y component is positive in the first and third octants and negative in the other two. The z component is zero when y=x and becomes more positive with more positive x and y values and more negative in the other direction.}
+\begin{solution}
+Note that to calculate $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ without using Stokes’ theorem, we would need to use \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals}{Equation 6.19}. Use of this equation requires a parameterization of \emph{S}. Surface \emph{S} is complicated enough that it would be extremely difficult to find a parameterization. Therefore, the methods we have learned in previous sections are not useful for this problem. Instead, we use Stokes’ theorem, noting that the boundary \emph{C} of the surface is merely a single circle with radius 1.
+
+By Stokes’ theorem,
+
+\[
+\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},
+\]
+
+where \emph{C} has parameterization $\mathbf{r}(t)=\langle \sin \, t,0,1-\cos \, t\rangle ,0\le t<2\pi .$ By \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals}{Equation 6.9},
+
+\[
+\begin{array}{cl} \iint _{S}\text{curl}\, \mathbf{F}\cdot d\mathbf{S} & =\int _{C}\mathbf{F}\cdot d\mathbf{r} \\ & =\int _{0}^{2\pi}\langle 1-\cos \, t\, ,0,+\sin \, t\rangle \cdot \, \langle -\sin \, t,0,\cos \, t\rangle dt\, \\ & =\int _{0}^{2\pi}(-\sin \, t+2\sin \, t\ \cos \, t)\ dt \\ & =\int _{0}^{2\pi}(-\sin \, t+\text{sin 2t) }\text{dt} \\ & ={\left[ \text{+cos}\ t+\dfrac{1}{2}\cos 2t \right] }_{0}^{2\pi} \\ & =\left[ \text{+cos}\ 2\pi+\dfrac{1}{2}\cos 4\pi \right] -\left[ \text{+cos}0+\dfrac{1}{2}\cos 0 \right] \\ & =0 \end{array}
+\]
+\end{solution}
+\end{example}
+
+An amazing consequence of Stokes’ theorem is that if \emph{S}′ is any other smooth surface with boundary \emph{C} and the same orientation as \emph{S}, then $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=0$ because Stokes’ theorem says the surface integral depends on the line integral around the boundary only.
+
+In Example \ref{ex-6-74}, we calculated a surface integral simply by using information about the boundary of the surface. In general, let $S_{1}$ and $S_{2}$ be smooth surfaces with the same boundary \emph{C} and the same orientation. By Stokes’ theorem,
+
+\[
+\iint _{S_{1}}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\iint _{S_{2}}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}.
+\]
+
+Therefore, if $\iint _{S_{1}}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ is difficult to calculate but $\iint _{S_{2}}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ is easy to calculate, Stokes’ theorem allows us to calculate the easier surface integral. In Example \ref{ex-6-74}, we could have calculated $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ by calculating $\iint _{S'}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $S'$ is the disk enclosed by boundary curve \emph{C} (a much more simple surface with which to work).
+
+\href{https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem#fs-id1167793856659}{Equation 6.23} shows that flux integrals of curl vector fields are \textbf{surface independent} in the same way that line integrals of gradient fields are path independent. Recall that if \textbf{F} is a two-dimensional conservative vector field defined on a simply connected domain, $f$ is a potential function for \textbf{F}, and \emph{C} is a curve in the domain of \textbf{F}, then $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ depends only on the endpoints of \emph{C}. Therefore if \emph{C}′ is any other curve with the same starting point and endpoint as \emph{C} (that is, \emph{C}′ has the same orientation as \emph{C}), then $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\int _{C'}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$ In other words, the value of the integral depends on the boundary of the path only; it does not really depend on the path itself.
+
+Analogously, suppose that \emph{S} and \emph{S}′ are surfaces with the same boundary and same orientation, and suppose that \textbf{G} is a three-dimensional vector field that can be written as the curl of another vector field \textbf{F} (so that \textbf{F} is like a “potential field” of \textbf{G}). By \href{https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem#fs-id1167793856659}{Equation 6.23},
+
+\[
+\iint _{S}\mathbf{\text{G}}\cdot d\mathbf{\text{S}}=\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\iint _{S'}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\iint _{S'}\mathbf{\text{G}}\cdot d\mathbf{\text{S}}.
+\]
+
+Therefore, the flux integral of \textbf{G} does not depend on the surface, only on the boundary of the surface. Flux integrals of vector fields that can be written as the curl of a vector field are surface independent in the same way that line integrals of vector fields that can be written as the gradient of a scalar function are path independent.
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.62}
+\label{cp-6-62}
+Use Stokes’ theorem to calculate surface integral $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}=\langle z,x,y\rangle$ and \emph{S} is the surface as shown in the following figure. The boundary curve, \emph{C}, is oriented clockwise when looking along the positive y-axis.
+
+\rasterimage{image-6-7-1.jpg}{A three-dimensional diagram of a surface. One end is an open circle with radius 1 and centered at the origin. It is on the (x, z) plane. The rest of the surface stretches back symmetrically over the y axis. The surface narrows slightly, opens up into a sphere, narrows again, and then ends in another sphere. It looks like a vase lying on its side with an open circular end, a large, spherical body, and a medium sized spherical base.}
+\begin{solution}
+$-\pi$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Calculating a Line Integral]
+\boxnumber{6.75}
+\label{ex-6-75}
+Calculate the line integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $\mathbf{\text{F}}=\langle xy,x^{2}+y^{2}+z^{2},yz\rangle$ and \emph{C} is the boundary of the parallelogram with vertices $(0,0,1),(0,1,0),(2,1,-2),$ and $(2,0,-1).$
+\begin{solution}
+To calculate the line integral directly, we need to parameterize each side of the parallelogram separately, calculate four separate line integrals, and add the result. This is not overly complicated, but it is time-consuming.
+
+By contrast, let’s calculate the line integral using Stokes’ theorem. Let \emph{S} denote the surface of the parallelogram. Note that \emph{S} is the portion of the graph of $z=1-x-y$ for $(x,y)$ varying over the rectangular region with vertices $(0,0),$ $(0,1),$ $(2,0),$ and $(2,1)$ in the \emph{xy}-plane. Therefore, a parameterization of \emph{S} is $\langle x,y,1-x-y\rangle ,0\le x\le 2,0\le y\le 1.$ The curl of \textbf{F} is $\langle \mathrm{-z},0,x\rangle ,$ and Stokes’ theorem and \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals}{Equation 6.19} give
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}} \\ & =\int _{0}^{2}\int _{0}^{1}\text{curl}\, \mathbf{\text{F}}(x,y)\cdot (\mathbf{\text{t}}_{x}\times \mathbf{\text{t}}_{y})dydx \\ & =\int _{0}^{2}\int _{0}^{1}\langle -(1-x-y)\text{,0,x}\rangle \cdot (\langle 1,0,-1\rangle \times \langle 0,1,-1\rangle )dydx \\ & =\int _{0}^{2}\int _{0}^{1}\langle x+y-1,0,x\rangle \cdot \langle 1,1,1\rangle dydx \\ & \quad \int _{0}^{2}\int _{0}^{1}2x+y-1dydx \\ & =3. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.63}
+\label{cp-6-63}
+Use Stokes’ theorem to calculate line integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $\mathbf{\text{F}}=\langle z,x,y\rangle$ and \emph{C} is oriented clockwise and is the boundary of a triangle with vertices $(0,0,1),(3,0,-2),$ and $(0,1,2).$
+\begin{solution}
+$\frac{3}{2}$
+\end{solution}
+\end{exercise}

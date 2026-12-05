@@ -1,0 +1,122 @@
+%---
+% chapter: 5
+% section: 4
+% subsection: 3
+% title: Changing the Order of Integration
+%---
+% Source: OpenStax Calculus Volume 3, section 5.4, https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+As we have already seen in double integrals over general bounded regions, changing the order of the integration is done quite often to simplify the computation. With a triple integral over a rectangular box, the order of integration does not change the level of difficulty of the calculation. However, with a triple integral over a general bounded region, choosing an appropriate order of integration can simplify the computation quite a bit. Sometimes making the change to polar coordinates can also be very helpful. We demonstrate two examples here.
+
+\begin{example}[Changing the Order of Integration]
+\boxnumber{5.40}
+\label{ex-5-40}
+Consider the iterated integral
+
+\[
+\int _{x=0}^{x=1}\, \int _{y=0}^{y=x^{2}}\, \int _{z=0}^{z={y^{2}}^{}}f(x,y,z)dz\, dy\, dx.
+\]
+
+The order of integration here is first with respect to \emph{z}, then \emph{y}, and then \emph{x}. Express this integral by changing the order of integration to be first with respect to \emph{x}, then \emph{z}, and then $y.$ Verify that the value of the integral is the same if we let $f(x,y,z)=xyz.$
+\begin{solution}
+The best way to do this is to sketch the region $E$ and its projections onto each of the three coordinate planes. Thus, let
+
+\[
+E=\{(x,y,z)|0\le x\le 1,0\le y\le x^{2},0\le z\le y^{2}\}.
+\]
+
+and
+
+\[
+\int _{x=0}^{x=1}\, \int _{y=0}^{y=x^{2}}\, \int _{z=0}^{z=y^{2}}f(x,y,z)dz\, dy\, dx=\iiint _{E}f(x,y,z)dV.
+\]
+
+We need to express this triple integral as
+
+\[
+\int _{y=c}^{y=d}\, \int _{z=v_{1}(y)}^{z=v_{2}(y)}\, \int _{x=u_{1}(y,z)}^{x=u_{2}(y,z)}f(x,y,z)dx\, dz\, dy.
+\]
+
+Knowing the region $E$ we can draw the following projections (Figure \ref{fig-5-47}):
+
+on the $xy$-plane is $D_{1}=\{(x,y)|0\le x\le 1,0\le y\le x^{2}\}=\left\{ (x,y)|0\le y\le 1,\sqrt{y}\le x\le 1 \right\} ,$
+
+on the $yz$-plane is $D_{2}=\{(y,z)|0\le y\le 1,0\le z\le y^{2}\},$ and
+
+on the $xz$-plane is $D_{3}=\{(x,z)|0\le x\le 1,0\le z\le x^{4}\}.$
+
+\rasterfigure{fig-5-47}{fig-5-47.jpg}{The three cross sections of $E$ on the three coordinate planes.}{Three similar versions of the following graph are shown: In the x y plane, a region D1 is bounded by the x axis, the line x = 1, and the curve y = x squared. In the second version, region D2 on the z y plane is shown with equation z = y squared. And in the third version, region D3 on the x z plane is shown with equation z = x cubed.}
+
+Now we can describe the same region $E$ as $\left\{ (x,y,z)|0\le y\le 1,0\le z\le y^{2},\sqrt{y}\le x\le 1 \right\} ,$ and consequently, the triple integral becomes
+
+\[
+\int _{y=c}^{y=d}\, \int _{z=v_{1}(y)}^{z=v_{2}(y)}\, \int _{x=u_{1}(y,z)}^{x=u_{2}(y,z)}f(x,y,z)dx\, dz\, dy=\int _{y=0}^{y=1}\, \int _{z=0}^{z=y^{2}}\, \int _{x=\sqrt{y}}^{x=1}f(x,y,z)dx\, dz\, dy.
+\]
+
+Now assume that $f(x,y,z)=xyz$ in each of the integrals. Then we have
+
+\[
+\begin{array}{l} \quad \int _{x=0}^{x=1}\, \int _{y=0}^{y=x^{2}}\, \int _{z=0}^{z=y^{2}}xyz\, dz\, dy\, dx \\ =\int _{x=0}^{x=1}\, \int _{y=0}^{y=x^{2}}\left[ {xy\dfrac{z^{2}}{2}|}_{z=0}^{z=y^{2}} \right] dy\, dx=\int _{x=0}^{x=1}\, \int _{y=0}^{y=x^{2}}\left( x\dfrac{y^{5}}{2} \right) dy\, dx=\int _{x=0}^{x=1}\left[ {x\dfrac{y^{6}}{12}|}_{y=0}^{y=x^{2}} \right] dx=\int _{x=0}^{x=1}\dfrac{x^{13}}{12}dx=\dfrac{1}{168}, \\ \quad \int _{y=0}^{y=1}\, \int _{z=0}^{z=y^{2}}\, \int _{x=\sqrt{y}}^{x=1}xyz\, dx\, dz\, dy \\ =\int _{y=0}^{y=1}\, \int _{z=0}^{z=y^{2}}\left[ {yz\dfrac{x^{2}}{2}|}_{\sqrt{y}}^{1} \right] dz\, dy \\ =\int _{y=0}^{y=1}\, \int _{z=0}^{z=y^{2}}\left( \dfrac{yz}{2}-\dfrac{y^{2}z}{2} \right) dz\, dy=\int _{y=0}^{y=1}\left[ {\dfrac{yz^{2}}{4}-\dfrac{y^{2}z^{2}}{4}|}_{z=0}^{z=y^{2}} \right] dy=\int _{y=0}^{y=1}\left( \dfrac{y^{5}}{4}-\dfrac{y^{6}}{4} \right) dy=\dfrac{1}{168}. \end{array}
+\]
+
+The answers match.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.25}
+\label{cp-5-25}
+Write five different iterated integrals equal to the given integral
+
+\[
+\int _{z=0}^{z=4}\, \int _{y=0}^{y=4-z}\, \int _{x=0}^{x=\sqrt{y}}f(x,y,z)dx\, dy\, dz.
+\]
+\begin{solution}
+(i) $\int _{z=0}^{z=4}\, \int _{x=0}^{x=\sqrt{4-z}}\, \int _{y=x^{2}}^{y=4-z}f(x,y,z)dy\, dx\, dz,$ (ii) $\int _{y=0}^{y=4}\, \int _{z=0}^{z=4-y}\, \int _{x=0}^{x=\sqrt{y}}f(x,y,z)dx\, dz\, dy,$ (iii) $\int _{y=0}^{y=4}\, \int _{x=0}^{x=\sqrt{y}}\, \int _{z=0}^{z=4-y}f(x,y,z)dz\, dx\, dy,$ (iv) $\int _{x=0}^{x=2}\, \int _{y=x^{2}}^{y=4}\, \int _{z=0}^{z=4-y}f(x,y,z)dz\, dy\, dx,$ (v) $\int _{x=0}^{x=2}\, \int _{z=0}^{z=4-x^{2}}\, \int _{y=x^{2}}^{y=4-z}f(x,y,z)dy\, dz\, dx$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Changing Integration Order and Coordinate Systems]
+\boxnumber{5.41}
+\label{ex-5-41}
+Evaluate the triple integral $\iiint _{E}\sqrt{x^{2}+z^{2}}dV,$ where $E$ is the region bounded by the paraboloid $y=x^{2}+z^{2}$ (Figure \ref{fig-5-48}) and the plane $y=4.$
+
+\rasterfigure{fig-5-48}{fig-5-48.jpg}{Integrating a triple integral over a paraboloid.}{The paraboloid y = x squared + z squared is shown opening up along the y axis to y = 4.}
+\begin{solution}
+The projection of the solid region $E$ onto the $xy$-plane is the region bounded above by $y=4$ and below by the parabola $y=x^{2}$ as shown.
+
+\rasterfigure{fig-5-49}{fig-5-49.jpg}{Cross section in the $xy$-plane of the paraboloid in Figure \ref{fig-5-48}.}{In the x y plane, the graph of y = x squared is shown with the line y = 4 intersecting the graph at (negative 2, 4) and (2, 4).}
+
+Thus, we have
+
+\[
+E=\left\{ (x,y,z)|-2\le x\le 2,x^{2}\le y\le 4,-\sqrt{y-x^{2}}\le z\le \sqrt{y-x^{2}} \right\} .
+\]
+
+The triple integral becomes
+
+\[
+\iiint _{E}\sqrt{x^{2}+z^{2}}dV=\int _{x=-2}^{x=2}\, \int _{y=x^{2}}^{y=4}\, \int _{z=-\sqrt{y-x^{2}}}^{z=\sqrt{y-x^{2}}}\sqrt{x^{2}+z^{2}}dz\, dy\, dx.
+\]
+
+This expression is difficult to compute, so consider the projection of $E$ onto the $xz$-plane. This is a circular disc $x^{2}+z^{2}\le 4.$ So we obtain
+
+\[
+\iiint _{E}\sqrt{x^{2}+z^{2}}dV=\int _{x=-2}^{x=2}\, \int _{y=x^{2}}^{y=4}\, \int _{z=-\sqrt{y-x^{2}}}^{z=\sqrt{y-x^{2}}}\sqrt{x^{2}+z^{2}}dz\, dy\, dx=\int _{x=-2}^{x=2}\, \int _{z=-\sqrt{4-x^{2}}}^{z=\sqrt{4-x^{2}}}\, \int _{y=x^{2}+z^{2}}^{y=4}\sqrt{x^{2}+z^{2}}dy\, dz\, dx.
+\]
+
+Here the order of integration changes from being first with respect to $z,$ then $y,$ and then $x$ to being first with respect to $y,$ then to $z,$ and then to $x.$ It will soon be clear how this change can be beneficial for computation. We have
+
+\[
+\int _{x=-2}^{x=2}\, \int _{z=-\sqrt{4-x^{2}}}^{z=\sqrt{4-x^{2}}}\, \int _{y=x^{2}+z^{2}}^{y=4}\sqrt{x^{2}+z^{2}}dy\, dz\, dx=\int _{x=-2}^{x=2}\, \int _{z=-\sqrt{4-x^{2}}}^{z=\sqrt{4-x^{2}}}(4-x^{2}-z^{2})\sqrt{x^{2}+z^{2}}dz\, dx.
+\]
+
+Now use the polar substitution $x=r\, \cos \, \theta ,z=r\, \sin \, \theta ,$ and $dz\, dx=r\, dr\, d\theta$ in the $xz$-plane. This is essentially the same thing as when we used polar coordinates in the $xy$-plane, except we are replacing $y$ by $z.$ Consequently the limits of integration change and we have, by using $r^{2}=x^{2}+z^{2},$
+
+\[
+\begin{array}{rl} \int _{x=-2}^{x=2}\, \int _{z=-\sqrt{4-x^{2}}}^{z=\sqrt{4-x^{2}}}(4-x^{2}-z^{2})\sqrt{x^{2}+z^{2}}dz\, dx & =\int _{\theta =0}^{\theta =2\pi}\, \int _{r=0}^{r=2}(4-r^{2})rr\, dr\, d\theta \\ & =\int _{0}^{2\pi}\left[ {\dfrac{4r^{3}}{3}-\dfrac{r^{5}}{5}|}_{0}^{2} \right] d\theta =\int _{0}^{2\pi}\dfrac{64}{15}d\theta =\dfrac{128\pi}{15}. \end{array}
+\]
+\end{solution}
+\end{example}

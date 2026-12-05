@@ -1,0 +1,428 @@
+{
+  "figures": [
+    "5.64",
+    "5.65",
+    "5.66",
+    "5.67",
+    "5.68",
+    "5.69",
+    "5.70"
+  ],
+  "definitions": 1,
+  "rules": [],
+  "theorems": [],
+  "examples": [
+    {
+      "number": "5.55",
+      "title": "Finding the Total Mass of a Lamina",
+      "has_solution": true
+    },
+    {
+      "number": "5.56",
+      "title": "Finding Moments",
+      "has_solution": true
+    },
+    {
+      "number": "5.57",
+      "title": "Finding the Center of Mass",
+      "has_solution": true
+    },
+    {
+      "number": "5.58",
+      "title": "Finding Mass, Moments, and Center of Mass",
+      "has_solution": true
+    },
+    {
+      "number": "5.59",
+      "title": "Finding a Centroid",
+      "has_solution": true
+    },
+    {
+      "number": "5.60",
+      "title": "Finding Moments of Inertia for a Triangular Lamina",
+      "has_solution": true
+    },
+    {
+      "number": "5.61",
+      "title": "Finding the Radius of Gyration for a Triangular Lamina",
+      "has_solution": true
+    },
+    {
+      "number": "5.62",
+      "title": "Finding the Mass of a Solid",
+      "has_solution": true
+    },
+    {
+      "number": "5.63",
+      "title": "Finding the Center of Mass of a Solid",
+      "has_solution": true
+    },
+    {
+      "number": "5.64",
+      "title": "Finding the Moments of Inertia of a Solid",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "5.33",
+    "5.34",
+    "5.35",
+    "5.36",
+    "5.37",
+    "5.38",
+    "5.39",
+    "5.40",
+    "5.41",
+    "5.42"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "297",
+    "298",
+    "299",
+    "300",
+    "301",
+    "302",
+    "303",
+    "304",
+    "305",
+    "306",
+    "307",
+    "308",
+    "309",
+    "310",
+    "311",
+    "312",
+    "313",
+    "314",
+    "315",
+    "316",
+    "317",
+    "318",
+    "319",
+    "320",
+    "321",
+    "322",
+    "323",
+    "324",
+    "325",
+    "326",
+    "327",
+    "328",
+    "329",
+    "330",
+    "331",
+    "332",
+    "333",
+    "334",
+    "335",
+    "336",
+    "337",
+    "338",
+    "339",
+    "340",
+    "341",
+    "342",
+    "343",
+    "344",
+    "345",
+    "346",
+    "347",
+    "348",
+    "349",
+    "350",
+    "351",
+    "352",
+    "353",
+    "354",
+    "355"
+  ],
+  "exercises_with_answer": [
+    "297",
+    "299",
+    "301",
+    "303",
+    "305",
+    "307",
+    "309",
+    "311",
+    "313",
+    "315",
+    "317",
+    "319",
+    "321",
+    "323",
+    "325",
+    "327",
+    "329",
+    "331",
+    "333",
+    "337",
+    "339",
+    "343",
+    "349",
+    "351",
+    "355"
+  ],
+  "exercises_without_answer": [
+    "298",
+    "300",
+    "302",
+    "304",
+    "306",
+    "308",
+    "310",
+    "312",
+    "314",
+    "316",
+    "318",
+    "320",
+    "322",
+    "324",
+    "326",
+    "328",
+    "330",
+    "332",
+    "334",
+    "335",
+    "336",
+    "338",
+    "340",
+    "341",
+    "342",
+    "344",
+    "345",
+    "346",
+    "347",
+    "348",
+    "350",
+    "352",
+    "353",
+    "354"
+  ],
+  "equations": 33,
+  "inline_math": 530,
+  "images_unnumbered": [
+    "image-5-6-1.jpg",
+    "image-5-6-2.jpg",
+    "image-5-6-3.jpg",
+    "image-5-6-4.jpg",
+    "image-5-6-5.jpg",
+    "image-5-6-6.jpg",
+    "image-5-6-7.jpg",
+    "image-5-6-8.jpg",
+    "image-5-6-9.jpg",
+    "image-5-6-10.jpg",
+    "image-5-6-11.jpg",
+    "image-5-6-12.jpg",
+    "image-5-6-13.jpg",
+    "image-5-6-14.jpg",
+    "image-5-6-15.jpg",
+    "image-5-6-16.jpg",
+    "image-5-6-17.jpg",
+    "image-5-6-18.jpg",
+    "image-5-6-19.jpg",
+    "image-5-6-20.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Center of Mass in Two Dimensions",
+    "Moments of Inertia",
+    "Center of Mass and Moments of Inertia in Three Dimensions"
+  ],
+  "images": [
+    {
+      "file": "fig-5-64.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1c3d797a70e3ab80ecbb870c2b49ff153576d106",
+      "alt": "A surface is delicately balanced on a fine point.",
+      "openstax_width": "452",
+      "openstax_height": "233"
+    },
+    {
+      "file": "fig-5-65.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6e265427f949d97476a5c328d3e8be3f615d61e0",
+      "alt": "A lamina R is shown on the x y plane with a point (x, y) surrounded by a small rectangle marked Mass = Delta m and Area = Delta A.",
+      "openstax_width": "454",
+      "openstax_height": "384"
+    },
+    {
+      "file": "fig-5-66.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b0c4eab1bfb55ed645d0a2c2dcff2c5342d55eb0",
+      "alt": "A lamina is shown on the x y plane with a point (x* sub ij, y* sub ij) surrounded by a small rectangle marked R sub ij.",
+      "openstax_width": "454",
+      "openstax_height": "384"
+    },
+    {
+      "file": "fig-5-67.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/117353c092b79e890002444764e97a6445e3fbdc",
+      "alt": "A triangular lamina is shown on the x y plane bounded by the x and y axes and the line x + y = 3. The point (1, 1) is marked and is surrounded by a small squared marked d m = p(x, y) dA.",
+      "openstax_width": "417",
+      "openstax_height": "347"
+    },
+    {
+      "file": "fig-5-68.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/776a7a68d27a92053d5940667da4cce2006316e8",
+      "alt": "A lamina R is shown on the x y plane bounded by the x axis, the line x = 2, and the line y = x squared. The corners of the shape are (0, 0), (2, 0), and (2, 4).",
+      "openstax_width": "342",
+      "openstax_height": "459"
+    },
+    {
+      "file": "fig-5-69.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/98a51877ee1869a8d1321d052c3a54b113d6e6b6",
+      "alt": "On the x y plane the curve y = e to the x is shown from x = 0 to x = 3 (3, e cubed). The points (1, 0) and (3, 0) are marked on the x axes. A dashed line rises from (1, 0) marked x = 1; similarly, a solid line rises from (3, 0) marked x = 3.",
+      "openstax_width": "379",
+      "openstax_height": "384"
+    },
+    {
+      "file": "fig-5-70.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c5bcc6838b49afc1414acff6d7c1c503dd65ffad",
+      "alt": "In x y z space, the solid Q is shown with corners (0, 0, 0), (0, 0, 2), (0, 3, 0), and (6, 0, 0). Alternatively, you could consider the solid as being bounded by the x y, x z, and y z planes and the plane x + 2y + 3z = 6, forming an irregular tetrahedron.",
+      "openstax_width": "268",
+      "openstax_height": "309"
+    },
+    {
+      "file": "image-5-6-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/fa9f4202d223e987b0decea7dd3b9c2c825f482d",
+      "alt": "A right triangle bounded by the x and y axes and the line y = negative x/2 + 3.",
+      "openstax_width": "267",
+      "openstax_height": "165"
+    },
+    {
+      "file": "image-5-6-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ef61fd64194205e6a8aebfb57678260719581f25",
+      "alt": "A triangle bounded by the y axis, the line x = y, and the line y = negative 4x + 5.",
+      "openstax_width": "229",
+      "openstax_height": "240"
+    },
+    {
+      "file": "image-5-6-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/439143b0a2090e9bf1ccf4267eee68012cfa95fd",
+      "alt": "A rectangle bounded by the x and y axes and the lines x = 6 and y = 3.",
+      "openstax_width": "267",
+      "openstax_height": "165"
+    },
+    {
+      "file": "image-5-6-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6a12acd45d6c0a5e4aa767cdea7c444429fd3259",
+      "alt": "A rectangle bounded by the y axis, the lines y = 1 and 3, and the line x = 3.",
+      "openstax_width": "267",
+      "openstax_height": "353"
+    },
+    {
+      "file": "image-5-6-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/aff016381cf9f8d24d3b2021dd0c3d272888ddf4",
+      "alt": "A trapezoid bounded by the x and y axes, the line y = 2, and the line y = negative x/4 + 2.5.",
+      "openstax_width": "417",
+      "openstax_height": "165"
+    },
+    {
+      "file": "image-5-6-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d0991cbe05e4e63d2dbef20a9cbeabcea906a628",
+      "alt": "A trapezoid bounded by the x axis, the line y = 1, the line y = x, and the line y = negative x + 3.",
+      "openstax_width": "276",
+      "openstax_height": "165"
+    },
+    {
+      "file": "image-5-6-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a278a0c225d4428cfc5525a1c485dabe7be0252e",
+      "alt": "A circle with radius 2 centered at (1, 2), which is tangent to the x axis at (1, 0).",
+      "openstax_width": "342",
+      "openstax_height": "353"
+    },
+    {
+      "file": "image-5-6-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c71abad4596468f0715602d880709d5dfb9f381f",
+      "alt": "A circle with radius 1 and center the origin.",
+      "openstax_width": "421",
+      "openstax_height": "422"
+    },
+    {
+      "file": "image-5-6-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b271e297d5b5e6d53ff689477af5924fcf794d72",
+      "alt": "An ellipse with center the origin, major axis 2, and minor axis 0.5.",
+      "openstax_width": "421",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-5-6-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2a756e4b030e5104f0c21efbc4735e63a8241ddd",
+      "alt": "The quarter section of an ellipse in the first quadrant with center the origin, major axis 2, and minor axis roughly 0.64.",
+      "openstax_width": "314",
+      "openstax_height": "428"
+    },
+    {
+      "file": "image-5-6-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d5a8e9d8504bb0aca58980ddeb57f14b7cca26c1",
+      "alt": "A square with side length square root of 2 rotated 45 degrees, with corners at the origin, (2, 0), (1, 1), and (negative 1, 1).",
+      "openstax_width": "342",
+      "openstax_height": "353"
+    },
+    {
+      "file": "image-5-6-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c68aa059a78f0edf6f2c7dbb0e4e111793cb102c",
+      "alt": "A complex region between 2 and 1 that sweeps down and to the right with boundaries y = 1/x and y = 2/x.",
+      "openstax_width": "389",
+      "openstax_height": "278"
+    },
+    {
+      "file": "image-5-6-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4558fc74056fadf6def7d5a09fb7951b8d8437a8",
+      "alt": "A triangular region R bounded by the x and y axes and the line y = negative x/2 + 3, with a point marked at (12/5, 6/5).",
+      "openstax_width": "267",
+      "openstax_height": "165"
+    },
+    {
+      "file": "image-5-6-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c46079e435d102060c57a5f9faa1fb039dfd6123",
+      "alt": "A rectangle R bounded by the x and y axes and the lines x = 6 and y = 3 with point marked (18/5, 9/5).",
+      "openstax_width": "267",
+      "openstax_height": "165"
+    },
+    {
+      "file": "image-5-6-15.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/83d55bce4d11adcd2ae6e8287ab35898b7d39f28",
+      "alt": "A trapezoid R bounded by the x and y axes, the line y = 2, and the line y = negative x/4 + 2.5 with the point marked (92/95, 388/95).",
+      "openstax_width": "417",
+      "openstax_height": "203"
+    },
+    {
+      "file": "image-5-6-16.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/796c0f2d8508a23ee03e34a9d1ae3700a10c77de",
+      "alt": "A circle with radius 2 centered at (1, 2), which is tangent to the x axis at (1, 0) and has pointed marked at the center (1, 2).",
+      "openstax_width": "342",
+      "openstax_height": "353"
+    },
+    {
+      "file": "image-5-6-17.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/256d21909b0228f776761e1cdcef91cbffc9dee1",
+      "alt": "An ellipse R with center the origin, major axis 2, and minor axis 0.5, with point marked at the origin.",
+      "openstax_width": "421",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-5-6-18.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/750af01ef6531ff0bab7f99be9263696fa07b770",
+      "alt": "A square R with side length square root of 2 rotated 45 degrees, with corners at the origin, (2, 0), (1, 1), and (negative 1, 1). A point is marked at (0, 1).",
+      "openstax_width": "342",
+      "openstax_height": "353"
+    },
+    {
+      "file": "image-5-6-19.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/29ae871fe826001f9aa701e0737e31574a4ba79f",
+      "alt": "A quarter cylinder in the first quadrant with height 1 and radius 3. A point is marked at (9/(2 pi), 9/(2 pi), 2/3).",
+      "openstax_width": "426",
+      "openstax_height": "382"
+    },
+    {
+      "file": "image-5-6-20.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cfef7b0ce559f67f879e9b8f7d89daf50632f903",
+      "alt": "A wedge from a cylinder in the first quadrant with height 2, radius 1, and angle roughly 45 degrees. A point is marked at (3 times the square root of 2/(2 pi), 3 times (2 minus the square root of 2)/(2 pi), 0).",
+      "openstax_width": "446",
+      "openstax_height": "405"
+    }
+  ],
+  "answers_found": 35,
+  "unmapped_mathml": [
+    "≃"
+  ]
+}

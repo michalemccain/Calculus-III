@@ -1,0 +1,181 @@
+%---
+% chapter: 6
+% section: 5
+% subsection: 1
+% title: Divergence
+%---
+% Source: OpenStax Calculus Volume 3, section 6.5, https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Divergence is an operation on a vector field that tells us how the field behaves toward or away from a point. Locally, the divergence of a vector field \textbf{F} in $\mathbb{R}^{2}$ or $\mathbb{R}^{3}$ at a particular point \emph{P} is a measure of the “outflowing-ness” of the vector field at \emph{P}. If \textbf{F} represents the velocity of a fluid, then the divergence of \textbf{F} at \emph{P} measures the net rate of change with respect to time of the amount of fluid flowing away from \emph{P} (the tendency of the fluid to flow “out of” \emph{P}). In particular, if the amount of fluid flowing into \emph{P} is the same as the amount flowing out, then the divergence at \emph{P} is zero.
+
+\begin{definition}
+\boxnumber{}
+If $\mathbf{\text{F}}=\langle P,Q,R\rangle$ is a vector field in $\mathbb{R}^{3}$ and $P_{x},Q_{y},$ and $R_{z}$ all exist, then the \textbf{divergence} of \textbf{F} is defined by
+
+\[
+\text{div}\, \mathbf{\text{F}}=P_{x}+Q_{y}+R_{z}=\dfrac{\partial P}{\partial x}+\dfrac{\partial Q}{\partial y}+\dfrac{\partial R}{\partial z}.
+\]
+\end{definition}
+
+Note the divergence of a vector field is not a vector field, but a scalar function. In terms of the gradient operator $\nabla =\left\langle \frac{\partial}{\partial x},\frac{\partial}{\partial y},\frac{\partial}{\partial z} \right\rangle ,$ divergence can be written symbolically as the dot product
+
+\[
+\text{div}\, \mathbf{\text{F}}=\nabla \cdot \mathbf{\text{F}}.
+\]
+
+Note this is merely helpful notation, because the dot product of a vector of operators and a vector of functions is not meaningfully defined given our current definition of dot product.
+
+If $\mathbf{\text{F}}=\langle P,Q\rangle$ is a vector field in $\mathbb{R}^{2},$ and $P_{x}$ and $Q_{y}$ both exist, then the divergence of \textbf{F} is defined similarly as
+
+\[
+\text{div}\, \mathbf{\text{F}}=P_{x}+Q_{y}=\dfrac{\partial P}{\partial x}+\dfrac{\partial Q}{\partial y}=\nabla \cdot \mathbf{\text{F}}.
+\]
+
+To illustrate this point, consider the two vector fields in Figure \ref{fig-6-50}. At any particular point, the amount flowing in is the same as the amount flowing out, so at every point the “outflowing-ness” of the field is zero. Therefore, we expect the divergence of both fields to be zero, and this is indeed the case, as
+
+\[
+\text{div}(\langle 1,2\rangle )=\dfrac{\partial}{\partial x}(1)+\dfrac{\partial}{\partial y}(2)=0\, \text{and}\, \text{div}(\langle -y,x\rangle )=\dfrac{\partial}{\partial x}(-y)+\dfrac{\partial}{\partial y}(x)=0.
+\]
+
+\rasterfigure{fig-6-50}{fig-6-50.jpg}{(a) Vector field $\langle 1,2\rangle$ has zero divergence. (b) Vector field $\langle -y,x\rangle$ also has zero divergence.}{Two images of vector fields A and B in two dimensions. Vector field A has arrows pointing up and to the right. They do not change in size or direction. It has zero divergence. Vector field B has arrows surrounding the origin in a counterclockwise direction. The arrows are larger the closer they are to the origin. It also has zero divergence.}
+
+By contrast, consider radial vector field $\mathbf{\text{R}}(x,y)=\langle -x,-y\rangle$ in Figure \ref{fig-6-51}. At any given point, more fluid is flowing in than is flowing out, and therefore the “outgoingness” of the field is negative. We expect the divergence of this field to be negative, and this is indeed the case, as $\text{div}(\mathbf{\text{R}})=\frac{\partial}{\partial x}(-x)+\frac{\partial}{\partial y}(-y)=-2.$
+
+\rasterfigure{fig-6-51}{fig-6-51.jpg}{This vector field has negative divergence.}{A vector field in two dimensions with negative divergence. The arrows point in towards the origin in a radial pattern. The closer the arrows are to the origin, the larger they are.}
+
+To get a global sense of what divergence is telling us, suppose that a vector field in $\mathbb{R}^{2}$ represents the velocity of a fluid. Imagine taking an elastic circle (a circle with a shape that can be changed by the vector field) and dropping it into a fluid. If the circle maintains its exact area as it flows through the fluid, then the divergence is zero. This would occur for both vector fields in Figure \ref{fig-6-50}. On the other hand, if the circle’s shape is distorted so that its area shrinks or expands, then the divergence is not zero. Imagine dropping such an elastic circle into the radial vector field in Figure \ref{fig-6-51} so that the center of the circle lands at point (3, 3). The circle would flow toward the origin, and as it did so the front of the circle would travel more slowly than the back, causing the circle to “scrunch” and lose area. This is how you can see a negative divergence.
+
+\begin{example}[Calculating Divergence at a Point]
+\boxnumber{6.48}
+\label{ex-6-48}
+If $\mathbf{\text{F}}(x,y,z)=e^{x}\mathbf{\text{i}}+yz\mathbf{\text{j}}-yz^{2}\mathbf{\text{k}},$ then find the divergence of \textbf{F} at $(0,2,-1).$
+\begin{solution}
+The divergence of \textbf{F} is
+
+\[
+\dfrac{\partial}{\partial x}(e^{x})+\dfrac{\partial}{\partial y}(yz)-\dfrac{\partial}{\partial z}(yz^{2})=e^{x}+z-2yz.
+\]
+
+Therefore, the divergence at $(0,2,-1)$ is $e^{0}-1+4=4.$ If \textbf{F} represents the velocity of a fluid, then more fluid is flowing out than flowing in at point $(0,2,-1).$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.40}
+\label{cp-6-40}
+Find $\text{div}\, \mathbf{\text{F}}$ for $\mathbf{\text{F}}(x,y,z)=\langle xy,5-z^{2}y,x^{2}+y^{2}\rangle .$
+\begin{solution}
+$y-z^{2}$
+\end{solution}
+\end{exercise}
+
+One application for divergence occurs in physics, when working with magnetic fields. A magnetic field is a vector field that models the influence of electric currents and magnetic materials. Physicists use divergence in Gauss’s law for magnetism, which states that if \textbf{B} is a magnetic field, then $\nabla \cdot \mathbf{\text{B}}=0;$ in other words, the divergence of a magnetic field is zero.
+
+\begin{example}[Determining Whether a Field Is Magnetic]
+\boxnumber{6.49}
+\label{ex-6-49}
+Is it possible for $\mathbf{\text{F}}(x,y)=\langle x^{2}y,y-xy^{2}\rangle$ to be a magnetic field?
+\begin{solution}
+If \textbf{F} were magnetic, then its divergence would be zero. The divergence of \textbf{F} is
+
+\[
+\dfrac{\partial}{\partial x}(x^{2}y)+\dfrac{\partial}{\partial y}(y-xy^{2})=2xy+1-2xy=1
+\]
+
+and therefore \textbf{F} cannot model a magnetic field (Figure \ref{fig-6-52}).
+
+\rasterfigure{fig-6-52}{fig-6-52.jpg}{The divergence of vector field $\mathbf{\text{F}}(x,y)=\langle x^{2}y,y-xy^{2}\rangle$ is one, so it cannot model a magnetic field.}{A vector field in two dimensions with divergence equal to 1. The arrows are quite flat near the x axis and vertical near the y axis. They seem to asymptotically approach the axes in quadrants 2 and 4, pointing up and to the right in quadrant 2 and down and to the left in quadrant 4. In quadrant 1, they start by pointing up and to the right close to the y axis, but they soon shift to pointing down and to the right. In quadrant 3, they start by pointing down and to the left close to the y axis, bu they soon shift to pointing up and to the left. The closer the arrows are to the origin, the shorter they are.}
+\end{solution}
+\end{example}
+
+Another application for divergence is detecting whether a field is source free. Recall that a source-free field is a vector field that has a stream function; equivalently, a source-free field is a field with a flux that is zero along any closed curve. The next two theorems say that, under certain conditions, source-free vector fields are precisely the vector fields with zero divergence.
+
+\begin{theorem}[Divergence of a Source-Free Vector Field]
+\boxnumber{6.14}
+\label{thm-6-14}
+If $\mathbf{\text{F}}=\langle P,Q\rangle$ is a source-free continuous vector field with differentiable component functions, then $\text{div}\, \mathbf{\text{F}}=0.$
+\end{theorem}
+
+\subsection*{Proof}
+
+Since \textbf{F} is source free, there is a function $g(x,y)$ with $g_{y}=P$ and $-g_{x}=Q.$ Therefore, $\mathbf{\text{F}}=\langle g_{y},-g_{x}\rangle$ and $\text{div}\, \mathbf{\text{F}}=g_{yx}-g_{xy}=0$ by Clairaut’s theorem.
+
+□
+
+The converse of Divergence of a Source-Free Vector \ref{thm-6-14} is true on simply connected regions, but the proof is too technical to include here. Thus, we have the following theorem, which can test whether a vector field in $\mathbb{R}^{2}$ is source free.
+
+\begin{theorem}[Divergence Test for Source-Free Vector Fields]
+\boxnumber{6.15}
+\label{thm-6-15}
+Let $\mathbf{\text{F}}=\langle P,Q\rangle$ be a continuous vector field with differentiable component functions with a domain that is simply connected. Then, $\text{div}\, \mathbf{\text{F}}=0$ if and only if \textbf{F} is source free.
+\end{theorem}
+
+\begin{example}[Determining Whether a Field Is Source Free]
+\boxnumber{6.50}
+\label{ex-6-50}
+Is field $\mathbf{\text{F}}(x,y)=\langle x^{2}y,5-xy^{2}\rangle$ source free?
+\begin{solution}
+Note the domain of \textbf{F} is $\mathbb{R}^{2},$ which is simply connected. Furthermore, \textbf{F} is continuous with differentiable component functions. Therefore, we can use Divergence Test for Source-Free Vector \ref{thm-6-15} to analyze \textbf{F}. The divergence of \textbf{F} is
+
+\[
+\dfrac{\partial}{\partial x}(x^{2}y)+\dfrac{\partial}{\partial y}(5-xy^{2})=2xy-2xy=0.
+\]
+
+Therefore, \textbf{F} is source free by Divergence Test for Source-Free Vector \ref{thm-6-15}.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.41}
+\label{cp-6-41}
+Let $\mathbf{\text{F}}(x,y)=\langle -ay,bx\rangle$ be a rotational field where \emph{a} and \emph{b} are positive constants. Is \textbf{F} source free?
+\begin{solution}
+Yes
+\end{solution}
+\end{exercise}
+
+Recall that the flux form of Green’s theorem says that
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\iint _{D}P_{x}+Q_{y}dA,
+\]
+
+where \emph{C} is a simple closed curve and \emph{D} is the region enclosed by \emph{C}. Since $P_{x}+Q_{y}=\text{div}\, \mathbf{\text{F}},$ Green’s theorem is sometimes written as
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\iint _{D}\text{div}\, \mathbf{\text{F}}dA.
+\]
+
+Therefore, Green’s theorem can be written in terms of divergence. If we think of divergence as a derivative of sorts, then Green’s theorem says the “derivative” of \textbf{F} on a region can be translated into a line integral of \textbf{F} along the boundary of the region. This is analogous to the Fundamental Theorem of Calculus, in which the derivative of a function $f$ on a line segment $[a,b]$ can be translated into a statement about $f$ on the boundary of $[a,b].$ Using divergence, we can see that Green’s theorem is a higher-dimensional analog of the Fundamental Theorem of Calculus.
+
+We can use all of what we have learned in the application of divergence. Let \textbf{v} be a vector field modeling the velocity of a fluid. Since the divergence of \textbf{v} at point \emph{P} measures the “outflowing-ness” of the fluid at \emph{P}, $\text{div}\, \mathbf{\text{v}}(P)>0$ implies that more fluid is flowing out of \emph{P} than flowing in. Similarly, $\text{div}\, \mathbf{\text{v}}(P)<0$ implies the more fluid is flowing in to \emph{P} than is flowing out, and $\text{div}\, \mathbf{\text{v}}(P)=0$ implies the same amount of fluid is flowing in as flowing out.
+
+\begin{example}[Determining Flow of a Fluid]
+\boxnumber{6.51}
+\label{ex-6-51}
+Suppose $\mathbf{\text{v}}(x,y)=\langle -xy,y\rangle ,y>0$ models the flow of a fluid. Is more fluid flowing into point $(1,4)$ than flowing out?
+\begin{solution}
+To determine whether more fluid is flowing into $(1,4)$ than is flowing out, we calculate the divergence of \textbf{v} at $(1,4):$
+
+\[
+\text{div}(\mathbf{\text{v}})=\dfrac{\partial}{\partial x}(-xy)+\dfrac{\partial}{\partial y}(y)=-y+1.
+\]
+
+To find the divergence at $(1,4),$ substitute the point into the divergence: $-4+1=-3.$ Since the divergence of \textbf{v} at $(1,4)$ is negative, more fluid is flowing in than flowing out (Figure \ref{fig-6-53}).
+
+\rasterfigure{fig-6-53}{fig-6-53.jpg}{Vector field $\mathbf{\text{v}}(x,y)=\langle -xy,y\rangle$ has negative divergence at $(1,4).$}{A vector field in two dimensions with negative divergence at (1,4). The arrows are very flat but become more vertical closer to the y axis. Above the x axis, the arrows point up and towards the y axis on either side of it. Below the x axis, the arrows point down and away from the y axis on either side of it.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.42}
+\label{cp-6-42}
+For vector field $\mathbf{\text{v}}(x,y)=\langle -xy,y\rangle ,y>0,$ find all points \emph{P} such that the amount of fluid flowing in to \emph{P} equals the amount of fluid flowing out of \emph{P}.
+\begin{solution}
+All points on line $y=1.$
+\end{solution}
+\end{exercise}

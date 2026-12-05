@@ -1,0 +1,76 @@
+%---
+% chapter: 4
+% section: 4
+% subsection: 2
+% title: Linear Approximations
+%---
+% Source: OpenStax Calculus Volume 3, section 4.4, https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall from \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/4-2-linear-approximations-and-differentials}{Linear Approximations and Differentials} that the formula for the linear approximation of a function $f(x)$ at the point $x=a$ is given by
+
+\[
+y\approx f(a)+f'(a)(x-a).
+\]
+
+The diagram for the linear approximation of a function of one variable appears in the following graph.
+
+\rasterfigure{fig-4-30}{fig-4-30.jpg}{Linear approximation of a function in one variable.}{A curve in the xy plane with a point and a tangent to that point. The figure is marked tangent line approximation.}
+
+The tangent line can be used as an approximation to the function $f(x)$ for values of $x$ reasonably close to $x=a.$ When working with a function of two variables, the tangent line is replaced by a tangent plane, but the approximation idea is much the same.
+
+\begin{definition}
+\boxnumber{}
+Given a function $z=f(x,y)$ with continuous partial derivatives that exist at the point $(x_{0},y_{0}),$ the \textbf{linear approximation} of $f$ at the point $(x_{0},y_{0})$ is given by the equation
+
+\[
+L(x,y)=f(x_{0},y_{0})+f_{x}(x_{0},y_{0})(x-x_{0})+f_{y}(x_{0},y_{0})(y-y_{0}).
+\]
+\end{definition}
+
+Notice that this equation also represents the tangent plane to the surface defined by $z=f(x,y)$ at the point $(x_{0},y_{0}).$ The idea behind using a linear approximation is that, if there is a point $(x_{0},y_{0})$ at which the precise value of $f(x,y)$ is known, then for values of $(x,y)$ reasonably close to $(x_{0},y_{0}),$ the linear approximation (i.e., tangent plane) yields a value that is also reasonably close to the exact value of $f(x,y)$ (Figure \ref{fig-4-31}). Furthermore the plane that is used to find the linear approximation is also the tangent plane to the surface at the point $(x_{0},y_{0}).$
+
+\rasterfigure{fig-4-31}{fig-4-31.jpg}{Using a tangent plane for linear approximation at a point.}{A paraboloid with surface z = f(x, y). There is a point given on the paraboloid P (x0, y0) with a tangent plane at that point. There is a point on the plane which is marked as the linear approximation L(x, y) to f(x0, y0), which is close to the corresponding point on the paraboloid.}
+
+\begin{example}[Using a Tangent Plane Approximation]
+\boxnumber{4.23}
+\label{ex-4-23}
+Given the function $f(x,y)=\sqrt{41-4x^{2}-y^{2}},$ approximate $f(2.1,2.9)$ using point $(2,3)$ for $(x_{0},y_{0}).$ What is the approximate value of $f(2.1,2.9)$ to four decimal places?
+\begin{solution}
+To apply \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167793882150}{Equation 4.25}, we first must calculate $f(x_{0},y_{0}),$ $f_{x}(x_{0},y_{0}),$ and $f_{y}(x_{0},y_{0})$ using $x_{0}=2$ and $y_{0}=3:$
+
+\[
+\begin{array}{rll} f(x_{0},y_{0}) & = & f(2,3)=\sqrt{41-4{(2)}^{2}-{(3)}^{2}}=\sqrt{41-16-9}=\sqrt{16}=4 \\ f_{x}(x,y) & = & -\dfrac{4x}{\sqrt{41-4x^{2}-y^{2}}}\, \text{so}\, f_{x}(x_{0},y_{0})=-\dfrac{4(2)}{\sqrt{41-4{(2)}^{2}-{(3)}^{2}}}=-2 \\ f_{y}(x,y) & = & -\dfrac{y}{\sqrt{41-4x^{2}-y^{2}}}\, \text{so}\, f_{y}(x_{0},y_{0})=-\dfrac{3}{\sqrt{41-4{(2)}^{2}-{(3)}^{2}}}=-\dfrac{3}{4}. \end{array}
+\]
+
+Now we substitute these values into \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167793882150}{Equation 4.25}:
+
+\[
+\begin{array}{rl} L(x,y) & =f(x_{0},y_{0})+f_{x}(x_{0},y_{0})(x-x_{0})+f_{y}(x_{0},y_{0})(y-y_{0}) \\ & =4-2(x-2)-\dfrac{3}{4}(y-3) \\ & =\dfrac{41}{4}-2x-\dfrac{3}{4}y. \end{array}
+\]
+
+Last, we substitute $x=2.1$ and $y=2.9$ into $L(x,y):$
+
+\[
+L(2.1,2.9)=\dfrac{41}{4}-2(2.1)-\dfrac{3}{4}(2.9)=10.25-4.2-2.175=3.875.
+\]
+
+The approximate value of $f(2.1,2.9)$ to four decimal places is
+
+\[
+f(2.1,2.9)=\sqrt{41-4{(2.1)}^{2}-{(2.9)}^{2}}=\sqrt{14.95}\approx 3.8665,
+\]
+
+which corresponds to a $0.2\%$ error in approximation.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.20}
+\label{cp-4-20}
+Given the function $f(x,y)=e^{5-2x+3y},$ approximate $f(4.1,0.9)$ using point $(4,1)$ for $(x_{0},y_{0}).$ What is the approximate value of $f(4.1,0.9)$ to four decimal places?
+\begin{solution}
+$L(x,y)=6-2x+3y,$ so $L(4.1,0.9)=6-2(4.1)+3(0.9)=0.5$ $f(4.1,0.9)=e^{5-2(4.1)+3(0.9)}=e^{-0.5}\approx 0.6065.$
+\end{solution}
+\end{exercise}

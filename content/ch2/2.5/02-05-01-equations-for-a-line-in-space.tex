@@ -1,0 +1,186 @@
+%---
+% chapter: 2
+% section: 5
+% subsection: 1
+% title: Equations for a Line in Space
+%---
+% Source: OpenStax Calculus Volume 3, section 2.5, https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Let’s first explore what it means for two vectors to be parallel. Recall that parallel vectors must have the same or opposite directions. If two nonzero vectors, $\mathbf{\text{u}}$ and $\mathbf{\text{v}},$ are parallel, we claim there must be a scalar, $k,$ such that $\mathbf{\text{u}}=k\mathbf{\text{v}}.$ If $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ have the same direction, simply choose $k=\frac{\| \mathbf{\text{u}}\|}{\| \mathbf{\text{v}}\|}.$ If $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ have opposite directions, choose $k=-\frac{\| \mathbf{\text{u}}\|}{\| \mathbf{\text{v}}\|}.$ Note that the converse holds as well. If $\mathbf{\text{u}}=k\mathbf{\text{v}}$ for some scalar $\text{k},$ then either $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ have the same direction $(k>0)$ or opposite directions $(k<0),$ so $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ are parallel. Therefore, two nonzero vectors $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ are parallel if and only if $\mathbf{\text{u}}=k\mathbf{\text{v}}$ for some scalar $\text{k}.$ By convention, the zero vector $\mathbf{0}$ is considered to be parallel to all vectors.
+
+As in two dimensions, we can describe a line in space using a point on the line and the direction of the line, or a parallel vector, which we call the \textbf{direction vector} (Figure \ref{fig-2-63}). Let $L$ be a line in space passing through point $P(x_{0},y_{0},z_{0}).$ Let $\mathbf{\text{v}}=\langle a,b,c\rangle$ be a vector parallel to $L.$ Then, for any point $Q(x,y,z)$ on line $L$, we know that $\overrightarrow{PQ}$ is parallel to $\mathbf{\text{v}}.$ Thus, as we just discussed, there is a scalar, $t,$ such that $\overrightarrow{PQ}=t\mathbf{\text{v}},$ which gives
+
+\[
+\begin{array}{rll} \overrightarrow{PQ} & = & t\mathbf{\text{v}} \\ \langle x-x_{0},y-y_{0},z-z_{0}\rangle & = & t\langle a,b,c\rangle \\ \langle x-x_{0},y-y_{0},z-z_{0}\rangle & = & \langle ta,tb,tc\rangle . \end{array}
+\]
+
+\rasterfigure{fig-2-63}{fig-2-63.jpg}{Vector \textbf{v} is the direction vector for $\overrightarrow{PQ}.$}{This figure is the first octant of the 3-dimensional coordinate system. There is a line segment passing through two points. The points are labeled “P = (x sub 0, y sub 0, z sub 0)” and “Q = (x, y, z).” There is also a vector in standard position drawn. The vector is labeled “v = <a, b, c>.”}
+
+Using vector operations, we can rewrite \href{https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space#fs-id1163723690717}{Equation 2.11} as
+
+\[
+\begin{array}{rll} \langle x-x_{0},y-y_{0},z-z_{0}\rangle & = & \langle ta,tb,tc\rangle \\ \langle x,y,z\rangle -\langle x_{0},y_{0},z_{0}\rangle & = & t\langle a,b,c\rangle \\ \langle x,y,z\rangle & = & \langle x_{0},y_{0},z_{0}\rangle +t\langle a,b,c\rangle . \end{array}
+\]
+
+Setting $\mathbf{\text{r}}=\langle x,y,z\rangle$ and $\mathbf{\text{r}}_{0}=\langle x_{0},y_{0},z_{0}\rangle ,$ we now have the \textbf{vector equation of a line}:
+
+\[
+\mathbf{\text{r}}=\mathbf{\text{r}}_{0}+t\mathbf{\text{v}}.
+\]
+
+Equating components, \href{https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space#fs-id1163723690717}{Equation 2.11} shows that the following equations are simultaneously true: $x-x_{0}=ta,$ $y-y_{0}=tb,$ and $z-z_{0}=tc.$ If we solve each of these equations for the component variables $x,y,\, \text{and}\, z,$ we get a set of equations in which each variable is defined in terms of the parameter \emph{t} and that, together, describe the line. This set of three equations forms a set of \textbf{parametric equations of a line}:
+
+\[
+x=x_{0}+ta\quad y=y_{0}+tb\quad z=z_{0}+tc.
+\]
+
+If we solve each of the equations for $t$ assuming $a,b,\, \text{and}\, c$ are nonzero, we get a different description of the same line:
+
+\[
+\dfrac{x-x_{0}}{a}=t\quad \dfrac{y-y_{0}}{b}=t\quad \dfrac{z-z_{0}}{c}=t.
+\]
+
+Because each expression equals \emph{t}, they all have the same value. We can set them equal to each other to create \textbf{symmetric equations of a line}:
+
+\[
+\dfrac{x-x_{0}}{a}=\dfrac{y-y_{0}}{b}=\dfrac{z-z_{0}}{c}.
+\]
+
+We summarize the results in the following theorem.
+
+\begin{theorem}[Parametric and Symmetric Equations of a Line]
+\boxnumber{2.11}
+\label{thm-2-11}
+A line $L$ parallel to vector $\mathbf{\text{v}}=\langle a,b,c\rangle$ and passing through point $P(x_{0},y_{0},z_{0})$ can be described by the following parametric equations:
+
+\[
+x=x_{0}+ta,y=y_{0}+tb,\, \text{and}\, z=z_{0}+tc.
+\]
+
+If the constants $a,b,\, \text{and}\, c$ are all nonzero, then $L$ can be described by the symmetric equation of the line:
+
+\[
+\dfrac{x-x_{0}}{a}=\dfrac{y-y_{0}}{b}=\dfrac{z-z_{0}}{c}.
+\]
+\end{theorem}
+
+The parametric equations of a line are not unique. Using a different parallel vector or a different point on the line leads to a different, equivalent representation. Each set of parametric equations leads to a related set of symmetric equations, so it follows that a symmetric equation of a line is not unique either.
+
+\begin{example}[Equations of a Line in Space]
+\boxnumber{2.45}
+\label{ex-2-45}
+Find parametric and symmetric equations of the line passing through points $(1,4,-2)$ and $(-3,5,0).$
+\begin{solution}
+First, identify a vector parallel to the line:
+
+\[
+\mathbf{\text{v}}=\langle -3-1,5-4,0-(-2)\rangle =\langle -4,1,2\rangle .
+\]
+
+Use either of the given points on the line to complete the parametric equations:
+
+\[
+x=1-4t,y=4+t,\, \text{and}\, z=-2+2t.
+\]
+
+Solve each equation for $t$ to create the symmetric equation of the line:
+
+\[
+\dfrac{x-1}{-4}=y-4=\dfrac{z+2}{2}.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.43}
+\label{cp-2-43}
+Find parametric and symmetric equations of the line passing through points $(1,-3,2)$ and $(5,-2,8).$
+\begin{solution}
+Possible set of parametric equations: $x=1+4t,y=-3+t,z=2+6t;$
+
+related set of symmetric equations: $\frac{x-1}{4}=y+3=\frac{z-2}{6}$
+\end{solution}
+\end{exercise}
+
+Sometimes we don’t want the equation of a whole line, just a line segment. In this case, we limit the values of our parameter $t.$ For example, let $P(x_{0},y_{0},z_{0})$ and $Q(x_{1},y_{1},z_{1})$ be points on a line, and let $\mathbf{\text{p}}=\langle x_{0},y_{0},z_{0}\rangle$ and $\mathbf{\text{q}}=\langle x_{1},y_{1},z_{1}\rangle$ be the associated position vectors. In addition, let $\mathbf{\text{r}}=\langle x,y,z\rangle .$ We want to find a vector equation for the line segment between $P$ and $Q.$ Using $P$ as our known point on the line, and $\overrightarrow{PQ}=\langle x_{1}-x_{0},y_{1}-y_{0},z_{1}-z_{0}\rangle$ as the direction vector equation, \href{https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space#fs-id1163724080297}{Equation 2.12} gives
+
+\[
+\mathbf{\text{r}}=\mathbf{\text{p}}+t(\overrightarrow{PQ}).
+\]
+
+Using properties of vectors, then
+
+\[
+\begin{array}{rl} \mathbf{\text{r}} & =\mathbf{\text{p}}+t(\overrightarrow{PQ}) \\ & =\langle x_{0},y_{0},z_{0}\rangle +t\langle x_{1}-x_{0},y_{1}-y_{0},z_{1}-z_{0}\rangle \\ & =\langle x_{0},y_{0},z_{0}\rangle +t(\langle x_{1},y_{1},z_{1}\rangle -\langle x_{0},y_{0},z_{0}\rangle ) \\ & =\langle x_{0},y_{0},z_{0}\rangle +t\langle x_{1},y_{1},z_{1}\rangle -t\langle x_{0},y_{0},z_{0}\rangle \\ & =(1-t)\langle x_{0},y_{0},z_{0}\rangle +t\langle x_{1},y_{1},z_{1}\rangle \\ & =(1-t)\mathbf{\text{p}}+t\mathbf{\text{q}}. \end{array}
+\]
+
+Thus, the vector equation of the line passing through $P$ and $Q$ is
+
+\[
+\mathbf{\text{r}}=(1-t)\mathbf{\text{p}}+t\mathbf{\text{q}}.
+\]
+
+Remember that we didn’t want the equation of the whole line, just the line segment between $P$ and $Q.$ Notice that when $t=0,$ we have $\mathbf{r=p},$ and when $t=1,$ we have $\mathbf{r=q}.$ Therefore, the vector equation of the line segment between $P$ and $Q$ is
+
+\[
+\mathbf{\text{r}}=(1-t)\mathbf{\text{p}}+t\mathbf{\text{q}},0\le t\le 1.
+\]
+
+Going back to \href{https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space#fs-id1163724080297}{Equation 2.12}, we can also find parametric equations for this line segment. We have
+
+\[
+\begin{array}{rll} \mathbf{\text{r}} & = & \mathbf{\text{p}}+t(\overrightarrow{PQ}) \\ \langle x,y,z\rangle & = & \langle x_{0},y_{0},z_{0}\rangle +t\langle x_{1}-x_{0},y_{1}-y_{0},z_{1}-z_{0}\rangle \\ & = & \langle x_{0}+t(x_{1}-x_{0}),y_{0}+t(y_{1}-y_{0}),z_{0}+t(z_{1}-z_{0})\rangle . \end{array}
+\]
+
+Then, the parametric equations are
+
+\[
+x=x_{0}+t(x_{1}-x_{0}),y=y_{0}+t(y_{1}-y_{0}),z=z_{0}+t(z_{1}-z_{0}),0\le t\le 1.
+\]
+
+\begin{example}[Parametric Equations of a Line Segment]
+\boxnumber{2.46}
+\label{ex-2-46}
+Find parametric equations of the line segment between the points $P(2,1,4)$ and $Q(3,-1,3).$
+\begin{solution}
+By \href{https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space#fs-id1163723756804}{Equation 2.16}, we have
+
+\[
+x=x_{0}+t(x_{1}-x_{0}),y=y_{0}+t(y_{1}-y_{0}),z=z_{0}+t(z_{1}-z_{0}),0\le t\le 1.
+\]
+
+Working with each component separately, we get
+
+\[
+\begin{array}{rl} x & =x_{0}+t(x_{1}-x_{0}) \\ & =2+t(3-2) \\ & =2+t, \end{array}
+\]
+
+\[
+\begin{array}{rl} y & =y_{0}+t(y_{1}-y_{0}) \\ & =1+t(-1-1) \\ & =1-2t, \end{array}
+\]
+
+and
+
+\[
+\begin{array}{rl} z & =z_{0}+t(z_{1}-z_{0}) \\ & =4+t(3-4) \\ & =4-t. \end{array}
+\]
+
+Therefore, the parametric equations for the line segment are
+
+\[
+x=2+t,y=1-2t,z=4-t,0\le t\le 1.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.44}
+\label{cp-2-44}
+Find parametric equations of the line segment between points $P(-1,3,6)$ and $Q(-8,2,4).$
+\begin{solution}
+$x=-1-7t,y=3-t,z=6-2t,0\le t\le 1$
+\end{solution}
+\end{exercise}

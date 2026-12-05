@@ -1,0 +1,289 @@
+%---
+% chapter: 4
+% section: 8
+% subsection: 1
+% title: Lagrange Multipliers
+%---
+% Source: OpenStax Calculus Volume 3, section 4.8, https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+\href{https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems}{Example 4.41} was an applied situation involving maximizing a profit function, subject to certain \textbf{constraints}. In that example, the constraints involved a maximum number of golf balls that could be produced and sold in $1$ month $(x),$ and a maximum number of advertising hours that could be purchased per month $(y).$ Suppose these were combined into a budgetary constraint, such as $20x+4y\le 216,$ that took into account the cost of producing the golf balls and the number of advertising hours purchased per month. The goal is, still, to maximize profit, but now there is a different type of constraint on the values of $x$ and $y.$ This constraint, when combined with the profit function $f(x,y)=48x+96y-x^{2}-2xy-9y^{2},$ is an example of an \textbf{optimization problem}, and the function $f(x,y)$ is called the \textbf{objective function}. A graph of various level curves of the function $f(x,y)$ follows.
+
+\rasterfigure{fig-4-59}{fig-4-59.jpg}{Graph of level curves of the function $f(x,y)=48x+96y-x^{2}-2xy-9y^{2}$ corresponding to $c=150,250,350,\, \text{and}\, 400.$}{A series of rotated ellipses that become increasingly large. The smallest one is marked f(x, y) = 400, and the biggest one is marked f(x, y) = 150.}
+
+In Figure \ref{fig-4-59}, the value $c$ represents different profit levels (i.e., values of the function $f).$ As the value of $c$ increases, the curve shifts to the right. Since our goal is to maximize profit, we want to choose a curve as far to the right as possible. If there was no restriction on the number of golf balls the company could produce, or the number of units of advertising available, then we could produce as many golf balls as we want, and advertise as much as we want, and there would not be a maximum profit for the company. Unfortunately, we have a budgetary constraint that is modeled by the inequality $20x+4y\le 216.$ To see how this constraint interacts with the profit function, Figure \ref{fig-4-60} shows the graph of the line $20x+4y=216$ superimposed on the previous graph.
+
+\rasterfigure{fig-4-60}{fig-4-60.jpg}{Graph of level curves of the function $f(x,y)=48x+96y-x^{2}-2xy-9y^{2}$ corresponding to $c=150,250,350,\, \text{and}\, 395.$ The red graph is the constraint function.}{A series of rotated ellipses that become increasingly large. On the smallest ellipse, which is red, there is a tangent line marked with equation 20x + 4y = 216 that appears to touch the ellipse near (10, 4).}
+
+As mentioned previously, the maximum profit occurs when the level curve is as far to the right as possible. However, the level of production corresponding to this maximum profit must also satisfy the budgetary constraint, so the point at which this profit occurs must also lie on (or to the left of) the red line in Figure \ref{fig-4-60}. Inspection of this graph reveals that this point exists where the line is tangent to the level curve of $f.$ Trial and error reveals that this profit level seems to be around $395,$ when $x$ and $y$ are both just less than $5.$ We return to the solution of this problem later in this section. From a theoretical standpoint, at the point where the profit curve is tangent to the constraint line, the gradient of both of the functions evaluated at that point must point in the same (or opposite) direction. Recall that the gradient of a function of more than one variable is a vector. If two vectors point in the same (or opposite) directions, then one must be a constant multiple of the other. This idea is the basis of the \textbf{method of Lagrange multipliers}.
+
+\begin{theorem}[Method of Lagrange Multipliers: One Constraint]
+\boxnumber{4.20}
+\label{thm-4-20}
+Let $f$ and $g$ be functions of two variables with continuous partial derivatives at every point of some open set containing the smooth curve $g(x,y)=0.$ Suppose that $f,$ when restricted to points on the curve $g(x,y)=0,$ has a local extremum at the point $(x_{0},y_{0})$ and that $\nabla g(x_{0},y_{0})\ne 0.$ Then there is a number $\lambda$ called a \textbf{Lagrange multiplier}, for which
+
+\[
+\nabla f(x_{0},y_{0})=\lambda \nabla g(x_{0},y_{0}).
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+Assume that a constrained extremum occurs at the point $(x_{0},y_{0}).$ Furthermore, we assume that the equation $g(x,y)=0$ can be smoothly parameterized as
+
+\[
+x=x(s)\, \text{and}\, y=y(s)
+\]
+
+where \emph{s} is an arc length parameter with reference point $(x_{0},y_{0})$ at $s=0.$ Therefore, the quantity $z=f(x(s),y(s))$ has a relative maximum or relative minimum at $s=0,$ and this implies that $\frac{dz}{ds}=0$ at that point. From the chain rule,
+
+\[
+\dfrac{dz}{ds}=\dfrac{\partial f}{\partial x}\cdot \dfrac{dx}{ds}+\dfrac{\partial f}{\partial y}\cdot \dfrac{dy}{ds}=\left( \dfrac{\partial f}{\partial x}\hat{\mathbf{i}}+\dfrac{\partial f}{\partial y}\hat{\mathbf{j}} \right) \cdot \left( \dfrac{dx}{ds}\hat{\mathbf{i}}+\dfrac{dy}{ds}\hat{\mathbf{j}} \right) =0,
+\]
+
+where the derivatives are all evaluated at $s=0.$ However, the first factor in the dot product is the gradient of $f,$ and the second factor is the unit tangent vector $\text{T}(0)$ to the constraint curve. Since the point $(x_{0},y_{0})$ corresponds to $s=0,$ it follows from this equation that
+
+\[
+\nabla f(x_{0},y_{0})\cdot \text{T}(0)=0,
+\]
+
+which implies that the gradient is either $\mathbf{0}$ or is normal to the constraint curve at a constrained relative extremum. However, the constraint curve $g(x,y)=0$ is a level curve for the function $g(x,y)$ so that if $\nabla g(x_{0},y_{0})\ne 0$ then $\nabla g(x_{0},y_{0})$ is normal to this curve at $(x_{0},y_{0})$ It follows, then, that there is some scalar $\lambda$ such that
+
+\[
+\nabla f(x_{0},y_{0})=\lambda \nabla g(x_{0},y_{0})
+\]
+
+□
+
+To apply Method of Lagrange Multipliers: One \ref{thm-4-20} to an optimization problem similar to that for the golf ball manufacturer, we need a problem-solving strategy.
+
+Steps for Using Lagrange Multipliers
+
+\begin{enumerate}
+\item Determine the objective function $f(x,y)$ and the constraint function $g(x,y).$ Does the optimization problem involve maximizing or minimizing the objective function?
+\item Set up a system of equations using the following template: \newline
+
+\[
+\begin{array}{rll} \nabla f(x_{0},y_{0}) & = & \lambda \nabla g(x_{0},y_{0}) \\ g(x_{0},y_{0}) & = & 0. \end{array}
+\]
+\item Solve for $x_{0}$ and $y_{0}.$
+\item The largest of the values of $f$ at the solutions found in step $3$ maximizes $f;$ the smallest of those values minimizes $f.$
+\end{enumerate}
+
+\begin{example}[Using Lagrange Multipliers]
+\boxnumber{4.42}
+\label{ex-4-42}
+Use the method of Lagrange multipliers to find the minimum value of $f(x,y)=x^{2}+4y^{2}-2x+8y$ subject to the constraint $x+2y=7.$
+\begin{solution}
+Let’s follow the problem-solving strategy:
+
+\begin{enumerate}
+\item The optimization function is $f(x,y)=x^{2}+4y^{2}-2x+8y.$ To determine the constraint function, we must first subtract $7$ from both sides of the constraint. This gives $x+2y-7=0.$ The constraint function is equal to the left-hand side, so $g(x,y)=x+2y-7.$ The problem asks us to solve for the minimum value of $f,$ subject to the constraint (see the following graph). \newline
+
+\rasterfigure{fig-4-61}{fig-4-61.jpg}{Graph of level curves of the function $f(x,y)=x^{2}+4y^{2}-2x+8y$ corresponding to $c=10$ and $26.$ The red graph is the constraint function.}{Two rotated ellipses, one within the other. On the largest ellipse, which is marked f(x, y) = 26, there is a tangent line marked with equation x + 2y = 7 that appears to touch the ellipse near (5, 1).}
+\item We then must calculate the gradients of both \emph{f} and \emph{g}: \newline
+
+\[
+\begin{array}{l} \nabla f(x,y)=(2x-2)\mathbf{i}+(8y+8)\mathbf{j} \\ \nabla g(x,y)=\mathbf{i}+2\mathbf{j}. \end{array}
+\]
+
+\newline  The equation $\nabla f(x_{0},y_{0})=\lambda \nabla g(x_{0},y_{0})$ becomes \newline
+
+\[
+(2x_{0}-2)\mathbf{i}+(8y_{0}+8)\mathbf{j}=\lambda (\mathbf{i}+2\mathbf{j}),
+\]
+
+\newline  which can be rewritten as \newline
+
+\[
+(2x_{0}-2)\mathbf{i}+(8y_{0}+8)\mathbf{j}=\lambda \mathbf{i}+\mathrm{2\lambda }\mathbf{j}.
+\]
+
+\newline  Next, we set the coefficients of $\mathbf{i}\, \text{and}\, \mathbf{j}$ equal to each other: \newline
+
+\[
+\begin{array}{l} 2x_{0}-2=\lambda \\ 8y_{0}+8=2\lambda . \end{array}
+\]
+
+\newline  The equation $g(x_{0},y_{0})=0$ becomes $x_{0}+2y_{0}-7=0.$ Therefore, the system of equations that needs to be solved is \newline
+
+\[
+\begin{array}{rll} 2x_{0}-2 & = & \lambda \\ 8y_{0}+8 & = & 2\lambda \\ x_{0}+2y_{0}-7 & = & 0. \end{array}
+\]
+\item This is a linear system of three equations in three variables. We start by solving the second equation for $\lambda$ and substituting it into the first equation. This gives $\lambda =4y_{0}+4,$ so substituting this into the first equation gives \newline
+
+\[
+2x_{0}-2=4y_{0}+4.
+\]
+
+\newline  Solving this equation for $x_{0}$ gives $x_{0}=2y_{0}+3.$ We then substitute this into the third equation:
+
+\[
+\begin{array}{rll} (2y_{0}+3)+2y_{0}-7 & = & 0 \\ 4y_{0}-4 & = & 0 \\ y_{0} & = & 1. \end{array}
+\]
+
+\newline  Since $x_{0}=2y_{0}+3,$ this gives $x_{0}=5.$
+\item Next, we substitute $(5,1)$ into $f(x,y)=x^{2}+4y^{2}-2x+8y,$ gives $f(5,1)=5^{2}+4{(1)}^{2}-2(5)+8(1)=27.$ To ensure this corresponds to a minimum value on the constraint function, let’s try some other values, such as the intercepts of $g(x,y)=0,$ Which are $(7,0)$ and $(0,3.5).$ We get $f(7,0)=35$ and $f(0,3.5)=77,$ so it appears $f$ has a minimum at $(5,1).$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.37}
+\label{cp-4-37}
+Use the method of Lagrange multipliers to find the maximum value of $f(x,y)=9x^{2}+36xy-4y^{2}-18x-8y$ subject to the constraint $3x+4y=32.$
+\begin{solution}
+$f$ has a maximum value of $976$ at the point $(8,2).$
+\end{solution}
+\end{exercise}
+
+Let’s now return to the problem posed at the beginning of the section.
+
+\begin{example}[Golf Balls and Lagrange Multipliers]
+\boxnumber{4.43}
+\label{ex-4-43}
+The golf ball manufacturer, Pro-T, has developed a profit model that depends on the number $x$ of golf balls sold per month (measured in thousands), and the number of hours per month of advertising \emph{y}, according to the function
+
+\[
+z=f(x,y)=48x+96y-x^{2}-2xy-9y^{2},
+\]
+
+where $z$ is measured in thousands of dollars. The budgetary constraint function relating the cost of the production of thousands golf balls and advertising units is given by $20x+4y=216.$ Find the values of $x$ and $y$ that maximize profit, and find the maximum profit.
+\begin{solution}
+Again, we follow the problem-solving strategy:
+
+\begin{enumerate}
+\item The optimization function is $f(x,y)=48x+96y-x^{2}-2xy-9y^{2}.$ To determine the constraint function, we first subtract 216 from both sides of the constraint, then divide both sides by $4,$ which gives $5x+y-54=0.$ The constraint function is equal to the left-hand side, so $g(x,y)=5x+y-54.$ The problem asks us to solve for the maximum value of $f,$ subject to this constraint.
+\item So, we calculate the gradients of both $f\, \text{and}$ $g:$ \newline
+
+\[
+\begin{array}{l} \nabla f(x,y)=(48-2x-2y)\mathbf{i}+(96-2x-18y)\mathbf{j} \\ \nabla g(x,y)=5\mathbf{i}+\mathbf{j}. \end{array}
+\]
+
+\newline  The equation $\nabla f(x_{0},y_{0})=\lambda \nabla g(x_{0},y_{0})$ becomes \newline
+
+\[
+(48-2x_{0}-2y_{0})\mathbf{i}+(96-2x_{0}-18y_{0})\mathbf{j}=\lambda (5\mathbf{i}+\mathbf{j}),
+\]
+
+\newline  which can be rewritten as \newline
+
+\[
+(48-2x_{0}-2y_{0})\mathbf{i}+(96-2x_{0}-18y_{0})\mathbf{j}=\lambda 5\mathbf{i}+\lambda \mathbf{j}.
+\]
+
+\newline  We then set the coefficients of $\mathbf{i}\, \text{and}\, \mathbf{j}$ equal to each other: \newline
+
+\[
+\begin{array}{rll} 48-2x_{0}-2y_{0} & = & 5\lambda \\ 96-2x_{0}-18y_{0} & = & \lambda . \end{array}
+\]
+
+\newline  The equation $g(x_{0},y_{0})=0$ becomes $5x_{0}+y_{0}-54=0.$ Therefore, the system of equations that needs to be solved is \newline
+
+\[
+\begin{array}{rll} 48-2x_{0}-2y_{0} & = & 5\lambda \\ 96-2x_{0}-18y_{0} & = & \lambda \\ 5x_{0}+y_{0}-54 & = & 0. \end{array}
+\]
+\item We use the left-hand side of the second equation to replace $\lambda$ in the first equation: \newline
+
+\[
+\begin{array}{rll} 48-2x_{0}-2y_{0} & = & 5(96-2x_{0}-18y_{0}) \\ 48-2x_{0}-2y_{0} & = & 480-10x_{0}-90y_{0} \\ 8x_{0} & = & 432-88y_{0} \\ x_{0} & = & 54-11y_{0}. \end{array}
+\]
+
+\newline  Then we substitute this into the third equation: \newline
+
+\[
+\begin{array}{rll} 5(54-11y_{0})+y_{0}-54 & = & 0 \\ 270-55y_{0}+y_{0} & = & 0 \\ 216-54y_{0} & = & 0 \\ y_{0} & = & 4. \end{array}
+\]
+
+\newline  Since $x_{0}=54-11y_{0},$ this gives $x_{0}=10.$
+\item We then substitute $(10,4)$ into $f(x,y)=48x+96y-x^{2}-2xy-9y^{2},$ which gives \newline
+
+\[
+\begin{array}{rl} f(10,4) & =48(10)+96(4)-{(10)}^{2}-2(10)(4)-9{(4)}^{2} \\ & =480+384-100-80-144=540. \end{array}
+\]
+
+\newline  Therefore the maximum profit that can be attained, subject to budgetary constraints, is $\$540,000$ with a production level of $10,000$ golf balls and $4$ hours of advertising bought per month. Let’s check to make sure this truly is a maximum. The endpoints of the line that defines the constraint are $(10.8,0)$ and $(0,54)$ Let’s evaluate $f$ at both of these points: \newline
+
+\[
+\begin{array}{rll} f(10.8,0) & = & 48(10.8)+96(0)-{10.8}^{2}-2(10.8)(0)-9(0^{2})=401.76 \\ f(0,54) & = & 48(0)+96(54)-0^{2}-2(0)(54)-9({54}^{2})=-21,060. \end{array}
+\]
+
+\newline  The second value represents a loss, since no golf balls are produced. Neither of these values exceed $540,$ so it seems that our extremum is a maximum value of $f.$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.38}
+\label{cp-4-38}
+A company has determined that its production level is given by the Cobb-Douglas function $f(x,y)=2.5x^{0.45}y^{0.55}$ where \emph{x} represents the total number of labor hours in $1$ year and \emph{y} represents the total capital input for the company. Suppose $1$ unit of labor costs $\$40$ and $1$ unit of capital costs $\$50.$ Use the method of Lagrange multipliers to find the maximum value of $f(x,y)=2.5x^{0.45}y^{0.55}$ subject to a budgetary constraint of $\$500,000$ per year.
+\begin{solution}
+A maximum production level of $13890$ occurs with $5625$ labor hours and $\$5500$ of total capital input.
+\end{solution}
+\end{exercise}
+
+In the case of an optimization function with three variables and a single constraint function, it is possible to use the method of Lagrange multipliers to solve an optimization problem as well. An example of an optimization function with three variables could be the Cobb-Douglas function in the previous example: $f(x,y,z)=x^{0.2}y^{0.4}z^{0.4},$ where $x$ represents the cost of labor, $y$ represents capital input, and $z$ represents the cost of advertising. The method is the same as for the method with a function of two variables; the equations to be solved are
+
+\[
+\begin{array}{rll} \nabla f(x,y,z) & = & \lambda \nabla g(x,y,z) \\ g(x,y,z) & = & 0. \end{array}
+\]
+
+\begin{example}[Lagrange Multipliers with a Three-Variable Optimization Function]
+\boxnumber{4.44}
+\label{ex-4-44}
+Find the minimum of the function $f(x,y,z)=x^{2}+y^{2}+z^{2}$ subject to the constraint $x+y+z=1.$
+\begin{solution}
+\begin{enumerate}
+\item The optimization function is $f(x,y,z)=x^{2}+y^{2}+z^{2}.$ To determine the constraint function, we subtract $1$ from each side of the constraint: $x+y+z-1=0$ which gives the constraint function as $g(x,y,z)=x+y+z-1.$
+\item Next, we calculate $\nabla f(x,y,z)$ and $\nabla g(x,y,z):$ \newline
+
+\[
+\begin{array}{l} \nabla f(x,y,z)=\langle 2x,2y,2z\rangle \\ \nabla g(x,y,z)=\langle 1,1,1\rangle . \end{array}
+\]
+
+\newline  This leads to the equations \newline
+
+\[
+\begin{array}{rll} \langle 2x_{0},2y_{0},2z_{0}\rangle & = & \lambda \langle 1,1,1\rangle \\ x_{0}+y_{0}+z_{0}-1 & = & 0 \end{array}
+\]
+
+\newline  which can be rewritten in the following form: \newline
+
+\[
+\begin{array}{rll} 2x_{0} & = & \lambda \\ 2y_{0} & = & \lambda \\ 2z_{0} & = & \lambda \\ x_{0}+y_{0}+z_{0}-1 & = & 0. \end{array}
+\]
+\item Since each of the first three equations has $\lambda$ on the right-hand side, we know that $2x_{0}=2y_{0}=2z_{0}$ and all three variables are equal to each other. Substituting $y_{0}=x_{0}$ and $z_{0}=x_{0}$ into the last equation yields $3x_{0}-1=0,$ so $x_{0}=\frac{1}{3}$ and $y_{0}=\frac{1}{3}$ and $z_{0}=\frac{1}{3}$ which corresponds to a critical point on the constraint curve.
+\item Then, we evaluate \emph{f} at the point $\left( \frac{1}{3},\frac{1}{3},\frac{1}{3} \right) :$ \newline
+
+\[
+f\left( \dfrac{1}{3},\dfrac{1}{3},\dfrac{1}{3} \right) ={\left( \dfrac{1}{3} \right) }^{2}+{\left( \dfrac{1}{3} \right) }^{2}+{\left( \dfrac{1}{3} \right) }^{2}=\dfrac{3}{9}=\dfrac{1}{3}.
+\]
+
+\newline  Therefore, an extremum of the function is $\frac{1}{3}.$ To verify it is a minimum, choose other points that satisfy the constraint and calculate $f$ at that point. For example, \newline
+
+\[
+\begin{array}{rll} f(1,0,0) & = & 1^{2}+0^{2}+0^{2}=1 \\ f(0,-2,3) & = & 0^{2}+{(-2)}^{2}+3^{2}=13. \end{array}
+\]
+
+\newline  Both of these values are greater than $\frac{1}{3},$ leading us to believe the extremum is a minimum.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.39}
+\label{cp-4-39}
+Use the method of Lagrange multipliers to find the minimum value of the function
+
+\[
+f(x,y,z)=x+y+z
+\]
+
+subject to the constraint $x^{2}+y^{2}+z^{2}=1.$
+\begin{solution}
+$\begin{array}{rll} f\left( \frac{\sqrt{3}}{3},\frac{\sqrt{3}}{3},\frac{\sqrt{3}}{3} \right) & = & \frac{\sqrt{3}}{3}+\frac{\sqrt{3}}{3}+\frac{\sqrt{3}}{3}=\sqrt{3} \\ f\left( -\frac{\sqrt{3}}{3},-\frac{\sqrt{3}}{3},-\frac{\sqrt{3}}{3} \right) & = & -\frac{\sqrt{3}}{3}-\frac{\sqrt{3}}{3}-\frac{\sqrt{3}}{3}=-\sqrt{3}. \end{array}$
+\end{solution}
+\end{exercise}

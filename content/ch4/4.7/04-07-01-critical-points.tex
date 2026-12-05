@@ -1,0 +1,136 @@
+%---
+% chapter: 4
+% section: 7
+% subsection: 1
+% title: Critical Points
+%---
+% Source: OpenStax Calculus Volume 3, section 4.7, https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+For functions of a single variable, we defined critical points as the values of the function when the derivative equals zero or does not exist. For functions of two or more variables, the concept is essentially the same, except for the fact that we are now working with partial derivatives.
+
+\begin{definition}
+\boxnumber{}
+Let $z=f(x,y)$ be a function of two variables that is defined on an open set containing the point $(x_{0},y_{0}).$ The point $(x_{0},y_{0})$ is called a \textbf{critical point of a function of two variables} $f$ if one of the two following conditions holds:
+
+\begin{enumerate}
+\item $f_{x}(x_{0},y_{0})=f_{y}(x_{0},y_{0})=0$
+\item Either $f_{x}(x_{0},y_{0})\, \text{or}\, f_{y}(x_{0},y_{0})$ does not exist.
+\end{enumerate}
+\end{definition}
+
+\begin{example}[Finding Critical Points]
+\boxnumber{4.38}
+\label{ex-4-38}
+Find the critical points of each of the following functions:
+
+\begin{enumerate}[a.]
+\item $f(x,y)=\sqrt{4y^{2}-9x^{2}+24y+36x+36}$
+\item $g(x,y)=x^{2}+2xy-4y^{2}+4x-6y+4$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item First, we calculate $f_{x}(x,y)\, \text{and}\, f_{y}(x,y):$ \newline
+
+\[
+\begin{array}{rll} f_{x}(x,y) & = & \dfrac{1}{2}(-18x+36){(4y^{2}-9x^{2}+24y+36x+36)}^{-1/2} \\ & = & \dfrac{-9x+18}{\sqrt{4y^{2}-9x^{2}+24y+36x+36}} \\ f_{y}(x,y) & = & \dfrac{1}{2}(8y+24){(4y^{2}-9x^{2}+24y+36x+36)}^{-1/2} \\ & = & \dfrac{4y+12}{\sqrt{4y^{2}-9x^{2}+24y+36x+36}}. \end{array}
+\]
+
+\newline  Next, we set each of these expressions equal to zero: \newline
+
+\[
+\begin{array}{rll} \dfrac{-9x+18}{\sqrt{4y^{2}-9x^{2}+24y+36x+36}} & = & 0 \\ \dfrac{4y+12}{\sqrt{4y^{2}-9x^{2}+24y+36x+36}} & = & 0. \end{array}
+\]
+
+\newline  Then, multiply each equation by its common denominator: \newline
+
+\[
+\begin{array}{rll} -9x+18 & = & 0 \\ 4y+12 & = & 0. \end{array}
+\]
+
+\newline  Therefore, $x=2$ and $y=-3,$ so $(2,-3)$ is a critical point of $f.$ \newline  We must also check for the possibility that the denominator of each partial derivative can equal zero, thus causing the partial derivative not to exist. Since the denominator is the same in each partial derivative, we need only do this once: \newline
+
+\[
+4y^{2}-9x^{2}+24y+36x+36=0.
+\]
+
+\newline  This equation represents a hyperbola. We should also note that the domain of $f$ consists of points satisfying the inequality \newline
+
+\[
+4y^{2}-9x^{2}+24y+36x+36\ge 0.
+\]
+
+\newline  Therefore, any points on the hyperbola are not only critical points, they are also on the boundary of the domain. To put the hyperbola in standard form, we use the method of completing the square: \newline
+
+\[
+\begin{array}{rll} 4y^{2}-9x^{2}+24y+36x+36 & = & 0 \\ 4y^{2}-9x^{2}+24y+36x & = & -36 \\ 4y^{2}+24y-9x^{2}+36x & = & -36 \\ 4(y^{2}+6y)-9(x^{2}-4x) & = & -36 \\ 4(y^{2}+6y+9)-9(x^{2}-4x+4) & = & -36+36-36 \\ 4{(y+3)}^{2}-9{(x-2)}^{2} & = & -36. \end{array}
+\]
+
+\newline  Dividing both sides by $-36$ puts the equation in standard form: \newline
+
+\[
+\begin{array}{rll} \dfrac{4{(y+3)}^{2}}{-36}-\dfrac{9{(x-2)}^{2}}{-36} & = & 1 \\ \dfrac{{(x-2)}^{2}}{4}-\dfrac{{(y+3)}^{2}}{9} & = & 1. \end{array}
+\]
+
+\newline  Notice that point $(2,-3)$ is the center of the hyperbola.
+\item First, we calculate $g_{x}(x,y)\, \text{and}\, g_{y}(x,y):$ \newline
+
+\[
+\begin{array}{rll} g_{x}(x,y) & = & 2x+2y+4 \\ g_{y}(x,y) & = & 2x-8y-6. \end{array}
+\]
+
+\newline  Next, we set each of these expressions equal to zero, which gives a system of equations in $x\, \text{and}\, y:$ \newline
+
+\[
+\begin{array}{rll} 2x+2y+4 & = & 0 \\ 2x-8y-6 & = & 0. \end{array}
+\]
+
+\newline  Subtracting the second equation from the first gives $10y+10=0,\, \text{so}\, y=-1.$ Substituting this into the first equation gives $2x+2(-1)+4=0,$ so $x=-1.$ Therefore $(-1,-1)$ is a critical point of $g$ (Figure \ref{fig-4-46}). There are no points in $\mathbb{R}^{2}$ that make either partial derivative not exist. \newline
+
+\rasterfigure{fig-4-46}{fig-4-46.jpg}{The function $g(x,y)$ has a critical point at $(-1,-1,5).$}{The function g(x, y) = x2 + 2xy – 4y2 + 4x – 6y + 4 is shown with critical point (–1, –1, 5). The critical point is located where the derivative in the x and y directions are both zero.}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.34}
+\label{cp-4-34}
+Find the critical point of the function $f(x,y)=x^{3}+2xy-2x-4y.$
+\begin{solution}
+$(2,-5)$
+\end{solution}
+\end{exercise}
+
+The main purpose for determining critical points is to locate relative maxima and minima, as in single-variable calculus. When working with a function of one variable, the definition of a local extremum involves finding an interval around the critical point such that the function value is either greater than or less than all the other function values in that interval. When working with a function of two or more variables, we work with an open disk around the point.
+
+\begin{definition}
+\boxnumber{}
+Let $z=f(x,y)$ be a function of two variables that is defined and continuous on an open set containing the point $(x_{0},y_{0}).$ Then \emph{f} has a \emph{local maximum} at $(x_{0},y_{0})$ if
+
+\[
+f(x_{0},y_{0})\ge f(x,y)
+\]
+
+for all points $(x,y)$ within some disk centered at $(x_{0},y_{0}).$ The number $f(x_{0},y_{0})$ is called a \emph{local maximum value}. If the preceding inequality holds for every point $(x,y)$ in the domain of $f,$ then $f$ has a \emph{global maximum} (also called an \emph{absolute maximum}) at $(x_{0},y_{0}).$
+
+The function $f$ has a \emph{local minimum} at $(x_{0},y_{0})$ if
+
+\[
+f(x_{0},y_{0})\le f(x,y)
+\]
+
+for all points $(x,y)$ within some disk centered at $(x_{0},y_{0}).$ The number $f(x_{0},y_{0})$ is called a \emph{local minimum value}. If the preceding inequality holds for every point $(x,y)$ in the domain of $f,$ then $f$ has a \emph{global minimum} (also called an \emph{absolute minimum}) at $(x_{0},y_{0}).$
+
+If $f(x_{0},y_{0})$ is either a local maximum or local minimum value, then it is called a \emph{local extremum} (see the following figure).
+\end{definition}
+
+\rasterfigure{fig-4-47}{fig-4-47.jpg}{The graph of $z=\sqrt{16-x^{2}-y^{2}}$ has a maximum value when $(x,y)=(0,0).$ It attains its minimum value at the boundary of its domain, which is the circle $x^{2}+y^{2}=16.$}{The function z = the square root of (16 – x2 – y2) is shown, which is the upper hemisphere of radius 4 with center at the origin. In the xy plane, the circle with radius 4 and center at the origin is highlighted; it has equation x2 + y2 = 16.}
+
+In \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/4-3-maxima-and-minima}{Maxima and Minima}, we showed that extrema of functions of one variable occur at critical points. The same is true for functions of more than one variable, as stated in the following theorem.
+
+\begin{theorem}[Fermat’s Theorem for Functions of Two Variables]
+\boxnumber{4.16}
+\label{thm-4-16}
+Let $z=f(x,y)$ be a function of two variables that is defined and continuous on an open set containing the point $(x_{0},y_{0}).$ Suppose $f_{x}$ and $f_{y}$ each exists at $(x_{0},y_{0}).$ If $f$ has a local extremum at $(x_{0},y_{0}),$ then $(x_{0},y_{0})$ is a critical point of $f.$
+\end{theorem}

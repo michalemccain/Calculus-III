@@ -1,0 +1,281 @@
+{
+  "figures": [
+    "4.46",
+    "4.47",
+    "4.48",
+    "4.49",
+    "4.50",
+    "4.51",
+    "4.52",
+    "4.53",
+    "4.54",
+    "4.55",
+    "4.56",
+    "4.57",
+    "4.58"
+  ],
+  "definitions": 3,
+  "rules": [],
+  "theorems": [
+    "4.16",
+    "4.17",
+    "4.18",
+    "4.19"
+  ],
+  "examples": [
+    {
+      "number": "4.38",
+      "title": "Finding Critical Points",
+      "has_solution": true
+    },
+    {
+      "number": "4.39",
+      "title": "Using the Second Derivative Test",
+      "has_solution": true
+    },
+    {
+      "number": "4.40",
+      "title": "Finding Absolute Extrema",
+      "has_solution": true
+    },
+    {
+      "number": "4.41",
+      "title": "Chapter Opener: Profitable Golf Balls",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "4.34",
+    "4.35",
+    "4.36"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "310",
+    "311",
+    "312",
+    "313",
+    "314",
+    "315",
+    "316",
+    "317",
+    "318",
+    "319",
+    "320",
+    "321",
+    "322",
+    "323",
+    "324",
+    "325",
+    "326",
+    "327",
+    "328",
+    "329",
+    "330",
+    "331",
+    "332",
+    "333",
+    "334",
+    "335",
+    "336",
+    "337",
+    "338",
+    "339",
+    "340",
+    "341",
+    "342",
+    "343",
+    "344",
+    "345",
+    "346",
+    "347",
+    "348",
+    "349",
+    "350",
+    "351",
+    "352",
+    "353",
+    "354",
+    "355",
+    "356",
+    "357"
+  ],
+  "exercises_with_answer": [
+    "311",
+    "313",
+    "315",
+    "317",
+    "319",
+    "321",
+    "323",
+    "325",
+    "327",
+    "329",
+    "331",
+    "333",
+    "335",
+    "337",
+    "339",
+    "341",
+    "343",
+    "345",
+    "347",
+    "349",
+    "351",
+    "353",
+    "355",
+    "357"
+  ],
+  "exercises_without_answer": [
+    "310",
+    "312",
+    "314",
+    "316",
+    "318",
+    "320",
+    "322",
+    "324",
+    "326",
+    "328",
+    "330",
+    "332",
+    "334",
+    "336",
+    "338",
+    "340",
+    "342",
+    "344",
+    "346",
+    "348",
+    "350",
+    "352",
+    "354",
+    "356"
+  ],
+  "equations": 43,
+  "inline_math": 452,
+  "images_unnumbered": [
+    "image-4-7-1.jpg",
+    "image-4-7-2.jpg"
+  ],
+  "warnings": [
+    "unhandled note 'Problem-Solving Strategy'",
+    "unhandled block <h4 title ['os-subtitle']>",
+    "unhandled note 'Problem-Solving Strategy'",
+    "unhandled block <h4 title ['os-subtitle']>"
+  ],
+  "subsections": [
+    "Critical Points",
+    "Second Derivative Test",
+    "Absolute Maxima and Minima"
+  ],
+  "images": [
+    {
+      "file": "fig-4-46.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/13403464ba327295e3739b007403902c67127c08",
+      "alt": "The function g(x, y) = x2 + 2xy – 4y2 + 4x – 6y + 4 is shown with critical point (–1, –1, 5). The critical point is located where the derivative in the x and y directions are both zero.",
+      "openstax_width": "760",
+      "openstax_height": "418"
+    },
+    {
+      "file": "fig-4-47.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/696d5bedd027661f6dfd4e7c26cc201408750780",
+      "alt": "The function z = the square root of (16 – x2 – y2) is shown, which is the upper hemisphere of radius 4 with center at the origin. In the xy plane, the circle with radius 4 and center at the origin is highlighted; it has equation x2 + y2 = 16.",
+      "openstax_width": "479",
+      "openstax_height": "445"
+    },
+    {
+      "file": "fig-4-48.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1795654d1af2308540da2252d58e3b396c6f0daf",
+      "alt": "The function z = x2 – y2 is shown, which is roughly saddle looking, with the function achieving maxima along the x and y axes.",
+      "openstax_width": "483",
+      "openstax_height": "651"
+    },
+    {
+      "file": "fig-4-49.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c612ef4732dfeebeacfaa7e7b5cbdd83b7e7b47d",
+      "alt": "This figure consists of three figures labeled a, b, and c. Figure a has two bulbous mounds pointing down, and the two extrema are listed as the local minima. Figure b has two bulbous mounds pointed up, and the two extrema are listed as the local maxima. Figure c is shaped like a saddle, and in the middle of the saddle, a point is marked as the saddle point.",
+      "openstax_width": "943",
+      "openstax_height": "345"
+    },
+    {
+      "file": "fig-4-50.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/df409e40c6357dd748a7e1c890a07cfec804133e",
+      "alt": "The function f(x, y) = 4x2 + 9y2 + 8x – 36y + 24 is shown with local minimum at (–1, 2, –16). The shape is a plane curving up on both ends parallel to the y axis.",
+      "openstax_width": "813",
+      "openstax_height": "405"
+    },
+    {
+      "file": "fig-4-51.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2f6c7e79655f8c33ceeb0470e88a7404f8cf1de0",
+      "alt": "The function f(x, y) = (1/3)x3 + y2 + + 2xy – 6x – 3y + 4 is shown with local minimum at (3, –3/2, –29/4) and saddle point at (−1, 5/2, 41/12). The shape is a plane curving up on the corners near (4, 3) and (−2, −2).",
+      "openstax_width": "829",
+      "openstax_height": "488"
+    },
+    {
+      "file": "fig-4-52.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ccafa390d2d3bc4685f19c91ff1a8a228ee4b9cb",
+      "alt": "A rectangle is drawn in the first quadrant with one corner at the origin, horizontal length 4, and height 2. This rectangle is marked D, and the sides are marked in counterclockwise order from the side overlapping the x axis L1, L2, L3, and L4.",
+      "openstax_width": "267",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-4-53.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ba70e1e6c63660892336257b78d8afd6466e5bc9",
+      "alt": "The function f(x, y) = x2 − 2xy – 4x + 4y2 – 2y + 24 is shown with local minima at (4, 2, 20) and (2, 0, 20) and local maximum at (0, 2, 36). The shape is a plane curving up on the corners significantly near (0, 2) and slightly less near (4, 0).",
+      "openstax_width": "729",
+      "openstax_height": "587"
+    },
+    {
+      "file": "fig-4-54.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2f90e119546598e1ed3c603368f533d770335408",
+      "alt": "A filled-in circle marked D of radius four with center at the origin.",
+      "openstax_width": "417",
+      "openstax_height": "423"
+    },
+    {
+      "file": "fig-4-55.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b40d1d972be8d6b3c5af6e6a556a395e54cef303",
+      "alt": "The function f(x, y) = x2 + 4x + y2 – 6y is shown with local minimum at (–12/5, 16/5, –64/5) and local maximum at (12/5, −16/5, 224/5). The shape is a plane curving up from near (−4, 4) to (4, −4).",
+      "openstax_width": "688",
+      "openstax_height": "470"
+    },
+    {
+      "file": "fig-4-56.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/71c90a8fa863b70e771ec9064a76db57c3fea9c6",
+      "alt": "A basket full of golf balls.",
+      "openstax_width": "325",
+      "openstax_height": "244"
+    },
+    {
+      "file": "fig-4-57.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/30f1ffd50617fe99db3d275e8be0d9eb6d5736d5",
+      "alt": "A rectangle is drawn in the first quadrant with one corner at the origin, horizontal length 50, and height 25. This rectangle is marked D, and the sides are marked in counterclockwise order from the side overlapping the x axis L1, L2, L3, and L4.",
+      "openstax_width": "307",
+      "openstax_height": "310"
+    },
+    {
+      "file": "fig-4-58.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/762e050c146fdce38d5d6355357af1d2f7129318",
+      "alt": "The function f(x, y) = 48x + 96y – x2 – 2xy – 9y2 is shown with maximum point at (21, 3, 648). The shape is a plane curving from near the origin down to (50, 25).",
+      "openstax_width": "682",
+      "openstax_height": "517"
+    },
+    {
+      "file": "image-4-7-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/515162413738422e43b46601507f6bd0872bb932",
+      "alt": "A complicated graph that starts near (1, 1, 1), and decreases significantly along the x and y axes, so much so along the y axis that it is cut off. The rest of the graph stays near 0.",
+      "openstax_width": "452",
+      "openstax_height": "303"
+    },
+    {
+      "file": "image-4-7-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ecf79037d7be1f70375df0792cc740d6db6c873c",
+      "alt": "A series of hills and holes alternating through a space with amplitude 1.",
+      "openstax_width": "411",
+      "openstax_height": "328"
+    }
+  ],
+  "answers_found": 27,
+  "unmapped_mathml": []
+}

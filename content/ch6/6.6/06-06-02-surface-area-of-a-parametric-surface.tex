@@ -1,0 +1,206 @@
+%---
+% chapter: 6
+% section: 6
+% subsection: 2
+% title: Surface Area of a Parametric Surface
+%---
+% Source: OpenStax Calculus Volume 3, section 6.6, https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Our goal is to define a surface integral, and as a first step we have examined how to parameterize a surface. The second step is to define the surface area of a parametric surface. The notation needed to develop this definition is used throughout the rest of this chapter.
+
+Let \emph{S} be a surface with parameterization $\mathbf{\text{r}}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle$ over some parameter domain \emph{D}. We assume here and throughout that the surface parameterization $\mathbf{\text{r}}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle$ is continuously differentiable—meaning, each component function has continuous partial derivatives. Assume for the sake of simplicity that \emph{D} is a rectangle (although the following material can be extended to handle nonrectangular parameter domains). Divide rectangle \emph{D} into subrectangles $D_{ij}$ with horizontal width ${\Delta}u$ and vertical length ${\Delta}v.$ Suppose that \emph{i} ranges from 1 to \emph{m} and \emph{j} ranges from 1 to \emph{n} so that \emph{D} is subdivided into \emph{mn} rectangles. This division of \emph{D} into subrectangles gives a corresponding division of surface \emph{S} into pieces $S_{ij}.$ Choose point $P_{ij}$ in each piece $S_{ij}.$ Point $P_{ij}$ corresponds to point $(u_{i},v_{j})$ in the parameter domain.
+
+Note that we can form a grid with lines that are parallel to the \emph{u}-axis and the \emph{v}-axis in the \emph{uv}-plane. These grid lines correspond to a set of \textbf{grid curves} on surface \emph{S} that is parameterized by $\mathbf{\text{r}}(u,v).$ Without loss of generality, we assume that $P_{ij}$ is located at the corner of two grid curves, as in Figure \ref{fig-6-65}. If we think of \textbf{r} as a mapping from the \emph{uv}-plane to $\mathbb{R}^{3},$ the grid curves are the image of the grid lines under \textbf{r}. To be precise, consider the grid lines that go through point $(u_{i},v_{j}).$ One line is given by $x=u_{i},y=v;$ the other is given by $x=u,y=v_{j}.$ In the first grid line, the horizontal component is held constant, yielding a vertical line through $(u_{i},v_{j}).$ In the second grid line, the vertical component is held constant, yielding a horizontal line through $(u_{i},v_{j}).$ The corresponding grid curves are $\mathbf{\text{r}}(u_{i},v)$ and $\mathbf{\text{r}}(u,v_{j}),$ and these curves intersect at point $P_{ij}.$
+
+\rasterfigure{fig-6-65}{fig-6-65.jpg}{Grid lines on a parameter domain correspond to grid curves on a surface.}{Two diagrams, showing that grid lines on a parameter domain correspond to grid curves on a surface. The first shows a two-dimensional rectangle in the u,v plane. The horizontal rectangle is in quadrant 1 and broken into 9x5 rectangles in a grid format. One rectangle Dij has side lengths delta u and delta v. The coordinates of the lower left corner are (u\_i *, v\_j *). In three dimensions, the surface curves above the x,y plane. The D\_ij portion has become S\_ij on the surface with lower left corner P\_ij.}
+
+Now consider the vectors that are tangent to these grid curves. For grid curve $\mathbf{\text{r}}(u_{i},v),$ the tangent vector at $P_{ij}$ is
+
+\[
+\mathbf{\text{t}}_{v}(P_{ij})=\mathbf{\text{r}}_{v}(u_{i},v_{j})=\langle x_{v}(u_{i},v_{j}),y_{v}(u_{i},v_{j}),z_{v}(u_{i},v_{j})\rangle .
+\]
+
+For grid curve $\mathbf{\text{r}}(u,v_{j}),$ the tangent vector at $P_{ij}$ is
+
+\[
+\mathbf{\text{t}}_{u}(P_{ij})=\mathbf{\text{r}}_{u}(u_{i},v_{j})=\langle x_{u}(u_{i},v_{j}),y_{u}(u_{i},v_{j}),z_{u}(u_{i},v_{j})\rangle .
+\]
+
+If vector $\mathbf{\text{N}}=\mathbf{\text{t}}_{u}(P_{ij})\, \times \, \mathbf{\text{t}}_{v}(P_{ij})$ exists and is not zero, then the tangent plane at $P_{ij}$ exists (Figure \ref{fig-6-66}). If piece $S_{ij}$ is small enough, then the tangent plane at point $P_{ij}$ is a good approximation of piece $S_{ij}.$
+
+\rasterfigure{fig-6-66}{fig-6-66.jpg}{If the cross product of vectors $\mathbf{\text{t}}_{u}$ and $\mathbf{\text{t}}_{v}$ exists, then there is a tangent plane.}{Two diagrams. The one on the left is two dimensional and in the first quadrant of the u,v coordinate plane. A point u\_0 is marked on the horizontal u axis, and a point v\_0 is marked on the vertical v axis. The point (u\_0, v\_0) is shown in the plane. The diagram on the right shows the grid curve version. Now, the u\_0 is marked as r(u\_0, v) and the v\_0 is marked as r(u, v\_0). The (u\_0, v\_0) point is labeled P. Coming out of P are three arrows: one is a vertical N arrow, and the other two are t\_u and t\_v for the tangent plane.}
+
+The tangent plane at $P_{ij}$ contains vectors $\mathbf{\text{t}}_{u}(P_{ij})$ and $\mathbf{\text{t}}_{v}(P_{ij}),$ and therefore the parallelogram spanned by $\mathbf{\text{t}}_{u}(P_{ij})$ and $\mathbf{\text{t}}_{v}(P_{ij})$ is in the tangent plane. Since the original rectangle in the \emph{uv}-plane corresponding to $S_{ij}$ has width ${\Delta}u$ and length ${\Delta}v,$ the parallelogram that we use to approximate $S_{ij}$ is the parallelogram spanned by ${\Delta}u\mathbf{\text{t}}_{u}(P_{ij})$ and ${\Delta}v\mathbf{\text{t}}_{v}(P_{ij}).$ In other words, we scale the tangent vectors by the constants ${\Delta}u$ and ${\Delta}v$ to match the scale of the original division of rectangles in the parameter domain. Therefore, the area of the parallelogram used to approximate the area of $S_{ij}$ is
+
+\[
+{\Delta}S_{ij}\approx \| ({\Delta}u\mathbf{\text{t}}_{u}(P_{ij}))\, \times \, ({\Delta}v\mathbf{\text{t}}_{v}(P_{ij}))\| =\| \mathbf{\text{t}}_{u}(P_{ij})\, \times \, \mathbf{\text{t}}_{v}(P_{ij})\| {\Delta}u{\Delta}v.
+\]
+
+Varying point $P_{ij}$ over all pieces $S_{ij}$ and the previous approximation leads to the following definition of surface area of a parametric surface (Figure \ref{fig-6-67}).
+
+\rasterfigure{fig-6-67}{fig-6-67.jpg}{The parallelogram spanned by $\mathbf{\text{t}}_{u}$ and $\mathbf{\text{t}}_{v}$ approximates the piece of surface $S_{ij}.$}{A surface S\_ij that looks like a curved parallelogram. Point P\_ij is at the bottom left corner, and two blue arrows stretch from this point to the upper left and lower right corners of the surface. Two red arrows also stretch out from this point, and they are labeled t\_v delta v and t\_u delta u. These form two sides of a parallelogram that approximates the piece of surface of S\_ij. The other two sides are drawn as dotted lines.}
+
+\begin{definition}
+\boxnumber{}
+Let $\mathbf{\text{r}}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle$ with parameter domain \emph{D} be a smooth parameterization of surface \emph{S}. Furthermore, assume that \emph{S} is traced out only once as $(u,v)$ varies over \emph{D}. The \textbf{surface area} of \emph{S} is
+
+\[
+\iint _{D}\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\| dA,
+\]
+
+where $\mathbf{\text{t}}_{u}=\left\langle \frac{\partial x}{\partial u},\frac{\partial y}{\partial u},\frac{\partial z}{\partial u} \right\rangle$ and $\mathbf{\text{t}}_{v}=\left\langle \frac{\partial x}{\partial v},\frac{\partial y}{\partial v},\frac{\partial z}{\partial v} \right\rangle$ and all partial derivatives are continuous.
+\end{definition}
+
+\begin{example}[Calculating Surface Area]
+\boxnumber{6.62}
+\label{ex-6-62}
+Calculate the lateral surface area (the area of the “side,” not including the base) of the right circular cone with height \emph{h} and radius \emph{r}.
+\begin{solution}
+Before calculating the surface area of this cone using \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793991244}{Equation 6.18}, we need a parameterization. We assume this cone is in $\mathbb{R}^{3}$ with its vertex at the origin (Figure \ref{fig-6-68}). To obtain a parameterization, let $\alpha$ be the angle that is swept out by starting at the positive \emph{z}-axis and ending at the cone, and let $k=\tan \, \alpha .$ For a height value \emph{v} with $0\le v\le h,$ the radius of the circle formed by intersecting the cone with plane $z=v$ is $kv.$ Therefore, a parameterization of this cone is
+
+\[
+\mathbf{\text{s}}(u,v)=\langle kv\, \cos \, u,kv\, \sin \, u,v\rangle ,0\le u<2\pi ,0\le v\le h.
+\]
+
+The idea behind this parameterization is that for a fixed \emph{v} value, the circle swept out by letting \emph{u} vary is the circle at height \emph{v} and radius \emph{kv}. As \emph{v} increases, the parameterization sweeps out a “stack” of circles, resulting in the desired cone.
+
+\rasterfigure{fig-6-68}{fig-6-68.jpg}{The right circular cone with radius \emph{r = kh} and height \emph{h} has parameterization $\mathbf{\text{s}}(u,v)=\langle kv\, \cos \, u,kv\, \sin \, u,v\rangle ,0\le u<2\pi ,0\le v\le h.$}{A right circular cone in three dimensions, opening upwards on the z axis. It has radius r = kh and height h with the given parameterization. Alpha is the angle that is swept out by starting at the positive z-axis and ending at the cone. It is noted that k is equal to the tangent of alpha.}
+
+With a parameterization in hand, we can calculate the surface area of the cone using \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793991244}{Equation 6.18}. The tangent vectors are $\mathbf{\text{t}}_{u}=\langle -kv\, \sin \, u,kv\, \cos \, u,0\rangle$ and $\mathbf{\text{t}}_{v}=\langle k\, \cos \, u,k\, \sin \, u,1\rangle .$ Therefore,
+
+\[
+\begin{array}{rl} \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v} & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ -kv\, \sin \, u & kv\, \cos \, u & 0 \\ k\, \cos \, u & k\, \sin \, u & 1 \end{vmatrix} \\ & =\langle kv\, \cos \, u,kv\, \sin \, u,-k^{2}v\, {\sin }^{2}u-k^{2}v\, {\cos }^{2}u\rangle \\ & =\langle kv\, \cos \, u,kv\, \sin \, u,-k^{2}v\rangle . \end{array}
+\]
+
+The magnitude of this vector is
+
+\[
+\begin{array}{rl} \| \langle kv\, \cos \, u,kv\, \sin \, u,-k^{2}v\rangle \| & =\sqrt{k^{2}v^{2}{\cos }^{2}u+k^{2}v^{2}{\sin }^{2}u+k^{4}v^{2}} \\ & =\sqrt{k^{2}v^{2}+k^{4}v^{2}} \\ & =kv\sqrt{1+k^{2}}. \end{array}
+\]
+
+By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793991244}{Equation 6.18}, the surface area of the cone is
+
+\[
+\begin{array}{rl} \iint _{D}\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\| dA & =\int _{0}^{h}\int _{0}^{2\pi}kv\sqrt{1+k^{2}}dudv \\ & =2\pi k\sqrt{1+k^{2}}\int _{0}^{h}vdv \\ & =2\pi k\sqrt{1+k^{2}}{\left[ \dfrac{v^{2}}{2} \right] }_{0}^{h} \\ & =\pi kh^{2}\sqrt{1+k^{2}}. \end{array}
+\]
+
+Since $k=\tan \, \alpha =r/h,$
+
+\[
+\begin{array}{rl} \pi kh^{2}\sqrt{1+k^{2}} & =\pi \dfrac{r}{h}h^{2}\sqrt{1+\dfrac{r^{2}}{h^{2}}} \\ & =\pi rh\sqrt{1+\dfrac{r^{2}}{h^{2}}} \\ & =\pi r\sqrt{h^{2}+h^{2}\left( \dfrac{r^{2}}{h^{2}} \right)} \\ & =\pi r\sqrt{h^{2}+r^{2}}. \end{array}
+\]
+
+Therefore, the lateral surface area of the cone is $\pi r\sqrt{h^{2}+r^{2}}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.51}
+\label{cp-6-51}
+Find the surface area of the surface with parameterization $\mathbf{\text{r}}(u,v)=\langle u+v,u^{2},2v\rangle ,0\le u\le 3,0\le v\le 2.$
+\begin{solution}
+$\approx 43.02$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Calculating Surface Area]
+\boxnumber{6.63}
+\label{ex-6-63}
+Show that the surface area of the sphere $x^{2}+y^{2}+z^{2}=r^{2}$ is $4\pi r^{2}.$
+\begin{solution}
+The sphere has parameterization
+
+\[
+\langle r\, \cos \, \theta \, \sin \, \phi ,r\, \sin \, \theta \, \sin \, \phi ,r\, \cos \, \phi \rangle ,0\le \theta <2\pi ,0\le \phi \le \pi .
+\]
+
+The tangent vectors are
+
+\[
+\mathbf{\text{t}}_{\theta}=\langle -r\, \sin \, \theta \, \sin \, \phi ,r\, \cos \, \theta \, \sin \, \phi ,0\rangle \, \text{and}\, \mathbf{\text{t}}_{\phi}=\langle r\, \cos \, \theta \, \cos \, \phi ,r\, \sin \, \theta \, \cos \, \phi ,-r\, \sin \, \phi \rangle .
+\]
+
+Therefore,
+
+\[
+\begin{array}{rl} \mathbf{\text{t}}_{\phi}\, \times \, \mathbf{\text{t}}_{\theta} & =\langle r^{2}\cos \, \theta \, {\sin }^{2}\phi ,r^{2}\sin \, \theta \, {\sin }^{2}\phi ,r^{2}{\sin }^{2}\theta \, \sin \, \phi \, \cos \, \phi +r^{2}{\cos }^{2}\theta \, \sin \, \phi \, \cos \, \phi \rangle \\ & =\langle r^{2}\cos \, \theta \, {\sin }^{2}\phi ,r^{2}\sin \, \theta \, {\sin }^{2}\phi ,r^{2}\sin \, \phi \, \cos \, \phi \rangle . \end{array}
+\]
+
+Now,
+
+\[
+\begin{array}{rl} \| \mathbf{\text{t}}_{\phi}\, \times \, \mathbf{\text{t}}_{\theta}\| & =\sqrt{r^{4}{\sin }^{4}\phi \, {\cos }^{2}\theta +r^{4}{\sin }^{4}\phi \, {\sin }^{2}\theta +r^{4}{\sin }^{2}\phi \, {\cos }^{2}\phi} \\ & =\sqrt{r^{4}{\sin }^{4}\phi +r^{4}{\sin }^{2}\phi \, {\cos }^{2}\phi} \\ & =r^{2}\sqrt{{\sin }^{2}\phi} \\ & =r^{2}\, \sin \, \phi . \end{array}
+\]
+
+Notice that $\sin \, \phi \ge 0$ on the parameter domain because $0\le \phi <\pi ,$ and this justifies equation $\sqrt{{\sin }^{2}\phi}=\sin \, \phi .$ The surface area of the sphere is
+
+\[
+\int _{0}^{2\pi}\int _{0}^{\pi}r^{2}\sin \, \phi d\phi d\theta =r^{2}\int _{0}^{2\pi}2d\theta =4\pi r^{2}.
+\]
+
+We have derived the familiar formula for the surface area of a sphere using surface integrals.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.52}
+\label{cp-6-52}
+Show that the surface area of cylinder $x^{2}+y^{2}=r^{2},0\le z\le h$ is $2\pi rh.$ Notice that this cylinder does not include the top and bottom circles.
+\begin{solution}
+With the standard parameterization of a cylinder, \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals}{Equation 6.18} shows that the surface area is $2\pi rh.$
+\end{solution}
+\end{exercise}
+
+In addition to parameterizing surfaces given by equations or standard geometric shapes such as cones and spheres, we can also parameterize surfaces of revolution. Therefore, we can calculate the surface area of a surface of revolution by using the same techniques. Let $y=f(x)\ge 0$ be a positive single-variable function on the domain $a\le x\le b$ and let \emph{S} be the surface obtained by rotating $f$ about the \emph{x}-axis (Figure \ref{fig-6-69}). Let $\theta$ be the angle of rotation. Then, \emph{S} can be parameterized with parameters \emph{x} and $\theta$ by
+
+\[
+\mathbf{\text{r}}(x,\theta )=\langle x,f(x)\cos \, \theta ,f(x)\sin \, \theta \rangle ,a\le x\le b,0\le \theta <2\pi .
+\]
+
+\rasterfigure{fig-6-69}{fig-6-69.jpg}{We can parameterize a surface of revolution by $\mathbf{\text{r}}(x,\theta )=\langle x,f(x)\cos \, \theta ,f(x)\sin \, \theta \rangle ,$ $a\le x\le b,0\le x<2\pi .$}{Two diagrams, a and b, showing the surface of revolution. The first shows three dimensions. In the (x,y) plane, a curve labeled y = f(x) is drawn in quadrant 1. A line is drawn from the endpoint of the curve down to the x axis, and it is labeled f(x). The second shows the same three dimensional view. However, the curve from the first diagram has been rotated to form a three dimensional shape about the x axis. The boundary is still labeled y = f(x), as the curve in the first plane was. The opening of the three dimensional shape is circular with the radius f(x), just as the line from the curve to the x axis in the plane of the first diagram was labeled. A point on the opening’s boundary is labeled (x,y,z), the distance from the x axis to this point is drawn and labeled f(x), and the height is drawn and labeled z. The height is perpendicular to the x,y plane and, as such, the original f(x) line drawn from the first diagram. The angle between this line and the line from the x axis to (x,y,z) is labeled theta.}
+
+\begin{example}[Calculating Surface Area]
+\boxnumber{6.64}
+\label{ex-6-64}
+Find the area of the surface of revolution obtained by rotating $y=x^{2},0\le x\le b$ about the \emph{x}-axis (Figure \ref{fig-6-70}).
+
+\rasterfigure{fig-6-70}{fig-6-70.jpg}{A surface integral can be used to calculate the surface area of this solid of revolution.}{A solid of revolution drawn in two dimensions. The solid is formed by rotating the function y = x\^{}2 about the x axis. A point C is marked on the x axis between 0 and x’, which marks the opening of the solid.}
+\begin{solution}
+This surface has parameterization
+
+\[
+\mathbf{\text{r}}(x,\theta )=\langle x,x^{2}\cos \, \theta ,x^{2}\sin \, \theta \rangle ,0\le x\le b,0\le \theta <2\pi .
+\]
+
+The tangent vectors are $\mathbf{\text{t}}_{x}=\langle 1,2x\, \cos \, \theta ,2x\, \sin \, \theta \rangle \, \text{and}\, \mathbf{\text{t}}_{\theta}=\langle 0,-x^{2}\sin \, \theta ,x^{2}\cos \, \theta \rangle .$ Therefore,
+
+\[
+\begin{array}{rl} \mathbf{\text{t}}_{x}\, \times \, \mathbf{\text{t}}_{\theta} & =\langle 2x^{3}{\cos }^{2}\theta +2x^{3}{\sin }^{2}\theta ,-x^{2}\cos \, \theta ,-x^{2}\sin \, \theta \rangle \\ & =\langle 2x^{3},-x^{2}\cos \, \theta ,-x^{2}\sin \, \theta \rangle \end{array}
+\]
+
+and
+
+\[
+\begin{array}{cc} \mathbf{||\text{t}_{x}\, \times \, \text{t}_{\theta}||} & =\sqrt{4x^{6}+x^{4}\cos ^{2}\theta +x^{4}\sin ^{2}\theta} \\ & =\sqrt{4x^{6}+x^{4}} \\ & =x^{2}\sqrt{4x^{2}+1}. \end{array}
+\]
+
+The area of the surface of revolution is
+
+\[
+\begin{array}{rl} \int _{0}^{b}\int _{0}^{\pi}x^{2}\sqrt{4x^{2}+1}d\theta dx & =2\pi \int _{0}^{b}x^{2}\sqrt{4x^{2}+1}dx \\ & =2\pi {\left[ \dfrac{1}{64}\left( 2\sqrt{4x^{2}+1}(8x^{3}+x){-\sinh }^{-1}(2x) \right) \right] }_{0}^{b} \\ & =2\pi \left[ \dfrac{1}{64}\left( 2\sqrt{4b^{2}+1}(8b^{3}+b){-\sinh }^{-1}(2b) \right) \right] . \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.53}
+\label{cp-6-53}
+Use \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals#fs-id1167793991244}{Equation 6.18} to find the area of the surface of revolution obtained by rotating curve $y=\sin \, x,0\le x\le \pi$ about the \emph{x}-axis.
+\begin{solution}
+$2\pi \left( \sqrt{2}+{\sinh }^{-1}(1) \right)$
+\end{solution}
+\end{exercise}

@@ -1,0 +1,82 @@
+%---
+% chapter: 4
+% section: 1
+% subsection: 1
+% title: Functions of Two Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.1, https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The definition of a function of two variables is very similar to the definition for a function of one variable. The main difference is that, instead of mapping values of one variable to values of another variable, we map ordered pairs of variables to another variable.
+
+\begin{definition}
+\boxnumber{}
+A \textbf{function of two variables} $z=f(x,y)$ maps each ordered pair $(x,y)$ in a subset $D$ of the real plane $\mathbb{R}^{2}$ to a unique real number $z.$ The set $D$ is called the \emph{domain} of the function. The \emph{range} of $f$ is the set of all real numbers $z$ that has at least one ordered pair $(x,y)\in D$ such that $f(x,y)=z$ as shown in the following figure.
+\end{definition}
+
+\rasterfigure{fig-4-2}{fig-4-2.jpg}{The domain of a function of two variables consists of ordered pairs $(x,y).$}{A bulbous shape is marked domain and it contains the point (x, y). From this point, there is an arrow marked f that points to a point z on a straight line marked range.}
+
+Determining the domain of a function of two variables involves taking into account any domain restrictions that may exist. Let’s take a look.
+
+\begin{example}[Domains and Ranges for Functions of Two Variables]
+\boxnumber{4.1}
+\label{ex-4-1}
+Find the domain and range of each of the following functions:
+
+\begin{enumerate}[a.]
+\item $f(x,y)=3x+5y+2$
+\item $g(x,y)=\sqrt{9-x^{2}-y^{2}}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item This is an example of a linear function in two variables. There are no values or combinations of $x$ and $y$ that cause $f(x,y)$ to be undefined, so the domain of $f$ is $\mathbb{R}^{2}.$ To determine the range, first pick a value for $z.$ We need to find a solution to the equation $f(x,y)=z,$ or $3x+5y+2=z.$ One such solution can be obtained by first setting $y=0,$ which yields the equation $3x+2=z.$ The solution to this equation is $x=\frac{z-2}{3},$ which gives the ordered pair $\left( \frac{z-2}{3},0 \right)$ as a solution to the equation $f(x,y)=z$ for any value of $z.$ Therefore, the range of the function is all real numbers, or $\mathbb{R}.$
+\item For the function $g(x,y)$ to have a real value, the quantity under the square root must be nonnegative: \newline
+
+\[
+9-x^{2}-y^{2}\ge 0.
+\]
+
+\newline  This inequality can be written in the form \newline
+
+\[
+x^{2}+y^{2}\le 9.
+\]
+
+\newline  Therefore, the domain of $g(x,y)$ is $\{(x,y)\in \mathbb{R}^{2}|x^{2}+y^{2}\le 9\}.$ The graph of this set of points can be described as a disk of radius $3$ centered at the origin. The domain includes the boundary circle as shown in the following graph. \newline
+
+\rasterfigure{fig-4-3}{fig-4-3.jpg}{The domain of the function $g(x,y)=\sqrt{9-x^{2}-y^{2}}$ is a closed disk of radius 3.}{A circle of radius three with center at the origin. The equation x2 + y2 = 9 is given.}
+
+\newline  To determine the range of $g(x,y)=\sqrt{9-x^{2}-y^{2}}$ we start with a point $(x_{0},y_{0})$ on the boundary of the domain, which is defined by the relation $x^{2}+y^{2}=9.$ It follows that $x_{0}^{2}+y_{0}^{2}=9$ and \newline
+
+\[
+g(x_{0},y_{0})=\sqrt{9-x_{0}^{2}-y_{0}^{2}}=\sqrt{9-(x_{0}^{2}+y_{0}^{2})}=\sqrt{9-9}=0.
+\]
+
+\newline  If $x_{0}^{2}+y_{0}^{2}=0$ (in other words, $x_{0}=y_{0}=0),$ then \newline
+
+\[
+g(x_{0},y_{0})=\sqrt{9-x_{0}^{2}-y_{0}^{2}}=\sqrt{9-(x_{0}^{2}+y_{0}^{2})}=\sqrt{9-0}=3.
+\]
+
+\newline  This is the maximum value of the function. Given any value \emph{c} between $0\, \text{and}\, 3,$ we can find an entire set of points inside the domain of $g$ such that $g(x,y)=c:$ \newline
+
+\[
+\begin{array}{rll} \sqrt{9-x^{2}-y^{2}} & = & c \\ 9-x^{2}-y^{2} & = & c^{2} \\ x^{2}+y^{2} & = & 9-c^{2}. \end{array}
+\]
+
+\newline  Since $9-c^{2}>0,$ this describes a circle of radius $\sqrt{9-c^{2}}$ centered at the origin. Any point on this circle satisfies the equation $g(x,y)=c.$ Therefore, the range of this function can be written in interval notation as $[0,3].$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.1}
+\label{cp-4-1}
+Find the domain and range of the function $f(x,y)=\sqrt{36-9x^{2}-9y^{2}}.$
+\begin{solution}
+The domain is the shaded circle defined by the inequality $9x^{2}+9y^{2}\le 36,$ which has a circle of radius $2$ as its boundary. The range is $[0,6].$
+
+\rasterimage{image-4-1-1.jpg}{A circle of radius two with center at the origin. The equation x2 + y2 ≤ 4 is given.}
+\end{solution}
+\end{exercise}

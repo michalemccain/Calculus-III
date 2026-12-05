@@ -1,8 +1,12 @@
-/* Interactive Textbook — single theme file.
-   Every visual choice (color, type, size, spacing, box and nav look,
-   figure and control tokens) is a custom property here. Other CSS
-   consumes these variables and must not hard-code colors or theme values.
+/* Interactive Lessons — detailed theme tokens.
+   The values you normally change (fonts, box colors, nav width, spacing,
+   plot palette) live in tokens.css, the site settings file; this file maps
+   them to the detailed tokens the layout, boxes, controls and figures read.
+   Other CSS consumes these variables and must not hard-code colors.
 */
+
+/* All base values live in tokens.css (the site settings file). */
+@import url("tokens.css");
 
 /* ----- Web fonts (Tinos ≈ Times; Source Sans 3 ≈ Helvetica/Arial) ----- */
 
@@ -56,19 +60,19 @@
 
 :root {
   /* ===== Brand / plot colors (CDF Initialization palette) ===== */
-  --color-raspberry: #eb1c45;
-  --color-cyan-blue: #00a1d9;
-  --color-teal-green: #009966;
-  --color-orange: #ff8000;
-  --color-frame-blue: #0066cc;
+  --color-raspberry: var(--set-plot-red);
+  --color-cyan-blue: var(--set-plot-cyan);
+  --color-teal-green: var(--set-plot-green);
+  --color-orange: var(--set-plot-orange);
+  --color-frame-blue: var(--set-plot-blue);
   --color-area-fill: #cbe8da;
   --color-area-border: #77c0a6;
 
   /* ===== Typography colors ===== */
-  --color-section-title: #005773;
-  --color-figure-caption: #005496;
+  --color-section-title: var(--set-color-heading);
+  --color-figure-caption: var(--set-figure-caption);
   --color-definition: #d69433;
-  --color-theorem: #00754d;
+  --color-theorem: var(--set-theorem-color);
   --color-procedure: #004d99;
   --color-summary: #004d99;
   --color-callout-note: #167f55;
@@ -77,27 +81,27 @@
   --color-example: #eb1c45;
   --color-exercise: #cc0066;
   --color-exercise-group: #106484;
-  --color-link: #454f99;
-  --color-link-hover: #ff8000;
-  --color-hover: #ff8000;
+  --color-link: var(--set-color-link);
+  --color-link-hover: var(--set-color-link-hover);
+  --color-hover: var(--set-color-hover);
   --color-editorial-note: #996666;
 
   /* ===== Neutrals, frames, and fills ===== */
-  --color-ink: #000000;
-  --color-control-label: #666666;
-  --color-frame: #d9d9d9;
-  --color-badge: #ededed;
-  --color-figure-frame: #f2f2f2;
-  --color-callout-bg: #f7f7f7;
+  --color-ink: var(--set-color-text);
+  --color-control-label: var(--set-color-muted);
+  --color-frame: var(--set-color-rule);
+  --color-badge: var(--set-color-nav-current);
+  --color-figure-frame: var(--set-figure-frame-bg);
+  --color-callout-bg: var(--set-color-footer-bg);
   --color-answer-bg: #f2f2f2;
   --color-solution-bg: #f0e8e0;
-  --color-paper: #ffffff;
-  --color-plot-bg: #fdfdfd;
+  --color-paper: var(--set-color-page-bg);
+  --color-plot-bg: var(--set-plot-bg);
   --color-quickcheck-icon-frame: #f9da83;
-  --color-toolbar-bg: #f7f7f7;
-  --color-toolbar-rule: #d9d9d9;
+  --color-toolbar-bg: var(--set-color-header-bg);
+  --color-toolbar-rule: var(--set-color-header-rule);
   --color-backdrop: rgba(0, 0, 0, 0.45);
-  --color-focus: #004d99;
+  --color-focus: var(--set-color-focus);
   --color-skip-bg: #005773;
   --color-skip-fg: #ffffff;
 
@@ -123,17 +127,17 @@
   --color-pager-active-bg: var(--color-badge);
 
   /* ===== Faces ===== */
-  --font-serif: "Tinos", "Source Serif 4", "Liberation Serif", "Times New Roman", Times, serif;
-  --font-sans: "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-serif: var(--set-font-text);
+  --font-sans: var(--set-font-ui);
   --font-body: var(--font-serif);
   --font-heading: var(--font-sans);
   --font-ui: var(--font-sans);
   --font-caption: var(--font-sans);
 
   /* ===== Type scale (18 px body ≈ 14 pt) ===== */
-  --font-size-root: 18px;
-  --font-size-section: 1.67rem;
-  --font-size-subsection: 1.5rem;
+  --font-size-root: var(--set-font-size-base);
+  --font-size-section: var(--set-font-size-h1);
+  --font-size-subsection: var(--set-font-size-h2);
   --font-size-body: 1rem;
   --font-size-subhead: 1rem;
   --font-size-callout: 0.93rem;
@@ -152,27 +156,27 @@
   --letter-spacing-wide: 0.06em;
   --letter-spacing-condensed: -0.02em;
   --letter-spacing-kicker: 0.08em;
-  --line-height-body: 1.22;
+  --line-height-body: var(--set-line-height-text);
   --line-height-heading: 1.2;
   --line-height-ui: 1.3;
   --text-indent-body: 1.5em;
 
   /* ===== Spacing and layout ===== */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.7rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-7: 2rem;
-  --space-8: 2.5rem;
+  --space-1: var(--set-space-1);
+  --space-2: var(--set-space-2);
+  --space-3: var(--set-space-3);
+  --space-4: var(--set-space-4);
+  --space-5: var(--set-space-5);
+  --space-6: var(--set-space-6);
+  --space-7: var(--set-space-7);
+  --space-8: var(--set-space-8);
   --space-paragraph: 0.5rem;
-  --measure: 42rem;
+  --measure: var(--set-content-width);
   --figure-wide-max: 62rem;
   --content-padding-start: 2.5rem;
   --content-padding-end: 1.5rem;
-  --sidebar-width: 16rem;
-  --sidebar-width-mid: 16rem;
+  --sidebar-width: var(--set-nav-width);
+  --sidebar-width-mid: var(--set-nav-width-mid);
   --layout-max: calc(var(--sidebar-width) + var(--measure) + 6rem);
   --layout-gap: 2rem;
   --layout-gap-mid: 1.25rem;
@@ -181,23 +185,23 @@
   --layout-pad-bottom: 3rem;
   --breakpoint-sidebar: 1100px;
   --min-target: 44px;
-  --header-height: 3.6rem;
+  --header-height: var(--set-header-height);
   --header-height-short: 3.25rem;
   --header-pad-y: 0.4rem;
   --header-pad-x: 1.1rem;
   --header-gap: 0.85rem;
 
   /* ===== Borders, radii, shadows, z-index ===== */
-  --border-width: 1px;
+  --border-width: var(--set-border-width);
   --border-width-thick: 3px;
   --rule-width: 1px;
   --hairline: 0.5px;
   --radius-none: 0;
   --radius-box: 0;
   --radius-chip: 5px;
-  --radius-figure: 5px;
+  --radius-figure: var(--set-radius-small);
   --radius-badge: 5px;
-  --radius-button: 3px;
+  --radius-button: var(--set-radius-button);
   --shadow-drawer: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 16px 40px rgba(0, 0, 0, 0.18);
   --z-skip: 1000;
   --z-header: 40;
@@ -224,7 +228,7 @@
   --box-border-width: var(--border-width);
   --box-border-color: var(--color-frame);
   --box-border-radius: var(--radius-box);
-  --box-radius-formal: 8px;
+  --box-radius-formal: var(--set-box-radius-theorem);
   --box-padding-y: 0.7rem;
   --box-padding-x: 1rem;
   --box-bg: var(--color-paper);
@@ -237,29 +241,29 @@
   /* ===== Card boxes (Example and Definition) =====
      Header bar with the box label (and the Show/Hide toggle on Examples),
      a thick left accent bar, a thin border, rounded corners, and a white body. */
-  --color-card-bar-bg: #e8edf4;
-  --color-card-label: #5b6673;
-  --color-card-accent: #9aa4b0;
-  --color-card-border: #d5dbe3;
+  --color-card-bar-bg: var(--set-example-bar);
+  --color-card-label: var(--set-example-label);
+  --color-card-accent: var(--set-example-accent);
+  --color-card-border: var(--set-example-border);
   --color-card-bg: var(--color-paper);
-  --color-card-divider: #dde2e9;
-  --color-card-toggle: #1b5fbf;
+  --color-card-divider: var(--set-example-divider);
+  --color-card-toggle: var(--set-example-toggle);
   --color-card-toggle-hover: var(--color-hover);
-  --color-card-toggle-open: #b04f00;           /* orange "Hide" (darkened for contrast on the bar) */
-  --color-card-toggle-open-hover: #8a3e00;
-  --color-approach-bg: #e7f5ea;
-  --color-approach-border: #b4dcbc;
-  --color-approach-heading: #25623a;
-  --card-radius: 8px;
-  --card-border-width: 1px;
-  --card-accent-width: 6px;
+  --color-card-toggle-open: var(--set-example-toggle-open);           /* orange "Hide" (darkened for contrast on the bar) */
+  --color-card-toggle-open-hover: var(--set-example-toggle-open-hover);
+  --color-approach-bg: var(--set-approach-bg);
+  --color-approach-border: var(--set-approach-border);
+  --color-approach-heading: var(--set-approach-heading);
+  --card-radius: var(--set-box-radius);
+  --card-border-width: var(--set-box-border-width);
+  --card-accent-width: var(--set-box-accent-width);
   --card-margin-y: var(--space-5);
   --card-bar-height: var(--min-target);
   --card-bar-pad-x: var(--space-4);
   --card-body-pad-y: var(--space-3);
   --card-body-pad-x: var(--space-4);
   --card-font: var(--font-sans);
-  --card-body-size: 1.05rem;
+  --card-body-size: var(--set-font-size-box-text);
   --card-label-size: var(--font-size-small);
   --card-label-weight: var(--font-weight-bold);
   --card-label-tracking: var(--letter-spacing-wide);
@@ -274,22 +278,22 @@
 
   /* Exercise cards: same structure as Example, a distinct blue family
      (Michael's approved mockup, Dec 3, 2026). */
-  --color-exercise-card-accent: #5b6fd6;
-  --color-exercise-card-bar-bg: #e8ecfb;
-  --color-exercise-card-label: #3c4a9e;
-  --color-exercise-card-toggle: #3c4a9e;
-  --color-exercise-card-toggle-hover: #2e3a80;
-  --color-exercise-card-toggle-open: #3c4a9e;         /* Hide stays the same blue as Show */
-  --color-exercise-card-toggle-open-hover: #2e3a80;
-  --color-exercise-card-border: #cfd5ee;
-  --color-exercise-card-divider: #d8ddef;
+  --color-exercise-card-accent: var(--set-exercise-accent);
+  --color-exercise-card-bar-bg: var(--set-exercise-bar);
+  --color-exercise-card-label: var(--set-exercise-label);
+  --color-exercise-card-toggle: var(--set-exercise-toggle);
+  --color-exercise-card-toggle-hover: var(--set-exercise-toggle-hover);
+  --color-exercise-card-toggle-open: var(--set-exercise-toggle-open);         /* Hide stays the same blue as Show */
+  --color-exercise-card-toggle-open-hover: var(--set-exercise-toggle-open-hover);
+  --color-exercise-card-border: var(--set-exercise-border);
+  --color-exercise-card-divider: var(--set-exercise-divider);
 
   /* Definition cards: light brown header (Michael's approved mockup, Dec 3, 2026).
      Examples keep the gray card tokens above; Exercises keep the blue family. */
-  --color-definition-card-bar-bg: #efe3d0;
-  --color-definition-card-bar-border: #e2d2b8;
-  --color-definition-card-label: #6b4a2b;
-  --color-definition-card-accent: #b08a5e;
+  --color-definition-card-bar-bg: var(--set-definition-bar);
+  --color-definition-card-bar-border: var(--set-definition-bar-border);
+  --color-definition-card-label: var(--set-definition-label);
+  --color-definition-card-accent: var(--set-definition-accent);
 
   /* ===== Numbered display equations ===== */
   /* Viewport breakpoint at which numbered display-equation tags
@@ -309,7 +313,7 @@
   --toolbar-btn-bg: var(--color-paper);
   --toc-heading-size: var(--font-size-kicker);
   --toc-heading-tracking: var(--letter-spacing-kicker);
-  --toc-font-size: 0.86rem;
+  --toc-font-size: var(--set-font-size-nav);
   --toc-indent: 0.7rem;
   --breadcrumb-size: 0.8rem;
   --breadcrumb-sep: "/";
@@ -341,17 +345,17 @@
   --fig-highlight: var(--color-orange);
   --fig-region-fill: var(--color-area-fill);
   --fig-region-opacity: 0.55;
-  --fig-line-width: 2px;
+  --fig-line-width: var(--set-plot-line-width);
   --fig-line-width-thin: 1px;
   --fig-point-size: 7px;
   --fig-arrow-size: 8px;
   --fig-axes-color: #000000;
   --fig-axes-width: 1px;
   --fig-tick-size: 4px;
-  --fig-grid-color: #d3d3d3;
+  --fig-grid-color: var(--set-plot-grid);
   --fig-grid-opacity: 1;
   --fig-font-family: var(--font-serif);
-  --fig-label-size: 13px;
+  --fig-label-size: var(--set-plot-label-size);
   --fig-tick-label-size: 12px;
   --fig-bg: var(--color-plot-bg);
   --fig-surface-opacity: 0.5;
@@ -467,9 +471,9 @@
 /* ===== START style-brief tokens (surfaces, glyphs, tables, tech badge) ===== */
 :root {
   /* 3D surfaces: solid brand pair, not a height heatmap (style-brief §12.7, §12.9). */
-  --color-surface-top: #d99933;
-  --color-surface-bottom: #879b91;
-  --color-surface-bottom-light: #afbcb6;
+  --color-surface-top: var(--set-surface-top);
+  --color-surface-bottom: var(--set-surface-bottom);
+  --color-surface-bottom-light: var(--set-surface-bottom-light);
   --fig-surface-top: var(--color-surface-top);
   --fig-surface-bottom: var(--color-surface-bottom);
   --fig-surface-bottom-light: var(--color-surface-bottom-light);
@@ -502,7 +506,7 @@
 
   /* Quick Check label (temporary checkpoint box). */
   --color-quickcheck-label: var(--color-ink);
-  --color-quickcheck-bg: #ededed;
+  --color-quickcheck-bg: var(--set-quickcheck-bg);
   --color-quickcheck-answer-bg: #f2f2f2;
 }
 /* ===== END style-brief tokens ===== */

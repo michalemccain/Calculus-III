@@ -1,0 +1,424 @@
+{
+  "figures": [
+    "6.32",
+    "6.33",
+    "6.34",
+    "6.35",
+    "6.36",
+    "6.37",
+    "6.38",
+    "6.39",
+    "6.40",
+    "6.41",
+    "6.42",
+    "6.43",
+    "6.44",
+    "6.45",
+    "6.46",
+    "6.47",
+    "6.48",
+    "6.49"
+  ],
+  "definitions": 0,
+  "rules": [],
+  "theorems": [
+    "6.12",
+    "6.13"
+  ],
+  "examples": [
+    {
+      "number": "6.38",
+      "title": "Applying Green’s Theorem over a Rectangle",
+      "has_solution": true
+    },
+    {
+      "number": "6.39",
+      "title": "Applying Green’s Theorem to Calculate Work",
+      "has_solution": true
+    },
+    {
+      "number": "6.40",
+      "title": "Applying Green’s Theorem over an Ellipse",
+      "has_solution": true
+    },
+    {
+      "number": "6.41",
+      "title": "Applying Green’s Theorem for Flux across a Circle",
+      "has_solution": true
+    },
+    {
+      "number": "6.42",
+      "title": "Applying Green’s Theorem for Flux across a Triangle",
+      "has_solution": true
+    },
+    {
+      "number": "6.43",
+      "title": "Applying Green’s Theorem for Water Flow across a Rectangle",
+      "has_solution": true
+    },
+    {
+      "number": "6.44",
+      "title": "Finding a Stream Function",
+      "has_solution": true
+    },
+    {
+      "number": "6.45",
+      "title": "Satisfying Laplace’s Equation",
+      "has_solution": true
+    },
+    {
+      "number": "6.46",
+      "title": "Using Green’s Theorem on a Region with Holes",
+      "has_solution": true
+    },
+    {
+      "number": "6.47",
+      "title": "Using the Extended Form of Green’s Theorem",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "6.34",
+    "6.35",
+    "6.36",
+    "6.37",
+    "6.38",
+    "6.39"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "146",
+    "147",
+    "148",
+    "149",
+    "150",
+    "151",
+    "152",
+    "153",
+    "154",
+    "155",
+    "156",
+    "157",
+    "158",
+    "159",
+    "160",
+    "161",
+    "162",
+    "163",
+    "164",
+    "165",
+    "166",
+    "167",
+    "168",
+    "169",
+    "170",
+    "171",
+    "172",
+    "173",
+    "174",
+    "175",
+    "176",
+    "177",
+    "178",
+    "179",
+    "180",
+    "181",
+    "182",
+    "183",
+    "184",
+    "185",
+    "186",
+    "187",
+    "188",
+    "189",
+    "190",
+    "191",
+    "192",
+    "193",
+    "194",
+    "195",
+    "196",
+    "197",
+    "198",
+    "199",
+    "200",
+    "201",
+    "202",
+    "203",
+    "204",
+    "205"
+  ],
+  "exercises_with_answer": [
+    "147",
+    "149",
+    "151",
+    "153",
+    "155",
+    "157",
+    "159",
+    "161",
+    "163",
+    "165",
+    "167",
+    "169",
+    "171",
+    "173",
+    "175",
+    "177",
+    "179",
+    "181",
+    "183",
+    "185",
+    "187",
+    "189",
+    "191",
+    "193",
+    "195",
+    "197",
+    "199",
+    "201",
+    "203",
+    "205"
+  ],
+  "exercises_without_answer": [
+    "146",
+    "148",
+    "150",
+    "152",
+    "154",
+    "156",
+    "158",
+    "160",
+    "162",
+    "164",
+    "166",
+    "168",
+    "170",
+    "172",
+    "174",
+    "176",
+    "178",
+    "180",
+    "182",
+    "184",
+    "186",
+    "188",
+    "190",
+    "192",
+    "194",
+    "196",
+    "198",
+    "200",
+    "202",
+    "204"
+  ],
+  "equations": 43,
+  "inline_math": 385,
+  "images_unnumbered": [
+    "image-6-4-1.jpg",
+    "image-6-4-2.jpg",
+    "image-6-4-3.jpg",
+    "image-6-4-4.jpg",
+    "image-6-4-5.jpg",
+    "image-6-4-6.jpg",
+    "image-6-4-7.jpg",
+    "image-6-4-8.jpg"
+  ],
+  "warnings": [
+    "unhandled note 'Student Project'",
+    "unhandled block <h4 title ['os-subtitle']>",
+    "unhandled note 'Media'"
+  ],
+  "subsections": [
+    "Extending the Fundamental Theorem of Calculus",
+    "Circulation Form of Green’s Theorem",
+    "Flux Form of Green’s Theorem",
+    "Green’s Theorem on General Regions"
+  ],
+  "images": [
+    {
+      "file": "fig-6-32.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1fd7145a16a0b05f17857a2d38eae6e520680739",
+      "alt": "A graph in quadrant 1 of a generic function f(x). It is an increasing concave up function for the first quarter, an increasing concave down function for the second quarter, a decreasing concave down function for the third quarter, and an increasing concave down function for the last quarter. In the second quarter, a point a is marked on the x axis, and in the third quarter, a point b is marked on the x axis. The area under the curve and between a and b is shaded. This area is labeled the integral from a to b of f(x) dx.",
+      "openstax_width": "454",
+      "openstax_height": "275"
+    },
+    {
+      "file": "fig-6-33.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/36fc30dd3c8b4bbbf13c91ec20e65b9d6aa4a4f7",
+      "alt": "A vector field in two dimensions with all of the arrows pointing up and to the right. A curve C oriented counterclockwise sections off a region D around the origin. It is a simple, closed region.",
+      "openstax_width": "493",
+      "openstax_height": "349"
+    },
+    {
+      "file": "fig-6-34.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0177a6156983d7186594e82b72926d649a2e18f1",
+      "alt": "A diagram in quadrant 1. Rectangle D is oriented counterclockwise. Points a and b are on the x axis, and points c and d are on the y axis with b > a and d > c. The sides of the rectangle are side c1 with endpoints at (a,c) and (b,c), side c2 with endpoints at (b,c) and (b,d), side c3 with endpoints at (b,d) and (a,d), and side c4 with endpoints at (a,d) and (a,c).",
+      "openstax_width": "337",
+      "openstax_height": "280"
+    },
+    {
+      "file": "fig-6-35.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e1e134b9025c929cea27bc975695f84f13acd178",
+      "alt": "A vector field in two dimensions with focus on quadrant 1. The arrows near the origin are short, and the arrows further away from the origin are longer. A rectangle has endpoints at (1,1), (4,1), (4,5), and (1,5). The arrows in quadrant 3 are pointing to the right. At the y axis, they split at y = 3. Arrows above that line curve up at the y axis and shift until they are horizontally pointing to the right in quadrant 1. Arrows below that line and above the x axis curve down at the y axis and shift until they are horizontally pointing to the right. Arrows below the x axis point to the left and down, pointing back to the y axis.",
+      "openstax_width": "719",
+      "openstax_height": "646"
+    },
+    {
+      "file": "fig-6-36.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/628e498ab257314c7470cab521111c2e02af3ce1",
+      "alt": "A vector field in two dimensions. The arrows further away from the origin are much longer than those near the origin. The arrows curve out from about (.5,.5) in a clockwise spiral pattern.",
+      "openstax_width": "717",
+      "openstax_height": "572"
+    },
+    {
+      "file": "fig-6-37.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d7d97e8443810811ba4304de3fe2d855f57a3cae",
+      "alt": "A horizontal ellipse graphed in two dimensions. It has vertices at (-a, 0), (0, -b), (a, 0), and (0, b), where the absolute value of a is between 2.5 and 5 and the absolute value of b is between 0 and 2.5.",
+      "openstax_width": "349",
+      "openstax_height": "197"
+    },
+    {
+      "file": "image-6-4-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/260c9cefb25ed90efddad28322ba1a42d6337c81",
+      "alt": "An image of a curve in quadrants 1 and 2. The curve begins at the origin, curves up and to the right until about (.5, 1), turns left to go through (0, 1), and curves down going through (-.5, 1) and then goes down and right until it hits the origin again.",
+      "openstax_width": "343",
+      "openstax_height": "234"
+    },
+    {
+      "file": "fig-6-38.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5b401794be0561b0b57ebb66b433fc0bfb8d584a",
+      "alt": "A vector field in two dimensions. A generic curve C encloses a simple region D around the origin oriented counterclockwise. Normal vectors N point out and away from the curve into quadrants 1, 3, and 4.",
+      "openstax_width": "493",
+      "openstax_height": "349"
+    },
+    {
+      "file": "fig-6-39.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3dcb3fb449528300042551a059b72ac2dd14edb1",
+      "alt": "A vector field in two dimensions. The arrows point away from the origin in a radial pattern. They are shorter near the origin and much longer further away. A circle with radius 2 and center at the origin is drawn.",
+      "openstax_width": "717",
+      "openstax_height": "572"
+    },
+    {
+      "file": "fig-6-40.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2a4456ea6490e1da9ebf0f3adaaac3b7295512fb",
+      "alt": "A vector field in two dimensions. A triangle is drawn oriented clockwise with vertices at (0,0), (1,0), and (0,3). The arrows in the field point to the right and up slightly. The angle is greater the closer they are to the axis.",
+      "openstax_width": "679",
+      "openstax_height": "497"
+    },
+    {
+      "file": "fig-6-41.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9c9dd797cbbd90ac48f3a31c463e96a048c831da",
+      "alt": "A vector field in two dimensions. A rectangle is drawn oriented counterclockwise with vertices at (-1,3), (1,3), (-1,-2), and (1,-2). The arrows point out and away from the origin in a radial pattern. However, the arrows in quadrants 2 and 4 curve slightly towards the y axis instead of directly out. The arrows near the origin are short, and those further away from the origin are much longer.",
+      "openstax_width": "717",
+      "openstax_height": "497"
+    },
+    {
+      "file": "fig-6-42.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e340a7e412b44f17cd4f3c841f75736d64b46ff4",
+      "alt": "Two vector fields in two dimensions. The first has arrows surrounding the origin in a clockwise circular pattern. The second has arrows pointing out and away from the origin in a radial manner. Circles with radii 1.5, 2, and 2.5 and centers at the origin are drawn in both. The arrows near the origin are shorter than those much further away. The first is labeled F(x,y) = <y, -x> and the second is labeled for the gradient, delta g = <x, -y>.",
+      "openstax_width": "708",
+      "openstax_height": "311"
+    },
+    {
+      "file": "fig-6-43.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7407ed159946b7804a92fac2aaf626ae545a69db",
+      "alt": "A nonsimply connected, oval-shaped region with three circular holes.",
+      "openstax_width": "273",
+      "openstax_height": "148"
+    },
+    {
+      "file": "fig-6-44.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bc0655a25bdd4acc3350193625c05d6479da73cc",
+      "alt": "Two regions. The first region D is oval-shaped with three circular holes in it. Its oriented boundary is counterclockwise. The second region is region D split horizontally down the middle into two simply connected regions with no holes. It still has a boundary oriented counterclockwise.",
+      "openstax_width": "652",
+      "openstax_height": "302"
+    },
+    {
+      "file": "fig-6-45.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/dc0143617fb2ea61001615439154fd3c0f28e0be",
+      "alt": "A diagram of an annulus – a circular region with a hole in in like a donut. Its boundary is oriented counterclockwise. One point P on the outer boundary is labeled. It is the right endpoint of the horizontal diameter. The annulus is split horizontally down the middle into two separate regions that are each simply connected. Point P is labeled on both of these regions, D1 and D2. Each region has boundaries oriented counterclockwise. The upper curve of D1 is labeled P1, the left flat side is P2, the lower curve is P3, and the right flat side is P4. The lower curve of D2 is P6, the left flat side is –P2, the upper curve is P5, and the right flat side is –P4.",
+      "openstax_width": "794",
+      "openstax_height": "407"
+    },
+    {
+      "file": "fig-6-46.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bff0e1965585abf3138aa8fef022ae3971f5dfe9",
+      "alt": "A diagram in two dimensions. A circle C1 oriented clockwise is centered at the origin completely inside a generic curve C that is in all four quadrants. Curve C is oriented counterclockwise.",
+      "openstax_width": "454",
+      "openstax_height": "309"
+    },
+    {
+      "file": "fig-6-47.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8ba2d3127e612c5221330269c9b2a2402021b100",
+      "alt": "An MRI image of a patient’s brain with a tumor highlighted in red.",
+      "openstax_width": "325",
+      "openstax_height": "318"
+    },
+    {
+      "file": "fig-6-48.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/847ca27c656a7056346397b81dce1370900420df",
+      "alt": "Two images. The first shows a rolling planimeter. A horizontal bar has a roller attached to it perpendicularly with a pivot. It does not rotate itself; it only moves back and forth. To the right of the roller is the tracer arm with a wheel and a tracer at the very end. The second shows an interior view of a rolling planimeter. The wheel cannot turn if the planimeter is moving back and forth with the tracer arm perpendicular to the roller.",
+      "openstax_width": "900",
+      "openstax_height": "267"
+    },
+    {
+      "file": "fig-6-49.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e720938118107b6cab18dbfe957be8287311e755",
+      "alt": "A diagram in quadrants 1 and 2 showing the motion of the planimeter. Two points are labeled on the y axis: (0, Y) and (0, Y + dY), where Y is less than Y + dY. The first point is the pivot. Three points are labeled further up and to the right in quadrant 1: (x, y), (x, y + dy), and (x + dx, y + dy). Note that the uppercase Y and the lowercase y are not the same; y is much larger. A line segment is drawn between (0,Y) and (x,y). About midway down this line is a mark labeled for the wheel, and the (x,y) endpoint is labeled for the tracer. Let l be the distance from the pivot to the wheel, and let L be the distance from the pivot to the tracer. Line segments are also drawn from (0, Y + dY) to each of the other points in quadrant 1. The angle between the line segment with (0,Y) as an endpoint and the y axis is labeled phi. The angle between the line segments with (0, Y+dY) as an endpoint is “d theta.” A curve is drawn going through the wheel, the tracer, and the three points in quadrant 1, up and across the y axis, down and back across the y axis at a smaller y value lose to the height of the tracer, and down across the line segments and back to the wheel.",
+      "openstax_width": "454",
+      "openstax_height": "459"
+    },
+    {
+      "file": "image-6-4-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7ca2b9f9b8cf84f3e33c9909811261707d02abc0",
+      "alt": "A vector field with focus on quadrant 1. A line is drawn from (0,0) to (1,1) according to function y=x, and a curve is also drawn according to the function y=x^2. The region enclosed between the two functions is shaded. Te=he arrows closer to the origin are much smaller than those further away, particularly vertically. The arrows point up and away from the origin to the right in the part of quadrant 1 shown.",
+      "openstax_width": "273",
+      "openstax_height": "273"
+    },
+    {
+      "file": "image-6-4-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/74563e0c97cea9cb3e201745d53880c84347e323",
+      "alt": "A vector field in two dimensions. The arrows surround the origin in a clockwise circular motion. Those close to the origin are much smaller than those further away. A circle of radius 2 and a circle of radius with centers at the origin is drawn in, and the region between the two is shaded.",
+      "openstax_width": "305",
+      "openstax_height": "309"
+    },
+    {
+      "file": "image-6-4-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4b17709cd5e63ded5333f9ab4dcdbfd488f655c1",
+      "alt": "A vector field in quadrant 1. The arrows are much smaller closer to the origin. They point up and away from the origin, with increasing slope the further they are to the right. The curve follows the parabola y=x^2 from the origin to (2,4), the line from (2,4) to (2,0), and the line from (2,0) to (0,0). The area under y=x^2 and below the parabola is shaded.",
+      "openstax_width": "262",
+      "openstax_height": "391"
+    },
+    {
+      "file": "image-6-4-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/71b2a1e1f1143a2b1be3c31a8a231a708f32cee6",
+      "alt": "A vector field in two dimensions. The arrows are smaller the closer they are to the origin, particular vertically. Curve C follows a counterclockwise path around the region bounded by x=-1, x=2, y = 4-x^2, and y = x-2. The region is shaded.",
+      "openstax_width": "381",
+      "openstax_height": "385"
+    },
+    {
+      "file": "image-6-4-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7e0a26cb11c8bb75587883f5373fbb28a29c7a4d",
+      "alt": "A cardioid beginning at the origin, going through (0,1), (-2,0), (0,-1), and back to the origin.",
+      "openstax_width": "234",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-6-4-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/eb1195ca451a8dc82a31b03f622d9fa6749cf732",
+      "alt": "A horizontal teardrop-shaped region symmetric about the x axis and a-intercepts at the origin and (3,0). The larger, curved end is at the origin, and the pointed end is at (3,0).",
+      "openstax_width": "346",
+      "openstax_height": "197"
+    },
+    {
+      "file": "image-6-4-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bc441ea7903540310419c4a1aed98d3d87e700cf",
+      "alt": "A horizontal oval oriented counterclockwise with vertices at (-2,0), (0,-1), (2,0), and (0,1). The region enclosed is shaded.",
+      "openstax_width": "346",
+      "openstax_height": "197"
+    }
+  ],
+  "answers_found": 36,
+  "unmapped_mathml": []
+}

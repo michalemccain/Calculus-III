@@ -1,0 +1,143 @@
+%---
+% chapter: 6
+% section: 8
+% subsection: 2
+% title: Stating the Divergence Theorem
+%---
+% Source: OpenStax Calculus Volume 3, section 6.8, https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The divergence theorem follows the general pattern of these other theorems. If we think of divergence as a derivative of sorts, then the \textbf{divergence theorem} relates a triple integral of derivative div\textbf{F} over a solid to a flux integral of \textbf{F} over the boundary of the solid. More specifically, the divergence theorem relates a flux integral of vector field \textbf{F} over a closed surface \emph{S} to a triple integral of the divergence of \textbf{F} over the solid enclosed by \emph{S}.
+
+\begin{theorem}[The Divergence Theorem]
+\boxnumber{6.20}
+\label{thm-6-20}
+Let \emph{S} be a piecewise, smooth closed surface that encloses solid \emph{E} in space. Assume that \emph{S} is oriented outward, and let \textbf{F} be a vector field with continuous partial derivatives on an open region containing \emph{E} (Figure \ref{fig-6-87}). Then
+
+\[
+\iiint _{E}\text{div}\, \mathbf{\text{F}}dV=\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}.
+\]
+\end{theorem}
+
+\rasterfigure{fig-6-87}{fig-6-87.jpg}{The divergence theorem relates a flux integral across a closed surface \emph{S} to a triple integral over solid \emph{E} enclosed by the surface.}{A diagram of a closed surface S, vector field, and solid E enclosed by the surface in three dimensions. The surface is a roughly rectangular prism with curved sides. The normal vectors stretch out and away from the surface. The arrows have negative x components and positive y and z components.}
+
+Recall that the flux form of Green’s theorem states that $\iint _{D}\text{div}\, \mathbf{\text{F}}dA=\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds.$ Therefore, the divergence theorem is a version of Green’s theorem in one higher dimension.
+
+The proof of the divergence theorem is beyond the scope of this text. However, we look at an informal proof that gives a general feel for why the theorem is true, but does not prove the theorem with full rigor. This explanation follows the informal explanation given for why Stokes’ theorem is true.
+
+\subsection*{Proof}
+
+Let \emph{B} be a small box with sides parallel to the coordinate planes inside \emph{E} (Figure \ref{fig-6-88}). Let the center of \emph{B} have coordinates $(x,y,z)$ and suppose the edge lengths are ${\Delta}x,{\Delta}y,$ and ${\Delta}z$ (Figure \ref{fig-6-88}(b)). The normal vector out of the top of the box is \textbf{k} and the normal vector out of the bottom of the box is $-\mathbf{\text{k}}.$ The dot product of $\mathbf{\text{F}}=\langle P,Q,R\rangle$ with \textbf{k} is \emph{R} and the dot product with $-\mathbf{\text{k}}$ is $-R.$ The area of the top of the box (and the bottom of the box) ${\Delta}S$ is ${\Delta}x{\Delta}y.$
+
+\rasterfigure{fig-6-88}{fig-6-88.jpg}{(a) A small box \emph{B} inside surface \emph{E} has sides parallel to the coordinate planes. (b) Box \emph{B} has side lengths ${\Delta}x,{\Delta}y,$ and ${\Delta}z$ (c) If we look at the side view of \emph{B}, we see that, since $(x,y,z)$ is the center of the box, to get to the top of the box we must travel a vertical distance of ${\Delta}z/2$ up from $(x,y,z).$ Similarly, to get to the bottom of the box we must travel a distance ${\Delta}z/2$ down from $(x,y,z).$}{This figure has three diagrams. The first is a surface E in three dimensions with a small box B inside it. The second just has box B. The height is labeled as delta z, the width is labeled as delta x, and the width is labeled as delta y. An arrow perpendicular to the top points up and away from the box and is labeled k. An arrow perpendicular to the bottom points down and away from the box and is labeled –k. The third diagram is a side views of box B. The center is (x, y, z), the midpoint of the side below it is (x, y, z – delta z / 2), and the midpoint of the size above it is (x, y, z + delta z / 2). The height is delta z.}
+
+The flux out of the top of the box can be approximated by $R\left( x,y,z+\frac{{\Delta}z}{2} \right) {\Delta}x{\Delta}y$ (Figure \ref{fig-6-88}(c)) and the flux out of the bottom of the box is $-R\left( x,y,z-\frac{{\Delta}z}{2} \right) {\Delta}x{\Delta}y.$ If we denote the difference between these values as ${\Delta}R,$ then the net flux in the vertical direction can be approximated by ${\Delta}R{\Delta}x{\Delta}y.$ However,
+
+\[
+{\Delta}R{\Delta}x{\Delta}y=\left( \dfrac{{\Delta}R}{{\Delta}z} \right) {\Delta}x{\Delta}y{\Delta}z\approx \left( \dfrac{\partial R}{\partial z} \right) {\Delta}V.
+\]
+
+Therefore, the net flux in the vertical direction can be approximated by $\left( \frac{\partial R}{\partial z} \right) {\Delta}V.$ Similarly, the net flux in the \emph{x}-direction can be approximated by $\left( \frac{\partial P}{\partial x} \right) {\Delta}V$ and the net flux in the \emph{y}-direction can be approximated by $\left( \frac{\partial Q}{\partial y} \right) {\Delta}V.$ Adding the fluxes in all three directions gives an approximation of the total flux out of the box:
+
+\[
+\text{Total flux}\approx \left( \dfrac{\partial P}{\partial x}+\dfrac{\partial Q}{\partial y}+\dfrac{\partial R}{\partial z} \right) {\Delta}V=\text{div}\, \mathbf{\text{F}}{\Delta}V.
+\]
+
+This approximation becomes arbitrarily close to the value of the total flux as the volume of the box shrinks to zero.
+
+The sum of $\text{div}\, \mathbf{\text{F}}{\Delta}V$ over all the small boxes approximating \emph{E} is approximately $\iiint _{E}\text{div}\, \mathbf{\text{F}}dV.$ On the other hand, the sum of $\text{div}\, \mathbf{\text{F}}{\Delta}V$ over all the small boxes approximating \emph{E} is the sum of the fluxes over all these boxes. Just as in the informal proof of Stokes’ theorem, adding these fluxes over all the boxes results in the cancelation of a lot of the terms. If an approximating box shares a face with another approximating box, then the flux over one face is the negative of the flux over the shared face of the adjacent box. These two integrals cancel out. When adding up all the fluxes, the only flux integrals that survive are the integrals over the faces approximating the boundary of \emph{E}. As the volumes of the approximating boxes shrink to zero, this approximation becomes arbitrarily close to the flux over \emph{S}.
+
+□
+
+\begin{example}[Verifying the Divergence Theorem]
+\boxnumber{6.77}
+\label{ex-6-77}
+Verify the divergence theorem for vector field $\mathbf{\text{F}}=\langle x-y,x+z,z-y\rangle$ and surface \emph{S} that consists of cone $x^{2}+y^{2}=z^{2},0\le z\le 1,$ and the circular top of the cone (see the following figure). Assume this surface is oriented outward.
+
+\rasterimage{image-6-8-1.jpg}{This figure is a vector diagram in three dimensions. The cone x\^{}2 + y\^{}2 = z\^{}2 is shown. Its point is at the origin, and it opens up. There is a cover across the top. The arrows seem to be following the shape of the cone.}
+\begin{solution}
+Let \emph{E} be the solid cone enclosed by \emph{S}. To verify the theorem for this example, we show that $\iiint _{E}\text{div}\, \mathbf{\text{F}}dV=\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ by calculating each integral separately.
+
+To compute the triple integral, note that $\text{div}\, \mathbf{\text{F}}=P_{x}+Q_{y}+R_{z}=2,$ and therefore the triple integral is
+
+\[
+\begin{array}{rl} \iiint _{E}\text{div}\, \mathbf{\text{F}}dV & =2\iiint _{E}dV \\ & =2(\text{volume of}\, E). \end{array}
+\]
+
+The volume of a right circular cone is given by $\pi r^{2}\frac{h}{3}.$ In this case, $h=r=1.$ Therefore,
+
+\[
+\iiint _{E}\text{div}\, \mathbf{\text{F}}dV=2(\text{volume of}\, E)=\dfrac{2\pi}{3}.
+\]
+
+To compute the flux integral, first note that \emph{S} is piecewise smooth; \emph{S} can be written as a union of smooth surfaces. Therefore, we break the flux integral into two pieces: one flux integral across the circular top of the cone and one flux integral across the remaining portion of the cone. Call the circular top $S_{1}$ and the portion under the top $S_{2}.$ We start by calculating the flux across the circular top of the cone. Notice that $S_{1}$ has parameterization
+
+\[
+\mathbf{\text{r}}(u,v)=\langle u\, \cos \, v,u\, \sin \, v,1\rangle ,0\le u\le 1,0\le v\le 2\pi .
+\]
+
+Then, the tangent vectors are $\mathbf{\text{t}}_{u}=\langle \cos \, v,\sin \, v,0\rangle$ and $\mathbf{\text{t}}_{v}=\langle -u\, \cos \, v,u\, \sin \, v,0\rangle .$ Therefore, the flux across $S_{1}$ is
+
+\[
+\begin{array}{rl} \iint _{S_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}} & =\int _{0}^{1}\int _{0}^{2\pi}\mathbf{\text{F}}(\mathbf{\text{r}}(u,v))\cdot (\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v})dA \\ & =\int _{0}^{1}\int _{0}^{2\pi}\langle u\, \cos \, v-u\, \sin \, v,u\, \cos \, v+1,1-u\, \sin \, v\rangle \cdot \langle 0,0,u\rangle dvdu \\ & =\int _{0}^{1}\int _{0}^{2\pi}u-u^{2}\sin \, v\, dvdu=\pi . \end{array}
+\]
+
+We now calculate the flux over $S_{2}.$ A parameterization of this surface is
+
+\[
+\mathbf{\text{r}}(u,v)=\langle u\, \cos \, v,u\, \sin \, v,u\rangle ,0\le u\le 1,0\le v\le 2\pi .
+\]
+
+The tangent vectors are $\mathbf{\text{t}}_{u}=\langle \cos \, v,\sin \, v,1\rangle$ and $\mathbf{\text{t}}_{v}=\langle -u\, \sin \, v,u\, \cos \, v,0\rangle ,$ so the cross product is
+
+\[
+\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}=\langle -u\, \cos \, v,-u\, \sin \, v,u\rangle .
+\]
+
+Notice that the negative signs on the \emph{x} and \emph{y} components induce the inward orientation of the cone. Since the surface is oriented outward, we use vector $\mathbf{\text{t}}_{v}\, \times \, \mathbf{\text{t}}_{u}=\langle u\, \cos \, v,u\, \sin \, v,-u\rangle$ in the flux integral. The flux across $S_{2}$ is then
+
+\[
+\begin{array}{rl} \iint _{S_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}} & =\int _{0}^{1}\int _{0}^{2\pi}\mathbf{\text{F}}(\mathbf{\text{r}}(u,v))\cdot (\mathbf{\text{t}}_{v}\, \times \, \mathbf{\text{t}}_{u})dA \\ & =\int _{0}^{1}\int _{0}^{2\pi}\langle u\, \cos \, v-u\, \sin \, v,u\, \cos \, v+u,u-\sin \, v\rangle \cdot \langle u\, \cos \, v,u\, \sin \, v,-u\rangle \\ & =\int _{0}^{1}\int _{0}^{2\pi}u^{2}\cos ^{2}v+2u^{2}\sin \, v-u^{2}dvdu=-\dfrac{\pi}{3}. \end{array}
+\]
+
+The total flux across \emph{S} is
+
+\[
+\iint _{S_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\iint _{S_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}+\iint _{S_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\dfrac{2\pi}{3}=\iiint _{E}\text{div}\, \mathbf{\text{F}}dV,
+\]
+
+and we have verified the divergence theorem for this example.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.65}
+\label{cp-6-65}
+Verify the divergence theorem for vector field $\mathbf{\text{F}}(x,y,z)=\langle x+y+z,y,2x-y\rangle$ and surface \emph{S} given by the cylinder $x^{2}+y^{2}=1,0\le z\le 3$ plus the circular top and bottom of the cylinder. Assume that \emph{S} is oriented outward.
+\begin{solution}
+Both integrals equal $6\pi .$
+\end{solution}
+\end{exercise}
+
+Recall that the divergence of continuous field \textbf{F} at point \emph{P} is a measure of the “outflowing-ness” of the field at \emph{P}. If \textbf{F} represents the velocity field of a fluid, then the divergence can be thought of as the rate per unit volume of the fluid flowing out less the rate per unit volume flowing in. The divergence theorem confirms this interpretation. To see this, let \emph{P} be a point and let $B_{r}$ be a ball of small radius \emph{r} centered at \emph{P} (Figure \ref{fig-6-89}). Let $S_{r}$ be the boundary sphere of $B_{r}.$ Since the radius is small and \textbf{F} is continuous, $\text{div}\, \mathbf{\text{F}}(Q)\approx \text{div}\, \mathbf{\text{F}}(P)$ for all other points \emph{Q} in the ball. Therefore, the flux across $S_{r}$ can be approximated using the divergence theorem:
+
+\[
+\iint _{S_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\iiint _{B_{r}}\text{div}\, \mathbf{\text{F}}dV\approx \iiint _{B_{r}}\text{div}\, \mathbf{\text{F}}(P)dV.
+\]
+
+Since $\text{div}\, \mathbf{\text{F}}(P)$ is a constant,
+
+\[
+\iiint _{B_{r}}\text{div}\, \mathbf{\text{F}}(P)dV=\text{div}\, \mathbf{\text{F}}(P)V(B_{r}).
+\]
+
+Therefore, flux $\iint _{S_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ can be approximated by $\text{div}\, \mathbf{\text{F}}(P)V(B_{r}).$ This approximation gets better as the radius shrinks to zero, and therefore
+
+\[
+\text{div}\, \mathbf{\text{F}}(P)=\lim _{r\to 0}\dfrac{1}{V(B_{r})}\iint _{S_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}.
+\]
+
+This equation says that the divergence at \emph{P} is the net rate of outward flux of the fluid per unit volume.
+
+\rasterfigure{fig-6-89}{fig-6-89.jpg}{Ball $B_{r}$ of small radius \emph{r} centered at \emph{P.}}{This figure is a diagram of ball B\_r, with small radius r centered at P. Arrows are drawn pointing up and to the right across the ball.}

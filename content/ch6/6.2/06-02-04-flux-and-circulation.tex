@@ -1,0 +1,144 @@
+%---
+% chapter: 6
+% section: 2
+% subsection: 4
+% title: Flux and Circulation
+%---
+% Source: OpenStax Calculus Volume 3, section 6.2, https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We close this section by discussing two key concepts related to line integrals: flux across a plane curve and circulation along a plane curve. Flux is used in applications to calculate fluid flow across a curve, and the concept of circulation is important for characterizing conservative gradient fields in terms of line integrals. Both these concepts are used heavily throughout the rest of this chapter. The idea of flux is especially important for Green’s theorem, and in higher dimensions for Stokes’ theorem and the divergence theorem.
+
+Let \emph{C} be a plane curve and let \textbf{F} be a vector field in the plane. Imagine \emph{C} is a membrane across which fluid flows, but \emph{C} does not impede the flow of the fluid. In other words, \emph{C} is an idealized membrane invisible to the fluid. Suppose \textbf{F} represents the velocity field of the fluid. How could we quantify the rate at which the fluid is crossing \emph{C}?
+
+Recall that the line integral of \textbf{F} along \emph{C} is $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds$—in other words, the line integral is the dot product of the vector field with the unit tangential vector with respect to arc length. If we replace the unit tangential vector with unit normal vector $\mathbf{\text{N}}(t)$ and instead compute integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds,$ we determine the flux across \emph{C}. To be precise, the definition of integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds$ is the same as integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds,$ except the \textbf{T} in the Riemann sum is replaced with \textbf{N}. Therefore, the flux across \emph{C} is defined as
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\lim _{n\to \infty}\sum _{i=1}^{n}\mathbf{\text{F}}(P_{i}^{*})\cdot \mathbf{\text{N}}(P_{i}^{*}){\Delta}s_{i},
+\]
+
+where $P_{i}^{*}$ and ${\Delta}s_{i}$ are defined as they were for integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds.$ Therefore, a flux integral is an integral that is \emph{perpendicular} to a vector line integral, because \textbf{N} and \textbf{T} are perpendicular vectors.
+
+If \textbf{F} is a velocity field of a fluid and \emph{C} is a curve that represents a membrane, then the flux of \textbf{F} across \emph{C} is the quantity of fluid flowing across \emph{C} per unit time, or the rate of flow.
+
+More formally, let \emph{C} be a plane curve parameterized by $\mathbf{\text{r}}(t)=\langle x(t),y(t)\rangle ,$ $a\le t\le b.$ Let $\mathbf{\text{n}}(t)=\langle y'(t),-x'(t)\rangle$ be the vector that is normal to \emph{C} at the endpoint of $\mathbf{\text{r}}(t)$ and points to the right as we traverse \emph{C} in the positive direction (Figure \ref{fig-6-23}). Then, $\mathbf{\text{N}}(t)=\frac{\mathbf{\text{n}}(t)}{\| \mathbf{\text{n}}(t)\|}$ is the unit normal vector to \emph{C} at the endpoint of $\mathbf{\text{r}}(t)$ that points to the right as we traverse \emph{C}.
+
+\begin{definition}
+\boxnumber{}
+The \textbf{flux} of \textbf{F} across \emph{C} is line integral $\int _{C}\mathbf{\text{F}}\cdot \dfrac{\mathbf{\text{n}}(t)}{\| \mathbf{\text{n}}(t)\|}ds.$
+\end{definition}
+
+\rasterfigure{fig-6-23}{fig-6-23.jpg}{The flux of vector field \textbf{F} across curve \emph{C} is computed by an integral similar to a vector line integral.}{A simple diagram of an increasing concave down curve C in vector field F, with no coordinate plane. Towards the top of the curve, the normal n is drawn perpendicular to the curve C. Another arrow F is drawn sharing n’s endpoint. This flux points up and to the right at about a 90-degree angle to n. The arrows in the vector field to the left of n are drawn pointing straight up. The arrows after n point in the same direction as the flux.}
+
+We now give a formula for calculating the flux across a curve. This formula is analogous to the formula used to calculate a vector line integral (see \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793635294}{Equation 6.9}).
+
+\begin{theorem}[Calculating Flux across a Curve]
+\boxnumber{6.6}
+\label{thm-6-6}
+Let \textbf{F} be a vector field and let \emph{C} be a smooth curve with parameterization $\mathbf{\text{r}}(t)=\langle x(t),y(t)\rangle ,a\le t\le b.$ Let $\mathbf{\text{n}}(t)=\langle y'(t),-x'(t)\rangle .$ The flux of \textbf{F} across \emph{C} is
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\int _{a}^{b}\mathbf{\text{F}}(\mathbf{\text{r}}(t))\cdot \mathbf{\text{n}}(t)dt
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+The proof of \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793671510}{Equation 6.11} is similar to the proof of \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793952322}{Equation 6.8}. Before deriving the formula, note that $\| \mathbf{\text{n}}(t)\| =\| \langle y'(t),-x'(t)\rangle \| =\sqrt{{(y'(t))}^{2}+{(x'(t))}^{2}}=\| \mathbf{r'}(t)\| .$ Therefore,
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds & =\int _{C}\mathbf{\text{F}}\cdot \dfrac{\mathbf{\text{n}}(t)}{\| \mathbf{\text{n}}(t)\|}ds \\ & =\int _{a}^{b}\mathbf{\text{F}}\cdot \dfrac{\mathbf{\text{n}}(t)}{\| \mathbf{\text{n}}(t)\|}\| \mathbf{r'}(t)\| dt \\ & =\int _{a}^{b}\mathbf{\text{F}}(\mathbf{\text{r}}(t))\cdot \mathbf{\text{n}}(t)dt. \end{array}
+\]
+
+□
+
+\begin{example}[Flux across a Curve]
+\boxnumber{6.24}
+\label{ex-6-24}
+Calculate the flux of $\mathbf{\text{F}}=\langle 2x,2y\rangle$ across a unit circle oriented counterclockwise (Figure \ref{fig-6-24}).
+
+\rasterfigure{fig-6-24}{fig-6-24.jpg}{A unit circle in vector field $\mathbf{\text{F}}=\langle 2x,2y\rangle .$}{A unit circle in a vector field in two dimensions. The arrows point away from the origin in a radial pattern. Shorter vectors are near the origin, and longer ones are further away. A unit circle is drawn around the origin to fit the pattern, and arrowheads are drawn on the circle in a counterclockwise manner.}
+\begin{solution}
+To compute the flux, we first need a parameterization of the unit circle. We can use the standard parameterization $\mathbf{\text{r}}(t)=\langle \cos \, t,\sin \, t\rangle ,$ $0\le t\le 2\pi .$ The normal vector to a unit circle is $\langle \cos \, t,\sin \, t\rangle .$ Therefore, the flux is
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds & =\int _{0}^{2\pi}\langle 2\, \cos \, t,2\, \sin \, t\rangle \cdot \langle \cos \, t,\sin \, t\rangle \, dt \\ & =\int _{0}^{2\pi}(2\, {\cos }^{2}t+2\, {\sin }^{2}t)\, dt=2\int _{0}^{2\pi}({\cos }^{2}t+{\sin }^{2}t)\, dt \\ & =2\int _{0}^{2\pi}dt=4\pi . \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.21}
+\label{cp-6-21}
+Calculate the flux of $\mathbf{\text{F}}=\langle x+y,2y\rangle$ across the line segment from $(0,0)$ to $(2,3),$ where the curve is oriented from left to right.
+\begin{solution}
+3/2
+\end{solution}
+\end{exercise}
+
+Let $\mathbf{\text{F}}(x,y)=\langle P(x,y),Q(x,y)\rangle$ be a two-dimensional vector field. Recall that integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds$ is sometimes written as $\int _{C}Pdx+Qdy.$ Analogously, flux $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds$ is sometimes written in the notation $\int _{C}-Qdx+Pdy,$ because the unit normal vector \textbf{N} is perpendicular to the unit tangent \textbf{T}. Rotating the vector $d\mathbf{\text{r}}=\langle dx,dy\rangle$ by 90° results in vector $\langle dy,-dx\rangle .$ Therefore, the line integral in Example \ref{ex-6-21} can be written as $\int _{C}-2ydx+2xdy.$
+
+Now that we have defined flux, we can turn our attention to circulation. The line integral of vector field \textbf{F} along an oriented closed curve is called the \textbf{circulation} of \textbf{F} along \emph{C}. Circulation line integrals have their own notation: $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds.$ The circle on the integral symbol denotes that \emph{C} is “circular” in that it has no endpoints. Example \ref{ex-6-18} shows a calculation of circulation.
+
+To see where the term \emph{circulation} comes from and what it measures, let \textbf{v} represent the velocity field of a fluid and let \emph{C} be an oriented closed curve. At a particular point \emph{P}, the closer the direction of \textbf{v}(\emph{P}) is to the direction of \textbf{T}(\emph{P}), the larger the value of the dot product $\mathbf{\text{v}}(P)\cdot \mathbf{\text{T}}(P).$ The maximum value of $\mathbf{\text{v}}(P)\cdot \mathbf{\text{T}}(P)$ occurs when the two vectors are pointing in the exact same direction; the minimum value of $\mathbf{\text{v}}(P)\cdot \mathbf{\text{T}}(P)$ occurs when the two vectors are pointing in opposite directions. Thus, the value of the circulation $\int _{C}\mathbf{\text{v}}\cdot \mathbf{\text{T}}ds$ measures the tendency of the fluid to move in the direction of \emph{C}.
+
+\begin{example}[Calculating Circulation]
+\boxnumber{6.25}
+\label{ex-6-25}
+Let $\mathbf{\text{F}}=\langle -y,x\rangle$ be the vector field from Example \ref{ex-6-16} and let \emph{C} represent the unit circle oriented counterclockwise. Calculate the circulation of \textbf{F} along \emph{C}.
+\begin{solution}
+We use the standard parameterization of the unit circle: $\mathbf{\text{r}}(t)=\langle \cos \, t,\sin \, t\rangle ,0\le t\le 2\pi .$ Then, $\mathbf{\text{F}}(\mathbf{\text{r}}(t))=\langle -\sin \, t,\cos \, t\rangle$ and $\mathbf{r'}(t)=\langle -\sin \, t,\cos \, t\rangle .$ Therefore, the circulation of \textbf{F} along \emph{C} is
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds & =\int _{0}^{2\pi}\langle -\sin \, t,\cos \, t\rangle \cdot \langle -\sin \, t,\cos \, t\rangle dt \\ & =\int _{0}^{2\pi}({\sin }^{2}t+{\cos }^{2}t)\, dt \\ & =\int _{0}^{2\pi}dt=2\pi . \end{array}
+\]
+
+Notice that the circulation is positive. The reason for this is that the orientation of \emph{C} “flows” with the direction of \textbf{F}. At any point along the circle, the tangent vector and the vector from \textbf{F} form an angle of less than 90°, and therefore the corresponding dot product is positive.
+\end{solution}
+\end{example}
+
+In Example \ref{ex-6-25}, what if we had oriented the unit circle clockwise? We denote the unit circle oriented clockwise by $-C.$ Then
+
+\[
+\int _{-C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds=-\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds=-2\pi .
+\]
+
+Notice that the circulation is negative in this case. The reason for this is that the orientation of the curve flows against the direction of \textbf{F}.
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.22}
+\label{cp-6-22}
+Calculate the circulation of $\mathbf{\text{F}}(x,y)=\left\langle -\frac{y}{x^{2}+y^{2}},\frac{x}{x^{2}+y^{2}} \right\rangle$ along a unit circle oriented counterclockwise.
+\begin{solution}
+$2\pi$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Calculating Work]
+\boxnumber{6.26}
+\label{ex-6-26}
+Calculate the work done on a particle that traverses circle \emph{C} of radius 2 centered at the origin, oriented counterclockwise, by field $\mathbf{\text{F}}(x,y)=\langle -2,y\rangle .$ Assume the particle starts its movement at $(1,0).$
+\begin{solution}
+The work done by \textbf{F} on the particle is the circulation of \textbf{F} along \emph{C}: $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds.$ We use the parameterization $\mathbf{\text{r}}(t)=\langle 2\, \cos \, t,2\, \sin \, t\rangle ,0\le t\le 2\pi$ for \emph{C}. Then, $\mathbf{r'}(t)=\langle -2\, \sin \, t,2\, \cos \, t\rangle$ and $\mathbf{\text{F}}(\mathbf{\text{r}}(t))=\langle -2,2\, \sin \, t\rangle .$ Therefore, the circulation of \textbf{F} along \emph{C} is
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds & =\int _{0}^{2\pi}\langle -2,2\, \sin \, t\rangle \cdot \langle -2\, \sin \, t,2\, \cos \, t\rangle dt \\ & =\int _{0}^{2\pi}(4\, \sin \, t+4\, \sin \, t\, \cos \, t)dt \\ & ={[-4\, \cos \, t+4\, {\sin }^{2}t]}_{0}^{2\pi} \\ & =(-4\, \cos (2\pi )+2\, {\sin }^{2}(2\pi ))-(-4\, \cos (0)+4\, {\sin }^{2}(0)) \\ & =-4+4=0. \end{array}
+\]
+
+The force field does zero work on the particle.
+
+Notice that the circulation of \textbf{F} along \emph{C} is zero. Furthermore, notice that since \textbf{F} is the gradient of $f(x,y)=-2x+\frac{y^{2}}{2},$ \textbf{F} is conservative. We prove in a later section that under certain broad conditions, the circulation of a conservative vector field along a closed curve is zero.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.23}
+\label{cp-6-23}
+Calculate the work done by field $\mathbf{\text{F}}(x,y)=\langle 2x,3y\rangle$ on a particle that traverses the unit circle. Assume the particle begins its movement at $(-1,0).$
+\begin{solution}
+0
+\end{solution}
+\end{exercise}

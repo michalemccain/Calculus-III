@@ -1,0 +1,53 @@
+%---
+% chapter: 5
+% section: 3
+% subsection: 2
+% title: General Polar Regions of Integration
+%---
+% Source: OpenStax Calculus Volume 3, section 5.3, https://openstax.org/books/calculus-volume-3/pages/5-3-double-integrals-in-polar-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+To evaluate the double integral of a continuous function by iterated integrals over general polar regions, we consider two types of regions, analogous to Type I and Type II as discussed for rectangular coordinates in \href{https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions}{Double Integrals over General Regions}. It is more common to write polar equations as $r=f(\theta )$ than $\theta =f(r),$ so we describe a general polar region as $D=\{(r,\theta )|\alpha \le \theta \le \beta ,h_{1}(\theta )\le r\le h_{2}(\theta )\}$ (see the following figure).
+
+\rasterfigure{fig-5-32}{fig-5-32.jpg}{A general polar region between $\alpha \le \theta \le \beta$ and $h_{1}(\theta )\le r\le h_{2}(\theta ).$}{A region D is shown in polar coordinates with edges given by theta = alpha, theta = beta, r = h2(theta), and r = h1(theta).}
+
+\begin{theorem}[Double Integrals over General Polar Regions]
+\boxnumber{5.8}
+\label{thm-5-8}
+If $f(r,\theta )$ is continuous on a general polar region $D$ as described above, then
+
+\[
+\iint _{D}f(r,\theta )r\, dr\, d\theta =\int _{\theta =\alpha}^{\theta =\beta}\, \int _{r=h_{1}(\theta )}^{r=h_{2}(\theta )}f(r,\theta )r\, dr\, d\theta
+\]
+\end{theorem}
+
+\begin{example}[Evaluating a Double Integral over a General Polar Region]
+\boxnumber{5.28}
+\label{ex-5-28}
+Evaluate the integral $\iint _{D}r^{2}\ \cdot \ \sin \ \theta \ \cdot \ r\, dr\, d\theta$ where $D$ is the region bounded by the polar axis and the upper half of the cardioid $r=1+\cos \, \theta .$
+\begin{solution}
+We can describe the region $D$ as $\{(r,\theta )|0\le \theta \le \pi ,0\le r\le 1+\cos \, \theta \}$ as shown in the following figure.
+
+\rasterfigure{fig-5-33}{fig-5-33.jpg}{The region $D$ is the top half of a cardioid.}{A region D is given as the top half of a cardioid with equation r = 1 + cos theta.}
+
+Hence, we have
+
+\[
+\begin{array}{cc} \iint _{D}r^{2}\ \cdot \ \sin \ \theta \ \cdot \ r\, dr\, d\theta & =\int _{\theta =0}^{\theta =\pi}\, \int _{r=0}^{r=1+\cos \theta}r^{3}\ \ \cdot \ \sin \ \theta \, dr\, d\theta \\ & =\dfrac{1}{4}\int _{\theta =0}^{\theta =\pi}{[r^{4}]}_{r=0}^{r=1+\cos \, \theta}\sin \, \theta \, d\theta \\ & =\dfrac{1}{4}\int _{\theta =0}^{\theta =\pi}{(1+\cos \, \theta )}^{4}\sin \, \theta \, d\theta \\ & =-\dfrac{1}{4}{\left[ \dfrac{{(1+\cos \, \theta )}^{5}}{5} \right] }_{0}^{\pi}=\dfrac{8}{5}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.19}
+\label{cp-5-19}
+Evaluate the integral
+
+\[
+\iint _{D}r^{2}\sin ^{2}(2\theta )r\, dr\, d\theta \, \text{where}\, D=\left\{ (r,\theta )|-\dfrac{\pi}{4}\le \theta \le \dfrac{\pi}{4},\ 0\le r\le 2\sqrt{\cos \, 2\theta} \right\} .
+\]
+\begin{solution}
+$\pi /4$
+\end{solution}
+\end{exercise}

@@ -1086,7 +1086,7 @@ def check_hardcoded_colors() -> list[str]:
         r"(?<![-\w])(" + "|".join(sorted(named, key=len, reverse=True)) + r")(?![-\w])",
         re.I,
     )
-    vendor = {"theme.css", "katex.min.css"}
+    vendor = {"tokens.css", "theme.css", "katex.min.css"}
     for root in (ROOT / "assets", OUTPUT_DIR / "assets"):
         if not root.exists():
             continue

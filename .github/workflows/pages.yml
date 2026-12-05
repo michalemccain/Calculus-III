@@ -1,11 +1,11 @@
 # Build, check, and deploy the student site to GitHub Pages.
+# Branch pushes run the same build and quick check (no deploy); previews are in preview.yml.
 # Chapter 0 is excluded (the default build, not --dev). Deploy is gated
 # by the github-pages environment; nothing goes live without Michael's OK.
 name: Pages
 
 on:
-  push:
-    branches: [main]
+  push:            # every branch is built and checked; only main can deploy (see the deploy job)
   pull_request:
 
 concurrency:

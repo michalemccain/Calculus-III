@@ -1,0 +1,35 @@
+%---
+% chapter: 5
+% section: 7
+% subsection: 0
+% title: Introduction
+%---
+% Source: OpenStax Calculus Volume 3, section 5.7, https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+\section*{Learning Objectives}
+
+\begin{itemize}
+\item \textbf{5.7.1} Determine the image of a region under a given transformation of variables.
+\item \textbf{5.7.2} Compute the Jacobian of a given transformation.
+\item \textbf{5.7.3} Evaluate a double integral using a change of variables.
+\item \textbf{5.7.4} Evaluate a triple integral using a change of variables.
+\end{itemize}
+
+Recall from \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-2/pages/1-5-substitution}{Substitution Rule} the method of integration by substitution. When evaluating an integral such as $\int _{2}^{3}x{(x^{2}-4)}^{5}dx,$ we substitute $u=g(x)=x^{2}-4.$ Then $du=2x\, dx$ or $x\, dx=\frac{1}{2}du$ and the limits change to $u=g(2)=2^{2}-4=0$ and $u=g(3)=9-4=5.$ Thus the integral becomes $\int _{0}^{5}\dfrac{1}{2}u^{5}du$ and this integral is much simpler to evaluate. In other words, when solving integration problems, we make appropriate substitutions to obtain an integral that becomes much simpler than the original integral.
+
+We also used this idea when we transformed double integrals in rectangular coordinates to polar coordinates and transformed triple integrals in rectangular coordinates to cylindrical or spherical coordinates to make the computations simpler. More generally,
+
+\[
+\int _{a}^{b}f(x)dx=\int _{c}^{d}f(g(u))g'(u)du,
+\]
+
+Where $x=g(u),dx=g'(u)du,$ and $u=c$ and $u=d$ satisfy $c=g^{-1}(a)$ and $d=g^{-1}(b).$
+
+A similar result occurs in double integrals when we substitute $x=h(r,\theta )=r\, \cos \, \theta ,$ $y=g(r,\theta )=r\, \sin \, \theta ,$ and $dA=dx\, dy=r\, dr\, d\theta .$ Then we get
+
+\[
+\iint _{R}f(x,y)dA=\iint _{S}f(r\, \cos \, \theta ,r\, \sin \, \theta )r\, dr\, d\theta
+\]
+
+where the domain $R$ is replaced by the domain $S$ in polar coordinates. Generally, the function that we use to change the variables to make the integration simpler is called a \textbf{transformation} or mapping.

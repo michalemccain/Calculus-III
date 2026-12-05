@@ -1,0 +1,264 @@
+%---
+% chapter: 3
+% section: 4
+% subsection: 4
+% title: Kepler’s Laws
+%---
+% Source: OpenStax Calculus Volume 3, section 3.4, https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+During the early 1600s, Johannes Kepler was able to use the amazingly accurate data from his mentor Tycho Brahe to formulate his three laws of planetary motion, now known as \textbf{Kepler’s laws of planetary motion}. These laws also apply to other objects in the solar system in orbit around the Sun, such as comets (e.g., Halley’s comet) and asteroids. Variations of these laws apply to satellites in orbit around Earth.
+
+\begin{theorem}[Kepler’s Laws of Planetary Motion]
+\boxnumber{3.9}
+\label{thm-3-9}
+\begin{enumerate}[i.]
+\item The path of any planet about the Sun is elliptical in shape, with the center of the Sun located at one focus of the ellipse (the law of ellipses).
+\item A line drawn from the center of the Sun to the center of a planet sweeps out equal areas in equal time intervals (the law of equal areas) (Figure \ref{fig-3-18}).
+\item The ratio of the squares of the periods of any two planets is equal to the ratio of the cubes of the lengths of their semimajor orbital axes (the law of harmonies).
+\end{enumerate}
+\end{theorem}
+
+\rasterfigure{fig-3-18}{fig-3-18.jpg}{Kepler’s first and second laws are pictured here. The Sun is located at a focus of the elliptical orbit of any planet. Furthermore, the shaded areas are all equal, assuming that the amount of time measured as the planet moves is the same for each region.}{This figure is an elliptical curve labeled “planets orbit”. The sun is represented towards the left inside the ellipse, at a focal point. Along the ellipse there are points A,B,C,D,E,F. There are line segments from the sun to each point.}
+
+Kepler’s third law is especially useful when using appropriate units. In particular, \emph{1 astronomical unit} is defined to be the average distance from Earth to the Sun, and is now recognized to be 149,597,870,700 m or, approximately 93,000,000 mi. We therefore write 1 A.U. = 93,000,000 mi. Since the time it takes for Earth to orbit the Sun is 1 year, we use Earth years for units of time. Then, substituting 1 year for the period of Earth and 1 A.U. for the average distance to the Sun, Kepler’s third law can be written as
+
+\[
+T_{p}^{2}=D_{p}^{3}
+\]
+
+for any planet in the solar system, where $T_{P}$ is the period of that planet measured in Earth years and $D_{P}$ is the average distance from that planet to the Sun measured in astronomical units. Therefore, if we know the average distance from a planet to the Sun (in astronomical units), we can then calculate the length of its year (in Earth years), and vice versa.
+
+Kepler’s laws were formulated based on observations from Brahe; however, they were not proved formally until Sir Isaac Newton was able to apply calculus. Furthermore, Newton was able to generalize Kepler’s third law to other orbital systems, such as a moon orbiting around a planet. Kepler’s original third law only applies to objects orbiting the Sun.
+
+\subsection*{Proof}
+
+Let’s now prove Kepler’s first law using the calculus of vector-valued functions. First we need a coordinate system. Let’s place the Sun at the origin of the coordinate system and let the vector-valued function $\mathbf{\text{r}}(t)$ represent the location of a planet as a function of time. Newton proved Kepler’s law using his second law of motion and his law of universal gravitation. Newton’s second law of motion can be written as $\mathbf{\text{F}}=m\, \mathbf{\text{a}},$ where \textbf{F} represents the net force acting on the planet. His law of universal gravitation can be written in the form $\mathbf{\text{F}}=-\frac{GmM}{{\| \mathbf{\text{r}}\| }^{2}}\cdot \frac{\mathbf{\text{r}}}{\| \mathbf{\text{r}}\|},$ which indicates that the force resulting from the gravitational attraction of the Sun points back toward the Sun, and has magnitude $\frac{GmM}{{\| \mathbf{\text{r}}\| }^{2}}$ (Figure \ref{fig-3-19}).
+
+\rasterfigure{fig-3-19}{fig-3-19.jpg}{The gravitational force between Earth and the Sun is equal to the mass of the earth times its acceleration.}{This figure is an ellipse with a circle to the left on the inside at a focal point. The circle represents the sun. On the ellipse is a smaller circle representing Earth. The line segment drawn between the circles is labeled “gravitational force”.}
+
+Setting these two forces equal to each other, and using the fact that $\mathbf{\text{a}}(t)=\mathbf{v'}(t),$ we obtain
+
+\[
+m\, \mathbf{v'}(t)=-\dfrac{GmM}{{\| \mathbf{\text{r}}\| }^{2}}\cdot \dfrac{\mathbf{\text{r}}}{\| \mathbf{\text{r}}\|},
+\]
+
+which can be rewritten as
+
+\[
+\dfrac{d\, \mathbf{\text{v}}}{dt}=-\dfrac{GM}{{\| \mathbf{\text{r}}\| }^{3}}\mathbf{\text{r}}.
+\]
+
+This equation shows that the vectors $d\, \mathbf{\text{v}}/dt$ and \textbf{r} are parallel to each other, so $d\, \mathbf{\text{v}}/dt\, \times \, \mathbf{\text{r}}=\mathbf{0}.$ Next, let’s differentiate $\mathbf{\text{r}}\, \times \, \mathbf{\text{v}}$ with respect to time:
+
+\[
+\dfrac{d}{dt}(\mathbf{\text{r}}\, \times \, \mathbf{\text{v}})=\dfrac{d\, \mathbf{\text{r}}}{dt}\, \times \, \mathbf{\text{v}}+\mathbf{\text{r}}\, \times \, \dfrac{d\, \mathbf{\text{v}}}{dt}=\mathbf{\text{v}}\, \times \, \mathbf{\text{v}}+\mathbf{0}=\mathbf{0}.
+\]
+
+This proves that $\mathbf{\text{r}}\, \times \, \mathbf{\text{v}}$ is a constant vector, which we call \textbf{C}. Since $\mathbf{\text{r}}$ and \textbf{v} are both perpendicular to \textbf{C} for all values of \emph{t}, they must lie in a plane perpendicular to \textbf{C}. Therefore, the motion of the planet lies in a plane.
+
+Next we calculate the expression $d\, \mathbf{\text{v}}/dt\, \times \, \mathbf{\text{C}}:$
+
+\[
+\dfrac{d\, \mathbf{\text{v}}}{dt}\, \times \, \mathbf{\text{C}}=-\dfrac{GM}{{\| \mathbf{\text{r}}\| }^{3}}\mathbf{\text{r}}\, \times \, (\mathbf{\text{r}}\, \times \, \mathbf{\text{v}})=-\dfrac{GM}{{\| \mathbf{\text{r}}\| }^{3}}[(\mathbf{\text{r}}\cdot \mathbf{\text{v}})\, \mathbf{\text{r}}-(\mathbf{\text{r}}\cdot \mathbf{\text{r}})\, \mathbf{\text{v}}].
+\]
+
+The last equality in \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169737178273}{Equation 3.26} is from the triple cross product formula.
+
+Visit this \href{https://www.openstax.org/l/20_triplecross}{website} for an explanation of the triple cross product formula.
+
+We need an expression for $\mathbf{\text{r}}\cdot \mathbf{\text{v}}.$ To calculate this, we differentiate $\mathbf{\text{r}}\cdot \mathbf{\text{r}}$ with respect to time:
+
+\[
+\dfrac{d}{dt}(\mathbf{\text{r}}\cdot \mathbf{\text{r}})=\dfrac{d\, \mathbf{\text{r}}}{dt}\cdot \mathbf{\text{r}}+\mathbf{\text{r}}\cdot \dfrac{d\, \mathbf{\text{r}}}{dt}=2\mathbf{\text{r}}\cdot \dfrac{d\, \mathbf{\text{r}}}{dt}=2\mathbf{\text{r}}\cdot \mathbf{\text{v}}.
+\]
+
+Since $\mathbf{\text{r}}\cdot \mathbf{\text{r}}={\| \mathbf{\text{r}}\| }^{2},$ we also have
+
+\[
+\dfrac{d}{dt}(\mathbf{\text{r}}\cdot \mathbf{\text{r}})=\dfrac{d}{dt}{\| \mathbf{\text{r}}\| }^{2}=2\| \mathbf{\text{r}}\| \dfrac{d}{dt}\| \mathbf{\text{r}}\| .
+\]
+
+Combining \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169737757050}{Equation 3.27} and \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169737831128}{Equation 3.28}, we get
+
+\[
+\begin{array}{rll} 2\mathbf{\text{r}}\cdot \mathbf{\text{v}} & = & 2\| \mathbf{\text{r}}\| \dfrac{d}{dt}\| \mathbf{\text{r}}\| \\ \mathbf{\text{r}}\cdot \mathbf{\text{v}} & = & \| \mathbf{\text{r}}\| \dfrac{d}{dt}\| \mathbf{\text{r}}\| . \end{array}
+\]
+
+Substituting this into \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169737178273}{Equation 3.26} gives us
+
+\[
+\begin{array}{rl} \dfrac{d\, \mathbf{\text{v}}}{dt}\, \times \, \mathbf{\text{C}} & =-\dfrac{GM}{{\| \mathbf{\text{r}}\| }^{3}}[(\mathbf{\text{r}}\cdot \mathbf{\text{v}})\, \mathbf{\text{r}}-(\mathbf{\text{r}}\cdot \mathbf{\text{r}})\, \mathbf{\text{v}}] \\ & =-\dfrac{GM}{{\| \mathbf{\text{r}}\| }^{3}}\left[ \| \mathbf{\text{r}}\| \left( \dfrac{d}{dt}\| \mathbf{\text{r}}\| \right) \, \mathbf{\text{r}}-{\| \mathbf{\text{r}}\| }^{2}\mathbf{\text{v}} \right] \\ & =-GM\left[ \dfrac{1}{{\| \mathbf{\text{r}}\| }^{2}}\left( \dfrac{d}{dt}\| \mathbf{\text{r}}\| \right) \, \mathbf{\text{r}}-\dfrac{1}{\| \mathbf{\text{r}}\|}\mathbf{\text{v}} \right] \\ & =GM\left[ \dfrac{\mathbf{\text{v}}}{\| \mathbf{\text{r}}\|}-\dfrac{\mathbf{\text{r}}}{{\| \mathbf{\text{r}}\| }^{2}}\left( \dfrac{d}{dt}\| \mathbf{\text{r}}\| \right) \right] . \end{array}
+\]
+
+However,
+
+\[
+\begin{array}{rl} \dfrac{d}{dt}\, \dfrac{\mathbf{\text{r}}}{\| \mathbf{\text{r}}\|} & =\dfrac{\dfrac{d}{dt}(\mathbf{\text{r}})\| \mathbf{\text{r}}\| -\mathbf{\text{r}}\dfrac{d}{dt}\| \mathbf{\text{r}}\|}{{\| \mathbf{\text{r}}\| }^{2}} \\ & =\dfrac{\dfrac{d\, \mathbf{\text{r}}}{dt}}{\| \mathbf{\text{r}}\|}-\dfrac{\mathbf{\text{r}}}{{\| \mathbf{\text{r}}\| }^{2}}\, \dfrac{d}{dt}\| \mathbf{\text{r}}\| \\ & =\dfrac{\mathbf{\text{v}}}{\| \mathbf{\text{r}}\|}-\dfrac{\mathbf{\text{r}}}{{\| \mathbf{\text{r}}\| }^{2}}\, \dfrac{d}{dt}\| \mathbf{\text{r}}\| . \end{array}
+\]
+
+Therefore, \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169738184865}{Equation 3.29} becomes
+
+\[
+\dfrac{d\, \mathbf{\text{v}}}{dt}\, \times \, \mathbf{\text{C}}=GM\left( \dfrac{d}{dt}\, \dfrac{\mathbf{\text{r}}}{\| \mathbf{\text{r}}\|} \right) .
+\]
+
+Since \textbf{C} is a constant vector, we can integrate both sides and obtain
+
+\[
+\mathbf{\text{v}}\, \times \, \mathbf{\text{C}}=GM\dfrac{\mathbf{\text{r}}}{\| \mathbf{\text{r}}\|}+\mathbf{\text{D}},
+\]
+
+where \textbf{D} is a constant vector. Our goal is to solve for $\| \mathbf{\text{r}}\| .$ Let’s start by calculating $\mathbf{\text{r}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{C}}):$
+
+\[
+\mathbf{\text{r}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{C}})=\mathbf{\text{r}}\cdot \left( GM\dfrac{\mathbf{\text{r}}}{\| \mathbf{\text{r}}\|}+\mathbf{\text{D}} \right) =GM\dfrac{{\| \mathbf{\text{r}}\| }^{2}}{\| \mathbf{\text{r}}\|}+\mathbf{\text{r}}\cdot \mathbf{\text{D}}=GM\| \mathbf{\text{r}}\| +\mathbf{\text{r}}\cdot \mathbf{\text{D}}.
+\]
+
+However, $\mathbf{\text{r}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{C}})=(\mathbf{\text{r}}\, \times \, \mathbf{\text{v}})\cdot \mathbf{\text{C}},$ so
+
+\[
+(\mathbf{\text{r}}\, \times \, \mathbf{\text{v}})\cdot \mathbf{\text{C}}=GM\| \mathbf{\text{r}}\| +\mathbf{\text{r}}\cdot \mathbf{\text{D}}.
+\]
+
+Since $\mathbf{\text{r}}\, \times \, \mathbf{\text{v}}=\mathbf{\text{C}},$ we have
+
+\[
+{\| \mathbf{\text{C}}\| }^{2}=GM\| \mathbf{\text{r}}\| +\mathbf{\text{r}}\cdot \mathbf{\text{D}}.
+\]
+
+Note that $\mathbf{\text{r}}\cdot \mathbf{\text{D}}=\| \mathbf{\text{r}}\| \| \mathbf{\text{D}}\| \cos \, \theta ,$ where $\theta$ is the angle between \textbf{r} and \textbf{D.} Therefore,
+
+\[
+{\| \mathbf{\text{C}}\| }^{2}=GM\| \mathbf{\text{r}}\| +\| \mathbf{\text{r}}\| \| \mathbf{\text{D}}\| \cos \, \theta .
+\]
+
+Solving for $\| \mathbf{\text{r}}\| ,$
+
+\[
+\| \mathbf{\text{r}}\| =\dfrac{{\| \mathbf{\text{C}}\| }^{2}}{GM+\| \mathbf{\text{D}}\| \cos \, \theta}=\dfrac{{\| \mathbf{\text{C}}\| }^{2}}{GM}\left( \dfrac{1}{1+e\, \cos \, \theta} \right) ,
+\]
+
+where $e=\| \mathbf{\text{D}}\| /GM.$ This is the polar equation of a conic with a focus at the origin, which we set up to be the Sun. It is a hyperbola if $e>1,$ a parabola if $e=1,$ or an ellipse if $e<1.$ Since planets have closed orbits, the only possibility is an ellipse. However, at this point it should be mentioned that hyperbolic comets do exist. These are objects that are merely passing through the solar system at speeds too great to be trapped into orbit around the Sun. As they pass close enough to the Sun, the gravitational field of the Sun deflects the trajectory enough so the path becomes hyperbolic.
+
+□
+
+\begin{example}[Using Kepler’s Third Law for Nonheliocentric Orbits]
+\boxnumber{3.17}
+\label{ex-3-17}
+Kepler’s third law of planetary motion can be modified to the case of one object in orbit around an object other than the Sun, such as the Moon around the Earth. In this case, Kepler’s third law becomes
+
+\[
+P^{2}=\dfrac{4\pi ^{2}a^{3}}{G(m+M)},
+\]
+
+where \emph{m} is the mass of the Moon and \emph{M} is the mass of Earth, \emph{a} represents the length of the major axis of the elliptical orbit, and \emph{P} represents the period.
+
+Given that the mass of the Moon is $7.35\, \times \, {10}^{22}\, \text{kg,}$ the mass of Earth is $5.97\, \times \, {10}^{24}\, \text{kg,}$ $G=6.67\, \times \, {10}^{-11}\text{m}^{3}/\text{kg}\cdot {\sec }^{2},$ and the period of the moon is 27.3 days, let’s find the length of the major axis of the orbit of the Moon around Earth.
+\begin{solution}
+It is important to be consistent with units. Since the universal gravitational constant contains seconds in the units, we need to use seconds for the period of the Moon as well:
+
+\[
+27.3\, \text{days}\, \times \, \dfrac{24\, \text{hr}}{1\, \text{day}}\, \times \, \dfrac{3600\, \sec}{1\, \text{hour}}=2,358,720\, \sec .
+\]
+
+Substitute all the data into \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169737204126}{Equation 3.30} and solve for \emph{a:}
+
+\[
+\begin{array}{rll} {(2,358,720\, \sec )}^{2} & = & \dfrac{4\pi ^{2}a^{3}}{\left( 6.67\, \times \, {10}^{-11}\, \dfrac{\text{m}^{3}}{\text{kg}\cdot \, {\sec }^{2}} \right) (7.35\, x\, {10}^{22}\text{kg}+5.97\, x\, {10}^{24}\text{kg})} \\ 5.563\, \times \, {10}^{12} & = & \dfrac{4\pi ^{2}a^{3}}{(6.67\, \times \, {10}^{-11}\, \text{m}^{3})(6.04\, x\, {10}^{24})} \\ (5.563\, \times \, {10}^{12})(6.67\, \times \, {10}^{-11}\, \text{m}^{3})(6.04\, \times \, {10}^{24}) & = & 4\pi ^{2}a^{3} \\ a^{3} & = & \dfrac{2.241\, \times \, {10}^{27}}{4\pi ^{2}}\text{m}^{3} \\ a & = & 3.84\, \times \, {10}^{8}\text{m} \\ & \approx & 384,000\, \text{km.} \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.17}
+\label{cp-3-17}
+Titan is the largest moon of Saturn. The mass of Titan is approximately $1.35\, \times \, {10}^{23}$ kg. The mass of Saturn is approximately $5.68\, \times \, {10}^{26}$ kg. Titan takes approximately 16 days to orbit Saturn. Use this information, along with the universal gravitation constant $G=6.67\, \times \, {10}^{-11}\text{m}^{3}/\text{kg}\cdot {\sec }^{2}$ to estimate the distance from Titan to Saturn.
+\begin{solution}
+$a=1.224\, \times \, {10}^{9}\text{m}\approx 1,224,000\, \text{km}$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Chapter Opener: Halley’s Comet]
+\boxnumber{3.18}
+\label{ex-3-18}
+\rasterimage{image-3-4-1.jpg}{This is a picture of Halley’s Comet. It is a bright ball of light towards the right of the picture with a tail of trailing light. There are also stars throughout the picture.}
+
+We now return to the chapter opener, which discusses the motion of Halley’s comet around the Sun. Kepler’s first law states that Halley’s comet follows an elliptical path around the Sun, with the Sun as one focus of the ellipse. The period of Halley’s comet is approximately 76.1 years, depending on how closely it passes by Jupiter and Saturn as it passes through the outer solar system. Let’s use $T=76.1$ years. What is the average distance of Halley’s comet from the Sun?
+\begin{solution}
+Using the equation $T^{2}=D^{3}$ with $T=76.1,$ we obtain $D^{3}=5791.21,$ so $D\approx 17.96$ A.U. This comes out to approximately $1.67\, \times \, {10}^{9}$ mi.
+
+A natural question to ask is: What are the maximum (aphelion) and minimum (perihelion) distances from Halley’s Comet to the Sun? The eccentricity of the orbit of Halley’s Comet is 0.967 (Source: \href{http://nssdc.gsfc.nasa.gov/planetary/factsheet/cometfact.html}{http://nssdc.gsfc.nasa.gov/planetary/factsheet/cometfact.html}). Recall that the formula for the eccentricity of an ellipse is $e=c/a,$ where \emph{a} is the length of the semimajor axis and \emph{c} is the distance from the center to either focus. Therefore, $0.967=c/17.96$ and $c\approx 17.37$ A.U. Subtracting this from \emph{a} gives the perihelion distance $p=a-c=17.96-17.37=0.59$ A.U. According to the National Space Science Data Center (Source: \href{http://nssdc.gsfc.nasa.gov/planetary/factsheet/cometfact.html}{http://nssdc.gsfc.nasa.gov/planetary/factsheet/cometfact.html}), the perihelion distance for Halley’s comet is 0.587 A.U. To calculate the aphelion distance, we add
+
+\[
+P=a+c=17.96+17.37=35.33\, \text{A}\text{.U}.
+\]
+
+This is approximately $3.3\, \times \, {10}^{9}$ mi. The average distance from Pluto to the Sun is 39.5 A.U. (Source: \href{http://www.oarval.org/furthest.htm}{http://www.oarval.org/furthest.htm}), so it would appear that Halley’s Comet stays just within the orbit of Pluto.
+\end{solution}
+\end{example}
+
+Navigating a Banked Turn
+
+How fast can a racecar travel through a circular turn without skidding and hitting the wall? The answer could depend on several factors:
+
+\begin{itemize}
+\item The weight of the car;
+\item The friction between the tires and the road;
+\item The radius of the circle;
+\item The “steepness” of the turn.
+\end{itemize}
+
+In this project we investigate this question for NASCAR racecars at the Bristol Motor Speedway in Tennessee. Before considering this track in particular, we use vector functions to develop the mathematics and physics necessary for answering questions such as this.
+
+A car of mass \emph{m} moves with constant angular speed $\omega$ around a circular curve of radius \emph{R} (Figure \ref{fig-3-20}). The curve is banked at an angle $\theta .$ If the height of the car off the ground is \emph{h}, then the position of the car at time \emph{t} is given by the function $r(t)=\langle R\, \cos (\omega t),R\, \sin (\omega t),h\rangle .$
+
+\rasterfigure{fig-3-20}{fig-3-20.jpg}{Views of a race car moving around a track.}{This figure has two graphics. The first is a circle with a car on the circle. The circle is labeled “overhead view”. From the car there is a vector labeled “v” tangent to the circle. There is also a vector towards the center from the car labeled “a”. The second graphic is labeled “front view”. It is the car at an angle. The angle is labeled “theta”. The height of the cars tilt is labeled “h”.}
+
+\begin{enumerate}
+\item Find the velocity function $\mathbf{\text{v}}(t)$ of the car. Show that \textbf{v} is tangent to the circular curve. This means that, without a force to keep the car on the curve, the car will shoot off of it.
+\item Show that the speed of the car is $\omega R.$ Use this to show that $(2\pi r)/|\mathbf{\text{v}}|=(2\pi )/\omega .$
+\item Find the acceleration \textbf{a}. Show that this vector points toward the center of the circle and that $|\mathbf{\text{a}}|=R\omega ^{2}.$
+\item The force required to produce this circular motion is called the \emph{centripetal force}, and it is denoted \textbf{F}
+
+cent
+
+. This force points toward the center of the circle (not toward the ground). Show that $|\mathbf{\text{F}}_{\text{cent}}|=(m{|\mathbf{\text{v}}|}^{2})/R.$ \newline  As the car moves around the curve, three forces act on it: gravity, the force exerted by the road (this force is perpendicular to the ground), and the friction force (Figure \ref{fig-3-21}). Because describing the frictional force generated by the tires and the road is complex, we use a standard approximation for the frictional force. Assume that $|\mathbf{\text{f}}|=\mu |\mathbf{\text{N}}|$ for some positive constant $\mu .$ The constant $\mu$ is called the \emph{coefficient of friction}. \newline
+
+\rasterfigure{fig-3-21}{fig-3-21.jpg}{The car has three forces acting on it: gravity (denoted by \emph{m}\textbf{g}), the friction force \textbf{f}, and the force exerted by the road \textbf{N}.}{This figure is the front of a car tilted to the left. The angle of the tilt is theta. From the center of the car are three vectors. The first vector is labeled “N” and is coming out of the top of the car perpendicular to the car. The second vector is coming out of the bottom of the car labeled “mg”. The third vector is labeled “f” and is coming out of the side of the car, orthogonal to “N”.}
+
+\newline  Let $v_{\max}$ denote the maximum speed the car can attain through the curve without skidding. In other words, $v_{\max}$ is the fastest speed at which the car can navigate the turn. When the car is traveling at this speed, the magnitude of the centripetal force is \newline
+
+\[
+|\mathbf{\text{F}}_{\text{cent}}|=\dfrac{mv_{\max}^{2}}{R}.
+\]
+
+\newline  The next three questions deal with developing a formula that relates the speed $v_{\max}$ to the banking angle $\theta .$
+\item Show that $|\mathbf{\text{N}}|\, \cos \, \theta =mg+|\mathbf{\text{f}}|\, \sin \, \theta .$ Conclude that $|\mathbf{\text{N}}|=(mg)/(\cos \, \theta -\mu \, \sin \, \theta ).$
+\item The centripetal force is the sum of the forces in the horizontal direction, since the centripetal force points toward the center of the circular curve. Show that \newline
+
+\[
+|\mathbf{\text{F}}_{\text{cent}|}=|\mathbf{\text{N}}|\, \sin \, \theta +|\mathbf{\text{f}}|\, \cos \, \theta .
+\]
+
+\newline  Conclude that \newline
+
+\[
+|\mathbf{\text{F}}_{\text{cent}|}=\dfrac{\sin \, \theta +\mu \, \cos \, \theta}{\cos \, \theta -\mu \, \sin \, \theta}mg.
+\]
+\item Show that $\text{v}_{\max}^{2}=((\sin \, \theta +\mu \, \cos \, \theta )/(\cos \, \theta -\mu \, \sin \, \theta ))gR.$ Conclude that the maximum speed does not actually depend on the mass of the car. \newline Now that we have a formula relating the maximum speed of the car and the banking angle, we are in a position to answer the questions like the one posed at the beginning of the project. \newline The Bristol Motor Speedway is a NASCAR short track in Bristol, Tennessee. The track has the approximate shape shown in Figure \ref{fig-3-22}. Each end of the track is approximately semicircular, so when cars make turns they are traveling along an approximately circular curve. If a car takes the inside track and speeds along the bottom of turn 1, the car travels along a semicircle of radius approximately 211 ft with a banking angle of 24°. If the car decides to take the outside track and speeds along the top of turn 1, then the car travels along a semicircle with a banking angle of 28°. (The track has variable angle banking.)
+\end{enumerate}
+
+\rasterfigure{fig-3-22}{fig-3-22.jpg}{At the Bristol Motor Speedway, Bristol, Tennessee (a), the turns have an inner radius of about 211 ft and a width of 40 ft (b). (credit: part (a) photo by Raniel Diaz, Flickr)}{This figure has two graphics. The first is a picture of a raceway. There are cars on the track and fans in the stands. The second graphic is an oval drawing of a raceway. The inner radius of a curve is labeled “211 ft” and the width of the radius is labeled “40 ft”.}
+
+The coefficient of friction for a normal tire in dry conditions is approximately 0.7. Therefore, we assume the coefficient for a NASCAR tire in dry conditions is approximately 0.98.
+
+Before answering the following questions, note that it is easier to do computations in terms of feet and seconds, and then convert the answers to miles per hour as a final step.
+
+\begin{enumerate}
+\item In dry conditions, how fast can the car travel through the bottom of the turn without skidding?
+\item In dry conditions, how fast can the car travel through the top of the turn without skidding?
+\item In wet conditions, the coefficient of friction can become as low as 0.1. If this is the case, how fast can the car travel through the bottom of the turn without skidding?
+\item Suppose the measured speed of a car going along the outside edge of the turn is 105 mph. Estimate the coefficient of friction for the car’s tires.
+\end{enumerate}

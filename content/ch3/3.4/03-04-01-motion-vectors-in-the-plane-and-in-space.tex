@@ -1,0 +1,120 @@
+%---
+% chapter: 3
+% section: 4
+% subsection: 1
+% title: Motion Vectors in the Plane and in Space
+%---
+% Source: OpenStax Calculus Volume 3, section 3.4, https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Our starting point is using vector-valued functions to represent the position of an object as a function of time. All of the following material can be applied either to curves in the plane or to space curves. For example, when we look at the orbit of the planets, the curves defining these orbits all lie in a plane because they are elliptical. However, a particle traveling along a helix moves on a curve in three dimensions.
+
+\begin{definition}
+\boxnumber{}
+Let $\mathbf{\text{r}}(t)$ be a twice-differentiable vector-valued function of the parameter \emph{t} that represents the position of an object as a function of time. The \textbf{velocity vector} $\mathbf{\text{v}}(t)$ of the object is given by
+
+\[
+\text{Velocity}=\mathbf{\text{v}}(t)=\mathbf{r'}(t).
+\]
+
+The \textbf{acceleration vector} $\mathbf{\text{a}}(t)$ is defined to be
+
+\[
+\text{Acceleration}=\mathbf{\text{a}}(t)=\mathbf{v'}(t)=\mathbf{\text{r}{''}}(t).
+\]
+
+The \emph{speed} is defined to be
+
+\[
+\text{Speed}=v(t)=\| \mathbf{\text{v}}(t)\| =\| \mathbf{r'}(t)\| =\dfrac{ds}{dt}.
+\]
+\end{definition}
+
+Since $\mathbf{\text{r}}(t)$ can be in either two or three dimensions, these vector-valued functions can have either two or three components. In two dimensions, we define $\mathbf{\text{r}}(t)=x(t)\, \mathbf{\text{i}}+y(t)\, \mathbf{\text{j}}$ and in three dimensions $\mathbf{\text{r}}(t)=x(t)\, \mathbf{\text{i}}+y(t)\, \mathbf{\text{j}}+z(t)\, \mathbf{\text{k}}.$ Then the velocity, acceleration, and speed can be written as shown in the following table.
+
+\textbf{Quantity}
+
+\textbf{Two Dimensions}
+
+\textbf{Three Dimensions}
+
+Position
+
+$\mathbf{\text{r}}(t)=x(t)\, \mathbf{\text{i}}+y(t)\, \mathbf{\text{j}}$
+
+$\mathbf{\text{r}}(t)=x(t)\, \mathbf{\text{i}}+y(t)\, \mathbf{\text{j}}+z(t)\, \mathbf{\text{k}}$
+
+Velocity
+
+$\mathbf{\text{v}}(t)=x'(t)\, \mathbf{\text{i}}+y'(t)\, \mathbf{\text{j}}$
+
+$\mathbf{\text{v}}(t)=x'(t)\, \mathbf{\text{i}}+y'(t)\, \mathbf{\text{j}}+z'(t)\, \mathbf{\text{k}}$
+
+Acceleration
+
+$\mathbf{\text{a}}(t)=x''(t)\, \mathbf{\text{i}}+y''(t)\, \mathbf{\text{j}}$
+
+$\mathbf{\text{a}}(t)=x''(t)\, \mathbf{\text{i}}+y''(t)\, \mathbf{\text{j}}+z''(t)\, \mathbf{\text{k}}$
+
+Speed
+
+$v(t)=\sqrt{{(x'(t))}^{2}+{(y'(t))}^{2}}$
+
+$v(t)=\sqrt{{(x'(t))}^{2}+{(y'(t))}^{2}+{(z'(t))}^{2}}$
+
+Table  3.4   Formulas for Position, Velocity, Acceleration, and Speed
+
+\begin{example}[Studying Motion Along a Parabola]
+\boxnumber{3.14}
+\label{ex-3-14}
+A particle moves in a parabolic path defined by the vector-valued function $\mathbf{\text{r}}(t)=t^{2}\mathbf{\text{i}}+\sqrt{5-t^{2}}\mathbf{\text{j}},$ where \emph{t} measures time in seconds.
+
+\begin{enumerate}[a.]
+\item Find the velocity, acceleration, and speed as functions of time.
+\item Sketch the curve along with the velocity vector at time $t=1.$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item We use \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169738144149}{Equation 3.20}, \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169738166350}{Equation 3.21}, and \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169737947455}{Equation 3.22}: \newline
+
+\[
+\begin{array}{rll} \mathbf{\text{v}}(t) & = & \mathbf{r'}(t)=2t\, \mathbf{\text{i}}-\dfrac{t}{\sqrt{5-t^{2}}}\mathbf{\text{j}} \\ \mathbf{\text{a}}(t) & = & \mathbf{v'}(t)=2\mathbf{\text{i}}-5{(5-t^{2})}^{-\frac{3}{2}}\mathbf{\text{j}} \\ v(t) & = & \| \mathbf{r'}(t)\| \\ & = & \sqrt{{(2t)}^{2}+{\left( -\dfrac{t}{\sqrt{5-t^{2}}} \right) }^{2}} \\ & = & \sqrt{4t^{2}+\dfrac{t^{2}}{5-t^{2}}} \\ & = & \sqrt{\dfrac{21t^{2}-4t^{4}}{5-t^{2}}}. \end{array}
+\]
+\item The graph of $\mathbf{\text{r}}(t)=t^{2}\mathbf{\text{i}}+\sqrt{5-t^{2}}\mathbf{\text{j}}$ is a portion of a parabola (Figure \ref{fig-3-11}). The velocity vector at $t=1$ is \newline
+
+\[
+\mathbf{\text{v}}(1)=\mathbf{r'}(1)=2(1)\, \mathbf{\text{i}}-\dfrac{1}{\sqrt{5-{(1)}^{2}}}\mathbf{\text{j}}=2\mathbf{\text{i}}-\dfrac{1}{2}\mathbf{\text{j}}
+\]
+
+\newline  and the acceleration vector at $t=1$ is \newline
+
+\[
+\mathbf{\text{a}}(1)=\mathbf{v'}(1)=2\mathbf{\text{i}}-5{(5-{(1)}^{2})}^{-3/2}\mathbf{\text{j}}=2\mathbf{\text{i}}-\dfrac{5}{8}\mathbf{\text{j}}.
+\]
+
+\newline  Notice that the velocity vector is tangent to the path, as is always the case. \newline
+
+\rasterfigure{fig-3-11}{fig-3-11.jpg}{This graph depicts the velocity vector at time $t=1$ for a particle moving in a parabolic path.}{This figure is the graph of a curve in the first quadrant. The curve begins on the y axis slightly above y=2 and decreases to the x-axis at x=5. On the curve is a tangent vector labeled “v(1)” and is pointing towards the x-axis.}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.14}
+\label{cp-3-14}
+A particle moves in a path defined by the vector-valued function $\mathbf{\text{r}}(t)=(t^{2}-3t)\, \mathbf{\text{i}}+(2t-4)\, \mathbf{\text{j}}+(t+2)\mathbf{\text{k}},$ where \emph{t} measures time in seconds and where distance is measured in feet. Find the velocity, acceleration, and speed as functions of time.
+\begin{solution}
+$\begin{array}{l} \mathbf{\text{v}}(t)=\mathbf{r'}(t)=(2t-3)\, \mathbf{\text{i}}+2\mathbf{\text{j}}+\mathbf{\text{k}} \\ \mathbf{\text{a}}(t)=\mathbf{v'}(t)=2\mathbf{\text{i}} \\ v(t)=\| \mathbf{r'}(t)\| =\sqrt{{(2t-3)}^{2}+2^{2}+1^{2}}=\sqrt{4t^{2}-12t+14} \end{array}$
+
+The units for velocity and speed are feet per second, and the units for acceleration are feet per second squared.
+\end{solution}
+\end{exercise}
+
+To gain a better understanding of the velocity and acceleration vectors, imagine you are driving along a curvy road. If you do not turn the steering wheel, you would continue in a straight line and run off the road. The speed at which you are traveling when you run off the road, coupled with the direction, gives a vector representing your velocity, as illustrated in the following figure.
+
+\rasterfigure{fig-3-12}{fig-3-12.jpg}{At each point along a road traveled by a car, the velocity vector of the car is tangent to the path traveled by the car.}{This figure represents a curving road. On the road is a car. At the car there are two vectors. The first vector is tangent to the back of the car. The second vector comes out of the front of the car in the direction the car is heading. Both of the vectors are labeled “velocity vectors”.}
+
+However, the fact that you must turn the steering wheel to stay on the road indicates that your velocity is always changing (even if your speed is not) because your \emph{direction} is constantly changing to keep you on the road. As you turn to the right, your acceleration vector also points to the right. As you turn to the left, your acceleration vector points to the left. This indicates that your velocity and acceleration vectors are constantly changing, regardless of whether your actual speed varies (Figure \ref{fig-3-13}).
+
+\rasterfigure{fig-3-13}{fig-3-13.jpg}{The dashed line represents the trajectory of an object (a car, for example). The acceleration vector points toward the inside of the turn at all times.}{This figure is a car. The path the car is traveling is an increasing curve represented by a dotted line. The center of the car is labeled “tsub0” on the curve. From this point there are two vectors that are orthogonal to each other. The first vector is asubt and the second vector is asubn. In between these two vectors is a vector labeled “a”. It has angle theta between vector a and asubt.}

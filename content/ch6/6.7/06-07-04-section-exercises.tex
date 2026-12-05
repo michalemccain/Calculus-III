@@ -1,0 +1,409 @@
+%---
+% chapter: 6
+% section: 7
+% subsection: 4
+% title: Section 6.7 Exercises
+%---
+% Source: OpenStax Calculus Volume 3, section 6.7, https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+For the following exercises, without using Stokes’ theorem, calculate directly both the flux of $\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}}$ over the given surface and the circulation integral around its boundary, assuming all boundaries have positive orientation.
+
+\begin{exercise}
+\boxnumber{326}
+\label{exr-6-7-326}
+$\mathbf{\text{F}}(x,y,z)=y^{2}\mathbf{\text{i}}+z^{2}\mathbf{\text{j}}+x^{2}\mathbf{\text{k}};$ \emph{S} is the first-octant portion of plane $x+y+z=1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{327}
+\label{exr-6-7-327}
+$\mathbf{\text{F}}(x,y,z)=z\mathbf{\text{i}}+x\mathbf{\text{j}}+y\mathbf{\text{k}};$ \emph{S} is hemisphere $z={(a^{2}-x^{2}-y^{2})}^{1/2}.$
+\begin{solution}
+$\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS=\pi a^{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{328}
+\label{exr-6-7-328}
+$\mathbf{\text{F}}(x,y,z)=y^{2}\mathbf{\text{i}}+2x\mathbf{\text{j}}+5\mathbf{\text{k}};$ \emph{S} is hemisphere $z={(4-x^{2}-y^{2})}^{1/2}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{329}
+\label{exr-6-7-329}
+$\mathbf{\text{F}}(x,y,z)=z\mathbf{\text{i}}+2x\mathbf{\text{j}}+3y\mathbf{\text{k}};$ \emph{S} is upper hemisphere $z=\sqrt{9-x^{2}-y^{2}}.$
+\begin{solution}
+$\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS=18\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{330}
+\label{exr-6-7-330}
+$\mathbf{\text{F}}(x,y,z)=(x+2z)\mathbf{\text{i}}+(y-x)\mathbf{\text{j}}+(z-y)\mathbf{\text{k}};$ \emph{S} is a triangular region with vertices (3, 0, 0), (0, 3/2, 0), and (0, 0, 3).
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{331}
+\label{exr-6-7-331}
+$\mathbf{\text{F}}(x,y,z)=2y\mathbf{\text{i}}-6z\mathbf{\text{j}}+3x\mathbf{\text{k}};$ \emph{S} is a portion of paraboloid $z=4-x^{2}-y^{2}$ and is above the \emph{xy}-plane.
+\begin{solution}
+$\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS=-8\pi$
+\end{solution}
+\end{exercise}
+
+For the following exercises, use Stokes’ theorem to evaluate $\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS$ for the vector fields and surface.
+
+\begin{exercise}
+\boxnumber{332}
+\label{exr-6-7-332}
+$\mathbf{\text{F}}(x,y,z)=xy\mathbf{\text{i}}-z\mathbf{\text{j}}$ and \emph{S} is the surface of the cube $0\le x\le 1,0\le y\le 1,0\le z\le 1,$ except for the face where $z=0,$ and using the outward unit normal vector.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{333}
+\label{exr-6-7-333}
+$\mathbf{\text{F}}(x,y,z)=xy\mathbf{\text{i}}+x^{2}\mathbf{\text{j}}+z^{2}\mathbf{\text{k}};$ and \emph{S} is the part of paraboloid $z=x^{2}+y^{2}$ below plane $z=y,$ and using the outward normal vector.
+\begin{solution}
+$\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{334}
+\label{exr-6-7-334}
+$\mathbf{\text{F}}(x,y,z)=4y\mathbf{\text{i}}+z\mathbf{\text{j}}+2y\mathbf{\text{k}}$ and \emph{S} is the part of sphere $x^{2}+y^{2}+z^{2}=4$ above plane $z=0,$ and using the outward normal vector
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{335}
+\label{exr-6-7-335}
+Use Stokes’ theorem to evaluate $\int _{C}[2xy^{2}zdx+2x^{2}yzdy+(x^{2}y^{2}-2z)dz],$ where \emph{C} is the curve given by $x=\cos \, t,y=\sin \, t,z=\sin \, t,0\le t\le 2\pi ,$ traversed in the direction of increasing \emph{t}.
+
+\rasterimage{image-6-7-2.jpg}{A vector field in three dimensional space. The arrows are larger the further they are from the x, y plane. The arrows curve up from below the x, y plane and slightly above it. The rest tend to curve down and horizontally. An oval-shaped curve is drawn through the middle of the space.}
+\begin{solution}
+$\int _{C}\mathbf{F}\cdot d\mathbf{r}=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{336}
+\label{exr-6-7-336}
+\textbf{[T]} Use a computer algebraic system (CAS) and Stokes’ theorem to approximate line integral $\int _{C}(ydx+zdy+xdz),$ where \emph{C} is the intersection of plane $x+y=2$ and surface $x^{2}+y^{2}+z^{2}=2(x+y),$ traversed counterclockwise viewed from the origin.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{337}
+\label{exr-6-7-337}
+\textbf{[T]} Use a CAS and Stokes’ theorem to approximate line integral $\int _{C}(3ydx+2zdy-5xdz),$ where \emph{C} is the intersection of the \emph{xy}-plane and hemisphere $z=\sqrt{1-x^{2}-y^{2}},$ traversed counterclockwise viewed from the top—that is, from the positive \emph{z}-axis toward the \emph{xy}-plane.
+\begin{solution}
+$\int _{s}\mathbf{F}\cdot d\mathbf{r}=-3\pi\approx -9.4248$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{338}
+\label{exr-6-7-338}
+\textbf{[T]} Use a CAS and Stokes’ theorem to approximate line integral $\int _{C}[(1+y)zdx+(1+z)xdy+(1+x)ydz],$ where \emph{C} is a triangle with vertices $(1,0,0),$ $(0,1,0),$ and $(0,0,1)$ oriented counterclockwise.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{339}
+\label{exr-6-7-339}
+Use Stokes’ theorem to evaluate $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=e^{xy}\cos \, z\mathbf{\text{i}}+x^{2}z\mathbf{\text{j}}+xy\mathbf{\text{k}},$ and \emph{S} is half of sphere $x=\sqrt{1-y^{2}-z^{2}},$ oriented out toward the positive \emph{x}-axis.
+\begin{solution}
+$\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{340}
+\label{exr-6-7-340}
+\textbf{[T]} Use a CAS and Stokes’ theorem to evaluate $\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS,$ where $\mathbf{\text{F}}(x,y,z)=x^{2}y\mathbf{\text{i}}+xy^{2}\mathbf{\text{j}}+z^{3}\mathbf{\text{k}}$ and \emph{S} is the curve of the part of plane $3x+2y+z=6$ above cylinder $x^{2}+y^{2}=4,$ oriented clockwise when viewed from above.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{341}
+\label{exr-6-7-341}
+\textbf{[T]} Use a CAS and Stokes’ theorem to evaluate $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=\left( \sin (y+z)-yx^{2}-\frac{y^{3}}{3} \right) \mathbf{\text{i}}+x\, \cos (y+z)\mathbf{\text{j}}+\cos (2y)\mathbf{\text{k}}$ and \emph{S} consists of the top and the four sides but not the bottom of the cube with vertices $({\pm}1,{\pm}1,{\pm}1),$ oriented outward.
+\begin{solution}
+$\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=2.6667$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{342}
+\label{exr-6-7-342}
+\textbf{[T]} Use a CAS and Stokes’ theorem to evaluate $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=z^{2}\mathbf{\text{i}}-3xy\mathbf{\text{j}}+x^{3}y^{3}\mathbf{\text{k}}$ and \emph{S} is the top part of $z=5-x^{2}-y^{2}$ above plane $z=1,$ and \emph{S} is oriented upward.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{343}
+\label{exr-6-7-343}
+Use Stokes’ theorem to evaluate $\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS,$ where $\mathbf{\text{F}}(x,y,z)=z^{2}\mathbf{\text{i}}+y^{2}\mathbf{\text{j}}+x\mathbf{\text{k}}$ and \emph{S} is a triangle with vertices (1, 0, 0), (0, 1, 0) and (0, 0, 1) with upward orientation.
+\begin{solution}
+$\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS=-\frac{1}{6}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{344}
+\label{exr-6-7-344}
+Use Stokes’ theorem to evaluate line integral $\int _{C}(zdx+xdy+ydz),$ where \emph{C} is a triangle with vertices (3, 0, 0), (0, 0, 2), and (0, 6, 0) traversed in the given order.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{345}
+\label{exr-6-7-345}
+Use Stokes’ theorem to evaluate $\int _{C}\left( \dfrac{1}{2}y^{2}dx+zdy+xdz \right) ,$ where \emph{C} is the curve of intersection of plane $x+z=1$ and ellipsoid $x^{2}+2y^{2}+z^{2}=1,$ oriented clockwise from the origin.
+
+\rasterimage{image-6-7-3.jpg}{A diagram of an intersecting plane and ellipsoid in three dimensional space. There is an orange curve drawn to show the intersection.}
+\begin{solution}
+$\int _{C}\left( \dfrac{1}{2}y^{2}dx+zdy+xdz \right) =-\frac{\pi}{4}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{346}
+\label{exr-6-7-346}
+Use Stokes’ theorem to evaluate $\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS,$ where $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+y^{2}\mathbf{\text{j}}+ze^{xy}\mathbf{\text{k}}$ and \emph{S} is the part of surface $z=1-x^{2}-2y^{2}$ with $z\ge 0,\,$ oriented upward.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{347}
+\label{exr-6-7-347}
+Use Stokes’ theorem to evaluate $\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS,$ for vector field $\mathbf{\text{F}}(x,y,z)=z\mathbf{\text{i}}+3x\mathbf{\text{j}}+2z\mathbf{\text{k}}$ where \emph{S} is surface $z=1-x^{2}-y^{2},z\ge 0,$ \emph{C} is boundary circle $x^{2}+y^{2}=1,$ and \emph{S} is oriented in the positive \emph{z}-direction.
+\begin{solution}
+$\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS=3\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{348}
+\label{exr-6-7-348}
+Use Stokes’ theorem to evaluate $\iint _{S}(\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}})dS,$ for vector field $\mathbf{\text{F}}(x,y,z)=-\frac{3}{2}y^{2}\mathbf{\text{i}}-2xy\mathbf{\text{j}}+yz\mathbf{\text{k}},$ where \emph{S} is that part of the surface of plane $x+y+z=1$ contained within triangle \emph{C} with vertices (1, 0, 0), (0, 1, 0), and (0, 0, 1), traversed counterclockwise as viewed from above.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{349}
+\label{exr-6-7-349}
+A certain closed path \emph{C} in plane $2x+2y+z=1$ is known to project onto unit circle $x^{2}+y^{2}=1$ in the \emph{xy}-plane. Let \emph{c} be a constant and let $\mathbf{\text{R}}(x,y,z)=x\mathbf{\text{i}}+y\mathbf{\text{j}}+z\mathbf{\text{k}}.$ Use Stokes’ theorem to evaluate $\int _{C}^{}(c\mathbf{\text{k}}\, \times \, \mathbf{\text{R}})\cdot d\mathbf{\text{r}}.$
+\begin{solution}
+$\int _{C}^{}(c\mathbf{\text{k}}\, \times \, \mathbf{\text{R}})\cdot d\text{r}=2\pi c$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{350}
+\label{exr-6-7-350}
+Use Stokes’ theorem and let \emph{C} be the boundary of surface $z=x^{2}+y^{2}$ with $0\le x\le 2$ and $0\le y\le 1,$ oriented with upward facing normal. Define
+
+\[
+\mathbf{\text{F}}(x,y,z)=[\sin (x^{3})+xz]\mathbf{\text{i}}+(x-yz)\mathbf{\text{j}}+\cos (z^{4})\mathbf{\text{k}}\, \text{and evaluate}\, \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{351}
+\label{exr-6-7-351}
+Let \emph{S} be hemisphere $x^{2}+y^{2}+z^{2}=4$ with $z\ge 0,$ oriented upward. Let $\mathbf{\text{F}}(x,y,z)=x^{2}e^{yz}\mathbf{\text{i}}+y^{2}e^{xz}\mathbf{\text{j}}+z^{2}e^{xy}\mathbf{\text{k}}$ be a vector field. Use Stokes’ theorem to evaluate $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}.$
+\begin{solution}
+$\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{352}
+\label{exr-6-7-352}
+Let $\mathbf{\text{F}}(x,y,z)=xy\mathbf{\text{i}}+(e^{z^{2}}+y)\mathbf{\text{j}}+(x+y)\mathbf{\text{k}}$ and let \emph{S} be the graph of function $y=\frac{x^{2}}{9}+\frac{z^{2}}{9}-1$ with $y\le 0$ oriented so that the normal vector of \emph{S} has a positive \emph{j} component. Use Stokes’ theorem to compute integral $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{353}
+\label{exr-6-7-353}
+Use Stokes’ theorem to evaluate $\int _{C}\mathbf{F}\cdot d\mathbf{r}$ where $\mathbf{\text{F}}(x,y,z)=y\mathbf{\text{i}}+z\mathbf{\text{j}}+x\mathbf{\text{k}}$ and \emph{C} is a triangle with vertices (0, 0, 0), (2, 0, 0) and $(0,-2,2)$ oriented counterclockwise when viewed from above.
+\begin{solution}
+$\int _{C}\mathbf{F}\cdot d\mathbf{r}=-4$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{354}
+\label{exr-6-7-354}
+Use the surface integral in Stokes’ theorem to calculate the circulation of field \textbf{F}, $\mathbf{\text{F}}(x,y,z)=x^{2}y^{3}\mathbf{\text{i}}+\mathbf{\text{j}}+z\mathbf{\text{k}}$ around \emph{C}, which is the intersection of cylinder $x^{2}+y^{2}=4$ and hemisphere $x^{2}+y^{2}+z^{2}=16,z\ge 0,$ oriented counterclockwise when viewed from above.
+
+\rasterimage{image-6-7-4.jpg}{A diagram in three dimensions of a vector field and the intersection of a sylinder and hemisphere. The arrows are horizontal and have negative x components for negative y components and have positive x components for positive y components. The curve of intersection between the hemisphere and cylinder is drawn in blue.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{355}
+\label{exr-6-7-355}
+Use Stokes’ theorem to compute $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=\mathbf{\text{i}}+xy^{2}\mathbf{\text{j}}+xy^{2}\mathbf{\text{k}}$ and \emph{S} is a part of plane $y+z=2$ inside cylinder $x^{2}+y^{2}=1$ and oriented upward.
+
+\rasterimage{image-6-7-5.jpg}{A diagram of a vector field in three dimensional space showing the intersection of a plane and a cylinder. The curve where the plane and cylinder intersect is drawn in blue.}
+\begin{solution}
+$\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{356}
+\label{exr-6-7-356}
+Use Stokes’ theorem to evaluate $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=-y^{2}\mathbf{\text{i}}+x\mathbf{\text{j}}+z^{2}\mathbf{\text{k}}$ and \emph{S} is the part of plane $x+y+z=1$ in the first octant and oriented upward $x\ge 0,\, y\ge 0,\, z\ge 0.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{357}
+\label{exr-6-7-357}
+Let $\mathbf{\text{F}}(x,y,z)=xy\mathbf{\text{i}}+2z\mathbf{\text{j}}-2y\mathbf{\text{k}}$ and let \emph{C} be the intersection of plane $x+z=5$ and cylinder $x^{2}+y^{2}=9,$ which is oriented counterclockwise when viewed from the top. Compute the line integral of \textbf{F} over \emph{C} using Stokes’ theorem.
+\begin{solution}
+$\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=-36\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{358}
+\label{exr-6-7-358}
+\textbf{[T]} Use a CAS and let $\mathbf{\text{F}}(x,y,z)=xy^{2}\mathbf{\text{i}}+(yz-x)\mathbf{\text{j}}+e^{yxz}\mathbf{\text{k}}.$ Use Stokes’ theorem to compute the surface integral of curl \textbf{F} over surface \emph{S} with inward orientation consisting of cube $[0,1]\, \times \, [0,1]\, \times \, [0,1]$ with the right side missing.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{359}
+\label{exr-6-7-359}
+Let \emph{S} be ellipsoid $\frac{x^{2}}{4}+\frac{y^{2}}{9}+z^{2}=1$ oriented outward and let \textbf{F} be a vector field with component functions that have continuous partial derivatives. Compute $\iint _{s}\text{curl }\mathbf{F}\cdot d\mathbf{S}$
+\begin{solution}
+$\iint _{S}\text{curl}\, \mathbf{F}\cdot d\mathbf{S}=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{360}
+\label{exr-6-7-360}
+Let \emph{S} be the part of paraboloid $z=9-x^{2}-y^{2}$ with $z\ge 0$ oriented upward. Verify Stokes’ theorem for vector field $\mathbf{\text{F}}(x,y,z)=3z\mathbf{\text{i}}+4x\mathbf{\text{j}}+2y\mathbf{\text{k}}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{361}
+\label{exr-6-7-361}
+\textbf{[T]} Use a CAS and Stokes’ theorem to evaluate $\int _{C}\mathbf{F}\cdot d\mathbf{r}$ if $\mathbf{\text{F}}(x,y,z)=(3z-\sin \, x)\mathbf{\text{i}}+(x^{2}+e^{y})\mathbf{\text{j}}+(y^{3}-\cos \, z)\mathbf{\text{k}},$ where \emph{C} is the curve given by $x=\cos \, t,y=\sin \, t,z=1;0\le t\le 2\pi .$
+\begin{solution}
+$\int _{C}\mathbf{F}\cdot d\mathbf{r}=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{362}
+\label{exr-6-7-362}
+\textbf{[T]} Use a CAS and Stokes’ theorem to evaluate $\iint _{S}\text{curl}\mathbf{F}\cdot d\mathbf{S},$ where $\mathbf{\text{F}}(x,y,z)=2y\mathbf{\text{i}}+e^{z}\mathbf{\text{j}}-\arctan \, x\mathbf{\text{k}}$ with \emph{S} as a portion of paraboloid $z=4-x^{2}-y^{2}$ cut off by the \emph{xy}-plane oriented upward.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{363}
+\label{exr-6-7-363}
+\textbf{[T]} Use a CAS to evaluate $\iint _{S}\text{curl}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=2z\mathbf{\text{i}}+3x\mathbf{\text{j}}+5y\mathbf{\text{k}}$ and \textbf{\emph{S}} is the surface parametrically by $\mathbf{\text{r}}(r,\theta )=r\, \cos \, \theta \mathbf{\text{i}}+r\, \sin \, \theta \mathbf{\text{j}}+(4-r^{2})\mathbf{\text{k}}$ $(0\le \theta \le 2\pi ,\, 0\le r\le 3).$
+\begin{solution}
+$\iint _{S}\text{curl}(\mathbf{\text{F}})\cdot d\mathbf{\text{S}}=84.8230$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{364}
+\label{exr-6-7-364}
+Let \emph{S} be paraboloid $z=a(1-x^{2}-y^{2}),$ for $z\ge 0,$ where $a>0$ is a real number. Let $\mathbf{\text{F}}=\langle x-y,y+z,z-x\rangle .$ For what value(s) of \emph{a} (if any) does $\iint _{S}\text{curl}\ \mathbf{F}\cdot d\mathbf{S}$ have its maximum value?
+\end{exercise}
+
+For the following application exercises, the goal is to evaluate $A=\iint _{S}\text{curl}\ \mathbf{F}\cdot d\mathbf{S}$ where $\mathbf{\text{F}}=\langle xz,-xz,xy\rangle$ and \emph{S} is the upper half of ellipsoid $x^{2}+y^{2}+8z^{2}=1,\, \text{where}\, z\ge 0.$
+
+\begin{exercise}
+\boxnumber{365}
+\label{exr-6-7-365}
+Evaluate a surface integral over a more convenient surface to find the value of \emph{A}.
+\begin{solution}
+$A=\iint _{S}\text{curl}\ \mathbf{F}\cdot d\mathbf{S}=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{366}
+\label{exr-6-7-366}
+Evaluate \emph{A} using a line integral.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{367}
+\label{exr-6-7-367}
+Take paraboloid $z=x^{2}+y^{2},$ for $0\le z\le 4,$ and slice it with plane $y=0.$ Let \emph{S} be the surface that remains for $y\ge 0,$ including the planar surface in the \emph{xz}-plane. Let \emph{C} be the semicircle and line segment that bounded the cap of \emph{S} in plane $z=4$ with counterclockwise orientation. Let $\mathbf{\text{F}}=\langle 2z+y,2x+z,2y+x\rangle .$ Evaluate $\iint _{S}\text{curl}\ \mathbf{F}\cdot d\mathbf{S}$
+
+\rasterimage{image-6-7-6.jpg}{A diagram of a vector field in three dimensional space where a paraboloid with vertex at the origin, plane at y=0, and plane at z=4 intersect. The remaining surface is the half of a paraboloid under z=4 and above y=0.}
+\begin{solution}
+$\iint _{S}\text{curl}\ \mathbf{F}\cdot d\mathbf{S}=2\pi$
+\end{solution}
+\end{exercise}
+
+For the following exercises, let \emph{S} be the disk enclosed by curve
+
+$C:\mathbf{\text{r}}(t)=\langle \cos \, \varphi \, \cos \, t,\sin \, t,\sin \, \varphi \, \cos \, t\rangle ,$ for $0\le t\le 2\pi ,$ where $0\le \varphi \le \frac{\pi}{2}$ is a fixed angle.
+
+\begin{exercise}
+\boxnumber{368}
+\label{exr-6-7-368}
+What is the length of \emph{C} in terms of $\varphi ?$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{369}
+\label{exr-6-7-369}
+What is the circulation of \emph{C} of vector field $\mathbf{\text{F}}=\langle -y,-z,x\rangle$ as a function of $\varphi ?$
+\begin{solution}
+$C=\pi (\cos \, \varphi -\sin \, \varphi )$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{370}
+\label{exr-6-7-370}
+For what value of $\varphi$ is the circulation a maximum?
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{371}
+\label{exr-6-7-371}
+Circle \emph{C} in plane $x+y+z=8$ has radius 4 and center (2, 3, 3). Evaluate $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ for $\mathbf{F}=\langle 0,-z,2y\rangle ,$ where \emph{C} has a counterclockwise orientation when viewed from above.
+\begin{solution}
+$\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=48\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{372}
+\label{exr-6-7-372}
+Velocity field $\mathbf{\text{v}}=\langle 0,1-x^{2},0\rangle ,$ for $|x|\le 1\, \text{and}\, |z|\le 1,$ represents a horizontal flow in the \emph{y}-direction. Compute the curl of \textbf{v} in a clockwise rotation.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{373}
+\label{exr-6-7-373}
+Evaluate integral $\iint _{S}\text{curl}\ \mathbf{F}\cdot d\mathbf{S}$ where $\mathbf{\text{F}}=-xz\mathbf{\text{i}}+yz\mathbf{\text{j}}+xye^{z}\mathbf{\text{k}}$ and \emph{S} is the cap of paraboloid $z=5-x^{2}-y^{2}$ above plane $z=3,$ and \textbf{n} points in the positive \emph{z}-direction on \emph{S}.
+\begin{solution}
+$\iint _{S}\text{curl}\ \mathbf{F}\cdot d\mathbf{S}=0$
+\end{solution}
+\end{exercise}
+
+For the following exercises, use Stokes’ theorem to find the circulation of the following vector fields around any smooth, simple closed curve C.
+
+\begin{exercise}
+\boxnumber{374}
+\label{exr-6-7-374}
+$\mathbf{\text{F}}=\nabla (x\, \sin \, ye^{z})$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{375}
+\label{exr-6-7-375}
+$\mathbf{\text{F}}=\langle y^{2}z^{3},2xyz^{3},3xy^{2}z^{2}\rangle$
+\begin{solution}
+0
+\end{solution}
+\end{exercise}

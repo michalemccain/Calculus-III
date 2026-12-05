@@ -1,0 +1,138 @@
+%---
+% chapter: 1
+% section: 5
+% subsection: 2
+% title: Ellipses
+%---
+% Source: OpenStax Calculus Volume 3, section 1.5, https://openstax.org/books/calculus-volume-3/pages/1-5-conic-sections
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+An ellipse can also be defined in terms of distances. In the case of an ellipse, there are two foci (plural of focus), and two directrices (plural of directrix). We look at the directrices in more detail later in this section.
+
+\begin{definition}
+\boxnumber{}
+An \emph{ellipse} is the set of all points for which the sum of their distances from two fixed points (the foci) is constant.
+\end{definition}
+
+\rasterfigure{fig-1-48}{fig-1-48.jpg}{A typical ellipse in which the sum of the distances from any point on the ellipse to the foci is constant.}{An ellipse is drawn with center at the origin O, focal point F’ being (−c, 0) and focal point F being (c, 0). The ellipse has points P and P’ on the x axis and points Q and Q’ on the y axis. There are lines drawn from F’ to Q and F to Q. There are also lines drawn from F’ and F to a point A on the ellipse marked (x, y). The distance from O to Q and O to Q’ is marked b, and the distance from P to O and O to P’ is marked a.}
+
+A graph of a typical ellipse is shown in Figure \ref{fig-1-48}. In this figure the foci are labeled as $F$ and $F'.$ Both are the same fixed distance from the origin, and this distance is represented by the variable \emph{c}. Therefore the coordinates of $F$ are $(c,0)$ and the coordinates of $F'$ are $(-c,0).$ The points $P$ and $P'$ are located at the ends of the \textbf{major axis} of the ellipse, and have coordinates $(a,0)$ and $(-a,0),$ respectively. The major axis is always the longest distance across the ellipse, and can be horizontal or vertical. Thus, the length of the major axis in this ellipse is 2\emph{a.} Furthermore, $P$ and $P'$ are called the vertices of the ellipse. The points $Q$ and $Q'$ are located at the ends of the \textbf{minor axis} of the ellipse, and have coordinates $(0,b)$ and $(0,-b),$ respectively. The minor axis is the shortest distance across the ellipse. The minor axis is perpendicular to the major axis.
+
+According to the definition of the ellipse, we can choose any point on the ellipse and the sum of the distances from this point to the two foci is constant. Suppose we choose the point \emph{P.} Since the coordinates of point \emph{P} are $(a,0),$ the sum of the distances is
+
+\[
+d(P,F)+d(P,F')=(a-c)+(a+c)=2a.
+\]
+
+Therefore the sum of the distances from an arbitrary point \emph{A} with coordinates $(x,y)$ is also equal to 2\emph{a.} Using the distance formula, we get
+
+\[
+\begin{array}{rll} d(A,F)+d(A,F') & = & 2a \\ \sqrt{{(x-c)}^{2}+y^{2}}+\sqrt{{(x+c)}^{2}+y^{2}} & = & 2a. \end{array}
+\]
+
+Subtract the second radical from both sides and square both sides:
+
+\[
+\begin{array}{rll} \sqrt{{(x-c)}^{2}+y^{2}} & = & 2a-\sqrt{{(x+c)}^{2}+y^{2}} \\ {(x-c)}^{2}+y^{2} & = & 4a^{2}-4a\sqrt{{(x+c)}^{2}+y^{2}}+{(x+c)}^{2}+y^{2} \\ x^{2}-2cx+c^{2}+y^{2} & = & 4a^{2}-4a\sqrt{{(x+c)}^{2}+y^{2}}+x^{2}+2cx+c^{2}+y^{2} \\ -2cx & = & 4a^{2}-4a\sqrt{{(x+c)}^{2}+y^{2}}+2cx. \end{array}
+\]
+
+Now isolate the radical on the right-hand side and square again:
+
+\[
+\begin{array}{rll} -2cx & = & 4a^{2}-4a\sqrt{{(x+c)}^{2}+y^{2}}+2cx \\ 4a\sqrt{{(x+c)}^{2}+y^{2}} & = & 4a^{2}+4cx \\ \sqrt{{(x+c)}^{2}+y^{2}} & = & a+\dfrac{cx}{a} \\ {(x+c)}^{2}+y^{2} & = & a^{2}+2cx+\dfrac{c^{2}x^{2}}{a^{2}} \\ x^{2}+2cx+c^{2}+y^{2} & = & a^{2}+2cx+\dfrac{c^{2}x^{2}}{a^{2}} \\ x^{2}+c^{2}+y^{2} & = & a^{2}+\dfrac{c^{2}x^{2}}{a^{2}}. \end{array}
+\]
+
+Isolate the variables on the left-hand side of the equation and the constants on the right-hand side:
+
+\[
+\begin{array}{rll} x^{2}-\dfrac{c^{2}x^{2}}{a^{2}}+y^{2} & = & a^{2}-c^{2} \\ \dfrac{(a^{2}-c^{2})x^{2}}{a^{2}}+y^{2} & = & a^{2}-c^{2}. \end{array}
+\]
+
+Divide both sides by $a^{2}-c^{2}.$ This gives the equation
+
+\[
+\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{a^{2}-c^{2}}=1.
+\]
+
+If we refer back to Figure \ref{fig-1-48}, then the length of each of the two green line segments is equal to \emph{a}. This is true because the sum of the distances from the point \emph{Q} to the foci $F\, \text{and}\, F'$ is equal to 2\emph{a}, and the lengths of these two line segments are equal. This line segment forms a right triangle with hypotenuse length \emph{a} and leg lengths \emph{b} and \emph{c}. From the Pythagorean theorem, $c^{2}=b^{2}=a^{2}$ and $b^{2}+a^{2}=c^{2}.$ Therefore the equation of the ellipse becomes
+
+\[
+\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{b^{2}}=1.
+\]
+
+Finally, if the center of the ellipse is moved from the origin to a point $(h,k),$ we have the following standard form of an ellipse.
+
+\begin{theorem}[Equation of an Ellipse in Standard Form]
+\boxnumber{1.9}
+\label{thm-1-9}
+Consider the ellipse with center $(h,k),$ a horizontal major axis with length 2\emph{a}, and a vertical minor axis with length 2\emph{b}. Then the equation of this ellipse in standard form is
+
+\[
+\dfrac{{(x-h)}^{2}}{a^{2}}+\dfrac{{(y-k)}^{2}}{b^{2}}=1
+\]
+
+and the foci are located at $(h\pm c,k),$ where $c^{2}=a^{2}-b^{2}.$ The equations of the directrices are $x=h\pm \frac{a^{2}}{c}.$
+
+If the major axis is vertical, then the equation of the ellipse becomes
+
+\[
+\dfrac{{(x-h)}^{2}}{b^{2}}+\dfrac{{(y-k)}^{2}}{a^{2}}=1
+\]
+
+and the foci are located at $(h,k\pm c),$ where $c^{2}=a^{2}-b^{2}.$ The equations of the directrices in this case are $y=k\pm \frac{a^{2}}{c}.$
+\end{theorem}
+
+If the major axis is horizontal, then the ellipse is called horizontal, and if the major axis is vertical, then the ellipse is called vertical. The equation of an ellipse is in general form if it is in the form $Ax^{2}+By^{2}+Cx+Dy+E=0,$ where \emph{A} and \emph{B} are either both positive or both negative. To convert the equation from general to standard form, use the method of completing the square.
+
+\begin{example}[Finding the Standard Form of an Ellipse]
+\boxnumber{1.20}
+\label{ex-1-20}
+Put the equation $9x^{2}+4y^{2}-36x+24y+36=0$ into standard form and graph the resulting ellipse.
+\begin{solution}
+First subtract 36 from both sides of the equation:
+
+\[
+9x^{2}+4y^{2}-36x+24y=-36.
+\]
+
+Next group the \emph{x} terms together and the \emph{y} terms together, and factor out the common factor:
+
+\[
+\begin{array}{rll} (9x^{2}-36x)+(4y^{2}+24y) & = & -36 \\ 9(x^{2}-4x)+4(y^{2}+6y) & = & -36. \end{array}
+\]
+
+We need to determine the constant that, when added inside each set of parentheses, results in a perfect square. In the first set of parentheses, take half the coefficient of \emph{x} and square it. This gives ${\left( \frac{-4}{2} \right) }^{2}=4.$ In the second set of parentheses, take half the coefficient of \emph{y} and square it. This gives ${\left( \frac{6}{2} \right) }^{2}=9.$ Add these inside each pair of parentheses. Since the first set of parentheses has a 9 in front, we are actually adding 36 to the left-hand side. Similarly, we are adding 36 to the second set as well. Therefore the equation becomes
+
+\[
+\begin{array}{l} 9(x^{2}-4x+4)+4(y^{2}+6y+9)=-36+36+36 \\ 9(x^{2}-4x+4)+4(y^{2}+6y+9)=36. \end{array}
+\]
+
+Now factor both sets of parentheses and divide by 36:
+
+\[
+\begin{array}{rll} 9{(x-2)}^{2}+4{(y+3)}^{2} & = & 36 \\ \dfrac{9{(x-2)}^{2}}{36}+\dfrac{4{(y+3)}^{2}}{36} & = & 1 \\ \dfrac{{(x-2)}^{2}}{4}+\dfrac{{(y+3)}^{2}}{9} & = & 1. \end{array}
+\]
+
+The equation is now in standard form. Comparing this to \href{https://openstax.org/books/calculus-volume-3/pages/1-5-conic-sections#fs-id1167794136510}{Equation 1.14} gives $h=2,$ $k=-3,$ $a=3,$ and $b=2.$ This is a vertical ellipse with center at $(2,-3),$ major axis 6, and minor axis 4. The graph of this ellipse appears as follows.
+
+\rasterfigure{fig-1-49}{fig-1-49.jpg}{The ellipse in Example \ref{ex-1-20}.}{An ellipse is drawn with equation 9x2 + 4y2 – 36x + 24y + 36 = 0. It has center at (2, −3), touches the x axis at (2, 0), and touches the y axis at (0, −3).}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.19}
+\label{cp-1-19}
+Put the equation $9x^{2}+16y^{2}+18x-64y-71=0$ into standard form and graph the resulting ellipse.
+\begin{solution}
+$\frac{{(x+1)}^{2}}{16}+\frac{{(y-2)}^{2}}{9}=1$
+
+\rasterimage{image-1-5-3.jpg}{An ellipse is drawn with equation 9x2 + 16y2 + 18x – 64y − 71 = 0. It has center at (−1, 2), touches the x axis at (2, 0) and (−4, 0), and touches the y axis near (0, −1) and (0, 5).}
+\end{solution}
+\end{exercise}
+
+According to Kepler’s first law of planetary motion, the orbit of a planet around the Sun is an ellipse with the Sun at one of the foci as shown in Figure \ref{fig-1-50}(a). Because Earth’s orbit is an ellipse, the distance from the Sun varies throughout the year. A commonly held misconception is that Earth is closer to the Sun in the summer. In fact, in summer for the northern hemisphere, Earth is farther from the Sun than during winter. The difference in season is caused by the tilt of Earth’s axis in the orbital plane. Comets that orbit the Sun, such as Halley’s Comet, also have elliptical orbits, as do moons orbiting the planets and satellites orbiting Earth.
+
+Ellipses also have interesting reflective properties: A light ray emanating from one focus passes through the other focus after mirror reflection in the ellipse. The same thing occurs with a sound wave as well. The National Statuary Hall in the U.S. Capitol in Washington, DC, is a famous room in an elliptical shape as shown in Figure \ref{fig-1-50}(b). This hall served as the meeting place for the U.S. House of Representatives for almost fifty years. The location of the two foci of this semi-elliptical room are clearly identified by marks on the floor, and even if the room is full of visitors, when two people stand on these spots and speak to each other, they can hear each other much more clearly than they can hear someone standing close by. Legend has it that John Quincy Adams had his desk located on one of the foci and was able to eavesdrop on everyone else in the House without ever needing to stand. Although this makes a good story, it is unlikely to be true, because the original ceiling produced so many echoes that the entire room had to be hung with carpets to dampen the noise. The ceiling was rebuilt in 1902 and only then did the now-famous whispering effect emerge. Another famous whispering gallery—the site of many marriage proposals—is in Grand Central Station in New York City.
+
+\rasterfigure{fig-1-50}{fig-1-50.jpg}{(a) Earth’s orbit around the Sun is an ellipse with the Sun at one focus. (b) Statuary Hall in the U.S. Capitol is a whispering gallery with an elliptical cross section.}{There are two figures labeled a and b. In figure a, the earth is drawn orbiting the sun, with January and July marked. The distance from the sun to the earth marked January is 147 million km, while the distance from the sun to the earth marked July is 152 million miles. In figure b, a room is shown with curved walls.}

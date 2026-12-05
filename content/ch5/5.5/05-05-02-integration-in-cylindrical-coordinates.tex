@@ -1,0 +1,273 @@
+%---
+% chapter: 5
+% section: 5
+% subsection: 2
+% title: Integration in Cylindrical Coordinates
+%---
+% Source: OpenStax Calculus Volume 3, section 5.5, https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Triple integrals can often be more readily evaluated by using cylindrical coordinates instead of rectangular coordinates. Some common equations of surfaces in rectangular coordinates along with corresponding equations in cylindrical coordinates are listed in \href{https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates#fs-id1167793262531}{Table 5.1}. These equations will become handy as we proceed with solving problems using triple integrals.
+
+Circular cylinder
+
+Circular cone
+
+Sphere
+
+Paraboloid
+
+Rectangular
+
+$x^{2}+y^{2}=c^{2}$
+
+$z^{2}=c^{2}(x^{2}+y^{2})$
+
+$x^{2}+y^{2}+z^{2}=c^{2}$
+
+$z=c(x^{2}+y^{2})$
+
+Cylindrical
+
+$r=c$
+
+$z=cr$
+
+$r^{2}+z^{2}=c^{2}$
+
+$z=cr^{2}$
+
+Table  5.1   Equations of Some Common Shapes
+
+As before, we start with the simplest bounded region $B$ in $\mathbb{R}^{3},$ to describe in cylindrical coordinates, in the form of a cylindrical box, $B=\{(r,\theta ,z)|a\le r\le b,\alpha \le \theta \le \beta ,c\le z\le d\}$ (Figure \ref{fig-5-51}). Suppose we divide each interval into $l,m\, \text{and}\, n$ subdivisions such that ${\Delta}r=\frac{b-a}{l},{\Delta}\theta =\frac{\beta -\alpha}{m},$ and ${\Delta}z=\frac{d-c}{n}.$ Then we can state the following definition for a triple integral in cylindrical coordinates.
+
+\rasterfigure{fig-5-51}{fig-5-51.jpg}{A cylindrical box $B$ described by cylindrical coordinates.}{In cylindrical box is shown with its projection onto the polar coordinate plane with inner radius a, outer radius b, and sides defined by theta = alpha and beta. The cylindrical box B starts at height c and goes to height d with the rest of the values the same as the projection onto the plane.}
+
+\begin{definition}
+\boxnumber{}
+Consider the cylindrical box (expressed in cylindrical coordinates)
+
+\[
+B=\{(r,\theta ,z)|a\le r\le b,\alpha \le \theta \le \beta ,c\le z\le d\}.
+\]
+
+If the function $f(r,\theta ,z)$ is continuous on $B$ and if $(r_{ijk}^{*},\theta _{ijk}^{*},z_{ijk}^{*})$ is any sample point in the cylindrical subbox $B_{ijk}=[r_{i-1},r_{i}]\, \times \, [\theta _{j-1},\theta _{j}]\, \times \, [z_{k-1},z_{k}]$ (Figure \ref{fig-5-51}), then we can define the \textbf{triple integral in cylindrical coordinates} as the limit of a triple Riemann sum, provided the following limit exists:
+
+\[
+\lim _{l,m,n\to \infty}\sum _{i=1}^{l}\sum _{j=1}^{m}\sum _{k=1}^{n}f(r_{ijk}^{*},\theta _{ijk}^{*},z_{ijk}^{*})r_{ijk}^{*}{\Delta}r{\Delta}\theta {\Delta}z.
+\]
+\end{definition}
+
+Note that if $g(x,y,z)$ is the function in rectangular coordinates and the box $B$ is expressed in rectangular coordinates, then the triple integral $\iiint _{B}g(x,y,z)dV$ is equal to the triple integral $\iiint _{B}g(r\, \cos \, \theta ,r\, \sin \, \theta ,z)r\, dr\, d\theta \, dz$ and we have
+
+\[
+\iiint _{B}g(x,y,z)dV=\iiint _{B}g(r\, \cos \, \theta ,r\, \sin \, \theta ,z)r\, dr\, d\theta \, dz=\iiint _{B}f(r,\theta ,z)r\, dr\, d\theta \, dz.
+\]
+
+As mentioned in the preceding section, all the properties of a double integral work well in triple integrals, whether in rectangular coordinates or cylindrical coordinates. They also hold for iterated integrals. To reiterate, in cylindrical coordinates, Fubini’s theorem takes the following form:
+
+\begin{theorem}[Fubini’s Theorem in Cylindrical Coordinates]
+\boxnumber{5.12}
+\label{thm-5-12}
+Suppose that $g(x,y,z)$ is continuous on a portion of a circular cylinder $B,$ which when described in cylindrical coordinates looks like $B=\{(r,\theta ,z)|a\le r\le b,\alpha \le \theta \le \beta ,c\le z\le d\}.$
+
+Then $g(x,y,z)=g(r\, \cos \, \theta ,r\, \sin \, \theta ,z)=f(r,\theta ,z)$ and
+
+\[
+\iiint _{B}g(x,y,z)dV=\int _{c}^{d}\, \int _{\alpha}^{\beta}\, \int _{a}^{b}f(r,\theta ,z)r\, dr\, d\theta \, dz.
+\]
+\end{theorem}
+
+The iterated integral may be replaced equivalently by any one of the other five iterated integrals obtained by integrating with respect to the three variables in other orders.
+
+Cylindrical coordinate systems work well for solids that are symmetric around an axis, such as cylinders and cones. Let us look at some examples before we define the triple integral in cylindrical coordinates on general cylindrical regions.
+
+\begin{example}[Evaluating a Triple Integral over a Cylindrical Box]
+\boxnumber{5.43}
+\label{ex-5-43}
+Evaluate the triple integral $\iiint _{B}(zr\, \sin \, \theta )r\, dr\, d\theta \, dz$ where the cylindrical box $B$ is $B=\{(r,\theta ,z)|0\le r\le 2,0\le \theta \le \pi /2,0\le z\le 4\}.$
+\begin{solution}
+As stated in Fubini’s theorem, we can write the triple integral as the iterated integral
+
+\[
+\iiint _{B}(zr\, \sin \, \theta )r\, dr\, d\theta \, dz=\int _{\theta =0}^{\theta =\pi /2}\int _{r=0}^{r=2}\int _{z=0}^{z=4}(zr\, \sin \, \theta )r\, dz\, dr\, d\theta .
+\]
+
+The evaluation of the iterated integral is straightforward. Each variable in the integral is independent of the others, so we can integrate each variable separately and multiply the results together. This makes the computation much easier:
+
+\[
+\begin{array}{l} \quad \int _{\theta =0}^{\theta =\pi /2}\int _{r=0}^{r=2}\int _{z=0}^{z=4}(zr\, \sin \, \theta )r\, dz\, dr\, d\theta \\ =(\int _{0}^{\pi /2}\sin \, \theta \, d\theta )(\int _{0}^{2}r^{2}dr)(\int _{0}^{4}z\, dz)=({-\cos \, \theta |}_{0}^{\pi /2})\left( {\dfrac{r^{3}}{3}|}_{0}^{2} \right) \left( {\dfrac{z^{2}}{2}|}_{0}^{4} \right) =\dfrac{64}{3}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.27}
+\label{cp-5-27}
+Evaluate the triple integral $\int _{\theta =0}^{\theta =\pi}\, \int _{r=0}^{r=1}\, \int _{z=0}^{z=4}(rz\, \sin \, \theta )rdzdrd\theta .$
+\begin{solution}
+$\frac{16}{3}$
+\end{solution}
+\end{exercise}
+
+If the cylindrical region over which we have to integrate is a general solid, we look at the projections onto the coordinate planes. Hence the triple integral of a continuous function $f(r,\theta ,z)$ over a general solid region $E=\{(r,\theta ,z)|(r,\theta )\in D,u_{1}(r,\theta )\le z\le u_{2}(r,\theta )\}$ in $\mathbb{R}^{3},$ where $D$ is the projection of $E$ onto the $r\theta$-plane, is
+
+\[
+\iiint _{E}f(r,\theta ,z)r\, dr\, d\theta \, dz=\iint _{D}\left[ \int _{u_{1}(r,\theta )}^{u_{2}(r,\theta )}f(r,\theta ,z)dz \right] r\, dr\, d\theta .
+\]
+
+In particular, if $D=\{(r,\theta )|g_{1}(\theta )\le r\le g_{2}(\theta ),\alpha \le \theta \le \beta \},$ then we have
+
+\[
+\iiint _{E}f(r,\theta ,z)r\, dr\, d\theta =\int _{\theta =\alpha}^{\theta =\beta}\, \int _{r=g_{1}(\theta )}^{r=g_{2}(\theta )}\, \int _{z=u_{1}(r,\theta )}^{z=u_{2}(r,\theta )}f(r,\theta ,z)r\, dz\, dr\, d\theta .
+\]
+
+Similar formulas exist for projections onto the other coordinate planes. We can use polar coordinates in those planes if necessary.
+
+\begin{example}[Setting up a Triple Integral in Cylindrical Coordinates over a General Region]
+\boxnumber{5.44}
+\label{ex-5-44}
+Consider the region $E$ inside the right circular cylinder with equation $r=2\, \sin \, \theta ,$ bounded below by the $r\theta$-plane and bounded above by the sphere with radius $4$ centered at the origin (Figure \ref{fig-5-52}). Set up a triple integral over this region with a function $f(r,\theta ,z)$ in cylindrical coordinates.
+
+\rasterfigure{fig-5-52}{fig-5-52.jpg}{Setting up a triple integral in cylindrical coordinates over a cylindrical region.}{In polar coordinate space, a sphere of radius 4 is shown with equation r squared + z squared = 16 and center being the origin. There is also a cylinder described by r = 2 sin theta inside the sphere.}
+\begin{solution}
+First, identify that the equation for the sphere is $r^{2}+z^{2}=16.$ We can see that the limits for $z$ are from $0$ to $z=\sqrt{16-r^{2}}.$ Then the limits for $r$ are from $0$ to $r=2\, \sin \, \theta .$ Finally, the limits for $\theta$ are from $0$ to $\pi .$ Hence the region is
+
+\[
+E=\left\{ (r,\theta ,z)|0\le \theta \le \pi ,0\le r\le 2\, \sin \, \theta ,0\le z\le \sqrt{16-r^{2}} \right\} .
+\]
+
+Therefore, the triple integral is
+
+\[
+\iiint _{E}f(r,\theta ,z)r\, dz\, dr\, d\theta =\int _{\theta =0}^{\theta =\pi}\, \int _{r=0}^{r=2\, \sin \, \theta}\, \int _{z=0}^{z=\sqrt{16-r^{2}}}f(r,\theta ,z)r\, dz\, dr\, d\theta .
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.28}
+\label{cp-5-28}
+Consider the region $E$ inside the right circular cylinder with equation $r=2\, \sin \, \theta ,$ bounded below by the $r\theta$-plane and bounded above by $z=4-y.$ Set up a triple integral with a function $f(r,\theta ,z)$ in cylindrical coordinates.
+\begin{solution}
+$\iiint _{E}f(r,\theta ,z)r\, dz\, dr\, d\theta =\int _{\theta =0}^{\theta =\pi}\, \int _{r=0}^{r=2\, \sin \, \theta}\, \int _{z=0}^{z=4-r\, \sin \, \theta}f(r,\theta ,z)r\, dz\, dr\, d\theta .$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Setting up a Triple Integral in Two Ways]
+\boxnumber{5.45}
+\label{ex-5-45}
+Let $E$ be the region bounded below by the cone $z=\sqrt{x^{2}+y^{2}}$ and above by the paraboloid $z=2-x^{2}-y^{2}.$ (Figure \ref{fig-5-53}). Set up a triple integral in cylindrical coordinates to find the volume of the region, using the following orders of integration:
+
+\begin{enumerate}[a.]
+\item $dz\, dr\, d\theta$
+\item $dr\, dz\, d\theta .$ \newline
+
+\rasterfigure{fig-5-53}{fig-5-53.jpg}{Setting up a triple integral in cylindrical coordinates over a conical region.}{A paraboloid with equation z = 2 minus x squared minus y squared opening down, and within it, a cone with equation z = the square root of (x squared + y squared) pointing down.}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item The cone is of radius 1 where it meets the paraboloid. Since $z=2-x^{2}-y^{2}=2-r^{2}$ and $z=\sqrt{x^{2}+y^{2}}=r$ (assuming $r$ is nonnegative), we have $2-r^{2}=r.$ Solving, we have $r^{2}+r-2=(r+2)(r-1)=0.$ Since $r\ge 0,$ we have $r=1.$ Therefore $z=1.$ So the intersection of these two surfaces is a circle of radius $1$ in the plane $z=1.$ The cone is the lower bound for $z$ and the paraboloid is the upper bound. The projection of the region onto the $xy$-plane is the circle of radius $1$ centered at the origin. \newline  Thus, we can describe the region as \newline
+
+\[
+E=\{(r,\theta ,z)|0\le \theta \le 2\pi ,0\le r\le 1,r\le z\le 2-r^{2}\}.
+\]
+
+\newline  Hence the integral for the volume is \newline
+
+\[
+V=\int _{\theta =0}^{\theta =2\pi}\, \int _{r=0}^{r=1}\, \int _{z=r}^{z=2-r^{2}}r\, dz\, dr\, d\theta .
+\]
+\item We can also write the cone surface as $r=z$ and the paraboloid as $r^{2}=2-z.$ The lower bound for $r$ is zero, but the upper bound is sometimes the cone and the other times it is the paraboloid. The plane $z=1$ divides the region into two regions. Then the region can be described as \newline
+
+\[
+\begin{array}{rl} E & =\{(r,\theta ,z)|0\le \theta \le 2\pi ,0\le z\le 1,0\le r\le z\} \\ & \cup \left\{ (r,\theta ,z)|0\le \theta \le 2\pi ,1\le z\le 2,0\le r\le \sqrt{2-z} \right\} . \end{array}
+\]
+
+\newline  Now the integral for the volume becomes \newline
+
+\[
+V=\int _{\theta =0}^{\theta =2\pi}\, \int _{z=0}^{z=1}\, \int _{r=0}^{r=z}r\, dr\, dz\, d\theta +\int _{\theta =0}^{\theta =2\pi}\, \int _{z=1}^{z=2}\, \int _{r=0}^{r=\sqrt{2-z}}r\, dr\, dz\, d\theta .
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.29}
+\label{cp-5-29}
+Redo the previous example with the order of integration $d\theta \, dz\, dr.$
+\begin{solution}
+$E=\{(r,\theta ,z)|0\le \theta \le 2\pi ,0\le z\le 1,z\le r\le 2-z^{2}\}$ and $V=\int _{r=0}^{r=1}\, \int _{z=r}^{z=2-r^{2}}\, \int _{\theta =0}^{\theta =2\pi}r\, d\theta \, dz\, dr.$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Finding a Volume with Triple Integrals in Two Ways]
+\boxnumber{5.46}
+\label{ex-5-46}
+Let \emph{E} be the region bounded below by the $r\theta$-plane, above by the sphere $x^{2}+y^{2}+z^{2}=4,$ and on the sides by the cylinder $x^{2}+y^{2}=1$ (Figure \ref{fig-5-54}). Set up a triple integral in cylindrical coordinates to find the volume of the region using the following orders of integration, and in each case find the volume and check that the answers are the same:
+
+\begin{enumerate}[a.]
+\item $dz\, dr\, d\theta$
+\item $dr\, dz\, d\theta .$ \newline
+
+\rasterfigure{fig-5-54}{fig-5-54.jpg}{Finding a cylindrical volume with a triple integral in cylindrical coordinates.}{A hemisphere with equation x squared + y squared + z squared = 4 in the upper half plane, and within it, a cylinder with equation x squared + y squared = 1.}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Note that the equation for the sphere is \newline
+
+\[
+x^{2}+y^{2}+z^{2}=4\, \text{or}\, r^{2}+z^{2}=4
+\]
+
+\newline  and the equation for the cylinder is \newline
+
+\[
+x^{2}+y^{2}=1\, \text{or}\, r^{2}=1.
+\]
+
+\newline  Thus, we have for the region $E$ \newline
+
+\[
+E=\left\{ (r,\theta ,z)|0\le z\le \sqrt{4-r^{2}},0\le r\le 1,0\le \theta \le 2\pi \right\}
+\]
+
+\newline  Hence the integral for the volume is \newline
+
+\[
+\begin{array}{rl} V(E) & =\int _{\theta =0}^{\theta =2\pi}\, \int _{r=0}^{r=1}\, \int _{z=0}^{z=\sqrt{4-r^{2}}}r\, dz\, dr\, d\theta \\ & =\int _{\theta =0}^{\theta =2\pi}\, \int _{r=0}^{r=1}\left[ {rz|}_{z=0}^{z=\sqrt{4-r^{2}}} \right] dr\, d\theta =\int _{\theta =0}^{\theta =2\pi}\, \int _{r=0}^{r=1}\left( r\sqrt{4-r^{2}} \right) dr\, d\theta \\ & =\int _{0}^{2\pi}\left( \dfrac{8}{3}-\sqrt{3} \right) d\theta =2\pi \left( \dfrac{8}{3}-\sqrt{3} \right) \, \text{cubic units}. \end{array}
+\]
+\item Since the sphere is $x^{2}+y^{2}+z^{2}=4,$ which is $r^{2}+z^{2}=4,$ and the cylinder is $x^{2}+y^{2}=1,$ which is $r^{2}=1,$ we have $1+z^{2}=4,$ that is, $z^{2}=3.$ Thus we have two regions, since the sphere and the cylinder intersect at $\left( 1,\sqrt{3} \right)$ in the $rz$-plane \newline
+
+\[
+E_{1}=\left\{ (r,\theta ,z)|0\le r\le \sqrt{4-z^{2}},\sqrt{3}\le z\le 2,0\le \theta \le 2\pi \right\}
+\]
+
+\newline  and \newline
+
+\[
+E_{2}=\left\{ (r,\theta ,z)|0\le r\le 1,0\le z\le \sqrt{3},0\le \theta \le 2\pi \right\} .
+\]
+
+\newline  Hence the integral for the volume is \newline
+
+\[
+\begin{array}{rl} V(E) & =\int _{\theta =0}^{\theta =2\pi}\, \int _{z=\sqrt{3}}^{z=2}\, \int _{r=0}^{r=\sqrt{4-r^{2}}}r\, dr\, dz\, d\theta +\int _{\theta =0}^{\theta =2\pi}\, \int _{z=0}^{z=\sqrt{3}}\, \int _{r=0}^{r=1}r\, dr\, dz\, d\theta \\ & =\sqrt{3}\pi +\left( \dfrac{16}{3}-3\sqrt{3} \right) \pi =2\pi \left( \dfrac{8}{3}-\sqrt{3} \right) \, \text{cubic units}. \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.30}
+\label{cp-5-30}
+Redo the previous example with the order of integration $d\theta \, dz\, dr.$
+\begin{solution}
+$E_{2}=\left\{ (r,\theta ,z)|0\le \theta \le 2\pi ,0\le r\le 1,r\le z\le \sqrt{4-r^{2}} \right\}$ and $V=\int _{r=0}^{r=1}\, \int _{z=r}^{z=\sqrt{4-r^{2}}}\, \int _{\theta =0}^{\theta =2\pi}r\, d\theta \, dz\, dr.$
+\end{solution}
+\end{exercise}

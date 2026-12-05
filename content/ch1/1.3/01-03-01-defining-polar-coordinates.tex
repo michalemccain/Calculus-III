@@ -1,0 +1,173 @@
+%---
+% chapter: 1
+% section: 3
+% subsection: 1
+% title: Defining Polar Coordinates
+%---
+% Source: OpenStax Calculus Volume 3, section 1.3, https://openstax.org/books/calculus-volume-3/pages/1-3-polar-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+To find the coordinates of a point in the polar coordinate system, consider Figure \ref{fig-1-27}. The point $P$ has Cartesian coordinates $(x,y).$ The line segment connecting the origin to the point $P$ measures the distance from the origin to $P$ and has length $r.$ The angle between the positive $x$-axis and the line segment has measure $\theta .$ This observation suggests a natural correspondence between the coordinate pair $(x,y)$ and the values $r$ and $\theta .$ This correspondence is the basis of the \textbf{polar coordinate system}. Note that every point in the Cartesian plane has two values (hence the term \emph{ordered pair}) associated with it. In the polar coordinate system, each point also has two values associated with it: $r$ and $\theta .$
+
+\rasterfigure{fig-1-27}{fig-1-27.jpg}{An arbitrary point in the Cartesian plane.}{A point P(x, y) is given in the first quadrant with lines drawn to indicate its x and y values. There is a line from the origin to P(x, y) marked r and this line make an angle θ with the x axis.}
+
+Using right-triangle trigonometry, the following equations are true for the point $P:$
+
+\[
+\cos \, \theta =\dfrac{x}{r}\, \text{so}\, x=r\, \cos \, \theta
+\]
+
+\[
+\sin \, \theta =\dfrac{y}{r}\, \text{so}\, y=r\, \sin \, \theta .
+\]
+
+Furthermore,
+
+\[
+r^{2}=x^{2}+y^{2}\, \text{and}\, \tan \, \theta =\dfrac{y}{x}.
+\]
+
+Each point $(x,y)$ in the Cartesian coordinate system can therefore be represented as an ordered pair $(r,\theta )$ in the polar coordinate system. The first coordinate is called the \textbf{radial coordinate} and the second coordinate is called the \textbf{angular coordinate}. Every point in the plane can be represented in this form.
+
+Note that the equation $\tan \, \theta =y/x$ has an infinite number of solutions for any ordered pair $(x,y).$ However, if we restrict the solutions to values between $0$ and $2\pi$ then we can assign a unique solution to the quadrant in which the original point $(x,y)$ is located. Then the corresponding value of \emph{r} is positive, so $r^{2}=x^{2}+y^{2}.$
+
+\begin{theorem}[Converting Points between Coordinate Systems]
+\boxnumber{1.4}
+\label{thm-1-4}
+Given a point $P$ in the plane with Cartesian coordinates $(x,y)$ and polar coordinates $(r,\theta ),$ the following conversion formulas hold true:
+
+\[
+x=r\, \cos \, \theta \, \text{and}\, y=r\, \sin \, \theta ,
+\]
+
+\[
+r^{2}=x^{2}+y^{2}\, \text{and}\, \tan \, \theta =\dfrac{y}{x}.
+\]
+
+These formulas can be used to convert from rectangular to polar or from polar to rectangular coordinates.
+\end{theorem}
+
+\begin{example}[Converting between Rectangular and Polar Coordinates]
+\boxnumber{1.10}
+\label{ex-1-10}
+Convert each of the following points into polar coordinates.
+
+\begin{enumerate}[a.]
+\item $(1,1)$
+\item $(-3,4)$
+\item $(0,3)$
+\item $(5\sqrt{3},-5)$
+\end{enumerate}
+
+Convert each of the following points into rectangular coordinates.
+
+\begin{enumerate}[a.]
+\item $(3,\pi /3)$
+\item $(2,3\pi /2)$
+\item $(6,-5\pi /6)$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Use $x=1$ and $y=1$ in \href{https://openstax.org/books/calculus-volume-3/pages/1-3-polar-coordinates#fs-id1167793834620}{Equation 1.8}: \newline
+
+\[
+\begin{array}{lcclccl} \begin{array}{rll} r^{2} & = & x^{2}+y^{2} \\ & = & 1^{2}+1^{2} \\ r & = & \sqrt{2} \end{array} & & & \text{and} & & & \begin{array}{rll} \tan \, \theta & = & \dfrac{y}{x} \\ & = & \dfrac{1}{1}=1 \\ \theta & = & \dfrac{\pi}{4}. \end{array} \end{array}
+\]
+
+\newline  Therefore this point can be represented as $\left( \sqrt{2},\frac{\pi}{4} \right)$ in polar coordinates.
+\item Use $x=-3$ and $y=4$ in \href{https://openstax.org/books/calculus-volume-3/pages/1-3-polar-coordinates#fs-id1167793834620}{Equation 1.8}: \newline
+
+\[
+\begin{array}{ccccccc} \begin{array}{ccc} r^{2} & = & x^{2}+y^{2} \\ & = & {(-3)}^{2}+{(4)}^{2} \\ r & = & 5 \end{array} & & & \text{and} & & & \begin{array}{ccc} \tan \, \theta & = & \dfrac{y}{x} \\ & = & -\dfrac{4}{3} \\ \theta & = & \pi -\arctan \left( \dfrac{4}{3} \right) \\ & \approx & 2.21. \end{array} \end{array}
+\]
+
+\newline  The point $(-3,\ 4)$ lies in Quadrant $\text{II}$. Subtract the value of the reference angle, $\arctan \left( \frac{4}{3} \right)$, from $\pi$ to find the radian measure of $\theta$.  \newline  Therefore this point can be represented as $(5,2.21)$ in polar coordinates.
+\item Use $x=0$ and $y=3$ in \href{https://openstax.org/books/calculus-volume-3/pages/1-3-polar-coordinates#fs-id1167793834620}{Equation 1.8}: \newline
+
+\[
+\begin{array}{lcclccl} \begin{array}{rll} r^{2} & = & x^{2}+y^{2} \\ & = & {(3)}^{2}+{(0)}^{2} \\ & = & 9+0 \\ r & = & 3 \end{array} & & & \text{and} & & & \begin{array}{rll} \tan \, \theta & = & \dfrac{y}{x} \\ & = & \dfrac{3}{0}. \end{array} \end{array}
+\]
+
+\newline  Direct application of the second equation leads to division by zero. Graphing the point $(0,3)$ on the rectangular coordinate system reveals that the point is located on the positive \emph{y}-axis. The angle between the positive \emph{x}-axis and the positive \emph{y}-axis is $\frac{\pi}{2}.$ Therefore this point can be represented as $\left( 3,\frac{\pi}{2} \right)$ in polar coordinates.
+\item Use $x=5\sqrt{3}$ and $y=-5$ in \href{https://openstax.org/books/calculus-volume-3/pages/1-3-polar-coordinates#fs-id1167793834620}{Equation 1.8}: \newline
+
+\[
+\begin{array}{lcclccl} \begin{array}{rll} r^{2} & = & x^{2}+y^{2} \\ & = & {\left( 5\sqrt{3} \right) }^{2}+{(-5)}^{2} \\ & = & 75+25 \\ r & = & 10 \end{array} & & & \text{and} & & & \begin{array}{rll} \tan \, \theta & = & \dfrac{y}{x} \\ & = & \dfrac{-5}{5\sqrt{3}}=-\dfrac{\sqrt{3}}{3} \\ \theta & = & -\dfrac{\pi}{6}. \end{array} \end{array}
+\]
+
+\newline  Therefore this point can be represented as $\left( 10,-\frac{\pi}{6} \right)$ in polar coordinates.
+\item Use $r=3$ and $\theta =\frac{\pi}{3}$ in \href{https://openstax.org/books/calculus-volume-3/pages/1-3-polar-coordinates#fs-id1167794066096}{Equation 1.7}: \newline
+
+\[
+\begin{array}{lcclccl} \begin{array}{rll} x & = & r\, \cos \, \theta \\ & = & 3\, \cos \left( \dfrac{\pi}{3} \right) \\ & = & 3\left( \dfrac{1}{2} \right) =\dfrac{3}{2} \end{array} & & & \text{and} & & & \begin{array}{rll} y & = & r\, \sin \, \theta \\ & = & 3\, \sin \left( \dfrac{\pi}{3} \right) \\ & = & 3\left( \dfrac{\sqrt{3}}{2} \right) =\dfrac{3\sqrt{3}}{2}. \end{array} \end{array}
+\]
+
+\newline  Therefore this point can be represented as $\left( \frac{3}{2},\, \frac{3\sqrt{3}}{2} \right)$ in rectangular coordinates.
+\item Use $r=2$ and $\theta =\frac{3\pi}{2}$ in \href{https://openstax.org/books/calculus-volume-3/pages/1-3-polar-coordinates#fs-id1167794066096}{Equation 1.7}: \newline
+
+\[
+\begin{array}{lcclccl} \begin{array}{rll} x & = & r\, \cos \, \theta \\ & = & 2\, \cos \left( \dfrac{3\pi}{2} \right) \\ & = & 2(0)=0 \end{array} & & & \text{and} & & & \begin{array}{rll} y & = & r\, \sin \, \theta \\ & = & 2\, \sin \left( \dfrac{3\pi}{2} \right) \\ & = & 2(-1)=-2. \end{array} \end{array}
+\]
+
+\newline  Therefore this point can be represented as $(0,-2)$ in rectangular coordinates.
+\item Use $r=6$ and $\theta =-\frac{5\pi}{6}$ in \href{https://openstax.org/books/calculus-volume-3/pages/1-3-polar-coordinates#fs-id1167794066096}{Equation 1.7}: \newline
+
+\[
+\begin{array}{lcclccl} \begin{array}{rll} x & = & r\, \cos \, \theta \\ & = & 6\, \cos \left( -\dfrac{5\pi}{6} \right) \\ & = & 6\left( -\dfrac{\sqrt{3}}{2} \right) \\ & = & -3\sqrt{3} \end{array} & & & \text{and} & & & \begin{array}{rll} y & = & r\, \sin \, \theta \\ & = & 6\, \sin \left( -\dfrac{5\pi}{6} \right) \\ & = & 6\left( -\dfrac{1}{2} \right) \\ & = & -3. \end{array} \end{array}
+\]
+
+\newline  Therefore this point can be represented as $\left( -3\sqrt{3},-3 \right)$ in rectangular coordinates.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.10}
+\label{cp-1-10}
+Convert $(-8,-8)$ into polar coordinates and $\left( 4,\frac{2\pi}{3} \right)$ into rectangular coordinates.
+\begin{solution}
+$\left( 8\sqrt{2},\frac{5\pi}{4} \right)$ and $\left( -2,2\sqrt{3} \right)$
+\end{solution}
+\end{exercise}
+
+The polar representation of a point is not unique. For example, the polar coordinates $\left( 2,\frac{\pi}{3} \right)$ and $\left( 2,\frac{7\pi}{3} \right)$ both represent the point $\left( 1,\sqrt{3} \right)$ in the rectangular system. Also, the value of $r$ can be negative. Therefore, the point with polar coordinates $\left( -2,\frac{4\pi}{3} \right)$ also represents the point $\left( 1,\sqrt{3} \right)$ in the rectangular system, as we can see by using \href{https://openstax.org/books/calculus-volume-3/pages/1-3-polar-coordinates#fs-id1167793834620}{Equation 1.8}:
+
+\[
+\begin{array}{lcclccl} \begin{array}{rll} x & = & r\, \cos \, \theta \\ & = & -2\, \cos \left( \dfrac{4\pi}{3} \right) \\ & = & -2\left( -\dfrac{1}{2} \right) =1 \end{array} & & & \text{and} & & & \begin{array}{rll} y & = & r\, \sin \, \theta \\ & = & -2\, \sin \left( \dfrac{4\pi}{3} \right) \\ & = & -2\left( -\dfrac{\sqrt{3}}{2} \right) =\sqrt{3}. \end{array} \end{array}
+\]
+
+Every point in the plane has an infinite number of representations in polar coordinates. However, each point in the plane has only one representation in the rectangular coordinate system.
+
+Note that the polar representation of a point in the plane also has a visual interpretation. In particular, $r$ is the directed distance that the point lies from the origin, and $\theta$ measures the angle that the line segment from the origin to the point makes with the positive $x$-axis. Positive angles are measured in a counterclockwise direction and negative angles are measured in a clockwise direction. The polar coordinate system appears in the following figure.
+
+\rasterfigure{fig-1-28}{fig-1-28.jpg}{The polar coordinate system.}{A series of concentric circles is drawn with spokes indicating different values between 0 and 2π in increments of π/12. The first quadrant starts with 0 where the x axis would be, then the next spoke is marked π/12, then π/6, π/4, π/3, 5π/12, π/2, and so on into the second, third, and fourth quadrants. The polar axis is noted near the former x axis line.}
+
+The line segment starting from the center of the graph going to the right (called the positive \emph{x}-axis in the Cartesian system) is the \textbf{polar axis}. The center point is the \textbf{pole}, or origin, of the coordinate system, and corresponds to $r=0.$ The innermost circle shown in Figure \ref{fig-1-28} contains all points a distance of 1 unit from the pole, and is represented by the equation $r=1.$ Then $r=2$ is the set of points 2 units from the pole, and so on. The line segments emanating from the pole correspond to fixed angles. To plot a point in the polar coordinate system, start with the angle. If the angle is positive, then measure the angle from the polar axis in a counterclockwise direction. If it is negative, then measure it clockwise. If the value of $r$ is positive, move that distance along the terminal ray of the angle. If it is negative, move along the ray that is opposite the terminal ray of the given angle.
+
+\begin{example}[Plotting Points in the Polar Plane]
+\boxnumber{1.11}
+\label{ex-1-11}
+Plot each of the following points on the polar plane.
+
+\begin{enumerate}[a.]
+\item $\left( 2,\frac{\pi}{4} \right)$
+\item $\left( -3,\frac{2\pi}{3} \right)$
+\item $\left( 4,\frac{5\pi}{4} \right)$
+\end{enumerate}
+\begin{solution}
+The three points are plotted in the following figure.
+
+\rasterfigure{fig-1-29}{fig-1-29.jpg}{Three points plotted in the polar coordinate system.}{Three points are marked on a polar coordinate plane, specifically (2, π/4) in the first quadrant, (4, 5π/4) in the third quadrant, and (−3, 2π/3) in the fourth quadrant.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.11}
+\label{cp-1-11}
+Plot $\left( 4,\frac{5\pi}{3} \right)$ and $\left( -3,-\frac{7\pi}{2} \right)$ on the polar plane.
+\begin{solution}
+\rasterimage{image-1-3-1.jpg}{Two points are marked on a polar coordinate plane, specifically (−3, −7π/2) on the y axis and (4, 5π/3) in the fourth quadrant.}
+\end{solution}
+\end{exercise}

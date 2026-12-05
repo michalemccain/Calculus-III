@@ -1,0 +1,194 @@
+%---
+% chapter: 6
+% section: 3
+% subsection: 4
+% title: Testing a Vector Field
+%---
+% Source: OpenStax Calculus Volume 3, section 6.3, https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Until now, we have worked with vector fields that we know are conservative, but if we are not told that a vector field is conservative, we need to be able to test whether it is conservative. Recall that, if \textbf{F} is conservative, then \textbf{F} has the cross-partial property (see \href{https://openstax.org/books/calculus-volume-3/pages/6-1-vector-fields}{The Cross-Partial Property of Conservative Vector Fields}). That is, if $\mathbf{\text{F}}=\langle P,Q,R\rangle$ is conservative, then $P_{y}=Q_{x},P_{z}=R_{x},$ and $Q_{z}=R_{y}.$ So, if \textbf{F} has the cross-partial property, then is \textbf{F} conservative? If the domain of \textbf{F} is open and simply connected, then the answer is yes.
+
+\begin{theorem}[The Cross-Partial Test for Conservative Fields]
+\boxnumber{6.10}
+\label{thm-6-10}
+If $\mathbf{\text{F}}=\langle P,Q,R\rangle$ is a vector field on an open, simply connected region \emph{D} and $P_{y}=Q_{x},P_{z}=R_{x},$ and $Q_{z}=R_{y}$ throughout \emph{D}, then \textbf{F} is conservative.
+\end{theorem}
+
+Although a proof of this theorem is beyond the scope of the text, we can discover its power with some examples. Later, we see why it is necessary for the region to be simply connected.
+
+Combining this theorem with the cross-partial property, we can determine whether a given vector field is conservative:
+
+\begin{theorem}[Cross-Partial Property of Conservative Fields]
+\boxnumber{6.11}
+\label{thm-6-11}
+Let $\mathbf{\text{F}}=\langle P,Q,R\rangle$ be a vector field on an open, simply connected region \emph{D.} Then $P_{y}=Q_{x},P_{z}=R_{x},$ and $Q_{z}=R_{y}$ throughout \emph{D} if and only if \textbf{F} is conservative.
+\end{theorem}
+
+The version of this theorem in $\mathbb{R}^{2}$ is also true. If $\mathbf{\text{F}}=\langle P,Q\rangle$ is a vector field on an open, simply connected domain in $\mathbb{R}^{2},$ then \textbf{F} is conservative if and only if $P_{y}=Q_{x}.$
+
+\begin{example}[Determining Whether a Vector Field Is Conservative]
+\boxnumber{6.34}
+\label{ex-6-34}
+Determine whether vector field $\mathbf{\text{F}}(x,y,z)=\langle xy^{2}z,x^{2}yz,z^{2}\rangle$ is conservative.
+\begin{solution}
+Note that the domain of \textbf{F} is all of $\mathbb{R}^{2}$ and $\mathbb{R}^{3}$ is simply connected. Therefore, we can use Cross-Partial Property of Conservative \ref{thm-6-11} to determine whether \textbf{F} is conservative. Let
+
+\[
+P(x,y,z)=xy^{2}z,Q(x,y,z)=x^{2}yz,\, \text{and}\, R(x,y,z)=z^{2}.
+\]
+
+Since $Q_{z}=x^{2}y$ and $R_{y}=0,$ the vector field is not conservative.
+\end{solution}
+\end{example}
+
+\begin{example}[Determining Whether a Vector Field Is Conservative]
+\boxnumber{6.35}
+\label{ex-6-35}
+Determine vector field $\mathbf{\text{F}}(x,y)=\left\langle x\, \ln (y),\frac{x^{2}}{2y} \right\rangle$ is conservative.
+\begin{solution}
+Note that the domain of \textbf{F} is the part of $\mathbb{R}^{2}$ in which $y>0.$ Thus, the domain of \textbf{F} is part of a plane above the \emph{x}-axis, and this domain is simply connected (there are no holes in this region and this region is connected). Therefore, we can use Cross-Partial Property of Conservative \ref{thm-6-11} to determine whether \textbf{F} is conservative. Let
+
+\[
+P(x,y)=x\, \ln (y)\, \text{and}\, Q(x,y)=\dfrac{x^{2}}{2y}.
+\]
+
+Then $P_{y}=\frac{x}{y}=Q_{x}$ and thus \textbf{F} is conservative.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.31}
+\label{cp-6-31}
+Determine whether $\mathbf{\text{F}}(x,y)=\langle \sin \, x\, \cos \, y,\cos \, x\, \sin \, y\rangle$ is conservative.
+\begin{solution}
+It is conservative.
+\end{solution}
+\end{exercise}
+
+When using Cross-Partial Property of Conservative \ref{thm-6-11}, it is important to remember that a theorem is a tool, and like any tool, it can be applied only under the right conditions. In the case of Cross-Partial Property of Conservative \ref{thm-6-11}, the theorem can be applied only if the domain of the vector field is simply connected.
+
+To see what can go wrong when misapplying the theorem, consider the vector field:
+
+\[
+\mathbf{\text{F}}(x,y)=\dfrac{y}{x^{2}+y^{2}}\mathbf{\text{i}}+\dfrac{-x}{x^{2}+y^{2}}\mathbf{\text{j}}.
+\]
+
+This vector field satisfies the cross-partial property, since
+
+\[
+\dfrac{\partial}{\partial y}\left( \dfrac{y}{x^{2}+y^{2}} \right) =\dfrac{(x^{2}+y^{2})-y(2y)}{{(x^{2}+y^{2})}^{2}}=\dfrac{x^{2}-y^{2}}{{(x^{2}+y^{2})}^{2}}
+\]
+
+and
+
+\[
+\dfrac{\partial}{\partial x}\left( \dfrac{-x}{x^{2}+y^{2}} \right) =\dfrac{-(x^{2}+y^{2})+x(2x)}{{(x^{2}+y^{2})}^{2}}=\dfrac{x^{2}-y^{2}}{{(x^{2}+y^{2})}^{2}}.
+\]
+
+Since \textbf{F} satisfies the cross-partial property, we might be tempted to conclude that \textbf{F} is conservative. However, \textbf{F} is not conservative. To see this, let
+
+\[
+\mathbf{\text{r}}(t)=\langle \cos \, t,\sin \, t\rangle ,0\le t\le \pi
+\]
+
+be a parameterization of the upper half of a unit circle oriented counterclockwise (denote this $C_{1})$ and let
+
+\[
+\mathbf{s}(t)=\langle \cos \, t,-\sin \, t\rangle ,0\le t\le \pi
+\]
+
+be a parameterization of the lower half of a unit circle oriented clockwise (denote this $C_{2}).$ Notice that $C_{1}$ and $C_{2}$ have the same starting point and endpoint. Since ${\sin }^{2}t+{\cos }^{2}t=1,$
+
+\[
+\mathbf{\text{F}}(\mathbf{\text{r}}(t)).\mathbf{\text{r}}'(t)=\langle \sin (t),-\cos (t)\rangle .\langle -\sin (t),\cos (t)\rangle =-1
+\]
+
+and
+
+\[
+\begin{array}{rl} \mathbf{\text{F}}(s(t))\cdot \mathbf{\mathbf{s}}'(t) & =\langle -\sin \, t,-\cos \, t\rangle \cdot \langle -\sin \, t,-\cos \, t\rangle \\ & =\sin ^{2}t+\cos ^{2}t \\ & =1. \end{array}
+\]
+
+Therefore,
+
+\[
+\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\int _{0}^{\pi}-1dt=-\pi \, \text{and}\, \int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{r}=\int _{0}^{\pi}1dt=\pi .
+\]
+
+Thus, $C_{1}$ and $C_{2}$ have the same starting point and endpoint, but $\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}\ne \int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$ Therefore, \textbf{F} is not independent of path and \textbf{F} is not conservative.
+
+To summarize: \textbf{F} satisfies the cross-partial property and yet \textbf{F} is not conservative. What went wrong? Does this contradict Cross-Partial Property of Conservative \ref{thm-6-11}? The issue is that the domain of \textbf{F} is all of $\mathbb{R}^{2}$ except for the origin. In other words, the domain of \textbf{F} has a hole at the origin, and therefore the domain is not simply connected. Since the domain is not simply connected, Cross-Partial Property of Conservative \ref{thm-6-11} does not apply to \textbf{F}.
+
+We close this section by looking at an example of the usefulness of the Fundamental Theorem for Line Integrals. Now that we can test whether a vector field is conservative, we can always decide whether the Fundamental Theorem for Line Integrals can be used to calculate a vector line integral. If we are asked to calculate an integral of the form $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ then our first question should be: Is \textbf{F} conservative? If the answer is yes, then we should find a potential function and use the Fundamental Theorem for Line Integrals to calculate the integral. If the answer is no, then the Fundamental Theorem for Line Integrals can’t help us and we have to use other methods, such as using \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals}{Equation 6.9}.
+
+\begin{example}[Using the Fundamental Theorem for Line Integrals]
+\boxnumber{6.36}
+\label{ex-6-36}
+Calculate line integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{r},$ where $\mathbf{\text{F}}(x,y,z)=\langle 2xe^{y}z+e^{x}z,x^{2}e^{y}z,x^{2}e^{y}+e^{x}\rangle$ and \emph{C} is any smooth curve that goes from the origin to $(1,1,1).$
+\begin{solution}
+Before trying to compute the integral, we need to determine whether \textbf{F} is conservative and whether the domain of \textbf{F} is simply connected. The domain of \textbf{F} is all of $\mathbb{R}^{3},$ which is connected and has no holes. Therefore, the domain of \textbf{F} is simply connected. Let
+
+\[
+P(x,y,z)=2xe^{y}z+e^{x}z,Q(x,y,z)=x^{2}e^{y}z,\, \text{and}\, R(x,y,z)=x^{2}e^{y}+e^{x}
+\]
+
+so that $\mathbf{\text{F}}=\langle P,Q,R\rangle .$ Since the domain of \textbf{F} is simply connected, we can check the cross partials to determine whether \textbf{F} is conservative. Note that
+
+\[
+\begin{array}{rll} P_{y} & = & 2xe^{y}z=Q_{x} \\ P_{z} & = & 2xe^{y}+e^{x}=R_{x} \\ Q_{z} & = & x^{2}e^{y}=R_{y}. \end{array}
+\]
+
+Therefore, \textbf{F} is conservative.
+
+To evaluate $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{r}$ using the Fundamental Theorem for Line Integrals, we need to find a potential function $f$ for \textbf{F}. Let $f$ be a potential function for \textbf{F}. Then, ${\nabla}f=\mathbf{\text{F}},$ and therefore $f_{x}=2xe^{y}z+e^{x}z.$ Integrating this equation with respect to \emph{x} gives $f(x,y,z)=x^{2}e^{y}z+e^{x}z+h(y,z)$ for some function \emph{h}. Differentiating this equation with respect to \emph{y} gives $x^{2}e^{y}z+h_{y}=Q=x^{2}e^{y}z,$ which implies that $h_{y}=0.$ Therefore, \emph{h} is a function of \emph{z} only, and $f(x,y,z)=x^{2}e^{y}z+e^{x}z+h(z).$ To find \emph{h}, note that $f_{z}=x^{2}e^{y}+e^{x}+h'(z)=R=x^{2}e^{y}+e^{x}.$ Therefore, $h'(z)=0$ and we can take $h(z)=0.$ A potential function for \textbf{F} is $f(x,y,z)=x^{2}e^{y}z+e^{x}z.$
+
+Now that we have a potential function, we can use the Fundamental Theorem for Line Integrals to evaluate the integral. By the theorem,
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{C}{\nabla}f\cdot d\mathbf{\text{r}} \\ & =f(1,1,1)-f(0,0,0) \\ & =2e. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.32}
+\label{cp-6-32}
+Calculate integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $\mathbf{\text{F}}(x,y)=\langle \sin \, x\, \sin \, y,5-\cos \, x\, \cos \, y\rangle$ and \emph{C} is a semicircle with starting point $(0,\pi )$ and endpoint $(0,-\pi ).$
+\begin{solution}
+$-10\pi$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Work Done on a Particle]
+\boxnumber{6.37}
+\label{ex-6-37}
+Let $\mathbf{\text{F}}(x,y)=\langle 2xy^{2},2x^{2}y\rangle$ be a force field. Suppose that a particle begins its motion at the origin and ends its movement at any point in a plane that is not on the \emph{x}-axis or the \emph{y}-axis. Furthermore, the particle’s motion can be modeled with a smooth parameterization. Show that \textbf{F} does positive work on the particle.
+\begin{solution}
+We show that \textbf{F} does positive work on the particle by showing that \textbf{F} is conservative and then by using the Fundamental Theorem for Line Integrals.
+
+To show that \textbf{F} is conservative, suppose $f(x,y)$ were a potential function for \textbf{F}. Then, ${\nabla}f=\mathbf{\text{F}}=\langle 2xy^{2},2x^{2}y\rangle$ and therefore $f_{x}=2xy^{2}$ and $f_{y}=2x^{2}y.$ Equation $f_{x}=2xy^{2}$ implies that $f(x,y)=x^{2}y^{2}+h(y).$ Deriving both sides with respect to \emph{y} yields $f_{y}=2x^{2}y+h'(y).$ Therefore, $h'(y)=0$ and we can take $h(y)=0.$
+
+If $f(x,y)=x^{2}y^{2},$ then note that ${\nabla}f=\langle 2xy^{2},2x^{2}y\rangle =\mathbf{\text{F}},$ and therefore $f$ is a potential function for \textbf{F}.
+
+Let $(a,b)$ be the point at which the particle stops is motion, and let \emph{C} denote the curve that models the particle’s motion. The work done by \textbf{F} on the particle is $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$ By the Fundamental Theorem for Line Integrals,
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{C}{\nabla}f\cdot d\mathbf{\text{r}} \\ & =f(a,b)-f(0,0) \\ & =a^{2}b^{2}. \end{array}
+\]
+
+Since $a\ne 0$ and $b\ne 0,$ by assumption, $a^{2}b^{2}>0.$ Therefore, $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}>0,$ and \textbf{F} does positive work on the particle.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.33}
+\label{cp-6-33}
+Let $\mathbf{\text{F}}(x,y)=\langle 4x^{3}y^{4},4x^{4}y^{3}\rangle ,$ and suppose that a particle moves from point $(4,4)$ to $(1,1)$ along any smooth curve. Is the work done by \textbf{F} on the particle positive, negative, or zero?
+\begin{solution}
+Negative
+\end{solution}
+\end{exercise}

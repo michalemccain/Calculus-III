@@ -1,0 +1,270 @@
+{
+  "figures": [
+    "6.79",
+    "6.80",
+    "6.81",
+    "6.82",
+    "6.83",
+    "6.84",
+    "6.85",
+    "6.86"
+  ],
+  "definitions": 0,
+  "rules": [],
+  "theorems": [
+    "6.19"
+  ],
+  "examples": [
+    {
+      "number": "6.73",
+      "title": "Verifying Stokes’ Theorem for a Specific Case",
+      "has_solution": true
+    },
+    {
+      "number": "6.74",
+      "title": "Calculating a Surface Integral",
+      "has_solution": true
+    },
+    {
+      "number": "6.75",
+      "title": "Calculating a Line Integral",
+      "has_solution": true
+    },
+    {
+      "number": "6.76",
+      "title": "Using Faraday’s Law",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "6.61",
+    "6.62",
+    "6.63",
+    "6.64"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "326",
+    "327",
+    "328",
+    "329",
+    "330",
+    "331",
+    "332",
+    "333",
+    "334",
+    "335",
+    "336",
+    "337",
+    "338",
+    "339",
+    "340",
+    "341",
+    "342",
+    "343",
+    "344",
+    "345",
+    "346",
+    "347",
+    "348",
+    "349",
+    "350",
+    "351",
+    "352",
+    "353",
+    "354",
+    "355",
+    "356",
+    "357",
+    "358",
+    "359",
+    "360",
+    "361",
+    "362",
+    "363",
+    "364",
+    "365",
+    "366",
+    "367",
+    "368",
+    "369",
+    "370",
+    "371",
+    "372",
+    "373",
+    "374",
+    "375"
+  ],
+  "exercises_with_answer": [
+    "327",
+    "329",
+    "331",
+    "333",
+    "335",
+    "337",
+    "339",
+    "341",
+    "343",
+    "345",
+    "347",
+    "349",
+    "351",
+    "353",
+    "355",
+    "357",
+    "359",
+    "361",
+    "363",
+    "365",
+    "367",
+    "369",
+    "371",
+    "373",
+    "375"
+  ],
+  "exercises_without_answer": [
+    "326",
+    "328",
+    "330",
+    "332",
+    "334",
+    "336",
+    "338",
+    "340",
+    "342",
+    "344",
+    "346",
+    "348",
+    "350",
+    "352",
+    "354",
+    "356",
+    "358",
+    "360",
+    "362",
+    "364",
+    "366",
+    "368",
+    "370",
+    "372",
+    "374"
+  ],
+  "equations": 28,
+  "inline_math": 302,
+  "images_unnumbered": [
+    "image-6-7-1.jpg",
+    "image-6-7-2.jpg",
+    "image-6-7-3.jpg",
+    "image-6-7-4.jpg",
+    "image-6-7-5.jpg",
+    "image-6-7-6.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Stokes’ Theorem",
+    "Applying Stokes’ Theorem",
+    "Interpretation of Curl"
+  ],
+  "images": [
+    {
+      "file": "fig-6-79.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e525d486fd64d91ca2c5617944964475be95f279",
+      "alt": "A diagram of a surface S in three dimensions. The orientation of the curve C around its boundary is positive. Various normals are drawn coming off of the surface.",
+      "openstax_width": "413",
+      "openstax_height": "449"
+    },
+    {
+      "file": "fig-6-80.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4fadafd8cb8baaa459b20bd9a798cf7060bbb94d",
+      "alt": "A diagram of a surface S sectioned into small pieces in a grid – they are small enough to be approximated by a square E. The orientation of each square is the same as S, shown with counterclockwise arrows in each square.. The N and F vectors are drawn coming off of one square.",
+      "openstax_width": "403",
+      "openstax_height": "298"
+    },
+    {
+      "file": "fig-6-81.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c29ceb78894cf02969fe9d426037a243f7635362",
+      "alt": "Two diagrams labeled A and B. A contains two squares, F and E. Both have arrows along the sides in a counterclockwise manner. The right side of F is labeled F_r. The left, right, upper, and lower sides of E are labeled E_l, E_r, E_u, and E_d, respectively. B contains five squares. F and E are drawn as they are in diagram A. Above, to the right, and below E there are three other squares: G, H, and I, respectively. All have arrows along their sides in a counterclockwise manner. The bottom side of G is labeled G_d, the left side of H is labeled H_l, and the upper side of I is labeled I_u.",
+      "openstax_width": "680",
+      "openstax_height": "404"
+    },
+    {
+      "file": "fig-6-82.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7747d45ecd1fce0d2ff45a90b6339780dd6c73d3",
+      "alt": "A diagram of a surface S in three dimensions, where z is a function of x and y notated as z=g(x,y). The normal N is drawn pointing up and away from the surface. D is the shadow, or projection of S in the (x,y)-plane. The curve around S is labeled C, and C’ is the projection of C in the (x,y)-plane. Arrows are drawn on C, the boundary of S, in a counterclockwise manner.",
+      "openstax_width": "261",
+      "openstax_height": "260"
+    },
+    {
+      "file": "fig-6-83.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/56c82fa38d06956b2bb70b5d382a8b8b71458ec1",
+      "alt": "A diagram in three dimensions of a hemisphere in a vector field. The arrows of the vector field follow the shape of the hemisphere, which is located in quadrants 2 and 3 of the (x, y) plane and stretches up and down into the z-plane. The center of the hemisphere is at the origin. The normal N is drawn stretching up and away from the hemisphere.",
+      "openstax_width": "450",
+      "openstax_height": "453"
+    },
+    {
+      "file": "fig-6-84.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b5898a433bf09022d4b1b020317329d10d307275",
+      "alt": "A diagram of a complicated surface S in a three dimensional vector field. The surface is a cylindrical tube that twists about in the three-dimensional space arbitrarily. The upper end of the tube is an open circle leading to inside the tube. It is centered on the z-axis at a height of z=1 and has a radius of 1. The bottom end of the tube is closed with a hemispherical cap on the end. The vector arrows are best described by their components. The x component is positive everywhere and becomes larger as z increases. The y component is positive in the first and third octants and negative in the other two. The z component is zero when y=x and becomes more positive with more positive x and y values and more negative in the other direction.",
+      "openstax_width": "616",
+      "openstax_height": "731"
+    },
+    {
+      "file": "image-6-7-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/34560128e2a921465881e68ee5bed476fcde5ca3",
+      "alt": "A three-dimensional diagram of a surface. One end is an open circle with radius 1 and centered at the origin. It is on the (x, z) plane. The rest of the surface stretches back symmetrically over the y axis. The surface narrows slightly, opens up into a sphere, narrows again, and then ends in another sphere. It looks like a vase lying on its side with an open circular end, a large, spherical body, and a medium sized spherical base.",
+      "openstax_width": "610",
+      "openstax_height": "249"
+    },
+    {
+      "file": "fig-6-85.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ecb4a2d0729e72f1ca190e658c4ce8453df4f4ea",
+      "alt": "A Disk D_r is a small disk in a continuous vector field in three dimensions. The radius of the disk is labeled r, and the center is labeled P_0. The arrows appear to have negative x components, slightly positive y components, and positive z components that become larger as z becomes larger.",
+      "openstax_width": "451",
+      "openstax_height": "468"
+    },
+    {
+      "file": "fig-6-86.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/afbebadfcb394f60f32527737154bc700186d92c",
+      "alt": "A diagram of a tiny paddlewheel in water. A segment is stretching up out of its center, and that has an arrow labeled curl v. Red arrows are drawn to show the rotation of the wheel in a counterclockwise direction.",
+      "openstax_width": "487",
+      "openstax_height": "399"
+    },
+    {
+      "file": "image-6-7-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b49157303ec65810385dd22f34556fb100436ac1",
+      "alt": "A vector field in three dimensional space. The arrows are larger the further they are from the x, y plane. The arrows curve up from below the x, y plane and slightly above it. The rest tend to curve down and horizontally. An oval-shaped curve is drawn through the middle of the space.",
+      "openstax_width": "411",
+      "openstax_height": "418"
+    },
+    {
+      "file": "image-6-7-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/77c235e0f73384088524f9e85a461a55105d9a86",
+      "alt": "A diagram of an intersecting plane and ellipsoid in three dimensional space. There is an orange curve drawn to show the intersection.",
+      "openstax_width": "407",
+      "openstax_height": "458"
+    },
+    {
+      "file": "image-6-7-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e984bb8a1f1886f117048b614936cab83fdc2d74",
+      "alt": "A diagram in three dimensions of a vector field and the intersection of a sylinder and hemisphere. The arrows are horizontal and have negative x components for negative y components and have positive x components for positive y components. The curve of intersection between the hemisphere and cylinder is drawn in blue.",
+      "openstax_width": "440",
+      "openstax_height": "430"
+    },
+    {
+      "file": "image-6-7-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f5ebecbe8b3285ddc240a52f870866a0d5e9c035",
+      "alt": "A diagram of a vector field in three dimensional space showing the intersection of a plane and a cylinder. The curve where the plane and cylinder intersect is drawn in blue.",
+      "openstax_width": "430",
+      "openstax_height": "454"
+    },
+    {
+      "file": "image-6-7-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/50f3e2b68735f550e57b055b44074c481ba07967",
+      "alt": "A diagram of a vector field in three dimensional space where a paraboloid with vertex at the origin, plane at y=0, and plane at z=4 intersect. The remaining surface is the half of a paraboloid under z=4 and above y=0.",
+      "openstax_width": "383",
+      "openstax_height": "411"
+    }
+  ],
+  "answers_found": 29,
+  "unmapped_mathml": []
+}

@@ -1,0 +1,225 @@
+%---
+% chapter: 5
+% section: 6
+% subsection: 1
+% title: Center of Mass in Two Dimensions
+%---
+% Source: OpenStax Calculus Volume 3, section 5.6, https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The center of mass is also known as the center of gravity if the object is in a uniform gravitational field. If the object has uniform density, the center of mass is the geometric center of the object, which is called the centroid. Figure \ref{fig-5-64} shows a point $P$ as the center of mass of a lamina. The lamina is perfectly balanced about its center of mass.
+
+\rasterfigure{fig-5-64}{fig-5-64.jpg}{A lamina is perfectly balanced on a spindle if the lamina’s center of mass sits on the spindle.}{A surface is delicately balanced on a fine point.}
+
+To find the coordinates of the center of mass $P(\overline{x},\overline{y})$ of a lamina, we need to find the moment $M_{x}$ of the lamina about the $x\text{-axis}$ and the moment $M_{y}$ about the $y\text{-axis}.$ We also need to find the mass $m$ of the lamina. Then
+
+\[
+\overline{x}=\dfrac{M_{y}}{m}\, \text{and}\, \overline{y}=\dfrac{M_{x}}{m}.
+\]
+
+Refer to \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-2/pages/2-6-moments-and-centers-of-mass}{Moments and Centers of Mass} for the definitions and the methods of single integration to find the center of mass of a one-dimensional object (for example, a thin rod). We are going to use a similar idea here except that the object is a two-dimensional lamina and we use a double integral.
+
+If we allow a constant density function, then $\overline{x}=\frac{M_{y}}{m}\, \text{and}\, \overline{y}=\frac{M_{x}}{m}$ give the \emph{centroid} of the lamina.
+
+Suppose that the lamina occupies a region $R$ in the $xy\text{-plane},$ and let $\rho (x,y)$ be its density (in units of mass per unit area) at any point $(x,y).$ Hence, $\rho (x,y)=\lim _{{\Delta}A\to 0}\frac{{\Delta}m}{{\Delta}A},$ where ${\Delta}m$ and ${\Delta}A$ are the mass and area of a small rectangle containing the point $(x,y)$ and the limit is taken as the dimensions of the rectangle go to $0$ (see the following figure).
+
+\rasterfigure{fig-5-65}{fig-5-65.jpg}{The density of a lamina at a point is the limit of its mass per area in a small rectangle about the point as the area goes to zero.}{A lamina R is shown on the x y plane with a point (x, y) surrounded by a small rectangle marked Mass = Delta m and Area = Delta A.}
+
+Just as before, we divide the region $R$ into tiny rectangles $R_{ij}$ with area ${\Delta}A$ and choose $(x_{ij}^{*},y_{ij}^{*})$ as sample points. Then the mass $m_{ij}$ of each $R_{ij}$ is equal to $\rho (x_{ij}^{*},y_{ij}^{*}){\Delta}A$ (Figure \ref{fig-5-66}). Let $k$ and $l$ be the number of subintervals in $x$ and $y,$ respectively. Also, note that the shape might not always be rectangular but the limit works anyway, as seen in previous sections.
+
+\rasterfigure{fig-5-66}{fig-5-66.jpg}{Subdividing the lamina into tiny rectangles $R_{ij},$ each containing a sample point $(x_{ij}^{*},y_{ij}^{*}).$}{A lamina is shown on the x y plane with a point (x* sub ij, y* sub ij) surrounded by a small rectangle marked R sub ij.}
+
+Hence, the mass of the lamina is
+
+\[
+m=\lim _{k,l\to \infty}\sum _{i=1}^{k}\sum _{j=1}^{l}m_{ij}=\lim _{k,l\to \infty}\sum _{i=1}^{k}\sum _{j=1}^{l}\rho (x_{ij}^{*},y_{ij}^{*}){\Delta}A=\iint _{R}\rho (x,y)dA.
+\]
+
+Let’s see an example now of finding the total mass of a triangular lamina.
+
+\begin{example}[Finding the Total Mass of a Lamina]
+\boxnumber{5.55}
+\label{ex-5-55}
+Consider a triangular lamina $R$ with vertices $(0,0),(0,3),$ $(3,0)$ and with density $\rho (x,y)=xy{\, \text{kg/m}}^{2}.$ Find the total mass.
+\begin{solution}
+A sketch of the region $R$ is always helpful, as shown in the following figure.
+
+\rasterfigure{fig-5-67}{fig-5-67.jpg}{A lamina in the $xy\text{-plane}$ with density $\rho (x,y)=xy.$}{A triangular lamina is shown on the x y plane bounded by the x and y axes and the line x + y = 3. The point (1, 1) is marked and is surrounded by a small squared marked d m = p(x, y) dA.}
+
+Using the expression developed for mass, we see that
+
+\[
+\begin{array}{rl} m & =\iint _{R}dm=\iint _{R}\rho (x,y)dA=\int _{x=0}^{x=3}\, \int _{y=0}^{y=3-x}xy\, dy\, dx=\int _{x=0}^{x=3}\left[ {x\dfrac{y^{2}}{2}|}_{y=0}^{y=3-x} \right] dx \\ & =\int _{x=0}^{x=3}\dfrac{1}{2}x{(3-x)}^{2}dx={\left[ \dfrac{9x^{2}}{4}-x^{3}+\dfrac{x^{4}}{8} \right] |}_{x=0}^{x=3} \\ & =\dfrac{27}{8}. \end{array}
+\]
+
+The computation is straightforward, giving the answer $m=\frac{27}{8}\, \text{kg}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.33}
+\label{cp-5-33}
+Consider the same region $R$ as in the previous example, and use the density function $\rho (x,y)=\sqrt{xy}.$ Find the total mass. \emph{Hint:} Use trigonometric substitution $\sqrt{x}=\sqrt{3}\sin \theta$ and then use the power reducing formulas for trigonometric functions.
+\begin{solution}
+$\frac{9\pi}{8}\, \text{kg}$
+\end{solution}
+\end{exercise}
+
+Now that we have established the expression for mass, we have the tools we need for calculating moments and centers of mass. The moment $M_{x}$ about the $x\text{-axis}$ for $R$ is the limit of the sums of moments of the regions $R_{ij}$ about the $x\text{-axis}.$ Hence
+
+\[
+M_{x}=\lim _{k,l\to \infty}\sum _{i=1}^{k}\sum _{j=1}^{l}(y_{{}_{ij}}^{*})m_{ij}=\lim _{k,l\to \infty}\sum _{i=1}^{k}\sum _{j=1}^{l}(y_{{}_{ij}}^{*})\rho (x_{{}_{ij}}^{*},y_{{}_{ij}}^{*}){\Delta}A=\iint _{R}y\rho (x,y)dA.
+\]
+
+Similarly, the moment $M_{y}$ about the $y\text{-axis}$ for $R$ is the limit of the sums of moments of the regions $R_{ij}$ about the $y\text{-axis}.$ Hence
+
+\[
+M_{y}=\lim _{k,l\to \infty}\sum _{i=1}^{k}\sum _{j=1}^{l}(x_{{}_{ij}}^{*})m_{ij}=\lim _{k,l\to \infty}\sum _{i=1}^{k}\sum _{j=1}^{l}(y_{{}_{ij}}^{*})\rho (x_{{}_{ij}}^{*},y_{{}_{ij}}^{*}){\Delta}A=\iint _{R}x\rho (x,y)dA.
+\]
+
+\begin{example}[Finding Moments]
+\boxnumber{5.56}
+\label{ex-5-56}
+Consider the same triangular lamina $R$ with vertices $(0,0),(0,3),\, (3,0)$ and with density $\rho (x,y)=xy.$ Find the moments $M_{x}$ and $M_{y}.$
+\begin{solution}
+Use double integrals for each moment and compute their values:
+
+\[
+M_{x}=\iint _{R}y\rho (x,y)dA=\int _{x=0}^{x=3}\, \int _{y=0}^{y=3-x}xy^{2}\, dy\, dx=\dfrac{81}{20},
+\]
+
+\[
+M_{y}=\iint _{R}x\rho (x,y)dA=\int _{x=0}^{x=3}\, \int _{y=0}^{y=3-x}x^{2}\, yd\, y\, dx=\dfrac{81}{20}.
+\]
+
+The computation is quite straightforward.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.34}
+\label{cp-5-34}
+Consider the same lamina $R$ as above, and use the density function $\rho (x,y)=\sqrt{xy}.$ Find the moments $M_{x}$ and $M_{y}.$
+\begin{solution}
+$M_{x}=\frac{81\pi}{64}$ and $M_{y}=\frac{81\pi}{64}$
+\end{solution}
+\end{exercise}
+
+Finally we are ready to restate the expressions for the center of mass in terms of integrals. We denote the \emph{x}-coordinate of the center of mass by $\overline{x}$ and the \emph{y}-coordinate by $\overline{y}.$ Specifically,
+
+\[
+\overline{x}=\dfrac{M_{y}}{m}=\dfrac{\iint _{R}x\rho (x,y)dA}{\iint _{R}\rho (x,y)dA}\; \text{and}\; \overline{y}=\dfrac{M_{x}}{m}\, =\dfrac{\iint _{R}y\rho (x,y)dA}{\iint _{R}\rho (x,y)dA}.
+\]
+
+\begin{example}[Finding the Center of Mass]
+\boxnumber{5.57}
+\label{ex-5-57}
+Again consider the same triangular region $R$ with vertices $(0,0),(0,3),$ $(3,0)$ and with density function $\rho (x,y)=xy.$ Find the center of mass.
+\begin{solution}
+Using the formulas we developed, we have
+
+\[
+\overline{x}=\dfrac{M_{y}}{m}=\dfrac{\iint _{R}x\rho (x,y)dA}{\iint _{R}\rho (x,y)dA}=\dfrac{81/20}{27/8}=\dfrac{6}{5},
+\]
+
+\[
+\overline{y}=\dfrac{M_{x}}{m}=\dfrac{\iint _{R}y\rho (x,y)dA}{\iint _{R}\rho (x,y)dA}=\dfrac{81/20}{27/8}=\dfrac{6}{5}.
+\]
+
+Therefore, the center of mass is the point $\left( \frac{6}{5},\frac{6}{5} \right) .$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.35}
+\label{cp-5-35}
+Again use the same region $R$ as above and the density function $\rho (x,y)=\sqrt{xy}.$ Find the center of mass.
+\begin{solution}
+$\overline{x}=\frac{M_{y}}{m}=\frac{81\pi /64}{9\pi /8}=\frac{9}{8}$ and $\overline{y}=\frac{M_{x}}{m}=\frac{81\pi /64}{9\pi /8}=\frac{9}{8}.$
+\end{solution}
+\end{exercise}
+
+Once again, based on the comments at the end of Example \ref{ex-5-57}, we have expressions for the centroid of a region on the plane:
+
+\[
+x_{c}=\dfrac{M_{y}}{m}=\dfrac{\iint _{R}x\, dA}{\iint _{R}dA}\, \text{and}\, y_{c}=\dfrac{M_{x}}{m}\, \dfrac{\iint _{R}y\, dA}{\iint _{R}dA}.
+\]
+
+We should use these formulas and verify the centroid of the triangular region $R$ referred to in the last three examples.
+
+\begin{example}[Finding Mass, Moments, and Center of Mass]
+\boxnumber{5.58}
+\label{ex-5-58}
+Find the mass, moments, and the center of mass of the lamina of density $\rho (x,y)=x+y$ occupying the region $R$ under the curve $y=x^{2}$ in the interval $0\le x\le 2$ (see the following figure).
+
+\rasterfigure{fig-5-68}{fig-5-68.jpg}{Locating the center of mass of a lamina $R$ with density $\rho (x,y)=x+y.$}{A lamina R is shown on the x y plane bounded by the x axis, the line x = 2, and the line y = x squared. The corners of the shape are (0, 0), (2, 0), and (2, 4).}
+\begin{solution}
+First we compute the mass $m.$ We need to describe the region between the graph of $y=x^{2}$ and the vertical lines $x=0$ and $x=2:$
+
+\[
+\begin{array}{rl} m & =\iint _{R}dm=\iint _{R}\rho (x,y)dA=\int _{x=0}^{x=2}\, \int _{y=0}^{y=x^{2}}(x+y)dy\, dx=\int _{x=0}^{x=2}\left[ {xy+\dfrac{y^{2}}{2}|}_{y=0}^{y=x^{2}} \right] dx \\ & =\int _{x=0}^{x=2}\left[ x^{3}+\dfrac{x^{4}}{2} \right] dx={\left[ \dfrac{x^{4}}{4}+\dfrac{x^{5}}{10} \right] |}_{x=0}^{x=2}=\dfrac{36}{5}. \end{array}
+\]
+
+Now compute the moments $M_{x}$ and $M_{y}:$
+
+\[
+M_{x}=\iint _{R}y\rho (x,y)dA=\int _{x=0}^{x=2}\, \int _{y=0}^{y=x^{2}}y(x+y)dy\, dx=\dfrac{80}{7},
+\]
+
+\[
+M_{y}=\iint _{R}x\rho (x,y)dA=\int _{x=0}^{x=2}\, \int _{y=0}^{y=x^{2}}x(x+y)dy\, dx=\dfrac{176}{15}.
+\]
+
+Finally, evaluate the center of mass,
+
+\[
+\begin{array}{l} \overline{x}=\dfrac{M_{y}}{m}=\dfrac{\iint _{R}x\rho (x,y)dA}{\iint _{R}\rho (x,y)dA}=\dfrac{176/15}{36/5}=\dfrac{44}{27}, \\ \overline{y}=\dfrac{M_{x}}{m}=\dfrac{\iint _{R}y\rho (x,y)dA}{\iint _{R}\rho (x,y)dA}=\dfrac{80/7}{36/5}=\dfrac{100}{63}. \end{array}
+\]
+
+Hence the center of mass is $(\overline{x},\overline{y})=\left( \frac{44}{27},\frac{100}{63} \right) .$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.36}
+\label{cp-5-36}
+Calculate the mass, moments, and the center of mass of the region between the curves $y=x$ and $y=x^{2}$ with the density function $\rho (x,y)=x$ in the interval $0\le x\le 1.$
+\begin{solution}
+$\overline{x}=\frac{M_{y}}{m}=\frac{1/20}{1/12}=\frac{3}{5}$ and $\overline{y}=\frac{M_{x}}{m}=\frac{1/24}{1/12}=\frac{1}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Finding a Centroid]
+\boxnumber{5.59}
+\label{ex-5-59}
+Find the centroid of the region under the curve $y=e^{x}$ over the interval $1\le x\le 3$ (see the following figure).
+
+\rasterfigure{fig-5-69}{fig-5-69.jpg}{Finding a centroid of a region below the curve $y=e^{x}.$}{On the x y plane the curve y = e to the x is shown from x = 0 to x = 3 (3, e cubed). The points (1, 0) and (3, 0) are marked on the x axes. A dashed line rises from (1, 0) marked x = 1; similarly, a solid line rises from (3, 0) marked x = 3.}
+\begin{solution}
+To compute the centroid, we assume that the density function is constant and hence it cancels out:
+
+\[
+\begin{array}{l} x_{c}=\dfrac{M_{y}}{m}=\dfrac{\iint _{R}x\, dA}{\iint _{R}dA}\, \text{and}\, y_{c}=\dfrac{M_{x}}{m}=\dfrac{\iint _{R}y\, dA}{\iint _{R}dA}, \\ x_{c}=\dfrac{M_{y}}{m}=\dfrac{\iint _{R}x\, dA}{\iint _{R}dA}=\dfrac{\int _{x=1}^{x=3}\, \int _{y=0}^{y=e^{x}}x\, dy\, dx}{\int _{x=1}^{x=3}\, \int _{y=0}^{y=e^{x}}dy\, dx}=\dfrac{\int _{x=1}^{x=3}xe^{x}dx}{\int _{x=1}^{x=3}e^{x}dx}=\dfrac{2e^{3}}{e^{3}-e}=\dfrac{2e^{2}}{e^{2}-1}, \\ y_{c}=\dfrac{M_{x}}{m}=\dfrac{\iint _{R}y\, dA}{\iint _{R}dA}=\dfrac{\int _{x=1}^{x=3}\, \int _{y=0}^{y=e^{x}}y\, dy\, dx}{\int _{x=1}^{x=3}\, \int _{y=0}^{y=e^{x}}dy\, dx}=\dfrac{\int _{x=1}^{x=3}\dfrac{e^{2x}}{2}dx}{\int _{x=1}^{x=3}e^{x}dx}=\dfrac{\dfrac{1}{4}e^{2}(e^{4}-1)}{e(e^{2}-1)}=\dfrac{1}{4}e(e^{2}+1). \end{array}
+\]
+
+Thus the centroid of the region is
+
+\[
+(x_{c},y_{c})=\left( \dfrac{2e^{2}}{e^{2}-1},\dfrac{1}{4}e(e^{2}+1) \right) .
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.37}
+\label{cp-5-37}
+Calculate the centroid of the region between the curves $y=x$ and $y=\sqrt{x}$ with uniform density in the interval $0\le x\le 1.$
+\begin{solution}
+$x_{c}=\frac{M_{y}}{m}=\frac{1/15}{1/6}=\frac{2}{5}\, \text{and}\, y_{c}=\frac{M_{x}}{m}=\frac{1/12}{1/6}=\frac{1}{2}$
+\end{solution}
+\end{exercise}

@@ -1,0 +1,134 @@
+%---
+% chapter: 5
+% section: 1
+% subsection: 4
+% title: Applications of Double Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 5.1, https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Double integrals are very useful for finding the area of a region bounded by curves of functions. We describe this situation in more detail in the next section. However, if the region is a rectangular shape, we can find its area by integrating the constant function $f(x,y)=1$ over the region $R.$
+
+\begin{definition}
+\boxnumber{}
+The area of the region $R$ is given by $A(R)=\iint _{R}1dA.$
+\end{definition}
+
+This definition makes sense because using $f(x,y)=1$ and evaluating the integral make it a product of length and width. Let’s check this formula with an example and see how this works.
+
+\begin{example}[Finding Area Using a Double Integral]
+\boxnumber{5.8}
+\label{ex-5-8}
+Find the area of the region $R=\{(x,y)|0\le x\le 3,0\le y\le 2\}$ by using a double integral, that is, by integrating 1 over the region $R.$
+\begin{solution}
+The region is rectangular with length 3 and width 2, so we know that the area is 6. We get the same answer when we use a double integral:
+
+\[
+A(R)=\int _{0}^{2}\, \int _{0}^{3}1dx\, dy=\int _{0}^{2}[{x|}_{0}^{3}]dy=\int _{0}^{2}3dy=3\int _{0}^{2}dy=3{y|}_{0}^{2}=3(2)=6.
+\]
+\end{solution}
+\end{example}
+
+We have already seen how double integrals can be used to find the volume of a solid bounded above by a function $f(x,y)$ over a region $R$ provided $f(x,y)\ge 0$ for all $(x,y)$ in $R.$ Here is another example to illustrate this concept.
+
+\begin{example}[Volume of an Elliptic Paraboloid]
+\boxnumber{5.9}
+\label{ex-5-9}
+Find the volume $V$ of the solid $S$ that is bounded by the elliptic paraboloid $2x^{2}+y^{2}+z=27,$ the planes $x=3$ and $y=3,$ and the three coordinate planes.
+\begin{solution}
+First notice the graph of the surface $z=27-2x^{2}-y^{2}$ in Figure \ref{fig-5-9}(a) and above the square region $R_{1}=[-3,3]\, \times \, [-3,3].$ However, we need the volume of the solid bounded by the elliptic paraboloid $2x^{2}+y^{2}+z=27,$ the planes $x=3$ and $y=3,$ and the three coordinate planes.
+
+\rasterfigure{fig-5-9}{fig-5-9.jpg}{(a) The surface $z=27-2x^{2}-y^{2}$ above the square region $R_{1}=[-3,3]\, \times \, [-3,3].$ (b) The solid \emph{S} lies under the surface $z=27-2x^{2}-y^{2}$ above the square region $R_{2}=[0,3]\, \times \, [0,3].$}{This figure consists of two figures marked a and b. In figure a, in xyz space, the surface z = 20 minus 2x2 minus y2 is shown for x and y from negative 3 to positive 3. The shape looks like a sheet that has been pinned at the corners and forced up gently in the middle. In figure b, in xyz space, the surface z = 20 minus 2x2 minus y2 is shown for x and y from 0 to positive 3. The surface is the upper corner of the figure from part a, and below the surface is marked the solid S.}
+
+Now let’s look at the graph of the surface in Figure \ref{fig-5-9}(b). We determine the volume \emph{V} by evaluating the double integral over $R_{2}:$
+
+\[
+\begin{array}{rlccc} V & =\iint _{R}z\, dA=\iint _{R}(27-2x^{2}-y^{2})dA & & & \\ & =\int _{y=0}^{y=3}\, \int _{x=0}^{x=3}(27-2x^{2}-y^{2})dx\, dy & & & \text{Convert to iterated integral.} \\ & =\int _{y=0}^{y=3}{\left[ 27x-\frac{2}{3}x^{3}-y^{2}x \right] |}_{x=0}^{x=3}dy & & & \text{Integrate with respect to}\, x. \\ & =\int _{y=0}^{y=3}(63-3y^{2})dy=63y-{y^{3}|}_{y=0}^{y=3}=162. & & & \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.5}
+\label{cp-5-5}
+Find the volume of the solid bounded above by the graph of $f(x,y)=xy\, \sin (x^{2}y)$ and below by the $xy$-plane on the rectangular region $R=[0,1]\, \times \, [0,\pi ].$
+\begin{solution}
+$\frac{\pi}{2}$
+\end{solution}
+\end{exercise}
+
+Recall that we defined the average value of a function of one variable on an interval $[a,b]$ as
+
+\[
+f_{\text{ave}}=\dfrac{1}{b-a}\int _{a}^{b}f(x)dx.
+\]
+
+Similarly, we can define the average value of a function of two variables over a region \emph{R}. The main difference is that we divide by an area instead of the width of an interval.
+
+\begin{definition}
+\boxnumber{}
+The average value of a function of two variables over a region $R$ is
+
+\[
+f_{\text{ave}}=\dfrac{1}{\text{Area}\, R}\iint _{R}f(x,y)dA.
+\]
+\end{definition}
+
+In the next example we find the average value of a function over a rectangular region. This is a good example of obtaining useful information for an integration by making individual measurements over a grid, instead of trying to find an algebraic expression for a function.
+
+\begin{example}[Calculating Average Storm Rainfall]
+\boxnumber{5.10}
+\label{ex-5-10}
+The weather map in Figure \ref{fig-5-10} shows an unusually moist storm system associated with the remnants of Hurricane Karl, which dumped 4–8 inches (100–200 mm) of rain in some parts of the Midwest on September 22–23, 2010. The area of rainfall measured 300 miles east to west and 250 miles north to south. Estimate the average rainfall over the entire area in those two days.
+
+\rasterfigure{fig-5-10}{fig-5-10.jpg}{Effects of Hurricane Karl, which dumped 4–8 inches (100–200 mm) of rain in some parts of southwest Wisconsin, southern Minnesota, and southeast South Dakota over a span of 300 miles east to west and 250 miles north to south.}{A map of Wisconsin and Minnesota that shows many cities with numbers affixed to them. The highest numbers come in a narrow band, and the map is colored accordingly. The map effectively looks like a contour map, but instead of elevations, it uses these numbers.}
+\begin{solution}
+Place the origin at the southwest corner of the map so that all the values can be considered as being in the first quadrant and hence all are positive. Now divide the entire map into six rectangles $(m=3\, \text{and}\, n=2),$ as shown in Figure \ref{fig-5-11}. Assume $f(x,y)$ denotes the storm rainfall in inches at a point approximately $x$ miles to the east of the origin and \emph{y} miles to the north of the origin. Let $R$ represent the entire area of $250\, \times \, 300=75000$ square miles. Then the area of each subrectangle is
+
+\[
+{\Delta}A=\dfrac{1}{6}(75,000)=12,500.
+\]
+
+Assume $(x_{ij}^{*},y_{ij}^{*})$ are approximately the midpoints of each subrectangle $R_{ij}.$ Note the color-coded region at each of these points, and estimate the rainfall. The rainfall at each of these points can be estimated as:
+
+At $(x*_{11},y*_{11})$ the rainfall is 0.08.
+
+At $(x*_{21},y*_{21})$ the rainfall is 0.08.
+
+At $(x*_{31},y*_{31})$ the rainfall is 0.01.
+
+At $(x*_{12},y*_{12})$ the rainfall is 1.70.
+
+At $(x*_{22},y*_{22})$ the rainfall is 1.74.
+
+At $(x*_{32},y*_{32})$ the rainfall is 3.00.
+
+\rasterfigure{fig-5-11}{fig-5-11.jpg}{Storm rainfall with rectangular axes and showing the midpoints of each subrectangle.}{Another version of the previous storm map, but this time with lines drawn for x = 100, 200, and 300 and for y = 125 and 250. There is a dot in the center of each of the resulting rectangles.}
+
+According to our definition, the average storm rainfall in the entire area during those two days was
+
+\[
+\begin{array}{rl} f_{\text{ave}} & =\dfrac{1}{\text{Area}\, R}\iint _{R}f(x,y)dx\, dy=\dfrac{1}{75000}\iint _{R}f(x,y)dx\, dy \\ & \approx \dfrac{1}{75,000}\sum _{i=1}^{3}\sum _{j=1}^{2}f(x_{ij}^{*},y_{ij}^{*}){\Delta}A \\ & \approx \dfrac{1}{75,000}[f(x_{11}^{*},y_{11}^{*}){\Delta}A+f(x_{21}^{*},y_{21}^{*}){\Delta}A \\ & \quad +f(x_{31}^{*},y_{31}^{*}){\Delta}A+f(x_{12}^{*},y_{12}^{*}){\Delta}A+f(x_{22}^{*},y_{22}^{*}){\Delta}A+f(x_{32}^{*},y_{32}^{*}){\Delta}A] \\ & \approx \dfrac{1}{75,000}[0.08+0.08+0.01+1.70+1.74+3.00]{\Delta}A \\ & \approx \dfrac{1}{75,000}[0.08+0.08+0.01+1.70+1.74+3.00]12500 \\ & \approx \dfrac{5}{30}[0.08+0.08+0.01+1.70+1.74+3.00] \\ & \approx 1.10. \end{array}
+\]
+
+During September 22–23, 2010 this area had an average storm rainfall of approximately 1.10 inches.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.6}
+\label{cp-5-6}
+A contour map is shown for a function $f(x,y)$ on the rectangle $R=[-3,6]\, \times \, [-1,4].$
+
+\rasterimage{image-5-1-1.jpg}{A contour map is shown with the highest point being about 18 and centered near (4, negative 1). From this point, the values decrease to 16, 14, 12, 10, 8, and 6 roughly every 0.5 to 1 distance. The lowest point is negative four near (negative 3, 4). There is a local minimum of 2 near (negative 1, 0).}
+
+\begin{enumerate}[a.]
+\item Use the midpoint rule with $m=3$ and $n=2$ to estimate the value of $\iint _{R}f(x,y)dA.$
+\item Estimate the average value of the function $f(x,y).$
+\end{enumerate}
+\begin{solution}
+Answers to both parts a. and b. may vary.
+\end{solution}
+\end{exercise}

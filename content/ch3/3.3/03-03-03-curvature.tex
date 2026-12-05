@@ -1,0 +1,202 @@
+%---
+% chapter: 3
+% section: 3
+% subsection: 3
+% title: Curvature
+%---
+% Source: OpenStax Calculus Volume 3, section 3.3, https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+An important topic related to arc length is curvature. The concept of curvature provides a way to measure how sharply a smooth curve turns. A circle has constant curvature. The smaller the radius of the circle, the greater the curvature.
+
+Think of driving down a road. Suppose the road lies on an arc of a large circle. In this case you would barely have to turn the wheel to stay on the road. Now suppose the radius is smaller. In this case you would need to turn more sharply to stay on the road. In the case of a curve other than a circle, it is often useful first to inscribe a circle to the curve at a given point so that it is tangent to the curve at that point and “hugs” the curve as closely as possible in a neighborhood of the point (Figure \ref{fig-3-6}). The curvature of the graph at that point is then defined to be the same as the curvature of the inscribed circle.
+
+\rasterfigure{fig-3-6}{fig-3-6.jpg}{The graph represents the curvature of a function $y=f(x).$ The sharper the turn in the graph, the greater the curvature, and the smaller the radius of the inscribed circle.}{This figure is the graph of a curve. The curve rises and falls in the first quadrant. Along the curve, where the curve changes from decreasing to increasing there is a circle. The bottom of the circle curves the same as the graph of the curve. There is also a second smaller circle where the curve goes from increasing to decreasing. Part of the circle falls on the curve. Both circles have the radius r represented.}
+
+\begin{definition}
+\boxnumber{}
+Let \emph{C} be a smooth curve in the plane or in space given by $\mathbf{\text{r}}(s),$ where $s$ is the arc-length parameter. The \textbf{curvature} $\kappa$ at \emph{s} is
+
+\[
+\kappa =\| \dfrac{d\, \mathbf{\text{T}}}{ds}\| =\| \mathbf{T'}(s)\| .
+\]
+\end{definition}
+
+Visit this \href{http://www.openstax.org/l/20_spacecurve}{website} for more information about the curvature of a space curve.
+
+The formula in the definition of curvature is not very useful in terms of calculation. In particular, recall that $\mathbf{\text{T}}(t)$ represents the unit tangent vector to a given vector-valued function $\mathbf{\text{r}}(t),$ and the formula for $\mathbf{\text{T}}(t)$ is $\mathbf{\text{T}}(t)=\frac{\mathbf{r'}(t)}{\| \mathbf{r'}(t)\|}.$ To use the formula for curvature, it is first necessary to express $\mathbf{\text{r}}(t)$ in terms of the arc-length parameter \emph{s}, then find the unit tangent vector $\mathbf{\text{T}}(s)$ for the function $\mathbf{\text{r}}(s),$ then take the derivative of $\mathbf{\text{T}}(s)$ with respect to \emph{s.} This is a tedious process. Fortunately, there are equivalent formulas for curvature.
+
+\begin{theorem}[Alternative Formulas for Curvature]
+\boxnumber{3.6}
+\label{thm-3-6}
+If \emph{C} is a smooth curve given by $\mathbf{\text{r}}(t),$ then the curvature $\kappa$ of \emph{C} at \emph{t} is given by
+
+\[
+\kappa =\dfrac{\| \mathbf{T'}(t)\|}{\| \mathbf{r'}(t)\|}.
+\]
+
+If \emph{C} is a three-dimensional curve, then the curvature can be given by the formula
+
+\[
+\kappa =\dfrac{\| \mathbf{r'}(t)\, \times \, \mathbf{r''}(t)\|}{{\| \mathbf{r'}(t)\| }^{3}}.
+\]
+
+If \emph{C} is the graph of a function $y=f(x)$ and both $y'$ and $y''$ exist, then the curvature $\kappa$ at point $(x,y)$ is given by
+
+\[
+\kappa =\dfrac{|y''|}{{[1+{(y')}^{2}]}^{3/2}}.
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+The first formula follows directly from the chain rule:
+
+\[
+\dfrac{d\mathbf{\text{T}}}{dt}=\dfrac{d\mathbf{\text{T}}}{ds}\, \dfrac{ds}{dt},
+\]
+
+where \emph{s} is the arc length along the curve \emph{C.} Dividing both sides by $ds/dt,$ and taking the magnitude of both sides gives
+
+\[
+\| \dfrac{d\mathbf{\text{T}}}{ds}\| =\| \dfrac{\mathbf{T'}(t)}{\dfrac{ds}{dt}}\| .
+\]
+
+Since $ds/dt=\| \mathbf{r'}(t)\| ,$ this gives the formula for the curvature $\kappa$ of a curve \emph{C} in terms of any parameterization of \emph{C}:
+
+\[
+\kappa =\dfrac{\| \mathbf{T'}(t)\|}{\| \mathbf{r'}(t)\|}.
+\]
+
+In the case of a three-dimensional curve, we start with the formulas $\mathbf{\text{T}}(t)=(\mathbf{r'}(t))/\| \mathbf{r'}(t)\|$ and $ds/dt=\| \mathbf{r'}(t)\| .$ Therefore, $\mathbf{r'}(t)=(ds/dt)\, \mathbf{\text{T}}(t).$ We can take the derivative of this function using the scalar product formula:
+
+\[
+\mathbf{r''}(t)=\dfrac{d^{2}s}{dt^{2}}\mathbf{\text{T}}(t)+\dfrac{ds}{dt}\mathbf{T'}(t).
+\]
+
+Using these last two equations we get
+
+\[
+\begin{array}{rl} \mathbf{r'}(t)\, \times \, \mathbf{r''}(t) & =\dfrac{ds}{dt}\mathbf{\text{T}}(t)\, \times \, \left( \dfrac{d^{2}s}{dt^{2}}\mathbf{\text{T}}(t)+\dfrac{ds}{dt}\mathbf{T'}(t) \right) \\ & =\dfrac{ds}{dt}\, \dfrac{d^{2}s}{dt^{2}}\mathbf{\text{T}}(t)\, \times \, \mathbf{\text{T}}(t)+{\left( \dfrac{ds}{dt} \right) }^{2}\mathbf{\text{T}}(t)\, \times \, \mathbf{T'}(t). \end{array}
+\]
+
+Since $\mathbf{\text{T}}(t)\, \times \, \mathbf{\text{T}}(t)=\mathbf{0},$ this reduces to
+
+\[
+\mathbf{r'}(t)\, \times \, \mathbf{r''}(t)={\left( \dfrac{ds}{dt} \right) }^{2}\mathbf{\text{T}}(t)\, \times \, \mathbf{T'}(t).
+\]
+
+Because $\mathbf{T}(t)$ is a unit vector, $\| \mathbf{T}(t)\| =1$ for all values of $t$. So, $\mathbf{T}(t)\cdot \mathbf{T}(t)=$ ${\| \mathbf{T}(t)\| }^{2}=1$.
+
+By Alternative Formulas for \ref{thm-3-6}, we have
+
+\[
+0=\dfrac{d}{dt}(\mathbf{T}(t)\cdot \mathbf{T}(t))=\mathbf{T'}(t)\cdot \mathbf{T}(t)+\mathbf{T}(t)\cdot \mathbf{T'}(t)=2\mathbf{T'}(t)\cdot \mathbf{T}(t).
+\]
+
+Therefore, $\mathbf{T'}\cdot \mathbf{T}=0$ showing that $\mathbf{T}$ and $\mathbf{T'}$ are perpendicular. This means that
+
+\[
+\| \mathbf{T}\times \mathbf{T'}\| =\| \mathbf{T}\| .\ \| \mathbf{T'}\| \sin \dfrac{\pi}{2}=\| \mathbf{T}'\| \text{, so}
+\]
+
+\[
+\| \mathbf{r}'(t)\, \times \, \mathbf{r}''(t)\| ={\left( \dfrac{ds}{dt} \right) }^{2}\| \mathbf{T}'(t)\| .
+\]
+
+Now we solve this equation for $\| \mathbf{T'}(t)\|$ and use the fact that $ds/dt=\| \mathbf{r'}(t)\| :$
+
+\[
+\| \mathbf{T'}(t)\| =\dfrac{\| \mathbf{r'}(t)\, \times \, \mathbf{r''}(t)\|}{{\| \mathbf{r'}(t)\| }^{2}}.
+\]
+
+Then, we divide both sides by $\| \mathbf{r'}(t)\| .$ This gives
+
+\[
+\kappa =\dfrac{\| \mathbf{T'}(t)\|}{\| \mathbf{r'}(t)\|}=\dfrac{\| \mathbf{r'}(t)\, \times \, \mathbf{r''}(t)\|}{{\| \mathbf{r'}(t)\| }^{3}}.
+\]
+
+This proves \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169738153497}{Equation 3.16}. To prove \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169738200809}{Equation 3.17}, we start with the assumption that curve \emph{C} is defined by the function $y=f(x).$ Then, we can define $\mathbf{\text{r}}(t)=x\, \mathbf{\text{i}}+f(x)\, \mathbf{\text{j}}+0\, \mathbf{\text{k}}.$ Using the previous formula for curvature:
+
+\[
+\begin{array}{rl} \mathbf{r'}(t) & =\mathbf{\text{i}}+f'(x)\, \mathbf{\text{j}} \\ \mathbf{r''}(t) & =f''(x)\, \mathbf{\text{j}} \\ \mathbf{r'}(t)\, \times \, \mathbf{r''}(t) & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ 1 & f'(x) & 0 \\ 0 & f''(x) & 0 \end{vmatrix}=f''(x)\, \mathbf{\text{k}}. \end{array}
+\]
+
+Therefore,
+
+\[
+\kappa =\dfrac{\| \mathbf{r'}(t)\, \times \, \mathbf{r''}(t)\|}{{\| \mathbf{r'}(t)\| }^{3}}=\dfrac{|f''(x)|}{{(1+[{(f'(x))}^{2}])}^{3/2}}.
+\]
+
+□
+
+\begin{example}[Finding Curvature]
+\boxnumber{3.11}
+\label{ex-3-11}
+Find the curvature for each of the following curves at the given point:
+
+\begin{enumerate}[a.]
+\item $\mathbf{\text{r}}(t)=4\, \cos \, t\, \mathbf{\text{i}}+4\, \sin \, t\, \mathbf{\text{j}}+3t\, \mathbf{\text{k}},t=\frac{4\pi}{3}$
+\item $f(x)=\sqrt{4x-x^{2}},x=2$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item This function describes a helix. \newline
+
+\rasterimage{image-3-3-1.jpg}{This figure is the graph of a curve in 3 dimensions. The curve is a helix that spirals around the z-axis. It begins below the xy plane and spirals up with orientation.}
+
+\newline  The curvature of the helix at $t=(4\pi )/3$ can be found by using \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169737287184}{Equation 3.15}. First, calculate $\mathbf{\text{T}}(t):$ \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{T}}(t) & =\dfrac{\mathbf{r'}(t)}{\| \mathbf{r'}(t)\|} \\ & =\dfrac{\langle -4\, \sin \, t,4\, \cos \, t,3\rangle}{\sqrt{{(-4\, \sin \, t)}^{2}+{(4\, \cos \, t)}^{2}+3^{2}}} \\ & =\left\langle -\dfrac{4}{5}\sin \, t,\dfrac{4}{5}\cos \, t,\dfrac{3}{5} \right\rangle . \end{array}
+\]
+
+\newline  Next, calculate $\mathbf{T'}(t):$ \newline
+
+\[
+\mathbf{T'}(t)=\left\langle -\dfrac{4}{5}\cos \, t,-\dfrac{4}{5}\sin \, t,0 \right\rangle .
+\]
+
+\newline  Last, apply \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169737287184}{Equation 3.15}: \newline
+
+\[
+\begin{array}{rl} \kappa & =\dfrac{\| \mathbf{T'}(t)\|}{\| \mathbf{r'}(t)\|}=\dfrac{\| \left\langle -\dfrac{4}{5}\cos \, t,-\dfrac{4}{5}\sin \, t,0 \right\rangle \|}{\| \langle -4\, \sin \, t,4\, \cos \, t,3\rangle \|} \\ & =\dfrac{\sqrt{{\left( -\dfrac{4}{5}\cos \, t \right) }^{2}+{\left( -\dfrac{4}{5}\sin \, t \right) }^{2}+0^{2}}}{\sqrt{{(-4\, \sin \, t)}^{2}+{(4\, \cos \, t)}^{2}+3^{2}}} \\ & =\dfrac{4/5}{5}=\dfrac{4}{25}. \end{array}
+\]
+
+\newline  The curvature of this helix is constant at all points on the helix.
+\item This function describes a semicircle. \newline
+
+\rasterimage{image-3-3-2.jpg}{This figure is the graph of a semicircle. It is in the first quadrant. The semicircle begins at the origin and stops at 4 on the x-axis. The semicircle represents the function f(x) = the square root of (4x-x\^{}2).}
+
+\newline  To find the curvature of this graph, we must use \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169738200809}{Equation 3.17}. First, we calculate $y'$ and $y'':$ \newline
+
+\[
+\begin{array}{rl} y & =\sqrt{4x-x^{2}}={(4x-x^{2})}^{1/2} \\ y' & =\dfrac{1}{2}{(4x-x^{2})}^{-1/2}(4-2x)=(2-x){(4x-x^{2})}^{-1/2} \\ y'' & =-{(4x-x^{2})}^{-1/2}+(2-x)\left( -\dfrac{1}{2} \right) {(4x-x^{2})}^{-3/2}(4-2x) \\ & =-\dfrac{4x-x^{2}}{{(4x-x^{2})}^{3/2}}-\dfrac{{(2-x)}^{2}}{{(4x-x^{2})}^{3/2}} \\ & =\dfrac{x^{2}-4x-(4-4x+x^{2})}{{(4x-x^{2})}^{3/2}} \\ & =-\dfrac{4}{{(4x-x^{2})}^{3/2}}. \end{array}
+\]
+
+\newline  Then, we apply \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169738200809}{Equation 3.17}: \newline
+
+\[
+\begin{array}{rl} \kappa & =\dfrac{|y''|}{{[1+{(y')}^{2}]}^{3/2}} \\ & =\dfrac{\left| -\dfrac{4}{{(4x-x^{2})}^{3/2}} \right|}{{[1+{((2-x){(4x-x^{2})}^{-1/2})}^{2}]}^{3/2}}=\dfrac{\left| \dfrac{4}{{(4x-x^{2})}^{3/2}} \right|}{{\left[ 1+\dfrac{{(2-x)}^{2}}{4x-x^{2}} \right] }^{3/2}} \\ & =\dfrac{\left| \dfrac{4}{{(4x-x^{2})}^{3/2}} \right|}{{\left[ \dfrac{4x-x^{2}+x^{2}-4x+4}{4x-x^{2}} \right] }^{3/2}}=\left| \dfrac{4}{{(4x-x^{2})}^{3/2}} \right| \cdot \dfrac{{(4x-x^{2})}^{3/2}}{8} \\ & =\dfrac{1}{2}. \end{array}
+\]
+
+\newline  The curvature of this circle is equal to the reciprocal of its radius.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.11}
+\label{cp-3-11}
+Find the curvature of the curve defined by the function
+
+\[
+y=3x^{2}-2x+4
+\]
+
+at the point $x=2.$
+\begin{solution}
+$\kappa =\frac{6}{{101}^{3/2}}\approx 0.0059$
+\end{solution}
+\end{exercise}

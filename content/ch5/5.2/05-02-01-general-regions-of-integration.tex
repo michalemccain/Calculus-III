@@ -1,0 +1,64 @@
+%---
+% chapter: 5
+% section: 2
+% subsection: 1
+% title: General Regions of Integration
+%---
+% Source: OpenStax Calculus Volume 3, section 5.2, https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+An example of a general bounded region $D$ on a plane is shown in Figure \ref{fig-5-12}. Since $D$ is bounded on the plane, there must exist a rectangular region $R$ on the same plane that encloses the region $D,$ that is, a rectangular region $R$ exists such that $D$ is a subset of $R(D\subseteq R).$
+
+\rasterfigure{fig-5-12}{fig-5-12.jpg}{For a region $D$ that is a subset of $R,$ we can define a function $g(x,y)$ to equal $f(x,y)$ at every point in $D$ and $0$ at every point of $R$ not in $D.$}{A rectangle R with a shape D inside of it. Inside D, there is a point labeled g(x, y) = f(x, y). Outside D but still inside R, there is a point labeled g(x, y) = 0.}
+
+Suppose $z=f(x,y)$ is defined on a general planar bounded region $D$ as in Figure \ref{fig-5-12}. In order to develop double integrals of $f$ over $D,$ we extend the definition of the function to include all points on the rectangular region $R$ and then use the concepts and tools from the preceding section. But how do we extend the definition of $f$ to include all the points on $R?$ We do this by defining a new function $g(x,y)$ on $R$ as follows:
+
+\[
+g(x,y)=\{\begin{array}{ll} f(x,y) & \text{if}\, (x,y)\, \text{is in}\, D \\ 0 & \text{if}\, (x,y)\, \text{is in}\, R\, \text{but not in}\, D \end{array}
+\]
+
+Note that we might have some technical difficulties if the boundary of $D$ is complicated. So we assume the boundary to be a piecewise smooth and continuous simple closed curve. Also, since all the results developed in \href{https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions}{Double Integrals over Rectangular Regions} used an integrable function $f(x,y),$ we must be careful about $g(x,y)$ and verify that $g(x,y)$ is an integrable function over the rectangular region $R.$ This happens as long as the region $D$ is bounded by simple closed curves. For now we will concentrate on the descriptions of the regions rather than the function and extend our theory appropriately for integration.
+
+We consider two types of planar bounded regions.
+
+\begin{definition}
+\boxnumber{}
+A region $D$ in the $(x,y)$-plane is of \textbf{Type I} if it lies between two vertical lines and the graphs of two continuous functions $g_{1}(x)$ and $g_{2}(x).$ That is (Figure \ref{fig-5-13}),
+
+\[
+D=\{(x,y)|a\le x\le b,g_{1}(x)\le y\le g_{2}(x)\}.
+\]
+
+A region $D$ in the $xy$ plane is of \textbf{Type II} if it lies between two horizontal lines and the graphs of two continuous functions $h_{1}(y)\, \text{and}\, h_{2}(y).$ That is (Figure \ref{fig-5-14}),
+
+\[
+D=\{(x,y)|c\le y\le d,h_{1}(y)\le x\le h_{2}(y)\}.
+\]
+\end{definition}
+
+\rasterfigure{fig-5-13}{fig-5-13.jpg}{A Type I region lies between two vertical lines and the graphs of two functions of $x.$}{The graphs showing a region marked D. In all instances, between a and b, there is a shape that is defined by two functions g1(x) and g2(x). In one instance, the two functions do not touch; in another instance, they touch at the end point a, and in the last instance they touch at both end points.}
+
+\rasterfigure{fig-5-14}{fig-5-14.jpg}{A Type II region lies between two horizontal lines and the graphs of two functions of $y.$}{The graphs show a region marked D. In all instances, between c and d, there is a shape that is defined by two vertically oriented functions x = h1(y) and x = h2(y). In one instance, the two functions do not touch; in the other instance, they touch at the end point c.}
+
+\begin{example}[Describing a Region as Type I and Also as Type II]
+\boxnumber{5.11}
+\label{ex-5-11}
+Consider the region in the first quadrant between the functions $y=\sqrt{x}$ and $y=x^{3}$ (Figure \ref{fig-5-15}). Describe the region first as Type I and then as Type II.
+
+\rasterfigure{fig-5-15}{fig-5-15.jpg}{Region $D$ can be described as Type I or as Type II.}{The region D is drawn between two functions, namely, y = the square root of x and y = x3.}
+\begin{solution}
+When describing a region as Type I, we need to identify the function that lies above the region and the function that lies below the region. Here, region $D$ is bounded above by $y=\sqrt{x}$ and below by $y=x^{3}$ in the interval for $x\, \text{in}\, [0,1].$ Hence, as Type I, $D$ is described as the set $\left\{ (x,y)|0\le x\le 1,x^{3}\le y\le \sqrt{x} \right\} .$
+
+However, when describing a region as Type II, we need to identify the function that lies on the left of the region and the function that lies on the right of the region. Here, the region $D$ is bounded on the left by $x=y^{2}$ and on the right by $x=\sqrt[3]{y}$ in the interval for \emph{y} in $[0,1].$ Hence, as Type II, $D$ is described as the set $\left\{ (x,y)|0\le y\le 1,y^{2}\le x\le \sqrt[3]{y} \right\} .$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.7}
+\label{cp-5-7}
+Consider the region in the first quadrant between the functions $y=2x$ and $y=x^{2}.$ Describe the region first as Type I and then as Type II.
+\begin{solution}
+Type I and Type II are expressed as $\{(x,y)|0\le x\le 2,x^{2}\le y\le 2x\}$ and $\left\{ (x,y)|0\le y\le 4,\frac{1}{2}y\le x\le \sqrt{y} \right\} ,$ respectively.
+\end{solution}
+\end{exercise}

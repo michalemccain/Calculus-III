@@ -1,0 +1,83 @@
+%---
+% chapter: 2
+% section: 5
+% subsection: 3
+% title: Relationships between Lines
+%---
+% Source: OpenStax Calculus Volume 3, section 2.5, https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Given two lines in the two-dimensional plane, the lines are equal, they are parallel but not equal, or they intersect in a single point. In three dimensions, a fourth case is possible. If two lines in space are not parallel, but do not intersect, then the lines are said to be \textbf{skew lines} (Figure \ref{fig-2-67}).
+
+\rasterfigure{fig-2-67}{fig-2-67.jpg}{In three dimensions, it is possible that two lines do not cross, even when they have different directions.}{This figure has two line segments. They are 3-dimensional, are not parallel, and do not intersect. The directions are different and one is above the other.}
+
+To classify lines as parallel but not equal, equal, intersecting, or skew, we need to know two things: whether the direction vectors are parallel and whether the lines share a point (Figure \ref{fig-2-68}).
+
+\rasterfigure{fig-2-68}{fig-2-68.jpg}{Determine the relationship between two lines based on whether their direction vectors are parallel and whether they share a point.}{This figure is a table with two rows and two columns. Above the columns is the question “Lines share a common point?” The first column is labeled “yes,” and the second column is labeled “no.” To the left of the rows is the question “Direction vectors are parallel?” The first row is labeled “yes,” and the second row is labeled “no.” The entries of the first row are “equal” and “parallel but not equal.” The entries in the second row are “intersecting” and “skew.”}
+
+\begin{example}[Classifying Lines in Space]
+\boxnumber{2.48}
+\label{ex-2-48}
+For each pair of lines, determine whether the lines are equal, parallel but not equal, skew, or intersecting.
+
+\begin{enumerate}[a.]
+\item $L_{1}:x=2s-1,y=s-1,z=s-4$ \newline $L_{2}:x=t-3,y=3t+8,z=5-2t$
+\item $L_{1}:$ $x=-y=z$ \newline $L_{2}:\frac{x-3}{2}=y=z-2$
+\item $L_{1}:x=6s-1,y=-2s,z=3s+1;s\ne 0$ \newline $L_{2}:\frac{x-4}{6}=\frac{y+3}{-2}=\frac{z-1}{3}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Line $L_{1}$ has direction vector $\mathbf{\text{v}}_{\mathbf{1}}=\langle 2,1,1\rangle ;$ line $L_{2}$ has direction vector $\mathbf{\text{v}}_{\mathbf{2}}=\langle 1,3,-2\rangle .$ Because the direction vectors are not parallel vectors, the lines are either intersecting or skew. To determine whether the lines intersect, we see if there is a point, $(x,y,z),$ that lies on both lines. To find this point, we use the parametric equations to create a system of equalities: \newline
+
+\[
+2s-1=t-3;\quad s-1=3t+8;\quad s-4=5-2t.
+\]
+
+\newline  By the first equation, $t=2s+2.$ Substituting into the second equation yields \newline
+
+\[
+\begin{array}{rll} s-1 & = & 3(2s+2)+8 \\ s-1 & = & 6s+6+8 \\ 5s & = & -15 \\ s & = & -3. \end{array}
+\]
+
+\newline  Substitution into the third equation, however, yields a contradiction: \newline
+
+\[
+\begin{array}{rll} s-4 & = & 5-2(2s+2) \\ s-4 & = & 5-4s-4 \\ 5s & = & 5 \\ s & = & 1. \end{array}
+\]
+
+\newline  There is no single point that satisfies the parametric equations for $L_{1}\, \text{and}\, L_{2}$ simultaneously. These lines do not intersect, so they are skew (see the following figure). \newline
+
+\rasterimage{image-2-5-1.jpg}{This figure is the 3-dimensional coordinate system. There are two skew lines drawn. They do not intersect and are not parallel.}
+\item Line \emph{L$_{\text{1}}$} has direction vector $\mathbf{\text{v}}_{\mathbf{1}}=\langle 1,-1,1\rangle$ and passes through the origin, $(0,0,0).$ Line $L_{2}$ has a different direction vector, $\mathbf{\text{v}}_{\mathbf{2}}=\langle 2,1,1\rangle ,$ so these lines are not parallel or equal. Let $r$ represent the parameter for line $L_{1}$ and let $s$ represent the parameter for $L_{2}:$ \newline
+
+\[
+\begin{array}{lccl} \begin{array}{ll} x & =r \\ y & =-r \\ z & =r \end{array} & & & \begin{array}{ll} x & =2s+3 \\ y & =s \\ z & =s+2. \end{array} \end{array}
+\]
+
+\newline  Solve the system of equations to find $r=1$ and $s=-1.$ If we need to find the point of intersection, we can substitute these parameters into the original equations to get $(1,-1,1)$ (see the following figure). \newline
+
+\rasterimage{image-2-5-2.jpg}{This figure is the 3-dimensional coordinate system. There are two skew lines drawn. They do not intersect and are not parallel.}
+\item Lines $L_{1}$ and $L_{2}$ have equivalent direction vectors: $\mathbf{\text{v}}=\langle 6,-2,3\rangle .$ These two lines are parallel (see the following figure). \newline 
+
+\rasterimage{image-2-5-3.jpg}{This figure is the 3-dimensional coordinate system. There are two skew lines drawn. They do not intersect and are not parallel.}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.46}
+\label{cp-2-46}
+Describe the relationship between the lines with the following parametric equations:
+
+\[
+x=1-4t,y=3+t,z=8-6t
+\]
+
+\[
+x=2+3s,y=2s,z=-1-3s.
+\]
+\begin{solution}
+These lines are skew because their direction vectors are not parallel and there is no point $(x,y,z)$ that lies on both lines.
+\end{solution}
+\end{exercise}

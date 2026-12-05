@@ -1,0 +1,115 @@
+%---
+% chapter: 6
+% section: 7
+% subsection: 1
+% title: Stokes’ Theorem
+%---
+% Source: OpenStax Calculus Volume 3, section 6.7, https://openstax.org/books/calculus-volume-3/pages/6-7-stokes-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+\textbf{Stokes’ theorem} says we can calculate the flux of curl \textbf{F} across surface \emph{S} by knowing information only about the values of \textbf{F} along the boundary of \emph{S}. Conversely, we can calculate the line integral of vector field \textbf{F} along the boundary of surface \emph{S} by translating to a double integral of the curl of \textbf{F} over \emph{S}.
+
+Let \emph{S} be an oriented smooth surface with unit normal vector \textbf{N}. Furthermore, suppose the boundary of \emph{S} is a simple closed curve \emph{C}. The orientation of \emph{S} induces the positive orientation of \emph{C} if, as you walk in the positive direction around \emph{C} with your head pointing in the direction of \textbf{N}, the surface is always on your left. With this definition in place, we can state Stokes’ theorem.
+
+\begin{theorem}[Stokes’ Theorem]
+\boxnumber{6.19}
+\label{thm-6-19}
+Let \emph{S} be a piecewise smooth oriented surface with a boundary that is a simple closed curve \emph{C} with positive orientation (Figure \ref{fig-6-79}). If \textbf{F} is a vector field with component functions that have continuous partial derivatives on an open region containing \emph{S}, then
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}.
+\]
+\end{theorem}
+
+\rasterfigure{fig-6-79}{fig-6-79.jpg}{Stokes’ theorem relates the flux integral over the surface to a line integral around the boundary of the surface. Note that the orientation of the curve is positive.}{A diagram of a surface S in three dimensions. The orientation of the curve C around its boundary is positive. Various normals are drawn coming off of the surface.}
+
+Suppose surface \emph{S} is a flat region in the \emph{xy}-plane with upward orientation. Then the unit normal vector is \textbf{k} and surface integral $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ is actually the double integral $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{k}}dA.$ In this special case, Stokes’ theorem gives $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{k}}dA.$ However, this is the circulation form of Green’s theorem, which shows us that Green’s theorem is a special case of Stokes’ theorem. Green’s theorem can only handle surfaces in a plane, but Stokes’ theorem can handle surfaces in a plane or in space.
+
+The complete proof of Stokes’ theorem is beyond the scope of this text. We look at an intuitive explanation for the truth of the theorem and then see proof of the theorem in the special case that surface \emph{S} is a portion of a graph of a function, and \emph{S}, the boundary of \emph{S,} and \textbf{F} are all fairly tame.
+
+\subsection*{Proof}
+
+First, we look at an informal proof of the theorem. This proof is not rigorous, but it is meant to give a general feeling for why the theorem is true. Let \emph{S} be a surface and let \emph{D} be a small piece of the surface so that \emph{D} does not share any points with the boundary of \emph{S}. We choose \emph{D} to be small enough so that it can be approximated by an oriented square \emph{E}. Let \emph{D} inherit its orientation from \emph{S}, and give \emph{E} the same orientation. This square has four sides; denote them $E_{l},$ $E_{r},$ $E_{u},$ and $E_{d}$ for the left, right, up, and down sides, respectively. On the square, we can use the flux form of Green’s theorem:
+
+\[
+\int _{E_{l}+E_{d}+E_{r}+E_{u}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\iint _{E}\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{N}}dS=\iint _{E}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}.
+\]
+
+To approximate the flux over the entire surface, we add the values of the flux on the small squares approximating small pieces of the surface (Figure \ref{fig-6-80}). By Green’s theorem, the flux across each approximating square is a line integral over its boundary. Let \emph{F} be an approximating square with an orientation inherited from \emph{S} and with a right side $E_{l}$ (so \emph{F} is to the left of \emph{E}). Let $F_{r}$ denote the right side of $F$; then, $E_{l}=-F_{r}.$ In other words, the right side of $F$ is the same curve as the left side of \emph{E}, just oriented in the opposite direction. Therefore,
+
+\[
+\int _{E_{l}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=-\int _{F_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+
+As we add up all the fluxes over all the squares approximating surface \emph{S}, line integrals $\int _{E_{l}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ and $\int _{F_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ cancel each other out. The same goes for the line integrals over the other three sides of \emph{E}. These three line integrals cancel out with the line integral of the lower side of the square above \emph{E}, the line integral over the left side of the square to the right of \emph{E}, and the line integral over the upper side of the square below \emph{E} (Figure \ref{fig-6-81}). After all this cancelation occurs over all the approximating squares, the only line integrals that survive are the line integrals over sides approximating the boundary of \emph{S}. Therefore, the sum of all the fluxes (which, by Green’s theorem, is the sum of all the line integrals around the boundaries of approximating squares) can be approximated by a line integral over the boundary of \emph{S}. In the limit, as the areas of the approximating squares go to zero, this approximation gets arbitrarily close to the flux.
+
+\rasterfigure{fig-6-80}{fig-6-80.jpg}{Chop the surface into small pieces. The pieces should be small enough that they can be approximated by a square.}{A diagram of a surface S sectioned into small pieces in a grid – they are small enough to be approximated by a square E. The orientation of each square is the same as S, shown with counterclockwise arrows in each square.. The N and F vectors are drawn coming off of one square.}
+
+\rasterfigure{fig-6-81}{fig-6-81.jpg}{(a) The line integral along $E_{l}$ cancels out the line integral along $F_{r}$ because $E_{l}=-F_{r}.$ (b) The line integral along any of the sides of \emph{E} cancels out with the line integral along a side of an adjacent approximating square.}{Two diagrams labeled A and B. A contains two squares, F and E. Both have arrows along the sides in a counterclockwise manner. The right side of F is labeled F\_r. The left, right, upper, and lower sides of E are labeled E\_l, E\_r, E\_u, and E\_d, respectively. B contains five squares. F and E are drawn as they are in diagram A. Above, to the right, and below E there are three other squares: G, H, and I, respectively. All have arrows along their sides in a counterclockwise manner. The bottom side of G is labeled G\_d, the left side of H is labeled H\_l, and the upper side of I is labeled I\_u.}
+
+Let’s now look at a rigorous proof of the theorem in the special case that \emph{S} is the graph of function $z=g(x,y),$ where \emph{x} and \emph{y} vary over a bounded, simply connected region \emph{D} of finite area (Figure \ref{fig-6-82}). Furthermore, assume that $g$ has continuous second-order partial derivatives. Let \emph{C} denote the boundary of \emph{S} and let \emph{C}′ denote the boundary of \emph{D}. Then, \emph{D} is the “shadow” of \emph{S} in the plane and \emph{C}′ is the “shadow” of \emph{C}. Suppose that \emph{S} is oriented upward. The counterclockwise orientation of \emph{C} is positive, as is the counterclockwise orientation of $C'.$ Let $\mathbf{\text{F}}(x,y,z)=\langle P,Q,R\rangle$ be a vector field with component functions that have continuous partial derivatives.
+
+\rasterfigure{fig-6-82}{fig-6-82.jpg}{\emph{D} is the “shadow,” or projection, of \emph{S} in the plane and $C'$ is the projection of \emph{C}.}{A diagram of a surface S in three dimensions, where z is a function of x and y notated as z=g(x,y). The normal N is drawn pointing up and away from the surface. D is the shadow, or projection of S in the (x,y)-plane. The curve around S is labeled C, and C’ is the projection of C in the (x,y)-plane. Arrows are drawn on C, the boundary of S, in a counterclockwise manner.}
+
+We take the standard parameterization of $S:x=x,y=y,z=g(x,y).$ The tangent vectors are $\mathbf{\text{t}}_{x}=\langle 1,0,g_{x}\rangle$ and $\mathbf{\text{t}}_{y}=\langle 0,1,g_{y}\rangle ,$ and therefore, $\mathbf{\text{t}}_{x}\times \mathbf{\text{t}}_{y}=\langle -g_{x},-g_{y},1\rangle .$ By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals}{Equation 6.19},
+
+\[
+\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\iint _{D}[-(R_{y}-Q_{z})z_{x}-(P_{z}-R_{x})z_{y}+(Q_{x}-P_{y})]dA,
+\]
+
+where the partial derivatives are all evaluated at $(x,y,g(x,y)),$ making the integrand depend on \emph{x} and \emph{y} only. Suppose $\langle x(t),y(t)\rangle ,a\le t\le b$ is a parameterization of $C'.$ Then, a parameterization of \emph{C} is $\langle x(t),y(t),g(x(t),y(t))\rangle ,a\le t\le b.$ Armed with these parameterizations, the Chain rule, and Green’s theorem, and keeping in mind that \emph{P}, \emph{Q}, and \emph{R} are all functions of \emph{x} and \emph{y}, we can evaluate line integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}:$
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{a}^{b}(Px'(t)+Qy'(t)+Rz'(t))dt \\ & =\int _{a}^{b}\left[ Px'(t)+Qy'(t)+R\left( \dfrac{\partial z}{\partial x}\, \dfrac{dx}{dt}+\dfrac{\partial z}{\partial y}\, \dfrac{dy}{dt} \right) \right] dt \\ & =\int _{a}^{b}\left[ \left( P+R\dfrac{\partial z}{\partial x} \right) x'(t)+\left( Q+R\dfrac{\partial z}{\partial y} \right) y'(t) \right] dt \\ & =\int _{C'}\left( P+R\dfrac{\partial z}{\partial x} \right) dx+\left( Q+R\dfrac{\partial z}{\partial y} \right) dy \\ & =\iint _{D}\left[ \dfrac{\partial}{\partial x}\left( Q+R\dfrac{\partial z}{\partial y} \right) -\dfrac{\partial}{\partial y}\left( P+R\dfrac{\partial z}{\partial x} \right) \right] dA \\ & =\begin{array}{l} \iint _{D}\begin{array}{l} \left( \dfrac{\partial Q}{\partial x}+\dfrac{\partial Q}{\partial z}\, \dfrac{\partial z}{\partial x}+\dfrac{\partial R}{\partial x}\, \dfrac{\partial z}{\partial y}+\dfrac{\partial R}{\partial z}\, \dfrac{\partial z}{\partial x}\, \dfrac{\partial z}{\partial y}+R\dfrac{\partial ^{2}z}{\partial x\partial y} \right) \\ -\left( \dfrac{\partial P}{\partial y}+\dfrac{\partial P}{\partial z}\dfrac{\partial z}{\partial y}+\dfrac{\partial R}{\partial y}\dfrac{\partial z}{\partial x}+\dfrac{\partial R}{\partial z}\dfrac{\partial z}{\partial y}\dfrac{\partial z}{\partial x}+R\dfrac{\partial ^{2}z}{\partial y\partial x} \right) \end{array} \end{array}dA. \end{array}
+\]
+
+By Clairaut’s theorem, $\frac{\partial ^{2}z}{\partial x\partial y}=\frac{\partial ^{2}z}{\partial y\partial x}.$ Therefore, four of the terms disappear from this double integral, and we are left with
+
+\[
+\iint _{D}[-(R_{y}-Q_{z})z_{x}-(P_{z}-R_{x})z_{y}+(Q_{x}-P_{y})]dA,
+\]
+
+which equals $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}.$
+
+□
+
+We have shown that Stokes’ theorem is true in the case of a function with a domain that is a simply connected region of finite area. We can quickly confirm this theorem for another important case: when vector field \textbf{F} is conservative. If \textbf{F} is conservative, the curl of \textbf{F} is zero, so $\iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}}=0.$ Since the boundary of \emph{S} is a closed curve, $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ is also zero.
+
+\begin{example}[Verifying Stokes’ Theorem for a Specific Case]
+\boxnumber{6.73}
+\label{ex-6-73}
+Verify that Stokes’ theorem is true for vector field $\mathbf{\text{F}}(x,y,z)=\langle y,2z,x^{2}\rangle$ and surface \emph{S}, where \emph{S} is the paraboloid $z=4-x^{2}-y^{2}$. Assume the surface is outward oriented and $z\ge 0$.
+
+\rasterfigure{fig-6-83}{fig-6-83.jpg}{Verifying Stokes’ theorem for a hemisphere in a vector field.}{A diagram in three dimensions of a hemisphere in a vector field. The arrows of the vector field follow the shape of the hemisphere, which is located in quadrants 2 and 3 of the (x, y) plane and stretches up and down into the z-plane. The center of the hemisphere is at the origin. The normal N is drawn stretching up and away from the hemisphere.}
+\begin{solution}
+As a surface integral, you have $g(x,y)=4-x^{2}-y^{2},g_{x}=-2x$ and $g_{y}=-2y$
+
+\[
+\begin{array}{rl} \text{curl}\mathbf{F}\, & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ y & 2z & x^{2} \end{vmatrix} \end{array}=\langle -2,-2x,-1\rangle .
+\]
+
+By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals}{Equation 6.19},
+
+\[
+\begin{array}{rl} \iint _{S}\text{curl}\, \mathbf{\text{F}}\cdot d\mathbf{\text{S}} & =\iint _{D}\text{curl}\, \mathbf{\text{F}}(\mathbf{\text{r}}(\phi ,\theta ))\cdot (\mathbf{\text{t}}_{\phi}\, \times \, \mathbf{\text{t}}_{\theta})dA \\ & =\iint _{D}\langle -2,-2x,-1\rangle \cdot \langle 2x,2y,1\rangle dA \\ & =\int _{-2}^{2}\int _{\sqrt{4-x^{2}}}^{\sqrt{4-x^{2}}}(-4x-4xy-1)dydx \\ & =\int _{-2}^{2}\left( -8x\sqrt{4-x^{2}}-2\sqrt{4-x^{2}} \right) dx \\ & =-4\pi \end{array}
+\]
+
+As a line integral, you can parameterize \emph{C} by $\mathbf{\text{r}}(t)=\langle 2\, \cos \, t,2\, \sin \, t,0\rangle \, 0\le t\le 2\pi$. By \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals}{Equation 6.19},
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{0}^{\mathrm{2\pi }}\langle 2\sin \, t,0,4\cos ^{2}t\rangle \cdot \langle -2\sin \, t,2\cos \, t,0\rangle dt \\ & =\int _{0}^{\mathrm{2\pi }}-4\sin ^{2}tdt=-4\pi \end{array}
+\]
+
+Therefore, we have verified Stokes' theorem for this example.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.61}
+\label{cp-6-61}
+Verify that Stokes’ theorem is true for vector field $\mathbf{\text{F}}(x,y,z)=\langle y,x,-z\rangle$ and surface \emph{S}, where \emph{S} is the upwardly oriented portion of the graph of $f(x,y)=x^{2}y$ over a triangle in the \emph{xy}-plane with vertices $(0,0),$ $(2,0),$ and $(0,2).$
+\begin{solution}
+Both integrals give $0$
+\end{solution}
+\end{exercise}

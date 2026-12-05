@@ -1,0 +1,136 @@
+%---
+% chapter: 1
+% section: 4
+% subsection: 1
+% title: Areas of Regions Bounded by Polar Curves
+%---
+% Source: OpenStax Calculus Volume 3, section 1.4, https://openstax.org/books/calculus-volume-3/pages/1-4-area-and-arc-length-in-polar-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We have studied the formulas for area under a curve defined in rectangular coordinates and parametrically defined curves. Now we turn our attention to deriving a formula for the area of a region bounded by a polar curve. Recall that the proof of the Fundamental Theorem of Calculus used the concept of a Riemann sum to approximate the area under a curve by using rectangles. For polar curves we use the Riemann sum again, but the rectangles are replaced by sectors of a circle.
+
+Consider a curve defined by the function $r=f(\theta ),$ where $\alpha \le \theta \le \beta .$ Our first step is to partition the interval $[\alpha ,\beta ]$ into \emph{n} equal-width subintervals. The width of each subinterval is given by the formula ${\Delta}\theta =(\beta -\alpha )/n,$ and the \emph{i}th partition point $\theta _{i}$ is given by the formula $\theta _{i}=\alpha +i{\Delta}\theta .$ Each partition point $\theta =\theta _{i}$ defines a line with slope $\tan \theta _{i}$ passing through the pole as shown in the following graph.
+
+\rasterfigure{fig-1-39}{fig-1-39.jpg}{A partition of a typical curve in polar coordinates.}{On the polar coordinate plane, a curve is drawn in the first quadrant, and there are rays from the origin that intersect this curve at a regular interval. Every time one of these rays intersects the curve, a perpendicular arc is made from the ray to the next ray. The first instance of a ray-curve intersection is labeled θ = α; the last instance is labeled θ = β. The intervening ones are marked θ1, θ2, …, θn−1.}
+
+The line segments are connected by arcs of constant radius. This defines sectors whose areas can be calculated by using a geometric formula. The area of each sector is then used to approximate the area between successive line segments. We then sum the areas of the sectors to approximate the total area. This approach gives a Riemann sum approximation for the total area. The formula for the area of a sector of a circle is illustrated in the following figure.
+
+\rasterfigure{fig-1-40}{fig-1-40.jpg}{The area of a sector of a circle is given by $A=\frac{1}{2}\theta r^{2}.$}{A circle is drawn with radius r and a sector of angle θ. It is noted that A = (1/2) θ r2.}
+
+Recall that the area of a circle is $A=\pi r^{2}.$ When measuring angles in radians, 360 degrees is equal to $2\pi$ radians. Therefore a fraction of a circle can be measured by the central angle $\theta .$ The fraction of the circle is given by $\frac{\theta}{2\pi},$ so the area of the sector is this fraction multiplied by the total area:
+
+\[
+A=\left( \dfrac{\theta}{2\pi} \right) \, \pi r^{2}=\dfrac{1}{2}\theta r^{2}.
+\]
+
+Since the radius of a typical sector in Figure \ref{fig-1-39} is given by $r_{i}=f(\theta _{i}),$ the area of the \emph{i}th sector is given by
+
+\[
+A_{i}=\dfrac{1}{2}({\Delta}\theta ){(f(\theta _{i}))}^{2}.
+\]
+
+Therefore a Riemann sum that approximates the area is given by
+
+\[
+A_{n}=\sum _{i=1}^{n}A_{i}\approx \sum _{i=1}^{n}\dfrac{1}{2}({\Delta}\theta ){(f(\theta _{i}))}^{2}.
+\]
+
+We take the limit as $n\to \infty$ to get the exact area:
+
+\[
+A=\lim _{n\to \infty}A_{n}=\dfrac{1}{2}\int _{\alpha}^{\beta}{(f(\theta ))}^{2}d\theta .
+\]
+
+This gives the following theorem.
+
+\begin{theorem}[Area of a Region Bounded by a Polar Curve]
+\boxnumber{1.6}
+\label{thm-1-6}
+Suppose $f$ is continuous and nonnegative on the interval $\alpha \le \theta \le \beta$ with $0<\beta -\alpha \le 2\pi .$ The area of the region bounded by the graph of $r=f(\theta )$ between the radial lines $\theta =\alpha$ and $\theta =\beta$ is
+
+\[
+A=\dfrac{1}{2}\int _{\alpha}^{\beta}{[f(\theta )]}^{2}d\theta =\dfrac{1}{2}\int _{\alpha}^{\beta}r^{2}d\theta .
+\]
+\end{theorem}
+
+\begin{example}[Finding an Area of a Polar Region]
+\boxnumber{1.16}
+\label{ex-1-16}
+Find the area of one petal of the rose defined by the equation $r=3\, \sin (2\theta ).$
+\begin{solution}
+The graph of $r=3\, \sin (2\theta )$ follows.
+
+\rasterfigure{fig-1-41}{fig-1-41.jpg}{The graph of $r=3\, \sin (2\theta ).$}{A four-petaled rose with furthest extent 3 from the origin at π/4, 3π/4, 5π/4, and 7π/4.}
+
+When $\theta =0$ we have $r=3\, \sin (2(0))=0.$ The next value for which $r=0$ is $\theta =\pi /2.$ This can be seen by solving the equation $3\, \sin (2\theta )=0$ for $\theta .$ Therefore the values $\theta =0$ to $\theta =\pi /2$ trace out the first petal of the rose. To find the area inside this petal, use \href{https://openstax.org/books/calculus-volume-3/pages/1-4-area-and-arc-length-in-polar-coordinates#fs-id1167793300455}{Equation 1.9} with $f(\theta )=3\, \sin (2\theta ),$ $\alpha =0,$ and $\beta =\pi /2:$
+
+\[
+\begin{array}{rl} A & =\dfrac{1}{2}\int _{\alpha}^{\beta}{[f(\theta )]}^{2}d\theta \\ & =\dfrac{1}{2}\int _{0}^{\pi /2}{[3\, \sin (2\theta )]}^{2}d\theta \\ & =\dfrac{1}{2}\int _{0}^{\pi /2}9\, {\sin }^{2}(2\theta )\, d\theta . \end{array}
+\]
+
+To evaluate this integral, use the formula ${\sin }^{2}\alpha =(1-\cos (2\alpha ))/2$ with $\alpha =2\theta :$
+
+\[
+\begin{array}{rl} A & =\dfrac{1}{2}\int _{0}^{\pi /2}9\, {\sin }^{2}(2\theta )\, d\theta \\ & =\dfrac{9}{2}\int _{0}^{\pi /2}\dfrac{(1-\cos (4\theta ))}{2}d\theta \\ & =\dfrac{9}{4}(\int _{0}^{\pi /2}1-\cos (4\theta )\, d\theta ) \\ & =\dfrac{9}{4}{(\theta -\dfrac{\sin (4\theta )}{4})}_{0}^{\pi /2} \\ & =\dfrac{9}{4}\left( \dfrac{\pi}{2}-\dfrac{\sin \, 2\pi}{4} \right) -\dfrac{9}{4}\left( 0-\dfrac{\sin \, 4(0)}{4} \right) \\ & =\dfrac{9\pi}{8}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.15}
+\label{cp-1-15}
+Find the area inside the cardioid defined by the equation $r=1-\cos \, \theta .$
+\begin{solution}
+$A=3\pi /2$
+\end{solution}
+\end{exercise}
+
+Example \ref{ex-1-16} involved finding the area inside one curve. We can also use Area of a Region Bounded by a Polar \ref{thm-1-6} to find the area between two polar curves. However, we often need to find the points of intersection of the curves and determine which function defines the outer curve or the inner curve between these two points.
+
+\begin{example}[Finding the Area between Two Polar Curves]
+\boxnumber{1.17}
+\label{ex-1-17}
+Find the area outside the cardioid $r=2+2\, \sin \, \theta$ and inside the circle $r=6\, \sin \, \theta .$
+\begin{solution}
+First draw a graph containing both curves as shown.
+
+\rasterfigure{fig-1-42}{fig-1-42.jpg}{The region between the curves $r=2+2\, \sin \, \theta$ and $r=6\, \sin \, \theta .$}{A cardioid with equation r = 2 + 2 sinθ is shown, so it has its upper heart part at the origin and the rest of the cardioid is pointed up. There is a circle with radius 6 centered at (3, π/2). The area above the cardioid but below the circle is shaded orange.}
+
+To determine the limits of integration, first find the points of intersection by setting the two functions equal to each other and solving for $\theta :$
+
+\[
+\begin{array}{rll} 6\, \sin \, \theta & = & 2+2\, \sin \, \theta \\ 4\, \sin \, \theta & = & 2 \\ \sin \, \theta & = & \dfrac{1}{2}. \end{array}
+\]
+
+This gives the solutions $\theta =\frac{\pi}{6}$ and $\theta =\frac{5\pi}{6},$ which are the limits of integration. The circle $r=3\, \sin \, \theta$ is the red graph, which is the outer function, and the cardioid $r=2+2\, \sin \, \theta$ is the blue graph, which is the inner function. To calculate the area between the curves, start with the area inside the circle between $\theta =\frac{\pi}{6}$ and $\theta =\frac{5\pi}{6},$ then subtract the area inside the cardioid between $\theta =\frac{\pi}{6}$ and $\theta =\frac{5\pi}{6}:$
+
+\[
+\begin{array}{rl} A & =\text{circle}-\text{cardioid} \\ & =\dfrac{1}{2}\int _{\pi /6}^{5\pi /6}{[6\, \sin \, \theta ]}^{2}d\theta -\dfrac{1}{2}\int _{\pi /6}^{5\pi /6}{[2+2\, \sin \, \theta ]}^{2}d\theta \\ & =\dfrac{1}{2}\int _{\pi /6}^{5\pi /6}36\, {\sin }^{2}\theta \, d\theta -\dfrac{1}{2}\int _{\pi /6}^{5\pi /6}[4+8\, \sin \, \theta +4\, {\sin }^{2}\theta ]\, d\theta \\ & =18\int _{\pi /6}^{5\pi /6}\dfrac{1-\cos (2\theta )}{2}d\theta -2\int _{\pi /6}^{5\pi /6}\left[ 1+2\, \sin \, \theta +\dfrac{1-\cos (2\theta )}{2} \right] d\theta \\ & =9{\left[ \theta -\dfrac{\sin (2\theta )}{2} \right] }_{\pi /6}^{5\pi /6}-2{\left[ \dfrac{3\theta}{2}-2\, \cos \, \theta -\dfrac{\sin (2\theta )}{4} \right] }_{\pi /6}^{5\pi /6} \\ & =9\left( \dfrac{5\pi}{6}-\dfrac{\sin \, 2(5\pi /6)}{2} \right) -9\left( \dfrac{\pi}{6}-\dfrac{\sin \, 2(\pi /6)}{2} \right) \\ & \; -\left( 3\left( \dfrac{5\pi}{6} \right) -4\, \cos \, \dfrac{5\pi}{6}-\dfrac{\sin \, 2(5\pi /6)}{2} \right) +\left( 3\left( \dfrac{\pi}{6} \right) -4\, \cos \, \dfrac{\pi}{6}-\dfrac{\sin \, 2(\pi /6)}{2} \right) \\ & =4\pi . \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.16}
+\label{cp-1-16}
+Find the area inside the circle $r=4\, \cos \, \theta$ and outside the circle $r=2.$
+\begin{solution}
+$A=\frac{4\pi}{3}+2\sqrt{3}$
+\end{solution}
+\end{exercise}
+
+In Example \ref{ex-1-17} we found the area inside the circle and outside the cardioid by first finding their intersection points. Notice that solving the equation directly for $\theta$ yielded two solutions: $\theta =\frac{\pi}{6}$ and $\theta =\frac{5\pi}{6}.$ However, in the graph there are three intersection points. The third intersection point is the origin. The reason why this point did not show up as a solution is because the origin is on both graphs but for different values of $\theta .$ For example, for the cardioid we get
+
+\[
+\begin{array}{rll} 2+2\, \sin \, \theta & = & 0 \\ \sin \, \theta & = & -1, \end{array}
+\]
+
+so the values for $\theta$ that solve this equation are $\theta =\frac{3\pi}{2}+2n\pi ,$ where \emph{n} is any integer. For the circle we get
+
+\[
+6\, \sin \, \theta =0.
+\]
+
+The solutions to this equation are of the form $\theta =n\pi$ for any integer value of \emph{n.} These two solution sets have no points in common. Regardless of this fact, the curves intersect at the origin. This case must always be taken into consideration.

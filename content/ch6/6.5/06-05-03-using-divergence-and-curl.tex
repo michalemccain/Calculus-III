@@ -1,0 +1,139 @@
+%---
+% chapter: 6
+% section: 5
+% subsection: 3
+% title: Using Divergence and Curl
+%---
+% Source: OpenStax Calculus Volume 3, section 6.5, https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Now that we understand the basic concepts of divergence and curl, we can discuss their properties and establish relationships between them and conservative vector fields.
+
+If \textbf{F} is a vector field in $\mathbb{R}^{3},$ then the curl of \textbf{F} is also a vector field in $\mathbb{R}^{3}.$ Therefore, we can take the divergence of a curl. The next theorem says that the result is always zero. This result is useful because it gives us a way to show that some vector fields are not the curl of any other field. To give this result a physical interpretation, recall that divergence of a velocity field \textbf{v} at point \emph{P} measures the tendency of the corresponding fluid to flow out of \emph{P}. Since $\text{div}\, \text{curl}\, (\mathbf{\text{v}})=0,$ the net rate of flow in vector field curl(\textbf{v}) at any point is zero. Taking the curl of vector field \textbf{F} eliminates whatever divergence was present in \textbf{F}.
+
+\begin{theorem}[Divergence of the Curl]
+\boxnumber{6.16}
+\label{thm-6-16}
+Let $\mathbf{\text{F}}=\langle P,Q,R\rangle$ be a vector field in $\mathbb{R}^{3}$ such that the component functions all have continuous second-order partial derivatives. Then, $\text{div}\, \text{curl}\, (\mathbf{\text{F}})=\nabla \cdot (\nabla \, \times \, \mathbf{\text{F}})=0.$
+\end{theorem}
+
+\subsection*{Proof}
+
+By the definitions of divergence and curl, and by Clairaut’s theorem,
+
+\[
+\begin{array}{rl} \text{div curl}\, \mathbf{\text{F}} & =\text{div}[(R_{y}-Q_{z})\mathbf{\text{i}}+(P_{z}-R_{x})\mathbf{\text{j}}+(Q_{x}-P_{y})\mathbf{\text{k}}] \\ & =R_{yx}-Q_{xz}+P_{yz}-R_{yx}+Q_{zx}-P_{zy} \\ & =0. \end{array}
+\]
+
+□
+
+\begin{example}[Showing That a Vector Field Is Not the Curl of Another]
+\boxnumber{6.55}
+\label{ex-6-55}
+Show that $\mathbf{\text{F}}(x,y,z)=e^{x}\mathbf{\text{i}}+yz\mathbf{\text{j}}+xz^{2}\mathbf{\text{k}}$ is not the curl of another vector field. That is, show that there is no other vector \textbf{G} with $\text{curl}\, \mathbf{\text{G}}=\mathbf{\text{F}}.$
+\begin{solution}
+Notice that the domain of \textbf{F} is all of $\mathbb{R}^{3}$ and the second-order partials of \textbf{F} are all continuous. Therefore, we can apply the previous theorem to \textbf{F}.
+
+The divergence of \textbf{F} is $e^{x}+z+2xz.$ If \textbf{F} were the curl of vector field \textbf{G}, then $\text{div}\, \mathbf{\text{F}}=\text{div curl}\, \mathbf{\text{G}}=0.$ But, the divergence of \textbf{F} is not zero, and therefore \textbf{F} is not the curl of any other vector field.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.45}
+\label{cp-6-45}
+Is it possible for $\mathbf{\text{G}}(x,y,z)=\langle \sin \, x,\cos \, y,\sin (xyz)\rangle$ to be the curl of a vector field?
+\begin{solution}
+No
+\end{solution}
+\end{exercise}
+
+With the next two theorems, we show that if \textbf{F} is a conservative vector field then its curl is zero, and if the domain of \textbf{F} is simply connected then the converse is also true. This gives us another way to test whether a vector field is conservative.
+
+\begin{theorem}[Curl of a Conservative Vector Field]
+\boxnumber{6.17}
+\label{thm-6-17}
+If $\mathbf{\text{F}}=\langle P,Q,R\rangle$ is conservative, then $\text{curl}\, \mathbf{F}=0.$
+\end{theorem}
+
+\subsection*{Proof}
+
+Since conservative vector fields satisfy the cross-partials property, all the cross-partials of \textbf{F} are equal. Therefore,
+
+\[
+\begin{array}{rl} \text{curl}\, \mathbf{\text{F}} & =(R_{y}-Q_{z})\mathbf{\text{i}}+(P_{z}-R_{x})\mathbf{\text{j}}+(Q_{x}-P_{y})\mathbf{\text{k}} \\ & =0. \end{array}
+\]
+
+□
+
+The same theorem is true for vector fields in a plane.
+
+Since a conservative vector field is the gradient of a scalar function, the previous theorem says that $\text{curl}\, ({\nabla}f)=0$ for any scalar function $f.$ In terms of our curl notation, $\nabla \, \times \, \nabla (f)=0.$ This equation makes sense because the cross product of a vector with itself is always the zero vector. Sometimes equation $\nabla \, \times \, \nabla (f)=0$ is simplified as $\nabla \, \times \, \nabla =0.$
+
+\begin{theorem}[Curl Test for a Conservative Field]
+\boxnumber{6.18}
+\label{thm-6-18}
+Let $\mathbf{\text{F}}=\langle P,Q,R\rangle$ be a vector field in space on a simply connected domain. If $\text{curl}\, \mathbf{\text{F}}=0,$ then \textbf{F} is conservative.
+\end{theorem}
+
+\subsection*{Proof}
+
+Since $\text{curl}\, \mathbf{\text{F}}=0,$ we have that $R_{y}=Q_{z},P_{z}=R_{x},$ and $Q_{x}=P_{y}.$ Therefore, \textbf{F} satisfies the cross-partials property on a simply connected domain, and \href{https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields}{Cross-Partial Property of Conservative Fields} implies that \textbf{F} is conservative.
+
+□
+
+The same theorem is also true in a plane. Therefore, if \textbf{F} is a vector field in a plane or in space and the domain is simply connected, then \textbf{F} is conservative if and only if $\text{curl}\, \mathbf{\text{F}}=0.$
+
+\begin{example}[Testing Whether a Vector Field Is Conservative]
+\boxnumber{6.56}
+\label{ex-6-56}
+Use the curl to determine whether $\mathbf{\text{F}}(x,y,z)=\langle yz,xz,xy\rangle$ is conservative.
+\begin{solution}
+Note that the domain of \textbf{F} is all of $\mathbb{R}^{3},$ which is simply connected (Figure \ref{fig-6-56}). Therefore, we can test whether \textbf{F} is conservative by calculating its curl.
+
+\rasterfigure{fig-6-56}{fig-6-56.jpg}{The curl of vector field $\mathbf{\text{F}}(x,y,z)=\langle yz,xz,xy\rangle$ is zero.}{A diagram showing the curl of a vector field in two dimensions. The curl is zero. The arrows seem to be pointing up and over into the yz plane.}
+
+The curl of \textbf{F} is
+
+\[
+\left( \dfrac{\partial}{\partial y}xy-\dfrac{\partial}{\partial z}xz \right) \mathbf{\text{i}}+\left( \dfrac{\partial}{\partial y}yz-\dfrac{\partial}{\partial z}xy \right) \mathbf{\text{j}}+\left( \dfrac{\partial}{\partial y}xz-\dfrac{\partial}{\partial z}yz \right) \mathbf{\text{k}}=(x-x)\mathbf{\text{i}}+(y-y)\mathbf{\text{j}}+(z-z)\mathbf{\text{k}}=0.
+\]
+
+Thus, \textbf{F} is conservative.
+\end{solution}
+\end{example}
+
+We have seen that the curl of a gradient is zero. What is the divergence of a gradient? If $f$ is a function of two variables, then $\text{div}({\nabla}f)=\nabla \cdot ({\nabla}f)=f_{xx}+f_{yy}.$ We abbreviate this “double dot product” as $\nabla ^{2}.$ This operator is called the \emph{Laplace operator}\emph{,} and in this notation Laplace’s equation becomes $\nabla ^{2}f=0.$ Therefore, a harmonic function is a function that becomes zero after taking the divergence of a gradient.
+
+Similarly, if $f$ is a function of three variables then
+
+\[
+\text{div}({\nabla}f)=\nabla \cdot ({\nabla}f)=f_{xx}+f_{yy}+f_{zz}.
+\]
+
+Using this notation we get Laplace’s equation for harmonic functions of three variables:
+
+\[
+\nabla ^{2}f=0.
+\]
+
+Harmonic functions arise in many applications. For example, the potential function of an electrostatic field in a region of space that has no static charge is harmonic.
+
+\begin{example}[Analyzing a Function]
+\boxnumber{6.57}
+\label{ex-6-57}
+Is it possible for $f(x,y)=x^{2}+x-y$ to be the potential function of an electrostatic field that is located in a region of $\mathbb{R}^{2}$ free of static charge?
+\begin{solution}
+If $f$ were such a potential function, then $f$ would be harmonic. Note that $f_{xx}=2$ and $f_{yy}=0,$ and so $f_{xx}+f_{yy}\ne 0.$ Therefore, $f$ is not harmonic and $f$ cannot represent an electrostatic potential.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.46}
+\label{cp-6-46}
+Is it possible for function $f(x,y)=x^{2}-y^{2}+x$ to be the potential function of an electrostatic field located in a region of $\mathbb{R}^{2}$ free of static charge?
+\begin{solution}
+Yes
+\end{solution}
+\end{exercise}

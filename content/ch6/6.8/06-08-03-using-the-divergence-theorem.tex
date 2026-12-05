@@ -1,0 +1,90 @@
+%---
+% chapter: 6
+% section: 8
+% subsection: 3
+% title: Using the Divergence Theorem
+%---
+% Source: OpenStax Calculus Volume 3, section 6.8, https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The divergence theorem translates between the flux integral of closed surface \emph{S} and a triple integral over the solid enclosed by \emph{S}. Therefore, the theorem allows us to compute flux integrals or triple integrals that would ordinarily be difficult to compute by translating the flux integral into a triple integral and vice versa.
+
+\begin{example}[Applying the Divergence Theorem]
+\boxnumber{6.78}
+\label{ex-6-78}
+Calculate the surface integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where \emph{S} is cylinder $x^{2}+y^{2}=1,0\le z\le 2,$ including the circular top and bottom, and $\mathbf{\text{F}}=\left\langle \frac{x^{3}}{3}+yz,\frac{y^{3}}{3}-\sin (xz),z-x-y \right\rangle .$
+\begin{solution}
+We could calculate this integral without the divergence theorem, but the calculation is not straightforward because we would have to break the flux integral into three separate integrals: one for the top of the cylinder, one for the bottom, and one for the side. Furthermore, each integral would require parameterizing the corresponding surface, calculating tangent vectors and their cross product, and using \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals}{Equation 6.19}.
+
+By contrast, the divergence theorem allows us to calculate the single triple integral $\iiint _{E}\text{div}\, \mathbf{\text{F}}dV,$ where \emph{E} is the solid enclosed by the cylinder. Using the divergence theorem and converting to cylindrical coordinates, we have
+
+\[
+\begin{array}{rl} \iint _{s}\mathbf{\text{F}}\cdot d\mathbf{\text{S}} & =\iiint _{E}\text{div}\, \mathbf{\text{F}}\, dV \\ & =\iiint _{E}(x^{2}+y^{2}+1)dV \\ & =\int _{0}^{2\pi}\int _{0}^{1}\int _{0}^{2}(r^{2}+1)r\, dz\, dr\, d\theta \\ & =\dfrac{3}{2}\int _{0}^{2\pi}d\theta =3\pi . \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.66}
+\label{cp-6-66}
+Use the divergence theorem to calculate flux integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where \emph{S} is the boundary of the box given by $0\le x\le 2,1\le y\le 4,0\le z\le 1,$ and $\mathbf{\text{F}}=\langle x^{2}+yz,y-z,2x+2y+2z\rangle$ (see the following figure).
+
+\rasterimage{image-6-8-2.jpg}{This figure is a vector diagram in three dimensions. The box of the figure spans x from 0 to 2; y from 0 to 4; and z from 0 to 1. The vectors point up increasingly with distance from the origin; toward larger x with increasing distance from the origin; and toward smaller y values with increasing height.}
+\begin{solution}
+30
+\end{solution}
+\end{exercise}
+
+\begin{example}[Applying the Divergence Theorem]
+\boxnumber{6.79}
+\label{ex-6-79}
+Let $\mathbf{\text{v}}=\left\langle -\frac{y}{z},\frac{x}{z},0 \right\rangle$ be the velocity field of a fluid. Let \emph{C} be the solid cube given by $1\le x\le 4,2\le y\le 5,1\le z\le 4,$ and let \emph{S} be the boundary of this cube (see the following figure). Find the flow rate of the fluid across \emph{S}.
+
+\rasterfigure{fig-6-90}{fig-6-90.jpg}{Vector field $\mathbf{\text{v}}=\left\langle -\frac{y}{z},\frac{x}{z},0 \right\rangle .$}{This is a figure of a diagram of the given vector field in three dimensions. The x components are –y/z, the y components are x/z, and the z components are 0.}
+\begin{solution}
+The flow rate of the fluid across \emph{S} is $\iint _{S}\mathbf{\text{v}}\cdot d\mathbf{\text{S}}.$ Before calculating this flux integral, let’s discuss what the value of the integral should be. Based on Figure \ref{fig-6-90}, we see that if we place this cube in the fluid (as long as the cube doesn’t encompass the origin), then the rate of fluid entering the cube is the same as the rate of fluid exiting the cube. The field is rotational in nature and, for a given circle parallel to the \emph{xy}-plane that has a center on the \emph{z}-axis, the vectors along that circle are all the same magnitude. That is how we can see that the flow rate is the same entering and exiting the cube. The flow into the cube cancels with the flow out of the cube, and therefore the flow rate of the fluid across the cube should be zero.
+
+To verify this intuition, we need to calculate the flux integral. Calculating the flux integral directly requires breaking the flux integral into six separate flux integrals, one for each face of the cube. We also need to find tangent vectors, compute their cross product, and use \href{https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals}{Equation 6.19}. However, using the divergence theorem makes this calculation go much more quickly:
+
+\[
+\begin{array}{rl} \iint _{S}\mathbf{\text{v}}\cdot d\mathbf{\text{S}} & =\iiint _{C}\text{div}(\mathbf{\text{v}})dV \\ & =\iiint _{C}0\, dV=0. \end{array}
+\]
+
+Therefore the flux is zero, as expected.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.67}
+\label{cp-6-67}
+Let $\mathbf{\text{v}}=\left\langle \frac{x}{z},\frac{y}{z},0 \right\rangle$ be the velocity field of a fluid. Let \emph{C} be the solid cube given by $1\le x\le 4,2\le y\le 5,1\le z\le 4,$ and let \emph{S} be the boundary of this cube (see the following figure). Find the flow rate of the fluid across \emph{S}.
+
+\rasterimage{image-6-8-3.jpg}{This is a figure of a diagram of the given vector field in three dimensions. The x components are x/z, the y components are y/z, and the z components are 0.}
+\begin{solution}
+$9\, \ln (16)$
+\end{solution}
+\end{exercise}
+
+Example \ref{ex-6-79} illustrates a remarkable consequence of the divergence theorem. Let \emph{S} be a piecewise, smooth closed surface and let \textbf{F} be a vector field defined on an open region containing the surface enclosed by \emph{S}. If \textbf{F} has the form $\mathbf{\text{F}}=\langle f(y,z),g(x,z),h(x,y)\rangle ,$ then the divergence of \textbf{F} is zero. By the divergence theorem, the flux of \textbf{F} across \emph{S} is also zero. This makes certain flux integrals incredibly easy to calculate. For example, suppose we wanted to calculate the flux integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ where \emph{S} is a cube and
+
+\[
+\mathbf{\text{F}}=\langle \sin (y)e^{yz},x^{2}z^{2},\cos (xy)e^{\sin \, x}\rangle .
+\]
+
+Calculating the flux integral directly would be difficult, if not impossible, using techniques we studied previously. At the very least, we would have to break the flux integral into six integrals, one for each face of the cube. But, because the divergence of this field is zero, the divergence theorem immediately shows that the flux integral is zero.
+
+We can now use the divergence theorem to justify the physical interpretation of divergence that we discussed earlier. Recall that if \textbf{F} is a continuous three-dimensional vector field and \emph{P} is a point in the domain of \textbf{F}, then the divergence of \textbf{F} at \emph{P} is a measure of the “outflowing-ness” of \textbf{F} at \emph{P}. If \textbf{F} represents the velocity field of a fluid, then the divergence of \textbf{F} at \emph{P} is a measure of the net flow rate out of point \emph{P} (the flow of fluid out of \emph{P} less the flow of fluid in to \emph{P}). To see how the divergence theorem justifies this interpretation, let $B_{r}$ be a ball of very small radius \emph{r} with center \emph{P}, and assume that $B_{r}$ is in the domain of \textbf{F}. Furthermore, assume that $B_{r}$ has a positive, outward orientation. Since the radius of $B_{r}$ is small and \textbf{F} is continuous, the divergence of \textbf{F} is approximately constant on $B_{r}.$ That is, if $P'$ is any point in $B_{r},$ then $\text{div}\, \mathbf{\text{F}}(P)\approx \text{div}\, \mathbf{\text{F}}(P').$ Let $S_{r}$ denote the boundary sphere of $B_{r}.$ We can approximate the flux across $S_{r}$ using the divergence theorem as follows:
+
+\[
+\begin{array}{rl} \iint _{S_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}} & =\iiint _{B_{r}}\text{div}\, \mathbf{\text{F}}\, dV \\ & \approx \iiint _{B_{r}}\text{div}\, \mathbf{\text{F}}(P)dV \\ & =\text{div}\, \mathbf{\text{F}}(P)V(B_{r}). \end{array}
+\]
+
+As we shrink the radius \emph{r} to zero via a limit, the quantity $\text{div}\, \mathbf{\text{F}}(P)V(B_{r})$ gets arbitrarily close to the flux. Therefore,
+
+\[
+\text{div}\, \mathbf{\text{F}}(P)=\lim _{r\to 0}\dfrac{1}{V(B_{r})}\iint _{S_{r}}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}
+\]
+
+and we can consider the divergence at \emph{P} as measuring the net rate of outward flux per unit volume at \emph{P}. Since “outflowing-ness” is an informal term for the net rate of outward flux per unit volume, we have justified the physical interpretation of divergence we discussed earlier, and we have used the divergence theorem to give this justification.

@@ -1,0 +1,270 @@
+%---
+% chapter: 4
+% section: 5
+% subsection: 1
+% title: Chain Rules for One or Two Independent Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.5, https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall that the chain rule for the derivative of a composite of two functions can be written in the form
+
+\[
+\dfrac{d}{dx}(f(g(x)))=f'(g(x))g'(x).
+\]
+
+In this equation, both $f(x)$ and $g(x)$ are functions of one variable. Now suppose that $f$ is a function of two variables and $g$ is a function of one variable. Or perhaps they are both functions of two variables, or even more. How would we calculate the derivative in these cases? The following theorem gives us the answer for the case of one independent variable.
+
+\begin{theorem}[Chain Rule for One Independent Variable]
+\boxnumber{4.8}
+\label{thm-4-8}
+Suppose that $x=g(t)$ and $y=h(t)$ are differentiable functions of $t$ and $z=f(x,y)$ is a differentiable function of $x\, \text{and}\, y.$ Then $z=f(x(t),y(t))$ is a differentiable function of $t$ and
+
+\[
+\dfrac{dz}{dt}=\dfrac{\partial z}{\partial x}\cdot \dfrac{dx}{dt}+\dfrac{\partial z}{\partial y}\cdot \dfrac{dy}{dt},
+\]
+
+where the ordinary derivatives are evaluated at $t$ and the partial derivatives are evaluated at $(x,y).$
+\end{theorem}
+
+\subsection*{Proof}
+
+The proof of this theorem uses the definition of differentiability of a function of two variables. Suppose that \emph{f} is differentiable at the point $P(x_{0},y_{0}),$ where $x_{0}=g(t_{0})$ and $y_{0}=h(t_{0})$ for a fixed value of $t_{0}.$ We wish to prove that $z=f(x(t),y(t))$ is differentiable at $t=t_{0}$ and that \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167794005848}{Equation 4.29} holds at that point as well.
+
+Since $f$ is differentiable at $P,$ we know that
+
+\[
+z(t)=f(x,y)=f(x_{0},y_{0})+f_{x}(x_{0},y_{0})(x-x_{0})+f_{y}(x_{0},y_{0})(y-y_{0})+E(x,y),
+\]
+
+where $\lim _{(x,y)\to (x_{0},y_{0})}\frac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}}=0.$ We then subtract $z_{0}=f(x_{0},y_{0})$ from both sides of this equation:
+
+\[
+\begin{array}{rl} z(t)-z(t_{0}) & =f(x(t),y(t))-f(x(t_{0}),y(t_{0})) \\ & =f_{x}(x_{0},y_{0})(x(t)-x(t_{0}))+f_{y}(x_{0},y_{0})(y(t)-y(t_{0}))+E(x(t),y(t)). \end{array}
+\]
+
+Next, we divide both sides by $t-t_{0}:$
+
+\[
+\dfrac{z(t)-z(t_{0})}{t-t_{0}}=f_{x}(x_{0},y_{0})\left( \dfrac{x(t)-x(t_{0})}{t-t_{0}} \right) +f_{y}(x_{0},y_{0})\left( \dfrac{y(t)-y(t_{0})}{t-t_{0}} \right) +\dfrac{E(x(t),y(t))}{t-t_{0}}.
+\]
+
+Then we take the limit as $t$ approaches $t_{0}:$
+
+\[
+\begin{array}{rl} \lim _{t\to t_{0}}\dfrac{z(t)-z(t_{0})}{t-t_{0}} & =f_{x}(x_{0},y_{0})\lim _{t\to t_{0}}\left( \dfrac{x(t)-x(t_{0})}{t-t_{0}} \right) +f_{y}(x_{0},y_{0})\lim _{t\to t_{0}}\left( \dfrac{y(t)-y(t_{0})}{t-t_{0}} \right) \\ & \ +\lim _{t\to t_{0}}\dfrac{E(x(t),y(t))}{t-t_{0}}. \end{array}
+\]
+
+The left-hand side of this equation is equal to $dz/dt,$ which leads to
+
+\[
+\dfrac{dz}{dt}=f_{x}(x_{0},y_{0})\dfrac{dx}{dt}+f_{y}(x_{0},y_{0})\dfrac{dy}{dt}+\lim _{t\to t_{0}}\dfrac{E(x(t),y(t))}{t-t_{0}}.
+\]
+
+The last term can be rewritten as
+
+\[
+\begin{array}{rl} \lim _{t\to t_{0}}\dfrac{E(x(t),y(t))}{t-t_{0}} & =\lim _{t\to t_{0}}\left( \dfrac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}}\, \dfrac{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}}{t-t_{0}} \right) \\ & =\lim _{t\to t_{0}}\left( \dfrac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}} \right) \lim _{t\to t_{0}}\left( \dfrac{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}}{t-t_{0}} \right) . \end{array}
+\]
+
+As $t$ approaches $t_{0},$ $(x(t),y(t))$ approaches $(x(t_{0}),y(t_{0})),$ so we can rewrite the last product as
+
+\[
+\lim _{(x,y)\to (x_{0},y_{0})}\left( \dfrac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}} \right) \lim _{(x,y)\to (x_{0},y_{0})}\left( \dfrac{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}}{t-t_{0}} \right) .
+\]
+
+Since the first limit is equal to zero, we need only show that the second limit is finite:
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (x_{0},y_{0})}\left( \dfrac{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}}{t-t_{0}} \right) & =\lim _{(x,y)\to (x_{0},y_{0})}\left( \sqrt{\dfrac{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}{{(t-t_{0})}^{2}}} \right) \\ & =\lim _{(x,y)\to (x_{0},y_{0})}\left( \sqrt{{\left( \dfrac{x-x_{0}}{t-t_{0}} \right) }^{2}+{\left( \dfrac{y-y_{0}}{t-t_{0}} \right) }^{2}} \right) \\ & =\sqrt{{\left( \lim _{(x,y)\to (x_{0},y_{0})}\left( \dfrac{x-x_{0}}{t-t_{0}} \right) \right) }^{2}+{\left( \lim _{(x,y)\to (x_{0},y_{0})}\left( \dfrac{y-y_{0}}{t-t_{0}} \right) \right) }^{2}}. \end{array}
+\]
+
+Since $x(t)$ and $y(t)$ are both differentiable functions of $t,$ both limits inside the last radical exist. Therefore, this value is finite. This proves the chain rule at $t=t_{0};$ the rest of the theorem follows from the assumption that all functions are differentiable over their entire domains.
+
+□
+
+Closer examination of \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167794005848}{Equation 4.29} reveals an interesting pattern. The first term in the equation is $\frac{\partial f}{\partial x}\cdot \frac{dx}{dt}$ and the second term is $\frac{\partial f}{\partial y}\cdot \frac{dy}{dt}.$ Recall that when multiplying fractions, cancelation can be used. If we treat these derivatives as fractions, then each product “simplifies” to something resembling $\partial f/dt.$ The variables $x\, \text{and}\, y$ that disappear in this simplification are often called \textbf{intermediate variables}: they are independent variables for the function $f,$ but are dependent variables for the variable $t.$ Two terms appear on the right-hand side of the formula, and $f$ is a function of two variables. This pattern works with functions of more than two variables as well, as we see later in this section.
+
+\begin{example}[Using the Chain Rule]
+\boxnumber{4.26}
+\label{ex-4-26}
+Calculate $dz/dt$ for each of the following functions:
+
+\begin{enumerate}[a.]
+\item $z=f(x,y)=4x^{2}+3y^{2},x=x(t)=\sin \, t,y=y(t)=\cos \, t$
+\item $z=f(x,y)=\sqrt{x^{2}-y^{2}},x=x(t)=e^{2t},y=y(t)=e^{-t}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item To use the chain rule, we need four quantities—$\partial z/\partial x,\partial z/\partial y,dx/dt,$ and $dy/dt:$ \newline
+
+\[
+\begin{array}{lccl} \dfrac{\partial z}{\partial x}=8x & & & \dfrac{\partial z}{\partial y}=6y \\ \dfrac{dx}{dt}=\cos \, t & & & \dfrac{dy}{dt}=-\sin \, t \end{array}
+\]
+
+\newline  Now, we substitute each of these into \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167794005848}{Equation 4.29}: \newline
+
+\[
+\begin{array}{rl} \dfrac{dz}{dt} & =\dfrac{\partial z}{\partial x}\cdot \dfrac{dx}{dt}+\dfrac{\partial z}{\partial y}\cdot \dfrac{dy}{dt} \\ & =(8x)(\cos \, t)+(6y)(-\sin \, t) \\ & =8x\, \cos \, t-6y\, \sin \, t. \end{array}
+\]
+
+\newline  This answer has three variables in it. To reduce it to one variable, use the fact that $x(t)=\sin \, t\, \text{and}\, y(t)=\cos \, t.$ We obtain \newline
+
+\[
+\begin{array}{rl} \dfrac{dz}{dt} & =8x\, \cos \, t-6y\, \sin \, t \\ & =8(\sin \, t)\cos \, t-6(\cos \, t)\sin \, t \\ & =2\, \sin \, t\, \cos \, t. \end{array}
+\]
+
+\newline  This derivative can also be calculated by first substituting $x(t)$ and $y(t)$ into $f(x,y),$ then differentiating with respect to $t:$ \newline
+
+\[
+\begin{array}{rl} z & =f(x,y) \\ & =f(x(t),y(t)) \\ & =4{(x(t))}^{2}+3{(y(t))}^{2} \\ & =4\sin ^{2}t+3\cos ^{2}t. \end{array}
+\]
+
+\newline  Then \newline
+
+\[
+\begin{array}{rl} \dfrac{dz}{dt} & =2(4\, \sin \, t)(\cos \, t)+2(3\, \cos \, t)(-\sin \, t) \\ & =8\, \sin \, t\, \cos \, t-6\, \sin \, t\, \cos \, t \\ & =2\, \sin \, t\, \cos \, t, \end{array}
+\]
+
+\newline  which is the same solution. However, it may not always be this easy to differentiate in this form.
+\item To use the chain rule, we again need four quantities—$\partial z/\partial x,\partial z/dy,dx/dt,$ and $dy/dt:$ \newline
+
+\[
+\begin{array}{cccc} \dfrac{\partial z}{\partial x}=\dfrac{x}{\sqrt{x^{2}-y^{2}}} & & & \dfrac{\partial z}{\partial y}=\dfrac{-y}{\sqrt{x^{2}-y^{2}}} \\ \dfrac{dx}{dt}=2e^{2t} & & & \dfrac{dy}{dt}=-e^{-t}. \end{array}
+\]
+
+\newline  We substitute each of these into \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167794005848}{Equation 4.29}: \newline
+
+\[
+\begin{array}{rl} \dfrac{dz}{dt} & =\dfrac{\partial z}{\partial x}\cdot \dfrac{dx}{dt}+\dfrac{\partial z}{\partial y}\cdot \dfrac{dy}{dt} \\ & =\left( \dfrac{x}{\sqrt{x^{2}-y^{2}}} \right) (2e^{2t})+\left( \dfrac{-y}{\sqrt{x^{2}-y^{2}}} \right) (-e^{-t}) \\ & =\dfrac{2xe^{2t}+ye^{-t}}{\sqrt{x^{2}-y^{2}}}. \end{array}
+\]
+
+\newline  To reduce this to one variable, we use the fact that $x(t)=e^{2t}$ and $y(t)=e^{-t}.$ Therefore, \newline
+
+\[
+\begin{array}{rl} \dfrac{dz}{dt} & =\dfrac{2xe^{2t}+ye^{-t}}{\sqrt{x^{2}-y^{2}}} \\ & =\dfrac{2(e^{2t})e^{2t}+(e^{-t})e^{-t}}{\sqrt{e^{4t}-e^{-2t}}} \\ & =\dfrac{2e^{4t}+e^{-2t}}{\sqrt{e^{4t}-e^{-2t}}}. \end{array}
+\]
+
+\newline  To eliminate negative exponents, we multiply the top by $e^{2t}$ and the bottom by $\sqrt{e^{4t}}:$ \newline
+
+\[
+\begin{array}{rl} \dfrac{dz}{dt} & =\dfrac{2e^{4t}+e^{-2t}}{\sqrt{e^{4t}-e^{-2t}}}\cdot \dfrac{e^{2t}}{\sqrt{e^{4t}}} \\ & =\dfrac{2e^{6t}+1}{\sqrt{e^{8t}-e^{2t}}} \\ & =\dfrac{2e^{6t}+1}{\sqrt{e^{2t}(e^{6t}-1)}} \\ & =\dfrac{2e^{6t}+1}{e^{t}\sqrt{e^{6t}-1}}. \end{array}
+\]
+
+\newline  Again, this derivative can also be calculated by first substituting $x(t)$ and $y(t)$ into $f(x,y),$ then differentiating with respect to $t:$ \newline
+
+\[
+\begin{array}{rl} z & =f(x,y) \\ & =f(x(t),y(t)) \\ & =\sqrt{{(x(t))}^{2}-{(y(t))}^{2}} \\ & =\sqrt{e^{4t}-e^{-2t}} \\ & ={(e^{4t}-e^{-2t})}^{1/2}. \end{array}
+\]
+
+\newline  Then \newline
+
+\[
+\begin{array}{rl} \dfrac{dz}{dt} & =\dfrac{1}{2}{(e^{4t}-e^{-2t})}^{-1/2}(4e^{4t}+2e^{-2t}) \\ & =\dfrac{2e^{4t}+e^{-2t}}{\sqrt{e^{4t}-e^{-2t}}}. \end{array}
+\]
+
+\newline  This is the same solution.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.23}
+\label{cp-4-23}
+Calculate $dz/dt$ given the following functions. Express the final answer in terms of $t.$
+
+\[
+z=f(x,y)=x^{2}-3xy+2y^{2},x=x(t)=3\, \sin \, 2t,y=y(t)=4\, \cos \, 2t
+\]
+\begin{solution}
+$\begin{array}{rl} \frac{dz}{dt} & =\frac{\partial f}{\partial x}\, \frac{dx}{dt}+\frac{\partial f}{\partial y}\, \frac{dy}{dt} \\ & =(2x-3y)(6\, \cos \, 2t)+(-3x+4y)(-8\, \sin \, 2t) \\ & =-92\, \sin \, 2t\, \cos \, 2t-72({\cos }^{2}2t-{\sin }^{2}2t) \\ & =-46\, \sin \, 4t-72\, \cos \, 4t. \end{array}$
+\end{solution}
+\end{exercise}
+
+It is often useful to create a visual representation of \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167794005848}{Equation 4.29} for the chain rule. This is called a \textbf{tree diagram} for the chain rule for functions of one variable and it provides a way to remember the formula (Figure \ref{fig-4-34}). This diagram can be expanded for functions of more than one variable, as we shall see very shortly.
+
+\rasterfigure{fig-4-34}{fig-4-34.jpg}{Tree diagram for the case $\frac{dz}{dt}=\frac{\partial z}{\partial x}\cdot \frac{dx}{dt}+\frac{\partial z}{\partial y}\cdot \frac{dy}{dt}.$}{A diagram that starts with z = f(x, y). Along the first branch, it is written ∂z/∂x, then x = x(t), then dx/dt, then t, and finally it says ∂z/∂x dx/dt. Along the other branch, it is written ∂z/∂y, then y = y(t), then dy/dt, then t, and finally it says ∂z/∂y dy/dt.}
+
+In this diagram, the leftmost corner corresponds to $z=f(x,y).$ Since $f$ has two independent variables, there are two lines coming from this corner. The upper branch corresponds to the variable $x$ and the lower branch corresponds to the variable $y.$ Since each of these variables is then dependent on one variable $t,$ one branch then comes from $x$ and one branch comes from $y.$ Last, each of the branches on the far right has a label that represents the path traveled to reach that branch. The top branch is reached by following the $x$ branch, then the $t$ branch; therefore, it is labeled $(\partial z/\partial x)\, \times \, (dx/dt).$ The bottom branch is similar: first the $y$ branch, then the $t$ branch. This branch is labeled $(\partial z/\partial y)\, \times \, (dy/dt).$ To get the formula for $dz/dt,$ add all the terms that appear on the rightmost side of the diagram. This gives us \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167794005848}{Equation 4.29}.
+
+In Chain Rule for Two Independent \ref{thm-4-9}, $z=f(x,y)$ is a function of $x\, \text{and}\, y,$ and both $x=g(u,v)$ and $y=h(u,v)$ are functions of the independent variables $u\, \text{and}\, v.$
+
+\begin{theorem}[Chain Rule for Two Independent Variables]
+\boxnumber{4.9}
+\label{thm-4-9}
+Suppose $x=g(u,v)$ and $y=h(u,v)$ are differentiable functions of $u$ and $v,$ and $z=f(x,y)$ is a differentiable function of $x\, \text{and}\, y.$ Then, $z=f(g(u,v),h(u,v))$ is a differentiable function of $u\, \text{and}\, v,$ and
+
+\[
+\dfrac{\partial z}{\partial u}=\dfrac{\partial z}{\partial x}\, \dfrac{\partial x}{\partial u}+\dfrac{\partial z}{\partial y}\, \dfrac{\partial y}{\partial u}
+\]
+
+and
+
+\[
+\dfrac{\partial z}{\partial v}=\dfrac{\partial z}{\partial x}\, \dfrac{\partial x}{\partial v}+\dfrac{\partial z}{\partial y}\, \dfrac{\partial y}{\partial v}.
+\]
+\end{theorem}
+
+We can draw a tree diagram for each of these formulas as well as follows.
+
+\rasterfigure{fig-4-35}{fig-4-35.jpg}{Tree diagram for $\frac{\partial z}{\partial u}=\frac{\partial z}{\partial x}\cdot \frac{\partial x}{\partial u}+\frac{\partial z}{\partial y}\cdot \frac{\partial y}{\partial u}$ and $\frac{\partial z}{\partial v}=\frac{\partial z}{\partial x}\cdot \frac{\partial x}{\partial v}+\frac{\partial z}{\partial y}\cdot \frac{\partial y}{\partial v}.$}{A diagram that starts with z = f(x, y). Along the first branch, it is written ∂z/∂x, then x = g(u, v), at which point it breaks into another two branches: the first subbranch says ∂x/∂u, then u, and finally it says ∂z/∂x ∂x/∂u; the second subbranch says ∂x/∂v, then v, and finally it says ∂z/∂x ∂x/∂v. Along the other branch, it is written ∂z/∂y, then y = h(u, v), at which point it breaks into another two branches: the first subbranch says ∂y/∂u, then u, and finally it says ∂z/∂y ∂y/∂u; the second subbranch says ∂y/∂v, then v, and finally it says ∂z/∂y ∂y/∂v.}
+
+To derive the formula for $\partial z/\partial u,$ start from the left side of the diagram, then follow only the branches that end with $u$ and add the terms that appear at the end of those branches. For the formula for $\partial z/\partial v,$ follow only the branches that end with $v$ and add the terms that appear at the end of those branches.
+
+There is an important difference between these two chain rule theorems. In Chain Rule for One Independent \ref{thm-4-8}, the left-hand side of the formula for the derivative is not a partial derivative, but in Chain Rule for Two Independent \ref{thm-4-9} it is. The reason is that, in Chain Rule for One Independent \ref{thm-4-8}, $z$ is ultimately a function of $t$ alone, whereas in Chain Rule for Two Independent \ref{thm-4-9}, $z$ is a function of both $u\, \text{and}\, v.$
+
+\begin{example}[Using the Chain Rule for Two Variables]
+\boxnumber{4.27}
+\label{ex-4-27}
+Calculate $\partial z/\partial u$ and $\partial z/\partial v$ using the following functions:
+
+\[
+z=f(x,y)=3x^{2}-2xy+y^{2},x=x(u,v)=3u+2v,y=y(u,v)=4u-v.
+\]
+\begin{solution}
+To implement the chain rule for two variables, we need six partial derivatives—$\partial z/\partial x,\partial z/\partial y,\partial x/\partial u,\partial x/\partial v,\partial y/\partial u,$ and $\partial y/\partial v:$
+
+\[
+\begin{array}{lccl} \dfrac{\partial z}{\partial x}=6x-2y & & & \dfrac{\partial z}{\partial y}=-2x+2y \\ \dfrac{\partial x}{\partial u}=3 & & & \dfrac{\partial x}{\partial v}=2 \\ \dfrac{\partial y}{\partial u}=4 & & & \dfrac{\partial y}{\partial v}=-1. \end{array}
+\]
+
+To find $\partial z/\partial u,$ we use \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167793501898}{Equation 4.31}:
+
+\[
+\begin{array}{rl} \dfrac{\partial z}{\partial u} & =\dfrac{\partial z}{\partial x}\dfrac{\partial x}{\partial u}+\dfrac{\partial z}{\partial y}\dfrac{\partial y}{\partial u} \\ & =3(6x-2y)+4(-2x+2y) \\ & =10x+2y. \end{array}
+\]
+
+Next, we substitute $x(u,v)=3u+2v$ and $y(u,v)=4u-v:$
+
+\[
+\begin{array}{rl} \dfrac{\partial z}{\partial u} & =10x+2y \\ & =10(3u+2v)+2(4u-v) \\ & =38u+18v. \end{array}
+\]
+
+To find $\partial z/\partial v,$ we use \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167794173384}{Equation 4.32}:
+
+\[
+\begin{array}{rl} \dfrac{\partial z}{\partial v} & =\dfrac{\partial z}{\partial x}\, \dfrac{\partial x}{\partial v}+\dfrac{\partial z}{\partial y}\, \dfrac{\partial y}{\partial v} \\ & =2(6x-2y)+(-1)(-2x+2y) \\ & =14x-6y. \end{array}
+\]
+
+Then we substitute $x(u,v)=3u+2v$ and $y(u,v)=4u-v:$
+
+\[
+\begin{array}{rl} \dfrac{\partial z}{\partial v} & =14x-6y \\ & =14(3u+2v)-6(4u-v) \\ & =18u+34v. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.24}
+\label{cp-4-24}
+Calculate $\partial z/\partial u$ and $\partial z/\partial v$ given the following functions:
+
+\[
+z=f(x,y)=\dfrac{2x-y}{x+3y},x(u,v)=e^{2u}\cos \, 3v,y(u,v)=e^{2u}\sin \, 3v.
+\]
+\begin{solution}
+$\frac{\partial z}{\partial u}=0,\quad \frac{\partial z}{\partial v}=\frac{-21}{{(3\, \sin \, 3v+\cos \, 3v)}^{2}}$
+\end{solution}
+\end{exercise}

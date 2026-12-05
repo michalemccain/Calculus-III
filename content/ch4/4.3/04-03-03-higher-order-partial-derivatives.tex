@@ -1,0 +1,101 @@
+%---
+% chapter: 4
+% section: 3
+% subsection: 3
+% title: Higher-Order Partial Derivatives
+%---
+% Source: OpenStax Calculus Volume 3, section 4.3, https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Consider the function
+
+\[
+f(x,y)=2x^{3}-4xy^{2}+5y^{3}-6xy+5x-4y+12.
+\]
+
+Its partial derivatives are
+
+\[
+\dfrac{\partial f}{\partial x}=6x^{2}-4y^{2}-6y+5\, \text{and}\, \dfrac{\partial f}{\partial y}=-8xy+15y^{2}-6x-4.
+\]
+
+Each of these partial derivatives is a function of two variables, so we can calculate partial derivatives of these functions. Just as with derivatives of single-variable functions, we can call these \emph{second-order derivatives, third-order derivatives}, and so on. In general, they are referred to as \textbf{higher-order partial derivatives}. There are four second-order partial derivatives for any function (provided they all exist):
+
+\[
+\dfrac{\partial ^{2}f}{\partial x^{2}}=\dfrac{\partial}{\partial x}\left[ \dfrac{\partial f}{\partial x} \right] ,\quad \dfrac{\partial ^{2}f}{\partial x\partial y}=\dfrac{\partial}{\partial x}\left[ \dfrac{\partial f}{\partial y} \right] ,\quad \dfrac{\partial ^{2}f}{\partial y\partial x}=\dfrac{\partial}{\partial y}\left[ \dfrac{\partial f}{\partial x} \right] ,\quad \dfrac{\partial ^{2}f}{\partial y^{2}}=\dfrac{\partial}{\partial y}\left[ \dfrac{\partial f}{\partial y} \right] .
+\]
+
+An alternative notation for each is $f_{xx},f_{yx},f_{xy},$ and $f_{yy},$ respectively. Higher-order partial derivatives calculated with respect to different variables, such as $f_{xy}$ and $f_{yx},$ are commonly called \textbf{mixed partial derivatives}.
+
+\begin{example}[Calculating Second Partial Derivatives]
+\boxnumber{4.19}
+\label{ex-4-19}
+Calculate all four second partial derivatives for the function
+
+\[
+f(x,y)=xe^{-3y}+\sin (2x-5y).
+\]
+\begin{solution}
+To calculate $\partial ^{2}f/dx^{2}$ and $\partial ^{2}f/\partial y\partial x,$ we first calculate $\partial f/\partial x:$
+
+\[
+\dfrac{\partial f}{\partial x}=e^{-3y}+2\, \cos (2x-5y).
+\]
+
+To calculate $\partial ^{2}f/dx^{2},$ differentiate $\partial f/\partial x$ with respect to $x:$
+
+\[
+\begin{array}{rl} \dfrac{\partial ^{2}f}{\partial x^{2}} & =\dfrac{\partial}{\partial x}\left[ \dfrac{\partial f}{\partial x} \right] \\ & =\dfrac{\partial}{\partial x}[e^{-3y}+2\, \cos (2x-5y)] \\ & =-4\, \sin (2x-5y). \end{array}
+\]
+
+To calculate $\partial ^{2}f/\partial y\partial x,$ differentiate $\partial f/\partial x$ with respect to $y:$
+
+\[
+\begin{array}{rl} \dfrac{\partial ^{2}f}{\partial y\partial x} & =\dfrac{\partial}{\partial y}\left[ \dfrac{\partial f}{\partial x} \right] \\ & =\dfrac{\partial}{\partial y}[e^{-3y}+2\, \cos (2x-5y)] \\ & =-3e^{-3y}+10\, \sin (2x-5y). \end{array}
+\]
+
+To calculate $\partial ^{2}f/\partial x\partial y$ and $\partial ^{2}f/dy^{2},$ first calculate $\partial f/\partial y:$
+
+\[
+\dfrac{\partial f}{\partial y}=-3xe^{-3y}-5\, \cos (2x-5y).
+\]
+
+To calculate $\partial ^{2}f/\partial x\partial y,$ differentiate $\partial f/\partial y$ with respect to $x:$
+
+\[
+\begin{array}{rl} \dfrac{\partial ^{2}f}{\partial x\partial y} & =\dfrac{\partial}{\partial x}\left[ \dfrac{\partial f}{\partial y} \right] \\ & =\dfrac{\partial}{\partial x}[-3xe^{-3y}-5\, \cos (2x-5y)] \\ & =-3e^{-3y}+10\, \sin (2x-5y). \end{array}
+\]
+
+To calculate $\partial ^{2}f/\partial y^{2},$ differentiate $\partial f/\partial y$ with respect to $y:$
+
+\[
+\begin{array}{rl} \dfrac{\partial ^{2}f}{\partial y^{2}} & =\dfrac{\partial}{\partial y}\left[ \dfrac{\partial f}{\partial y} \right] \\ & =\dfrac{\partial}{\partial y}[-3xe^{-3y}-5\, \cos (2x-5y)] \\ & =9xe^{-3y}-25\, \sin (2x-5y). \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.17}
+\label{cp-4-17}
+Calculate all four second partial derivatives for the function
+
+\[
+f(x,y)=\sin (3x-2y)+\cos (x+4y).
+\]
+\begin{solution}
+$\begin{array}{l} \frac{\partial ^{2}f}{\partial x^{2}}=-9\, \sin (3x-2y)-\cos (x+4y) \\ \frac{\partial ^{2}f}{\partial x\partial y}=6\, \sin (3x-2y)-4\, \cos (x+4y) \\ \frac{\partial ^{2}f}{\partial y\partial x}=6\, \sin (3x-2y)-4\, \cos (x+4y) \\ \frac{\partial ^{2}f}{\partial y^{2}}=-4\, \sin (3x-2y)-16\, \cos (x+4y) \end{array}$
+\end{solution}
+\end{exercise}
+
+At this point we should notice that, in both Example \ref{ex-4-19} and the checkpoint, it was true that $\partial ^{2}f/\partial x\partial y=\partial ^{2}f/\partial y\partial x.$ Under certain conditions, this is always true. In fact, it is a direct consequence of the following theorem.
+
+\begin{theorem}[Equality of Mixed Partial Derivatives (Clairaut’s Theorem)]
+\boxnumber{4.5}
+\label{thm-4-5}
+Suppose that $f(x,y)$ is defined on an open disk $D$ that contains the point $(a,b).$ If the functions $f_{xy}$ and $f_{yx}$ are continuous on $D,$ then $f_{xy}=f_{yx}.$
+\end{theorem}
+
+Clairaut’s theorem guarantees that as long as mixed second-order derivatives are continuous, the order in which we choose to differentiate the functions (i.e., which variable goes first, then second, and so on) does not matter. It can be extended to higher-order derivatives as well. The proof of Clairaut’s theorem can be found in most advanced calculus books.
+
+Two other second-order partial derivatives can be calculated for any function $f(x,y).$ The partial derivative $f_{xx}$ is equal to the partial derivative of $f_{x}$ with respect to $x,$ and $f_{yy}$ is equal to the partial derivative of $f_{y}$ with respect to $y.$

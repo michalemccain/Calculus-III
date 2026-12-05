@@ -1,0 +1,214 @@
+%---
+% chapter: 4
+% section: 3
+% subsection: 1
+% title: Derivatives of a Function of Two Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.3, https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+When studying derivatives of functions of one variable, we found that one interpretation of the derivative is an instantaneous rate of change of $y$ as a function of $x.$ Leibniz notation for the derivative is $dy/dx,$ which implies that $y$ is the dependent variable and $x$ is the independent variable. For a function $z=f(x,y)$ of two variables, $x$ and $y$ are the independent variables and $z$ is the dependent variable. This raises two questions right away: How do we adapt Leibniz notation for functions of two variables? Also, what is an interpretation of the derivative? The answer lies in partial derivatives.
+
+\begin{definition}
+\boxnumber{}
+Let $f(x,y)$ be a function of two variables. Then the \textbf{partial derivative} of $f$ with respect to $x,$ written as $\partial f/\partial x,$ or $f_{x},$ is defined as
+
+\[
+\dfrac{\partial f}{\partial x}=\lim _{h\to 0}\dfrac{f(x+h,y)-f(x,y)}{h}.
+\]
+
+The partial derivative of $f$ with respect to $y,$ written as $\partial f/\partial y,$ or $f_{y},$ is defined as
+
+\[
+\dfrac{\partial f}{\partial y}=\lim _{k\to 0}\dfrac{f(x,y+k)-f(x,y)}{k}.
+\]
+\end{definition}
+
+This definition shows two differences already. First, the notation changes, in the sense that we still use a version of Leibniz notation, but the $d$ in the original notation is replaced with the symbol $\partial .$ (This rounded $\text{“d”}$ is usually called “partial,” so $\partial f/\partial x$ is spoken as the “partial of $f$ with respect to $x\text{.”})$ This is the first hint that we are dealing with partial derivatives. Second, we now have two different derivatives we can take, since there are two different independent variables. Depending on which variable we choose, we can come up with different partial derivatives altogether, and often do.
+
+\begin{example}[Calculating Partial Derivatives from the Definition]
+\boxnumber{4.14}
+\label{ex-4-14}
+Use the definition of the partial derivative as a limit to calculate $\partial f/\partial x$ and $\partial f/\partial y$ for the function
+
+\[
+f(x,y)=x^{2}-3xy+2y^{2}-4x+5y-12.
+\]
+\begin{solution}
+First, calculate $f(x+h,y).$
+
+\[
+\begin{array}{rl} f(x+h,y) & ={(x+h)}^{2}-3(x+h)y+2y^{2}-4(x+h)+5y-12 \\ & =x^{2}+2xh+h^{2}-3xy-3hy+2y^{2}-4x-4h+5y-12. \end{array}
+\]
+
+Next, substitute this into \href{https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives#fs-id1167794136460}{Equation 4.12} and simplify:
+
+\[
+\begin{array}{rl} \dfrac{\partial f}{\partial x} & =\lim _{h\to 0}\dfrac{f(x+h,y)-f(x,y)}{h} \\ & =\lim _{h\to 0}\dfrac{(x^{2}+2xh+h^{2}-3xy-3hy+2y^{2}-4x-4h+5y-12)-(x^{2}-3xy+2y^{2}-4x+5y-12)}{h} \\ & =\lim _{h\to 0}\dfrac{x^{2}+2xh+h^{2}-3xy-3hy+2y^{2}-4x-4h+5y-12-x^{2}+3xy-2y^{2}+4x-5y+12}{h} \\ & =\lim _{h\to 0}\dfrac{2xh+h^{2}-3hy-4h}{h} \\ & =\lim _{h\to 0}\dfrac{h(2x+h-3y-4)}{h} \\ & =\lim _{h\to 0}(2x+h-3y-4) \\ & =2x-3y-4. \end{array}
+\]
+
+To calculate $\frac{\partial f}{\partial y},$ first calculate $f(x,y+k):$
+
+\[
+\begin{array}{cc} f(x,y+k) & =x^{2}-3x(y+k)+2{(y+k)}^{2}-4x+5(y+k)-12 \\ & =x^{2}-3xy-3xk+2y^{2}+4yk+2k^{2}-4x+5y+5k-12. \end{array}
+\]
+
+Next, substitute this into \href{https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives#fs-id1167793263380}{Equation 4.13} and simplify:
+
+\[
+\begin{array}{rl} \dfrac{\partial f}{\partial y} & =\lim _{k\to 0}\dfrac{f(x,y+k)-f(x,y)}{k} \\ & =\lim _{k\to 0}\dfrac{(x^{2}-3xy-3xk+2y^{2}+4yk+2k^{2}-4x+5y+5k-12)-(x^{2}-3xy+2y^{2}-4x+5y-12)}{k} \\ & =\lim _{k\to 0}\dfrac{x^{2}-3xy-3xk+2y^{2}+4yk+2k^{2}-4x+5y+5k-12-x^{2}+3xy-2y^{2}+4x-5y+12}{k} \\ & =\lim _{k\to 0}\dfrac{-3xk+4yk+2k^{2}+5k}{k} \\ & =\lim _{k\to 0}\dfrac{h(-3x+4y+2k+5)}{k} \\ & =\lim _{k\to 0}(-3x+4y+2k+5) \\ & =-3x+4y+5. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.12}
+\label{cp-4-12}
+Use the definition of the partial derivative as a limit to calculate $\partial f/\partial x$ and $\partial f/\partial y$ for the function
+
+\[
+f(x,y)=4x^{2}+2xy-y^{2}+3x-2y+5.
+\]
+\begin{solution}
+$\frac{\partial f}{\partial x}=8x+2y+3,\quad \frac{\partial f}{\partial y}=2x-2y-2$
+\end{solution}
+\end{exercise}
+
+The idea to keep in mind when calculating partial derivatives is to treat all independent variables, other than the variable with respect to which we are differentiating, as constants. Then proceed to differentiate as with a function of a single variable. To see why this is true, first fix $y$ and define $g(x)=f(x,y)$ as a function of $x.$ Then
+
+\[
+g'(x)=\lim _{h\to 0}\dfrac{g(x+h)-g(x)}{h}=\lim _{h\to 0}\dfrac{f(x+h,y)-f(x,y)}{h}=\dfrac{\partial f}{\partial x}.
+\]
+
+The same is true for calculating the partial derivative of $f$ with respect to $y.$ This time, fix $x$ and define $h(y)=f(x,y)$ as a function of $y.$ Then
+
+\[
+h'(x)=\lim _{k\to 0}\dfrac{h(x+k)-h(x)}{k}=\lim _{k\to 0}\dfrac{f(x,y+k)-f(x,y)}{k}=\dfrac{\partial f}{\partial y}.
+\]
+
+All differentiation rules from \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/3-introduction}{Introduction to Derivatives} apply.
+
+\begin{example}[Calculating Partial Derivatives]
+\boxnumber{4.15}
+\label{ex-4-15}
+Calculate both partial derivatives for the following functions by holding the opposite variable constant then differentiating:
+
+\begin{enumerate}[a.]
+\item $f(x,y)=x^{2}-3xy+2y^{2}-4x+5y-12$
+\item $g(x,y)=\sin (x^{2}y-2x+4)$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item To calculate $\partial f/\partial x,$ treat the variable $y$ as a constant. Then differentiate $f(x,y)$ with respect to $x$ using the sum, difference, and power rules: \newline
+
+\[
+\begin{array}{rl} \dfrac{\partial f}{\partial x} & =\dfrac{\partial}{\partial x}[x^{2}-3xy+2y^{2}-4x+5y-12] \\ & =\dfrac{\partial}{\partial x}[x^{2}]-\dfrac{\partial}{\partial x}[3xy]+\dfrac{\partial}{\partial x}[2y^{2}]-\dfrac{\partial}{\partial x}[4x]+\dfrac{\partial}{\partial x}[5y]-\dfrac{\partial}{\partial x}[12] \\ & =2x-3y+0-4+0-0 \\ & =2x-3y-4. \end{array}
+\]
+
+\newline  The derivatives of the third, fifth, and sixth terms are all zero because they do not contain the variable $x,$ so they are treated as constant terms. The derivative of the second term is equal to the coefficient of $x,$ which is $-3y.$ Calculating $\partial f/\partial y:$ \newline
+
+\[
+\begin{array}{rl} \dfrac{\partial f}{\partial y} & =\dfrac{\partial}{\partial y}[x^{2}-3xy+2y^{2}-4x+5y-12] \\ & =\dfrac{\partial}{\partial y}[x^{2}]-\dfrac{\partial}{\partial y}[3xy]+\dfrac{\partial}{\partial y}[2y^{2}]-\dfrac{\partial}{\partial y}[4x]+\dfrac{\partial}{\partial y}[5y]-\dfrac{\partial}{\partial y}[12] \\ & =-3x+4y-0+5-0 \\ & =-3x+4y+5. \end{array}
+\]
+
+\newline  These are the same answers obtained in Example \ref{ex-4-14}.
+\item To calculate $\partial g/\partial x,$ treat the variable \emph{y} as a constant. Then differentiate $g(x,y)$ with respect to \emph{x} using the chain rule and power rule: \newline
+
+\[
+\begin{array}{rl} \dfrac{\partial g}{\partial x} & =\dfrac{\partial}{\partial x}[\sin (x^{2}y-2x+4)] \\ & =\cos (x^{2}y-2x+4)\dfrac{\partial}{\partial x}[x^{2}y-2x+4] \\ & =(2xy-2)\cos (x^{2}y-2x+4). \end{array}
+\]
+
+\newline  To calculate $\partial g/\partial y,$ treat the variable $x$ as a constant. Then differentiate $g(x,y)$ with respect to $y$ using the chain rule and power rule: \newline
+
+\[
+\begin{array}{rl} \dfrac{\partial g}{\partial y} & =\dfrac{\partial}{\partial y}[\sin (x^{2}y-2x+4)] \\ & =\cos (x^{2}y-2x+4)\dfrac{\partial}{\partial y}[x^{2}y-2x+4] \\ & =x^{2}\cos (x^{2}y-2x+4). \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.13}
+\label{cp-4-13}
+Calculate $\partial f/\partial x$ and $\partial f/\partial y$ for the function $f(x,y)=\tan (x^{3}-3x^{2}y^{2}+2y^{4})$ by holding the opposite variable constant, then differentiating.
+\begin{solution}
+$\begin{array}{l} \frac{\partial f}{\partial x}=(3x^{2}-6xy^{2})\sec ^{2}(x^{3}-3x^{2}y^{2}+2y^{4}) \\ \frac{\partial f}{\partial y}=(-6x^{2}y+8y^{3})\sec ^{2}(x^{3}-3x^{2}y^{2}+2y^{4}) \end{array}$
+\end{solution}
+\end{exercise}
+
+How can we interpret these partial derivatives? Recall that the graph of a function of two variables is a surface in $\mathbb{R}^{3}.$ If we remove the limit from the definition of the partial derivative with respect to $x,$ the difference quotient remains:
+
+\[
+\dfrac{f(x+h,y)-f(x,y)}{h}.
+\]
+
+This resembles the difference quotient for the derivative of a function of one variable, except for the presence of the $y$ variable. Figure \ref{fig-4-21} illustrates a surface described by an arbitrary function $z=f(x,y).$
+
+\rasterfigure{fig-4-21}{fig-4-21.jpg}{Secant line passing through the points $(x,y,f(x,y))$ and $(x+h,y,f(x+h,y)).$}{A complicated curve in xyz space with a secant line through the points (x, y, f(x, y)) and (x + h, y, f(x + h, y)).}
+
+In Figure \ref{fig-4-21}, the value of $h$ is positive. If we graph $f(x,y)$ and $f(x+h,y)$ for an arbitrary point $(x,y),$ then the slope of the secant line passing through these two points is given by
+
+\[
+\dfrac{f(x+h,y)-f(x,y)}{h}.
+\]
+
+This line is parallel to the $x-z\ \text{plane.}$ Therefore, the slope of the secant line represents an average rate of change of the function $f$ as we travel parallel to the $x\text{-axis.}$ As $h$ approaches zero, the slope of the secant line approaches the slope of the tangent line.
+
+If we choose to change $y$ instead of $x$ by the same incremental value $h,$ then the secant line is parallel to the $y\text{-axis}$ and so is the tangent line. Therefore, $\partial f/\partial x$ represents the slope of the tangent line passing through the point $(x,y,f(x,y))$ parallel to the $x\text{-axis}$ and $\partial f/\partial y$ represents the slope of the tangent line passing through the point $(x,y,f(x,y))$ parallel to the $y\text{-axis}.$ If we wish to find the slope of a tangent line passing through the same point in any other direction, then we need what are called \emph{directional derivatives}, which we discuss in \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient}{Directional Derivatives and the Gradient}.
+
+We now return to the idea of contour maps, which we introduced in \href{https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables}{Functions of Several Variables}. We can use a contour map to estimate partial derivatives of a function $g(x,y).$
+
+\begin{example}[Partial Derivatives from a Contour Map]
+\boxnumber{4.16}
+\label{ex-4-16}
+Use a contour map to estimate $\partial g/\partial x$ at the point $\left( \sqrt{5},0 \right)$ for the function $g(x,y)=\sqrt{9-x^{2}-y^{2}}.$
+\begin{solution}
+The following graph represents a contour map for the function $g(x,y)=\sqrt{9-x^{2}-y^{2}}.$
+
+\rasterfigure{fig-4-22}{fig-4-22.jpg}{Contour map for the function $g(x,y)=\sqrt{9-x^{2}-y^{2}},$ using $\text{c}\, =0,1,2,$ and $3$ $(c=3$ corresponds to the origin).}{A series of concentric circles with the center the origin. The first is marked c = 0 and has radius 3; the second is marked c = 1 and has radius slightly less than 3; and the third is marked c = 2 and has radius slightly more than 2. The graph is marked with the equation g(x, y) = the square root of the quantity (9 – x2 – y2).}
+
+The inner circle on the contour map corresponds to $c=2$ and the next circle out corresponds to $c=1.$ The first circle is given by the equation $2=\sqrt{9-x^{2}-y^{2}};$ the second circle is given by the equation $1=\sqrt{9-x^{2}-y^{2}}.$ The first equation simplifies to $x^{2}+y^{2}=5$ and the second equation simplifies to $x^{2}+y^{2}=8.$ The $x\text{-intercept}$ of the first circle is $\left( \sqrt{5},0 \right)$ and the $x\text{-intercept}$ of the second circle is $\left( 2\sqrt{2},0 \right) .$ We can estimate the value of $\partial g/\partial x$ evaluated at the point $\left( \sqrt{5},0 \right)$ using the slope formula:
+
+\[
+{\dfrac{\partial g}{\partial x}|}_{(x,y)=\left( \sqrt{5},0 \right)}\approx \dfrac{g\left( \sqrt{5},0 \right) -g\left( 2\sqrt{2},0 \right)}{\sqrt{5}-2\sqrt{2}}=\dfrac{2-1}{\sqrt{5}-2\sqrt{2}}=\dfrac{1}{\sqrt{5}-2\sqrt{2}}\approx -1.688.
+\]
+
+To calculate the exact value of $\partial g/\partial x$ evaluated at the point $\left( \sqrt{5},0 \right) ,$ we start by finding $\partial g/\partial x$ using the chain rule. First, we rewrite the function as $g(x,y)=\sqrt{9-x^{2}-y^{2}}={(9-x^{2}-y^{2})}^{1/2}$ and then differentiate with respect to $x$ while holding $y$ constant:
+
+\[
+\dfrac{\partial g}{\partial x}=\dfrac{1}{2}{(9-x^{2}-y^{2})}^{-1/2}(-2x)=-\dfrac{x}{\sqrt{9-x^{2}-y^{2}}}.
+\]
+
+Next, we evaluate this expression using $x=\sqrt{5}$ and $y=0:$
+
+\[
+{\dfrac{\partial g}{\partial x}|}_{(x,y)=\left( \sqrt{5},0 \right)}=-\dfrac{\sqrt{5}}{\sqrt{9-{\left( \sqrt{5} \right) }^{2}-{(0)}^{2}}}=-\dfrac{\sqrt{5}}{\sqrt{4}}=-\dfrac{\sqrt{5}}{2}\approx -1.118.
+\]
+
+The estimate for the partial derivative corresponds to the slope of the secant line passing through the points $\left( \sqrt{5},0,g\left( \sqrt{5},0 \right) \right)$ and $\left( 2\sqrt{2},0,g\left( 2\sqrt{2},0 \right) \right) .$ It represents an approximation to the slope of the tangent line to the surface through the point $\left( \sqrt{5},0,g\left( \sqrt{5},0 \right) \right) ,$ which is parallel to the $x\text{-axis}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.14}
+\label{cp-4-14}
+Use a contour map to estimate $\partial f/\partial y$ at point $\left( 0,\sqrt{2} \right)$ for the function
+
+\[
+f(x,y)=x^{2}-y^{2}.
+\]
+
+Compare this with the exact answer.
+\begin{solution}
+Using the curves corresponding to $c=-2\, \text{and}\, c=-3,$ we obtain
+
+${\frac{\partial f}{\partial y}|}_{(x,y)=\left( 0,\sqrt{2} \right)}\approx \frac{f\left( 0,\sqrt{3} \right) -f\left( 0,\sqrt{2} \right)}{\sqrt{3}-\sqrt{2}}=\frac{-3-(-2)}{\sqrt{3}-\sqrt{2}}\cdot \frac{\sqrt{3}+\sqrt{2}}{\sqrt{3}+\sqrt{2}}=-\sqrt{3}-\sqrt{2}\approx -3.146.$
+
+The exact answer is
+
+${\frac{\partial f}{\partial y}|}_{(x,y)=\left( 0,\sqrt{2} \right)}=({-2y|}_{(x,y)=\left( 0,\sqrt{2} \right)}=-2\sqrt{2}\approx -2.828.$
+\end{solution}
+\end{exercise}

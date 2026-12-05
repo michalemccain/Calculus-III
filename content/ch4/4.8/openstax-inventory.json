@@ -1,0 +1,188 @@
+{
+  "figures": [
+    "4.59",
+    "4.60",
+    "4.61"
+  ],
+  "definitions": 0,
+  "rules": [],
+  "theorems": [
+    "4.20"
+  ],
+  "examples": [
+    {
+      "number": "4.42",
+      "title": "Using Lagrange Multipliers",
+      "has_solution": true
+    },
+    {
+      "number": "4.43",
+      "title": "Golf Balls and Lagrange Multipliers",
+      "has_solution": true
+    },
+    {
+      "number": "4.44",
+      "title": "Lagrange Multipliers with a Three-Variable Optimization Function",
+      "has_solution": true
+    },
+    {
+      "number": "4.45",
+      "title": "Lagrange Multipliers with Two Constraints",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "4.37",
+    "4.38",
+    "4.39",
+    "4.40"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "358",
+    "359",
+    "360",
+    "361",
+    "362",
+    "363",
+    "364",
+    "365",
+    "366",
+    "367",
+    "368",
+    "369",
+    "370",
+    "371",
+    "372",
+    "373",
+    "374",
+    "375",
+    "376",
+    "377",
+    "378",
+    "379",
+    "380",
+    "381",
+    "382",
+    "383",
+    "384",
+    "385",
+    "386",
+    "387",
+    "388",
+    "389",
+    "390",
+    "391",
+    "392",
+    "393"
+  ],
+  "exercises_with_answer": [
+    "359",
+    "361",
+    "363",
+    "365",
+    "367",
+    "369",
+    "371",
+    "373",
+    "375",
+    "377",
+    "379",
+    "381",
+    "383",
+    "385",
+    "387",
+    "389",
+    "391",
+    "393"
+  ],
+  "exercises_without_answer": [
+    "358",
+    "360",
+    "362",
+    "364",
+    "366",
+    "368",
+    "370",
+    "372",
+    "374",
+    "376",
+    "378",
+    "380",
+    "382",
+    "384",
+    "386",
+    "388",
+    "390",
+    "392"
+  ],
+  "equations": 50,
+  "inline_math": 289,
+  "images_unnumbered": [
+    "image-4-8-1.jpg",
+    "image-4-8-2.jpg",
+    "image-4-8-3.jpg",
+    "image-4-8-4.jpg"
+  ],
+  "warnings": [
+    "unhandled note 'Problem-Solving Strategy'",
+    "unhandled block <h4 title ['os-subtitle']>"
+  ],
+  "subsections": [
+    "Lagrange Multipliers",
+    "Problems with Two Constraints"
+  ],
+  "images": [
+    {
+      "file": "fig-4-59.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6ab3989ac5d193adb924eae0b05e1ab75bd43712",
+      "alt": "A series of rotated ellipses that become increasingly large. The smallest one is marked f(x, y) = 400, and the biggest one is marked f(x, y) = 150.",
+      "openstax_width": "417",
+      "openstax_height": "347"
+    },
+    {
+      "file": "fig-4-60.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6e7191eb371e189655a40667ac253757046d3c49",
+      "alt": "A series of rotated ellipses that become increasingly large. On the smallest ellipse, which is red, there is a tangent line marked with equation 20x + 4y = 216 that appears to touch the ellipse near (10, 4).",
+      "openstax_width": "370",
+      "openstax_height": "309"
+    },
+    {
+      "file": "fig-4-61.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3c02c26594c82d873e0a698bba83bc93f15fdbc5",
+      "alt": "Two rotated ellipses, one within the other. On the largest ellipse, which is marked f(x, y) = 26, there is a tangent line marked with equation x + 2y = 7 that appears to touch the ellipse near (5, 1).",
+      "openstax_width": "343",
+      "openstax_height": "348"
+    },
+    {
+      "file": "image-4-8-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/59a31a8780668967a2682681908ce310be6e1bf4",
+      "alt": "A rectangle with an isosceles triangle on top. The side of the isosceles triangle with the two equal angles of size θ overlaps the top length of the rectangle.",
+      "openstax_width": "314",
+      "openstax_height": "318"
+    },
+    {
+      "file": "image-4-8-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/22654d71e8f9d06e2c0cfceea956a86d0f13cbd6",
+      "alt": "A circle with an equilateral triangle drawn inside of it such that each vertex of the triangle touches the circle.",
+      "openstax_width": "314",
+      "openstax_height": "315"
+    },
+    {
+      "file": "image-4-8-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b7fafb7a258bb374e76dbe54b6e7f94217022b41",
+      "alt": "An alternating series of hills and holes of amplitude 1 across xyz space.",
+      "openstax_width": "466",
+      "openstax_height": "360"
+    },
+    {
+      "file": "image-4-8-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/41e81cfbefbb8e6ee58eb3b12d9ec8af92e49e82",
+      "alt": "A series of curves in the first quadrant, with the first starting near (2, 120), decreasing sharply to near (20, 20), and then decreasing slowly to (120, 5). The next curve starts near (10, 120), decreases sharply to near (40, 40), and then decreases slowly to (120, 20). The next curve starts near (20, 120), decreases sharply to near (60, 60), and then decreases slowly to (120, 40). The next curve starts near (40, 120), decreases to near (80, 80), and then decreases a little slowly to (120, 60). The last curve starts near (60, 120) and decreases rather evenly through (100, 100) to (120, 90).",
+      "openstax_width": "285",
+      "openstax_height": "278"
+    }
+  ],
+  "answers_found": 22,
+  "unmapped_mathml": []
+}

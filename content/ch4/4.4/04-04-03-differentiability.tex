@@ -1,0 +1,140 @@
+%---
+% chapter: 4
+% section: 4
+% subsection: 3
+% title: Differentiability
+%---
+% Source: OpenStax Calculus Volume 3, section 4.4, https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+When working with a function $y=f(x)$ of one variable, the function is said to be differentiable at a point $x=a$ if $f'(a)$ exists. Furthermore, if a function of one variable is differentiable at a point, the graph is “smooth” at that point (i.e., no corners exist) and a tangent line is well-defined at that point.
+
+The idea behind differentiability of a function of two variables is connected to the idea of smoothness at that point. In this case, a surface is considered to be smooth at point $P$ if a tangent plane to the surface exists at that point. If a function is differentiable at a point, then a tangent plane to the surface exists at that point. Recall the formula for a tangent plane at a point $(x_{0},y_{0})$ is given by
+
+\[
+z=f(x_{0},y_{0})+f_{x}(x_{0},y_{0})(x-x_{0})+f_{y}(x_{0},y_{0})(y-y_{0}),
+\]
+
+For a tangent plane to exist at the point $(x_{0},y_{0}),$ the partial derivatives must therefore exist at that point. However, this is not a sufficient condition for smoothness, as was illustrated in Figure \ref{fig-4-29}. In that case, the partial derivatives existed at the origin, but the function also had a corner on the graph at the origin.
+
+\begin{definition}
+\boxnumber{}
+A function $f(x,y)$ is \textbf{differentiable} at a point $P(x_{0},y_{0})$ if, for all points $(x,y)$ in a $\delta$ disk around $P,$ we can write
+
+\[
+f(x,y)=f(x_{0},y_{0})+f_{x}(x_{0},y_{0})(x-x_{0})+f_{y}(x_{0},y_{0})(y-y_{0})+E(x,y),
+\]
+
+where the error term $E$ satisfies
+
+\[
+\lim _{(x,y)\to (x_{0},y_{0})}\dfrac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}}=0.
+\]
+\end{definition}
+
+The last term in \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167793514508}{Equation 4.26} is referred to as the \emph{error term} and it represents how closely the tangent plane comes to the surface in a small neighborhood $(\delta$ disk) of point $P.$ For the function $f$ to be differentiable at $P,$ the function must be smooth—that is, the graph of $f$ must be close to the tangent plane for points near $P.$
+
+\begin{example}[Demonstrating Differentiability]
+\boxnumber{4.24}
+\label{ex-4-24}
+Show that the function $f(x,y)=2x^{2}-4y$ is differentiable at point $(2,-3).$
+\begin{solution}
+First, we calculate $f(x_{0},y_{0}),f_{x}(x_{0},y_{0}),\, \text{and}\, f_{y}(x_{0},y_{0})$ using $x_{0}=2$ and $y_{0}=-3,$ then we use \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167793514508}{Equation 4.26}:
+
+\[
+\begin{array}{rll} f(2,-3) & = & 2{(2)}^{2}-4(-3)=8+12=20 \\ f_{x}(2,-3) & = & 4(2)=8 \\ f_{y}(2,-3) & = & -4. \end{array}
+\]
+
+Therefore $m_{1}=8$ and $m_{2}=-4,$ and \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167793514508}{Equation 4.26} becomes
+
+\[
+\begin{array}{rll} f(x,y) & = & f(2,-3)+f_{x}(2,-3)(x-2)+f_{y}(2,-3)(y+3)+E(x,y) \\ 2x^{2}-4y & = & 20+8(x-2)-4(y+3)+E(x,y) \\ 2x^{2}-4y & = & 20+8x-16-4y-12+E(x,y) \\ 2x^{2}-4y & = & 8x-4y-8+E(x,y) \\ E(x,y) & = & 2x^{2}-8x+8. \end{array}
+\]
+
+Next, we calculate $\lim _{(x,y)\to (x_{0},y_{0})}\frac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}}:$
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (x_{0},y_{0})}\dfrac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}} & =\lim _{(x,y)\to (2,-3)}\dfrac{2x^{2}-8x+8}{\sqrt{{(x-2)}^{2}+{(y+3)}^{2}}} \\ & =\lim _{(x,y)\to (2,-3)}\dfrac{2(x^{2}-4x+4)}{\sqrt{{(x-2)}^{2}+{(y+3)}^{2}}} \\ & =\lim _{(x,y)\to (2,-3)}\dfrac{2{(x-2)}^{2}}{\sqrt{{(x-2)}^{2}+{(y+3)}^{2}}} \\ & \le \lim _{(x,y)\to (2,-3)}\dfrac{2({(x-2)}^{2}+{(y+3)}^{2})}{\sqrt{{(x-2)}^{2}+{(y+3)}^{2}}} \\ & =\lim _{(x,y)\to (2,-3)}2\sqrt{{(x-2)}^{2}+{(y+3)}^{2}} \\ & =0. \end{array}
+\]
+
+Since $E(x,y)\ge 0$ for any value of $x\, \text{or}\, y,$ the original limit must be equal to zero. Therefore, $f(x,y)=2x^{2}-4y$ is differentiable at point $(2,-3).$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.21}
+\label{cp-4-21}
+Show that the function $f(x,y)=3x-4y^{2}$ is differentiable at point $(-1,2).$
+\begin{solution}
+$f(-1,2)=-19,\quad f_{x}(-1,2)=3,f_{y}(-1,2)=-16,E(x,y)=-4{(y-2)}^{2}.$
+
+$\begin{array}{rl} \lim _{(x,y)\to (x_{0},y_{0})}\frac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}} & =\lim _{(x,y)\to (-1,2)}\frac{-4{(y-2)}^{2}}{\sqrt{{(x+1)}^{2}+{(y-2)}^{2}}} \\ & \le \lim _{(x,y)\to (-1,2)}\frac{-4({(x+1)}^{2}+{(y-2)}^{2})}{\sqrt{{(x+1)}^{2}+{(y-2)}^{2}}} \\ & =\lim _{(x,y)\to (-1,2)}-4\sqrt{{(x+1)}^{2}+{(y-2)}^{2}} \\ & =0. \end{array}$
+\end{solution}
+\end{exercise}
+
+The function $f(x,y)=\{\begin{array}{ll} \frac{xy}{\sqrt{x^{2}+y^{2}}} & (x,y)\ne (0,0) \\ 0 & (x,y)=(0,0) \end{array}$ is not differentiable at the origin. We can see this by calculating the partial derivatives. This function appeared earlier in the section, where we showed that $f_{x}(0,0)=f_{y}(0,0)=0.$ Substituting this information into \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167793514508}{Equation 4.26} using $x_{0}=0$ and $y_{0}=0,$ we get
+
+\[
+\begin{array}{rll} f(x,y) & = & f(0,0)+f_{x}(0,0)(x-0)+f_{y}(0,0)(y-0)+E(x,y) \\ E(x,y) & = & \dfrac{xy}{\sqrt{x^{2}+y^{2}}}. \end{array}
+\]
+
+Calculating $\lim _{(x,y)\to (x_{0},y_{0})}\frac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}}$ gives
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (x_{0},y_{0})}\dfrac{E(x,y)}{\sqrt{{(x-x_{0})}^{2}+{(y-y_{0})}^{2}}} & =\lim _{(x,y)\to (0,0)}\dfrac{\dfrac{xy}{\sqrt{x^{2}+y^{2}}}}{\sqrt{x^{2}+y^{2}}} \\ & =\lim _{(x,y)\to (0,0)}\dfrac{xy}{x^{2}+y^{2}}. \end{array}
+\]
+
+Depending on the path taken toward the origin, this limit takes different values. Therefore, the limit does not exist and the function $f$ is not differentiable at the origin as shown in the following figure.
+
+\rasterfigure{fig-4-32}{fig-4-32.jpg}{This function $f(x,y)$ is not differentiable at the origin.}{A curved surface in xyz space that remains constant along the positive x axis and curves downward along the line y = –x in the second quadrant.}
+
+Differentiability and continuity for functions of two or more variables are connected, the same as for functions of one variable. In fact, with some adjustments of notation, the basic theorem is the same.
+
+\begin{theorem}[Differentiability Implies Continuity]
+\boxnumber{4.6}
+\label{thm-4-6}
+Let $z=f(x,y)$ be a function of two variables with $(x_{0},y_{0})$ in the domain of $f.$ If $f(x,y)$ is differentiable at $(x_{0},y_{0}),$ then $f(x,y)$ is continuous at $(x_{0},y_{0}).$
+\end{theorem}
+
+Differentiability Implies \ref{thm-4-6} shows that if a function is differentiable at a point, then it is continuous there. However, if a function is continuous at a point, then it is not necessarily differentiable at that point. For example,
+
+\[
+f(x,y)=\{\begin{array}{ll} \dfrac{xy}{\sqrt{x^{2}+y^{2}}} & (x,y)\ne (0,0) \\ 0 & (x,y)=(0,0) \end{array}
+\]
+
+is continuous at the origin, but it is not differentiable at the origin. This observation is also similar to the situation in single-variable calculus.
+
+Continuity of First Partials Implies \ref{thm-4-7} further explores the connection between continuity and differentiability at a point. This theorem says that if the function and its partial derivatives are continuous at a point, the function is differentiable.
+
+\begin{theorem}[Continuity of First Partials Implies Differentiability]
+\boxnumber{4.7}
+\label{thm-4-7}
+Let $z=f(x,y)$ be a function of two variables with $(x_{0},y_{0})$ in the domain of $f.$ If $f(x,y),$ $f_{x}(x,y),$ and $f_{y}(x,y)$ all exist in a neighborhood of $(x_{0},y_{0})$ and are continuous at $(x_{0},y_{0}),$ then $f(x,y)$ is differentiable there.
+\end{theorem}
+
+Recall that earlier we showed that the function
+
+\[
+f(x,y)=\{\begin{array}{ll} \dfrac{xy}{\sqrt{x^{2}+y^{2}}} & (x,y)\ne (0,0) \\ 0 & (x,y)=(0,0) \end{array}
+\]
+
+was not differentiable at the origin. Let’s calculate the partial derivatives $f_{x}$ and $f_{y}:$
+
+\[
+\dfrac{\partial f}{\partial x}=\dfrac{y^{3}}{{(x^{2}+y^{2})}^{3/2}}\quad \text{and}\quad \dfrac{\partial f}{\partial y}=\dfrac{x^{3}}{{(x^{2}+y^{2})}^{3/2}}.
+\]
+
+The contrapositive of the preceding theorem states that if a function is not differentiable, then at least one of the hypotheses must be false. Let’s explore the condition that $f_{x}(0,0)$ must be continuous. For this to be true, it must be true that $\lim _{(x,y)\to (0,0)}f_{x}(0,0)=f_{x}(0,0):$
+
+\[
+\lim _{(x,y)\to (0,0)}f_{x}(x,y)=\lim _{(x,y)\to (0,0)}\dfrac{y^{3}}{{(x^{2}+y^{2})}^{3/2}}.
+\]
+
+Let $x=ky.$ Then
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (0,0)}\dfrac{y^{3}}{{(x^{2}+y^{2})}^{3/2}} & =\lim _{y\to 0}\dfrac{y^{3}}{{({(ky)}^{2}+y^{2})}^{3/2}} \\ & =\lim _{y\to 0}\dfrac{y^{3}}{{(k^{2}y^{2}+y^{2})}^{3/2}} \\ & =\lim _{y\to 0}\dfrac{y^{3}}{{|y|}^{3}{(k^{2}+1)}^{3/2}} \\ & =\dfrac{1}{{(k^{2}+1)}^{3/2}}\lim _{y\to 0}\dfrac{|y|}{y}. \end{array}
+\]
+
+If $y>0,$ then this expression equals $1/{(k^{2}+1)}^{3/2};$ if $y<0,$ then it equals $-(1/{(k^{2}+1)}^{3/2}).$ In either case, the value depends on $k,$ so the limit fails to exist.

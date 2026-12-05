@@ -1,0 +1,251 @@
+{
+  "figures": [
+    "4.39",
+    "4.40",
+    "4.41",
+    "4.42",
+    "4.43",
+    "4.44",
+    "4.45"
+  ],
+  "definitions": 4,
+  "rules": [],
+  "theorems": [
+    "4.12",
+    "4.13",
+    "4.14",
+    "4.15"
+  ],
+  "examples": [
+    {
+      "number": "4.31",
+      "title": "Finding a Directional Derivative from the Definition",
+      "has_solution": true
+    },
+    {
+      "number": "4.32",
+      "title": "Finding a Directional Derivative: Alternative Method",
+      "has_solution": true
+    },
+    {
+      "number": "4.33",
+      "title": "Finding Gradients",
+      "has_solution": true
+    },
+    {
+      "number": "4.34",
+      "title": "Finding a Maximum Directional Derivative",
+      "has_solution": true
+    },
+    {
+      "number": "4.35",
+      "title": "Finding Tangents to Level Curves",
+      "has_solution": true
+    },
+    {
+      "number": "4.36",
+      "title": "Finding Gradients in Three Dimensions",
+      "has_solution": true
+    },
+    {
+      "number": "4.37",
+      "title": "Finding a Directional Derivative in Three Dimensions",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "4.28",
+    "4.29",
+    "4.30",
+    "4.31",
+    "4.32",
+    "4.33"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "260",
+    "261",
+    "262",
+    "263",
+    "264",
+    "265",
+    "266",
+    "267",
+    "268",
+    "269",
+    "270",
+    "271",
+    "272",
+    "273",
+    "274",
+    "275",
+    "276",
+    "277",
+    "278",
+    "279",
+    "280",
+    "281",
+    "282",
+    "283",
+    "284",
+    "285",
+    "286",
+    "287",
+    "288",
+    "289",
+    "290",
+    "291",
+    "292",
+    "293",
+    "294",
+    "295",
+    "296",
+    "297",
+    "298",
+    "299",
+    "300",
+    "301",
+    "302",
+    "303",
+    "304",
+    "305",
+    "306",
+    "307",
+    "308",
+    "309"
+  ],
+  "exercises_with_answer": [
+    "261",
+    "263",
+    "265",
+    "267",
+    "269",
+    "273",
+    "275",
+    "277",
+    "279",
+    "281",
+    "283",
+    "285",
+    "287",
+    "289",
+    "291",
+    "293",
+    "295",
+    "297",
+    "299",
+    "301",
+    "303",
+    "305",
+    "307",
+    "309"
+  ],
+  "exercises_without_answer": [
+    "260",
+    "262",
+    "264",
+    "266",
+    "268",
+    "270",
+    "271",
+    "272",
+    "274",
+    "276",
+    "278",
+    "280",
+    "282",
+    "284",
+    "286",
+    "288",
+    "290",
+    "292",
+    "294",
+    "296",
+    "298",
+    "300",
+    "302",
+    "304",
+    "306",
+    "308"
+  ],
+  "equations": 36,
+  "inline_math": 401,
+  "images_unnumbered": [
+    "image-4-6-1.jpg",
+    "image-4-6-2.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Directional Derivatives",
+    "Gradient",
+    "Gradients and Level Curves",
+    "Three-Dimensional Gradients and Directional Derivatives"
+  ],
+  "images": [
+    {
+      "file": "fig-4-39.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c5daa130de041e0f699da7d5cf0b6bd642a55a81",
+      "alt": "A shape in xyz space with point (a, b, f(a, b)). From the point, there is an arrow that represents the directional derivative. On the xy plane, the point (a, b) is marked and an angle of size θ is made between the projection of the directional derivative onto the plane and a line parallel to the x axis.",
+      "openstax_width": "728",
+      "openstax_height": "621"
+    },
+    {
+      "file": "fig-4-40.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b5eca6ffd726b9ef07bd63fc852b907c70eb796a",
+      "alt": "The shape f(x, y) = x2 – xy + 3y2 in xyz space with tangent plane at point (–1, 2, 15). There are two arrows from the point, one seemingly along the surface of the shape and the other in a direction on the plane. The one that corresponds to the plane is marked u = 3/5 i + 4/5 j.",
+      "openstax_width": "773",
+      "openstax_height": "541"
+    },
+    {
+      "file": "fig-4-41.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e36960b99bc5821773d5f6c32a76884c35f181ba",
+      "alt": "An upward facing paraboloid in xyz space with point P0 (x0, y0, z0). From this point, there are arrows going up, down, and around the paraboloid. On the xy plane, the point (x0, y0) is marked, and the corresponding arrows are drawn onto the plane: the down arrow corresponds to −∇f (most rapid decrease in f), the up arrow corresponds to ∇f (most rapid increase in f), and the arrows around correspond to no change in f. The up/down arrows are perpendicular to the around arrows in their projection on the plane.",
+      "openstax_width": "607",
+      "openstax_height": "588"
+    },
+    {
+      "file": "fig-4-42.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/601c69e82db96511204d4768f7d52326e8725de6",
+      "alt": "An upward facing paraboloid f(x, y) = 3x2 – 4xy + 2y2 with tangent plane at the point (–2, 3, 54). The tangent plane has equation z = –24x + 20y – 54.",
+      "openstax_width": "523",
+      "openstax_height": "340"
+    },
+    {
+      "file": "fig-4-43.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7642a5e16612263b90d7d2040eb58022532ee2c2",
+      "alt": "An surface in xyz space with point at f(a, b). There is an arrow in the direction of greatest descent.",
+      "openstax_width": "724",
+      "openstax_height": "637"
+    },
+    {
+      "file": "fig-4-44.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0b817e63c2afc57ce2093741e60940e8846eb4cc",
+      "alt": "Two crossing dashed lines that pass through the origin and a series of curved lines approaching the crosses dashed lines as if they are asymptotes.",
+      "openstax_width": "267",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-4-45.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b70d0f1dfccf30ff7ede27547f4032b5334841d1",
+      "alt": "A rotated ellipse with equation f(x, y) = 10. At the point (–2, 1) on the ellipse, there are drawn two arrows, one tangent vector and one normal vector. The normal vector is marked ∇f(–2, 1) and is perpendicular to the tangent vector.",
+      "openstax_width": "304",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-4-6-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/13e1e5751e6038f2a0dbcb06b13c732095590387",
+      "alt": "A rotated ellipse with equation f(x, y) = 8. At the point (1, 1) on the ellipse, there are drawn two arrows, one tangent vector and one normal vector. The normal vector is marked ∇f(1, 1) and is perpendicular to the tangent vector.",
+      "openstax_width": "342",
+      "openstax_height": "347"
+    },
+    {
+      "file": "image-4-6-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5b53eff58ebdc054f7a1b2295afe65360da5ba0e",
+      "alt": "The top of half of an ellipse centered at the origin with major axis horizontal and of length 4 and minor axis 2. The point (–2, 0) is marked, and there is an arrow pointing out from it to the left marked –4i.",
+      "openstax_width": "345",
+      "openstax_height": "347"
+    }
+  ],
+  "answers_found": 31,
+  "unmapped_mathml": []
+}

@@ -1,0 +1,99 @@
+%---
+% chapter: 1
+% section: 2
+% subsection: 3
+% title: Integrals Involving Parametric Equations
+%---
+% Source: OpenStax Calculus Volume 3, section 1.2, https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Now that we have seen how to calculate the derivative of a plane curve, the next question is this: How do we find the area under a curve defined parametrically? Recall the cycloid defined by the equations $x(t)=t-\sin \, t,\quad y(t)=1-\cos \, t.$ Suppose we want to find the area of the shaded region in the following graph.
+
+\rasterfigure{fig-1-21}{fig-1-21.jpg}{Graph of a cycloid with the arch over $[0,2\pi ]$ highlighted.}{A series of half circles drawn above the x axis with x intercepts being multiples of 2π. The half circle between 0 and 2π is highlighted. On the graph there are also written two equations: x(t) = t – sin(t) and y(t) = 1 – cos(t).}
+
+To derive a formula for the area under the curve defined by the functions
+
+\[
+x=x(t),\quad y=y(t),\quad a\le t\le b,
+\]
+
+we assume that $x(t)$ is increasing on the interval $t\ \in \ [a,\ b]$ and $x(t)$ is differentiable and start with an equal partition of the interval $a\le t\le b.$ Suppose $t_{0}=a<t_{1}<t_{2}<{\cdots}<t_{n}=b$ and consider the following graph.
+
+\rasterfigure{fig-1-22}{fig-1-22.jpg}{Approximating the area under a parametrically defined curve.}{A curved line is drawn in the first quadrant. Below it are a series of rectangles marked that begin at the x axis and reach up to the curved line; the rectangle’s height is determined by the location of the curved line at the leftmost point of the rectangle. These lines are noted as x(t0), x(t1), …, x(tn).}
+
+We use rectangles to approximate the area under the curve. The height of the $i$th rectangle is $y(t_{i-1})$, so an approximation to the area is
+
+\[
+\begin{array}{l} \begin{array}{cl} & \sum _{i=1}^{n}y(t_{i-1})(x(t_{i})-x(t_{i-1})) \\ = & \sum _{i=1}^{n}y(t_{i-1})\dfrac{(x(t_{i})-x(t_{i-1}))}{(t_{i}-t_{i-1})}(t_{i}-t_{i-1}) \\ & \to \int _{a}^{b}y(t)x'(t)dt\ \text{as max}\{(t_{i}-t_{i-1})\}\to 0 \end{array} \end{array}
+\]
+
+This follows from results obtained in Calculus 1 for the function $y(t_{i-1})\frac{(x(t_{i})-x(t_{i-1}))}{(t_{i}-t_{i-1})}.$
+
+Then a Riemann sum for the area is
+
+\[
+A_{n}=\sum _{i=1}^{n}y\left( \overline{t_{i}} \right) \, (x(t_{i})-x(t_{i-1})).
+\]
+
+Multiplying and dividing each area by $t_{i}-t_{i-1}$ gives
+
+\[
+A_{n}=\sum _{i=1}^{n}y(x(\overline{t}_{i}))\, \left( \dfrac{x(t_{i})-x(t_{i-1})}{t_{i}-t_{i-1}} \right) (t_{i}-t_{i-1})=\sum _{i=1}^{n}y(x(\overline{t}_{i}))\, \left( \dfrac{x(t_{i})-x(t_{i-1})}{{\Delta}t} \right) {\Delta}t.
+\]
+
+Taking the limit as $n$ approaches infinity gives
+
+\[
+A=\lim _{n\to \infty}A_{n}=\int _{a}^{b}y(t)x'(t)\, dt.
+\]
+
+If $x$ is a decreasing function for $a\le t\le b$, a similar derivation will show that the area is given by $\begin{array}{cc} -\int _{a}^{b}y(t)x'(t)dt & = \end{array}\int _{a}^{b}y(t)x'(t)dt$
+
+This leads to the following theorem.
+
+\begin{theorem}[Area under a Parametric Curve]
+\boxnumber{1.2}
+\label{thm-1-2}
+Consider the non-self-intersecting plane curve defined by the parametric equations
+
+\[
+x=x(t),\quad y=y(t),\quad a\le t\le b
+\]
+
+and assume that $x(t)$ is differentiable. The area under this curve is given by
+
+\[
+A=\int _{a}^{b}y(t)x'(t)\, dt.
+\]
+\end{theorem}
+
+\begin{example}[Finding the Area under a Parametric Curve]
+\boxnumber{1.7}
+\label{ex-1-7}
+Find the area under the curve of the cycloid defined by the equations
+
+\[
+x(t)=t-\sin \, t,\quad y(t)=1-\cos \, t,\quad 0\le t\le 2\pi .
+\]
+\begin{solution}
+Using \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167794038394}{Equation 1.3}, we have
+
+\[
+\begin{array}{rl} A & =\int _{a}^{b}y(t)x'(t)\, dt \\ & =\int _{0}^{2\pi}(1-\cos \, t)(1-\cos \, t)\, dt \\ & =\int _{0}^{2\pi}(1-2\, \cos \, t+{\cos }^{2}t)dt \\ & =\int _{0}^{2\pi}\left( 1-2\, \cos \, t+\dfrac{1+\cos \, 2t}{2} \right) \, dt \\ & =\int _{0}^{2\pi}\left( \dfrac{3}{2}-2\, \cos \, t+\dfrac{\cos \, 2t}{2} \right) \, dt \\ & ={\dfrac{3t}{2}-2\, \sin \, t+\dfrac{\sin \, 2t}{4}|}_{0}^{2\pi} \\ & =3\pi . \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.7}
+\label{cp-1-7}
+Find the area under the curve of the hypocycloid defined by the equations
+
+\[
+x(t)=3\, \cos \, t+\cos \, 3t,\quad y(t)=3\, \sin \, t-\sin \, 3t,\quad 0\le t\le \pi .
+\]
+\begin{solution}
+$A=3\pi$ (Note that the integral formula actually yields a negative answer. This is due to the fact that $x(t)$ is a decreasing function over the interval $[0,2\pi ];$ that is, the curve is traced from right to left.)
+\end{solution}
+\end{exercise}

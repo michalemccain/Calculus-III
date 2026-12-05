@@ -1,0 +1,64 @@
+%---
+% chapter: 6
+% section: 1
+% subsection: 1
+% title: Examples of Vector Fields
+%---
+% Source: OpenStax Calculus Volume 3, section 6.1, https://openstax.org/books/calculus-volume-3/pages/6-1-vector-fields
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+How can we model the gravitational force exerted by multiple astronomical objects? How can we model the velocity of water particles on the surface of a river? Figure \ref{fig-6-2} gives visual representations of such phenomena.
+
+Figure \ref{fig-6-2}(a) shows a gravitational field exerted by two astronomical objects, such as a star and a planet or a planet and a moon. At any point in the figure, the vector associated with a point gives the net gravitational force exerted by the two objects on an object of unit mass. The vectors of largest magnitude in the figure are the vectors closest to the larger object. The larger object has greater mass, so it exerts a gravitational force of greater magnitude than the smaller object.
+
+Figure \ref{fig-6-2}(b) shows the velocity of a river at points on its surface. The vector associated with a given point on the river’s surface gives the velocity of the water at that point. Since the vectors to the left of the figure are small in magnitude, the water is flowing slowly on that part of the surface. As the water moves from left to right, it encounters some rapids around a rock. The speed of the water increases, and a whirlpool occurs in part of the rapids.
+
+\rasterfigure{fig-6-2}{fig-6-2.jpg}{(a) The gravitational field exerted by two astronomical bodies on a small object. (b) The vector velocity field of water on the surface of a river shows the varied speeds of water. Red indicates that the magnitude of the vector is greater, so the water flows more quickly; blue indicates a lesser magnitude and a slower speed of water flow.}{Two images, labeled A and B. Image A shows the gravitational field exerted by two astronomical bodies on a small object. The earth is on the left, and the moon is on the right. The earth is surrounded by long arrows pointing towards its center arranged in concentric circles. There is a break in the circle on the right, across from the moon. The moon is surrounded by smaller arrows that curve out and to the right. Image B shows the vector velocity field of water on the surface of a river with a large rock in the middle. The arrows tend to point at the same angle as the riverbank. Where the river meets the rock, the arrows point around the rock. After the rock, the some arrows point forward, and others turn back to the rock. The water flows fastest towards the middle of the river and around the rock and slowest along the riverbank.}
+
+Each figure illustrates an example of a vector field. Intuitively, a vector field is a map of vectors. In this section, we study vector fields in $\mathbb{R}^{2}$ and $\mathbb{R}^{3}.$
+
+\begin{definition}
+\boxnumber{}
+A \textbf{vector field} $\mathbf{\text{F}}$ in $\mathbb{R}^{2}$ is an assignment of a two-dimensional vector $\mathbf{\text{F}}(x,y)$ to each point $(x,y)$ of a subset \emph{D} of $\mathbb{R}^{2}.$ The subset \emph{D} is the domain of the vector field.
+
+A vector field \textbf{F} in $\mathbb{R}^{3}$ is an assignment of a three-dimensional vector $\mathbf{\text{F}}(x,y,z)$ to each point $(x,y,z)$ of a subset \emph{D} of $\mathbb{R}^{3}.$ The subset \emph{D} is the domain of the vector field.
+\end{definition}
+
+\subsection*{Vector Fields in $\mathbb{R}^{2}$}
+
+A vector field in $\mathbb{R}^{2}$ can be represented in either of two equivalent ways. The first way is to use a vector with components that are two-variable functions:
+
+\[
+\mathbf{\text{F}}(x,y)=\langle P(x,y),Q(x,y)\rangle .
+\]
+
+The second way is to use the standard unit vectors:
+
+\[
+\mathbf{\text{F}}(x,y)=P(x,y)\mathbf{\text{i}}+Q(x,y)\mathbf{\text{j}}.
+\]
+
+A vector field is said to be \emph{continuous} if its component functions are continuous.
+
+\begin{example}[Finding a Vector Associated with a Given Point]
+\boxnumber{6.1}
+\label{ex-6-1}
+Let $\mathbf{\text{F}}(x,y)=(2y^{2}+x-4)\mathbf{\text{i}}+\cos (x)\mathbf{\text{j}}$ be a vector field in $\mathbb{R}^{2}.$ Note that this is an example of a continuous vector field since both component functions are continuous. What vector is associated with point $(0,-1)?$
+\begin{solution}
+Substitute the point values for \emph{x} and \emph{y}:
+
+\[
+\begin{array}{rl} \mathbf{\text{F}}(0,-1) & =(2{(-1)}^{2}+0-4)\mathbf{\text{i}}+\cos (0)\mathbf{\text{j}} \\ & =-2\mathbf{\text{i}}+\mathbf{\text{j}}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.1}
+\label{cp-6-1}
+Let $\mathbf{\text{G}}(x,y)=x^{2}y\mathbf{\text{i}}-(x+y)\mathbf{\text{j}}$ be a vector field in $\mathbb{R}^{2}.$ What vector is associated with the point $(-2,3)?$
+\begin{solution}
+$12\mathbf{\text{i}}-\mathbf{\text{j}}$
+\end{solution}
+\end{exercise}

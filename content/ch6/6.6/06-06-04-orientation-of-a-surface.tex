@@ -1,0 +1,81 @@
+%---
+% chapter: 6
+% section: 6
+% subsection: 4
+% title: Orientation of a Surface
+%---
+% Source: OpenStax Calculus Volume 3, section 6.6, https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall that when we defined a scalar line integral, we did not need to worry about an orientation of the curve of integration. The same was true for scalar surface integrals: we did not need to worry about an “orientation” of the surface of integration.
+
+On the other hand, when we defined vector line integrals, the curve of integration needed an orientation. That is, we needed the notion of an oriented curve to define a vector line integral without ambiguity. Similarly, when we define a surface integral of a vector field, we need the notion of an oriented surface. An oriented surface is given an “upward” or “downward” orientation or, in the case of surfaces such as a sphere or cylinder, an “outward” or “inward” orientation.
+
+Let \emph{S} be a smooth surface. For any point $(x,y,z)$ on \emph{S,} we can identify two unit normal vectors $\mathbf{\text{N}}$ and $-\mathbf{\text{N}}.$ If it is possible to choose a unit normal vector \textbf{N} at every point $(x,y,z)$ on \emph{S} so that \textbf{N} varies continuously over \emph{S}, then \emph{S} is “\emph{orientable}.” Such a choice of unit normal vector at each point gives the \textbf{orientation of a surface} \emph{S}. If you think of the normal field as describing water flow, then the side of the surface that water flows toward is the “negative” side and the side of the surface at which the water flows away is the “positive” side. Informally, a choice of orientation gives \emph{S} an “outer” side and an “inner” side (or an “upward” side and a “downward” side), just as a choice of orientation of a curve gives the curve “forward” and “backward” directions.
+
+Closed surfaces such as spheres are orientable: if we choose the outward normal vector at each point on the surface of the sphere, then the unit normal vectors vary continuously. This is called the \emph{positive orientation of the closed surface} (Figure \ref{fig-6-74}). We also could choose the inward normal vector at each point to give an “inward” orientation, which is the negative orientation of the surface.
+
+\rasterfigure{fig-6-74}{fig-6-74.jpg}{An oriented sphere with positive orientation.}{A three-dimensional image of an oriented sphere with positive orientation. A normal vector N stretches out from the top of the sphere, as does one from the upper left portion of the sphere.}
+
+A portion of the graph of any smooth function $z=f(x,y)$ is also orientable. If we choose the unit normal vector that points “above” the surface at each point, then the unit normal vectors vary continuously over the surface. We could also choose the unit normal vector that points “below” the surface at each point. To get such an orientation, we parameterize the graph of $f$ in the standard way: $\mathbf{\text{r}}(x,y)=\langle x,y,f(x,y)\rangle ,$ where \emph{x} and \emph{y} vary over the domain of $f.$ Then, $\mathbf{\text{t}}_{x}=\langle 1,0,f_{x}\rangle$ and $\mathbf{\text{t}}_{y}=\langle 0,1,f_{y}\rangle ,$ and therefore the cross product $\mathbf{\text{t}}_{x}\, \times \, \mathbf{\text{t}}_{y}$ (which is normal to the surface at any point on the surface) is $\langle -f_{x},-f_{y},1\rangle .$ Since the \emph{z} component of this vector is one, the corresponding unit normal vector points “upward,” and the upward side of the surface is chosen to be the “positive” side.
+
+Let \emph{S} be a smooth orientable surface with parameterization $\mathbf{\text{r}}(u,v).$ For each point $\mathbf{\text{r}}(a,b)$ on the surface, vectors $\mathbf{\text{t}}_{u}$ and $\mathbf{\text{t}}_{v}$ lie in the tangent plane at that point. Vector $\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}$ is normal to the tangent plane at $\mathbf{\text{r}}(a,b)$ and is therefore normal to \emph{S} at that point. Therefore, the choice of unit normal vector
+
+\[
+\mathbf{\text{N}}=\dfrac{\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}}{\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\|}
+\]
+
+gives an orientation of surface \emph{S}.
+
+\begin{example}[Choosing an Orientation]
+\boxnumber{6.69}
+\label{ex-6-69}
+Give an orientation of cylinder $x^{2}+y^{2}=r^{2},0\le z\le h.$
+\begin{solution}
+This surface has parameterization
+
+\[
+\mathbf{\text{r}}(u,v)=\langle r\, \cos \, u,r\, \sin \, u,v\rangle ,0\le u<2\pi ,0\le v\le h.
+\]
+
+The tangent vectors are $\mathbf{\text{t}}_{u}=\langle -r\, \sin \, u,r\, \cos \, u,0\rangle$ and $\mathbf{\text{t}}_{v}=\langle 0,0,1\rangle .$ To get an orientation of the surface, we compute the unit normal vector
+
+\[
+\mathbf{\text{N}}=\dfrac{\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}}{\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\|}.
+\]
+
+In this case, $\mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}=\langle r\, \cos \, u,r\, \sin \, u,0\rangle$ and therefore
+
+\[
+\| \mathbf{\text{t}}_{u}\, \times \, \mathbf{\text{t}}_{v}\| =\sqrt{r^{2}{\cos }^{2}u+r^{2}{\sin }^{2}u}=r.
+\]
+
+An orientation of the cylinder is
+
+\[
+\mathbf{\text{N}}(u,v)=\dfrac{\langle r\, \cos \, u,r\, \sin \, u,0\rangle}{r}=\langle \cos \, u,\sin \, u,0\rangle .
+\]
+
+Notice that all vectors are parallel to the \emph{xy}-plane, which should be the case with vectors that are normal to the cylinder. Furthermore, all the vectors point outward, and therefore this is an outward orientation of the cylinder (Figure \ref{fig-6-75}).
+
+\rasterfigure{fig-6-75}{fig-6-75.jpg}{If all the vectors normal to a cylinder point outward, then this is an outward orientation of the cylinder.}{A diagram of a vertical cylinder cut in half by a plane. An outward-pointing normal stretches out from the side of the cylinder.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.57}
+\label{cp-6-57}
+Give the “upward” orientation of the graph of $f(x,y)=xy.$
+\begin{solution}
+$\mathbf{\text{N}}(x,y)=\left\langle \frac{-y}{\sqrt{1+x^{2}+y^{2}}},\frac{-x}{\sqrt{1+x^{2}+y^{2}}},\frac{1}{\sqrt{1+x^{2}+y^{2}}} \right\rangle$
+\end{solution}
+\end{exercise}
+
+Since every curve has a “forward” and “backward” direction (or, in the case of a closed curve, a clockwise and counterclockwise direction), it is possible to give an orientation to any curve. Hence, it is possible to think of every curve as an oriented curve. This is not the case with surfaces, however. Some surfaces cannot be oriented; such surfaces are called \emph{nonorientable}. Essentially, a surface can be oriented if the surface has an “inner” side and an “outer” side, or an “upward” side and a “downward” side. Some surfaces are twisted in such a fashion that there is no well-defined notion of an “inner” or “outer” side.
+
+The classic example of a nonorientable surface is the Möbius strip. To create a Möbius strip, take a rectangular strip of paper, give the piece of paper a half-twist, and the glue the ends together (Figure \ref{fig-6-76}). Because of the half-twist in the strip, the surface has no “outer” side or “inner” side. If you imagine placing a normal vector at a point on the strip and having the vector travel all the way around the band, then (because of the half-twist) the vector points in the opposite direction when it gets back to its original position. Therefore, the strip really only has one side.
+
+\rasterfigure{fig-6-76}{fig-6-76.jpg}{The construction of a Möbius strip.}{An image showing the construction of a Mobius strip. The first step shows a rectangle with corners A, B, C, and D, labeled from bottom left to bottom right in a clockwise manner. In the second step, the rectangle is flipped along the middle; now, corner D is in the upper right position, and corner C is in the lower right position. We can see the “back” side of the rectangle. In the final step, the rectangle is looped. Corner B connects to corner D, and corner A connects to corner C. The flip from step two remains. But, the “front” and “back” are now the same because of the flip!}
+
+Since some surfaces are nonorientable, it is not possible to define a vector surface integral on all piecewise smooth surfaces. This is in contrast to vector line integrals, which can be defined on any piecewise smooth curve.

@@ -1,0 +1,153 @@
+%---
+% chapter: 2
+% section: 7
+% subsection: 1
+% title: Cylindrical Coordinates
+%---
+% Source: OpenStax Calculus Volume 3, section 2.7, https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+When we expanded the traditional Cartesian coordinate system from two dimensions to three, we simply added a new axis to model the third dimension. Starting with polar coordinates, we can follow this same process to create a new three-dimensional coordinate system, called the cylindrical coordinate system. In this way, cylindrical coordinates provide a natural extension of polar coordinates to three dimensions.
+
+\begin{definition}
+\boxnumber{}
+In the \textbf{cylindrical coordinate system}, a point in space (Figure \ref{fig-2-89}) is represented by the ordered triple $(r,\theta ,z),$ where
+
+\begin{itemize}
+\item $(r,\theta )$ are the polar coordinates of the point’s projection in the \emph{xy}-plane
+\item $z$ is the usual $z\text{-coordinate}$ in the Cartesian coordinate system
+\end{itemize}
+\end{definition}
+
+\rasterfigure{fig-2-89}{fig-2-89.jpg}{The right triangle lies in the \emph{xy}-plane. The length of the hypotenuse is $r$ and $\theta$ is the measure of the angle formed by the positive \emph{x}-axis and the hypotenuse. The \newline \emph{z}-coordinate describes the location of the point above or below the \emph{xy}-plane.}{This figure is the first octant of the 3-dimensional coordinate system. There is a point labeled “(x, y, z) = (r, theta, z).” In the x y-plane, there is a line segment extending to underneath the point. This line segment is labeled “r.” The angle between the line segment and the x-axis is theta. There is a line segment perpendicular to the x-axis. Along with the line segment labeled r, this line segment and the x-axis form a right triangle.}
+
+In the \emph{xy}-plane, the right triangle shown in Figure \ref{fig-2-89} provides the key to transformation between cylindrical and Cartesian, or rectangular, coordinates.
+
+\begin{theorem}[Conversion between Cylindrical and Cartesian Coordinates]
+\boxnumber{2.15}
+\label{thm-2-15}
+The rectangular coordinates $(x,y,z)$ and the cylindrical coordinates $(r,\theta ,z)$ of a point are related as follows:
+
+\[
+\begin{array}{rclccl} x & = & r\, \cos \, \theta & & & \text{These equations are used to convert from} \\ y & = & r\, \sin \, \theta & & & \text{cylindrical coordinates to rectangular} \\ z & = & z & & & \text{coordinates.} \\ & \text{and} & & & & \\ r^{2} & = & x^{2}+y^{2} & & & \text{These equations are used to convert from} \\ \tan \, \theta & = & \dfrac{y}{x} & & & \text{rectangular coordinates to cylindrical} \\ z & = & z & & & \text{coordinates.} \end{array}
+\]
+\end{theorem}
+
+As when we discussed conversion from rectangular coordinates to polar coordinates in two dimensions, it should be noted that the equation $\tan \, \theta =\frac{y}{x}$ has an infinite number of solutions. However, if we restrict $\theta$ to values between $0$ and $2\pi ,$ then we can find a unique solution based on the quadrant of the \emph{xy}-plane in which original point $(x,y,z)$ is located. Note that if $x=0,$ then the value of $\theta$ is either $\frac{\pi}{2},\frac{3\pi}{2},$ or $0,$ depending on the value of $y.$
+
+Notice that these equations are derived from properties of right triangles. To make this easy to see, consider point $P$ in the \emph{xy}-plane with rectangular coordinates $(x,y,0)$ and with cylindrical coordinates $(r,\theta ,0),$ as shown in the following figure.
+
+\rasterfigure{fig-2-90}{fig-2-90.jpg}{The Pythagorean theorem provides equation $r^{2}=x^{2}+y^{2}.$ Right-triangle relationships tell us that $x=r\, \cos \, \theta ,$ $y=r\, \sin \, \theta ,$ and $\tan \, \theta =y/x.$}{This figure is the first quadrant of the rectangular coordinate system. There is a point labeled “P = (x, y, 0) = (r, theta, 0).” There is a line segment from the origin to point P. This line segment is labeled “r.” The angle between the x-axis and the line segment r is labeled “theta.” There is also a vertical line segment labeled “y” from P to the x-axis. It forms a right triangle.}
+
+Let’s consider the differences between rectangular and cylindrical coordinates by looking at the surfaces generated when each of the coordinates is held constant. If $c$ is a constant, then in rectangular coordinates, surfaces of the form $x=c,$ $y=c,$ or $z=c$ are all planes. Planes of these forms are parallel to the \emph{yz}-plane, the \emph{xz}-plane, and the \emph{xy}-plane, respectively. When we convert to cylindrical coordinates, the \emph{z}-coordinate does not change. Therefore, in cylindrical coordinates, surfaces of the form $z=c$ are planes parallel to the \emph{xy}-plane. Now, let’s think about surfaces of the form $r=c.$ The points on these surfaces are at a fixed distance from the \emph{z}-axis. In other words, these surfaces are vertical circular cylinders. Last, what about $\theta =c?$ The points on a surface of the form $\theta =c$ are at a fixed angle from the \emph{x}-axis, which gives us a half-plane that starts at the \emph{z}-axis (Figure \ref{fig-2-91} and Figure \ref{fig-2-92}).
+
+\rasterfigure{fig-2-91}{fig-2-91.jpg}{In rectangular coordinates, (a) surfaces of the form $x=c$ are planes parallel to the \emph{yz}-plane, (b) surfaces of the form $y=c$ are planes parallel to the \emph{xz}-plane, and (c) surfaces of the form $z=c$ are planes parallel to the \emph{xy}-plane.}{This figure has 3 images. The first image is a plane in the 3-dimensional coordinate system. It is parallel to the y z-plane where x = c. The second image is a plane in the 3-dimensional coordinate system. It is parallel to the x z-plane where y = c. the third image is a plane in the 3-dimensional coordinate system where z = c.}
+
+\rasterfigure{fig-2-92}{fig-2-92.jpg}{In cylindrical coordinates, (a) surfaces of the form $r=c$ are vertical cylinders of radius $c,$ (b) surfaces of the form $\theta =c$ are half-planes at angle $c$ from the \emph{x}-axis, and (c) surfaces of the form $z=c$ are planes parallel to the \emph{xy}-plane.}{This figure has 3 images. The first image is a right circular cylinder in the 3-dimensional coordinate system. It has the z-axis in the middle. The second image is a plane in the 3-dimensional coordinate system. It is vertical with the z-axis on one edge. The third image is a plane in the 3-dimensional coordinate system where z = c.}
+
+\begin{example}[Converting from Cylindrical to Rectangular Coordinates]
+\boxnumber{2.60}
+\label{ex-2-60}
+Plot the point with cylindrical coordinates $\left( 4,\frac{2\pi}{3},-2 \right)$ and express its location in rectangular coordinates.
+\begin{solution}
+Conversion from cylindrical to rectangular coordinates requires a simple application of the equations listed in Conversion between Cylindrical and Cartesian \ref{thm-2-15}:
+
+\[
+\begin{array}{rll} x & = & r\, \cos \, \theta =4\, \cos \, \dfrac{2\pi}{3}=-2 \\ y & = & r\, \sin \, \theta =4\, \sin \, \dfrac{2\pi}{3}=2\sqrt{3} \\ z & = & -2. \end{array}
+\]
+
+The point with cylindrical coordinates $\left( 4,\frac{2\pi}{3},-2 \right)$ has rectangular coordinates $\left( -2,2\sqrt{3},-2 \right)$ (see the following figure).
+
+\rasterfigure{fig-2-93}{fig-2-93.jpg}{The projection of the point in the \emph{xy}-plane is 4 units from the origin. The line from the origin to the point’s projection forms an angle of $\frac{2\pi}{3}$ with the positive \emph{x}-axis. The point lies $2$ units below the \emph{xy}-plane.}{This figure is the 3-dimensional coordinate system. It has a point where r = 4, z = -2 and theta = 2 pi /3.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.55}
+\label{cp-2-55}
+Point $R$ has cylindrical coordinates $\left( 5,\frac{\pi}{6},4 \right)$. Plot $R$ and describe its location in space using rectangular, or Cartesian, coordinates.
+\begin{solution}
+The rectangular coordinates of the point are $\left( \frac{5\sqrt{3}}{2},\frac{5}{2},4 \right) .$
+
+\rasterimage{image-2-7-1.jpg}{This figure is the 3-dimensional coordinate system. There is a point labeled “(5, pi/6, 4).” The point is located above a line segment in the x y-plane labeled r = 5 that is pi/6 degrees from the x-axis. The distance from the x y-plane to the point is labeled “z = 4.”}
+\end{solution}
+\end{exercise}
+
+If this process seems familiar, it is with good reason. This is exactly the same process that we followed in \href{https://openstax.org/books/calculus-volume-3/pages/1-introduction}{Introduction to Parametric Equations and Polar Coordinates} to convert from polar coordinates to two-dimensional rectangular coordinates.
+
+\begin{example}[Converting from Rectangular to Cylindrical Coordinates]
+\boxnumber{2.61}
+\label{ex-2-61}
+Convert the rectangular coordinates $(1,-3,5)$ to cylindrical coordinates.
+\begin{solution}
+Use the second set of equations from Conversion between Cylindrical and Cartesian \ref{thm-2-15} to translate from rectangular to cylindrical coordinates:
+
+\[
+\begin{array}{rll} r^{2} & = & x^{2}+y^{2} \\ r & = & {\pm}\sqrt{1^{2}+{(-3)}^{2}}={\pm}\sqrt{10}. \end{array}
+\]
+
+We choose the positive square root, so $r=\sqrt{10}.$ Now, we apply the formula to find $\theta .$ In this case, $y$ is negative and $x$ is positive, which means we must select the value of $\theta$ between $\frac{3\pi}{2}$ and $2\pi :$
+
+\[
+\begin{array}{rll} \tan \, \theta & = & \dfrac{y}{x}=\dfrac{-3}{1} \\ \theta & = & \arctan (-3)+2\pi \approx 5.03\, \text{rad}. \end{array}
+\]
+
+In this case, the \emph{z}-coordinates are the same in both rectangular and cylindrical coordinates:
+
+\[
+z=5.
+\]
+
+The point with rectangular coordinates $(1,-3,5)$ has cylindrical coordinates approximately equal to $\left( \sqrt{10},5.03,5 \right) .$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.56}
+\label{cp-2-56}
+Convert point $(-8,8,-7)$ from Cartesian coordinates to cylindrical coordinates.
+\begin{solution}
+$\left( 8\sqrt{2},\frac{3\pi}{4},-7 \right)$
+\end{solution}
+\end{exercise}
+
+The use of cylindrical coordinates is common in fields such as physics. Physicists studying electrical charges and the capacitors used to store these charges have discovered that these systems sometimes have a cylindrical symmetry. These systems have complicated modeling equations in the Cartesian coordinate system, which make them difficult to describe and analyze. The equations can often be expressed in more simple terms using cylindrical coordinates. For example, the cylinder described by equation $x^{2}+y^{2}=25$ in the Cartesian system can be represented by cylindrical equation $r=5.$
+
+\begin{example}[Identifying Surfaces in the Cylindrical Coordinate System]
+\boxnumber{2.62}
+\label{ex-2-62}
+Describe the surfaces with the given cylindrical equations.
+
+\begin{enumerate}[a.]
+\item $\theta =\frac{\pi}{4}$
+\item $r^{2}+z^{2}=9$
+\item $z=r$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item When the angle $\theta$ is held constant while $r$ and $z$ are allowed to vary, the result is a half-plane (see the following figure). \newline
+
+\rasterfigure{fig-2-94}{fig-2-94.jpg}{In polar coordinates, the equation $\theta =\pi /4$ describes the ray extending diagonally through the first quadrant. In three dimensions, this same equation describes a half-plane.}{This figure is the first quadrant of the 3-dimensional coordinate system. There is a plane attached to the z-axis, dividing the x y-plane with a diagonal line. The angle between the x-axis and this plane is pi/4.}
+\item Substitute $r^{2}=x^{2}+y^{2}$ into equation $r^{2}+z^{2}=9$ to express the rectangular form of the equation: $x^{2}+y^{2}+z^{2}=9.$ This equation describes a sphere centered at the origin with radius $3$ (see the following figure). \newline
+
+\rasterfigure{fig-2-95}{fig-2-95.jpg}{The sphere centered at the origin with radius $3$ can be described by the cylindrical equation $r^{2}+z^{2}=9.$}{This figure is a sphere. It has the z-axis through the center vertically. The point of intersection with the z-axis and the sphere is (0, 0, 3). There is also the y-axis through the center of the sphere horizontally. The intersection of the sphere and the y-axis is the point (0, 3, 0).}
+\item To describe the surface defined by equation $z=r,$ is it useful to examine traces parallel to the \emph{xy}-plane. For example, the trace in plane $z=1$ is circle $r=1,$ the trace in plane $z=3$ is circle $r=3,$ and so on. Each trace is a circle. As the value of $z$ increases, the radius of the circle also increases. The resulting surface is a cone (see the following figure). \newline
+
+\rasterfigure{fig-2-96}{fig-2-96.jpg}{The traces in planes parallel to the \emph{xy}-plane are circles. The radius of the circles increases as $z$ increases.}{This figure is the 3-dimensional coordinate system. It has an elliptic cone with the z-axis down the center. The two cones, one right side up, the other upside down, meet at the origin.}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.57}
+\label{cp-2-57}
+Describe the surface with cylindrical equation $r=6.$
+\begin{solution}
+This surface is a cylinder with radius $6.$
+
+\rasterimage{image-2-7-2.jpg}{This figure is a right circular cylinder. It is upright with the z-axis through the center. It is on top of the x y plane.}
+\end{solution}
+\end{exercise}

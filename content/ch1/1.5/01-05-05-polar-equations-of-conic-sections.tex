@@ -1,0 +1,121 @@
+%---
+% chapter: 1
+% section: 5
+% subsection: 5
+% title: Polar Equations of Conic Sections
+%---
+% Source: OpenStax Calculus Volume 3, section 1.5, https://openstax.org/books/calculus-volume-3/pages/1-5-conic-sections
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Sometimes it is useful to write or identify the equation of a conic section in polar form. To do this, we need the concept of the focal parameter. The \textbf{focal parameter} of a conic section \emph{p} is defined as the distance from a focus to the nearest directrix. The following table gives the focal parameters for the different types of conics, where \emph{a} is the length of the semi-major axis (i.e., half the length of the major axis), \emph{c} is the distance from the origin to the focus, and \emph{e} is the eccentricity. In the case of a parabola, \emph{a} represents the distance from the vertex to the focus.
+
+Conic
+
+\emph{e}
+
+\emph{p}
+
+Ellipse
+
+$0<e<1$
+
+$\frac{a^{2}-c^{2}}{c}=\frac{a(1-e^{2})}{e}$
+
+Parabola
+
+$e=1$
+
+$2a$
+
+Hyperbola
+
+$e>1$
+
+$\frac{c^{2}-a^{2}}{c}=\frac{a(e^{2}-1)}{e}$
+
+Table  1.1   Eccentricities and Focal Parameters of the Conic Sections
+
+Using the definitions of the focal parameter and eccentricity of the conic section, we can derive an equation for any conic section in polar coordinates. In particular, we assume that one of the foci of a given conic section lies at the pole. Then using the definition of the various conic sections in terms of distances, it is possible to prove the following theorem.
+
+\begin{theorem}[Polar Equation of Conic Sections]
+\boxnumber{1.11}
+\label{thm-1-11}
+The polar equation of a conic section with focal parameter \emph{p} is given by
+
+\[
+r=\dfrac{ep}{1\pm e\, \cos \, \theta}\, \text{or}\, r=\dfrac{ep}{1\pm e\, \sin \, \theta}.
+\]
+\end{theorem}
+
+In the equation on the left, the major axis of the conic section is horizontal, and in the equation on the right, the major axis is vertical. To work with a conic section written in polar form, first make the constant term in the denominator equal to 1. This can be done by dividing both the numerator and the denominator of the fraction by the constant that appears in front of the plus or minus in the denominator. Then the coefficient of the sine or cosine in the denominator is the eccentricity. This value identifies the conic. If cosine appears in the denominator, then the conic is horizontal. If sine appears, then the conic is vertical. If both appear then the axes are rotated. The center of the conic is not necessarily at the origin. The center is at the origin only if the conic is a circle (i.e., $e=0).$
+
+\begin{example}[Graphing a Conic Section in Polar Coordinates]
+\boxnumber{1.23}
+\label{ex-1-23}
+Identify and create a graph of the conic section described by the equation
+
+\[
+r=\dfrac{3}{1+2\, \cos \, \theta}.
+\]
+\begin{solution}
+The constant term in the denominator is 1, so the eccentricity of the conic is 2. This is a hyperbola. The focal parameter \emph{p} can be calculated by using the equation $ep=3.$ Since $e=2,$ this gives $p=\frac{3}{2}.$ The cosine function appears in the denominator, so the hyperbola is horizontal. Pick a few values for $\theta$ and create a table of values. Then we can graph the hyperbola (Figure \ref{fig-1-55}).
+
+$\theta$
+
+$r$
+
+$\theta$
+
+$r$
+
+0
+
+1
+
+$\pi$
+
+−3
+
+$\frac{\pi}{4}$
+
+$\frac{3}{1+\sqrt{2}}\approx 1.2426$
+
+$\frac{5\pi}{4}$
+
+$\frac{3}{1-\sqrt{2}}\approx -7.2426$
+
+$\frac{\pi}{2}$
+
+3
+
+$\frac{3\pi}{2}$
+
+3
+
+$\frac{3\pi}{4}$
+
+$\frac{3}{1-\sqrt{2}}\approx -7.2426$
+
+$\frac{7\pi}{4}$
+
+$\frac{3}{1+\sqrt{2}}\approx 1.2426$
+
+\rasterfigure{fig-1-55}{fig-1-55.jpg}{Graph of the hyperbola described in Example \ref{ex-1-23}.}{Graph of a hyperbola with equation r = 3/(1 + 2 cosθ), center at (2, 0), and vertices at (1, 0) and (3, 0).}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.22}
+\label{cp-1-22}
+Identify and create a graph of the conic section described by the equation
+
+\[
+r=\dfrac{4}{1-0.8\, \sin \, \theta}.
+\]
+\begin{solution}
+Here $e=0.8$ and $p=5.$ This conic section is an ellipse.
+
+\rasterimage{image-1-5-5.jpg}{Graph of an ellipse with equation r = 4/(1 – 0.8 sinθ), center near (0, 11), major axis roughly 22, and minor axis roughly 12.}
+\end{solution}
+\end{exercise}

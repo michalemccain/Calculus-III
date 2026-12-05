@@ -1,0 +1,98 @@
+%---
+% chapter: 2
+% section: 4
+% subsection: 5
+% title: Applications of the Cross Product
+%---
+% Source: OpenStax Calculus Volume 3, section 2.4, https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The cross product appears in many practical applications in mathematics, physics, and engineering. Let’s examine some of these applications here, including the idea of torque, with which we began this section. Other applications show up in later chapters, particularly in our study of vector fields such as gravitational and electromagnetic fields (\href{https://openstax.org/books/calculus-volume-3/pages/6-introduction}{Introduction to Vector Calculus}).
+
+\begin{example}[Using the Triple Scalar Product]
+\boxnumber{2.42}
+\label{ex-2-42}
+Use the triple scalar product to show that vectors $\mathbf{\text{u}}=\langle 2,0,5\rangle ,\mathbf{\text{v}}=\langle 2,2,4\rangle ,\, \text{and}\, \mathbf{\text{w}}=\langle 1,-1,3\rangle$ are coplanar—that is, show that these vectors lie in the same plane.
+\begin{solution}
+Start by calculating the triple scalar product to find the volume of the parallelepiped defined by $\mathbf{\text{u}},\mathbf{\text{v}},\, \text{and}\, \mathbf{\text{w}}:$
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}) & =\begin{vmatrix} 2 & 0 & 5 \\ 2 & 2 & 4 \\ 1 & -1 & 3 \end{vmatrix} \\ & =[2(2)(3)+(0)(4)(1)+5(2)(-1)]-[5(2)(1)+(2)(4)(-1)+(0)(2)(3)] \\ & =2-2 \\ & =0. \end{array}
+\]
+
+The volume of the parallelepiped is $0$ units$^{\text{3}}$, so one of the dimensions must be zero. Therefore, the three vectors all lie in the same plane.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.41}
+\label{cp-2-41}
+Are the vectors $\mathbf{\text{a}}=\mathbf{\text{i}}+\mathbf{\text{j}}-\mathbf{\text{k}},$ $\mathbf{\text{b}}=\mathbf{\text{i}}-\mathbf{\text{j}}+\mathbf{\text{k}},$ and $\mathbf{\text{c}}=\mathbf{\text{i}}+\mathbf{\text{j}}+\mathbf{\text{k}}$ coplanar?
+\begin{solution}
+No, the triple scalar product is $-4\ne 0,$ so the three vectors form the adjacent edges of a parallelepiped. They are not coplanar.
+\end{solution}
+\end{exercise}
+
+\begin{example}[Finding an Orthogonal Vector]
+\boxnumber{2.43}
+\label{ex-2-43}
+Only a single plane can pass through any set of three noncolinear points. Find a vector orthogonal to the plane containing points $P=(9,-3,-2),Q=(1,3,0),$ and $R=(-2,5,0).$
+\begin{solution}
+The plane must contain vectors $\overrightarrow{PQ}$ and $\overrightarrow{QR}:$
+
+\[
+\begin{array}{l} \overrightarrow{PQ}=\langle 1-9,3-(-3),0-(-2)\rangle =\langle -8,6,2\rangle \\ \overrightarrow{QR}=\langle -2-1,5-3,0-0\rangle =\langle -3,2,0\rangle . \end{array}
+\]
+
+The cross product $\overrightarrow{PQ}\, \times \, \overrightarrow{QR}$ produces a vector orthogonal to both $\overrightarrow{PQ}$ and $\overrightarrow{QR}.$ Therefore, the cross product is orthogonal to the plane that contains these two vectors:
+
+\[
+\begin{array}{rl} \overrightarrow{PQ}\, \times \, \overrightarrow{QR} & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ -8 & 6 & 2 \\ -3 & 2 & 0 \end{vmatrix} \\ & =0\mathbf{\text{i}}-6\mathbf{\text{j}}-16\mathbf{\text{k}}-(-18\mathbf{\text{k}}+4\mathbf{\text{i}}+0\mathbf{\text{j}}) \\ & =-4\mathbf{\text{i}}-6\mathbf{\text{j}}+2\mathbf{\text{k}}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+We have seen how to use the triple scalar product and how to find a vector orthogonal to a plane. Now we apply the cross product to real-world situations.
+
+Sometimes a force causes an object to rotate. For example, turning a screwdriver or a wrench creates this kind of rotational effect, called torque.
+
+\begin{definition}
+\boxnumber{}
+\textbf{Torque}, $\tau$ (the Greek letter \emph{tau}), measures the tendency of a force to produce rotation about an axis of rotation. Let $\mathbf{\text{r}}$ be a vector with an initial point located on the axis of rotation and with a terminal point located at the point where the force is applied, and let vector $\mathbf{\text{F}}$ represent the force. Then torque is equal to the cross product of $\mathbf{\text{r}}$ and $\mathbf{\text{F}}:$
+
+\[
+\tau =\mathbf{\text{r}}\, \times \, \mathbf{\text{F}}.
+\]
+
+See Figure \ref{fig-2-61}.
+\end{definition}
+
+\rasterfigure{fig-2-61}{fig-2-61.jpg}{Torque measures how a force causes an object to rotate.}{This figure has a vector r from an “axis of rotation”. At the terminal point of r there is a vector labeled “F”. The angle between r and F is theta.}
+
+Think about using a wrench to tighten a bolt. The torque $\tau$ applied to the bolt depends on how hard we push the wrench (force) and how far up the handle we apply the force (distance). The torque increases with a greater force on the wrench at a greater distance from the bolt. Common units of torque are the newton-meter or foot-pound. Although torque is dimensionally equivalent to work (it has the same units), the two concepts are distinct. Torque is used specifically in the context of rotation, whereas work typically involves motion along a line.
+
+\begin{example}[Evaluating Torque]
+\boxnumber{2.44}
+\label{ex-2-44}
+A bolt is tightened by applying a force of $6$ N to a 0.15-m wrench (Figure \ref{fig-2-62}). The angle between the wrench and the force vector is $40\text{°}.$ Find the magnitude of the torque about the center of the bolt. Round the answer to two decimal places.
+
+\rasterfigure{fig-2-62}{fig-2-62.jpg}{Torque describes the twisting action of the wrench.}{This figure is the image of an open-end wrench. The length of the wrench is labeled “0.15 m.” The angle the wrench makes with a vertical vector is 40 degrees. The vector is labeled with “6 N.”}
+\begin{solution}
+Substitute the given information into the equation defining torque:
+
+\[
+\| \tau \| =\| \mathbf{\text{r}}\, \times \, \mathbf{\text{F}}\| =\| \mathbf{\text{r}}\| \| \mathbf{\text{F}}\| \sin \, \theta =(0.15\, \text{m})(6\, \text{N})\sin \, 40\text{°}\approx 0.58\, \text{N}\cdot \text{m}.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.42}
+\label{cp-2-42}
+Calculate the force required to produce $15\, \text{N}\cdot \text{m}$ torque at an angle of $30^{\circ}$ from a 150-cm rod.
+\begin{solution}
+$20$ N
+\end{solution}
+\end{exercise}

@@ -1,0 +1,410 @@
+{
+  "figures": [
+    "5.28",
+    "5.29",
+    "5.30",
+    "5.31",
+    "5.32",
+    "5.33",
+    "5.34",
+    "5.35",
+    "5.36",
+    "5.37",
+    "5.38",
+    "5.39"
+  ],
+  "definitions": 1,
+  "rules": [],
+  "theorems": [
+    "5.8"
+  ],
+  "examples": [
+    {
+      "number": "5.24",
+      "title": "Sketching a Polar Rectangular Region",
+      "has_solution": true
+    },
+    {
+      "number": "5.25",
+      "title": "Evaluating a Double Integral over a Polar Rectangular Region",
+      "has_solution": true
+    },
+    {
+      "number": "5.26",
+      "title": "Evaluating a Double Integral by Converting from Rectangular Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.27",
+      "title": "Evaluating a Double Integral by Converting from Rectangular Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.28",
+      "title": "Evaluating a Double Integral over a General Polar Region",
+      "has_solution": true
+    },
+    {
+      "number": "5.29",
+      "title": "Finding a Volume Using a Double Integral",
+      "has_solution": true
+    },
+    {
+      "number": "5.30",
+      "title": "Finding a Volume Using Double Integration",
+      "has_solution": true
+    },
+    {
+      "number": "5.31",
+      "title": "Finding a Volume Using a Double Integral",
+      "has_solution": true
+    },
+    {
+      "number": "5.32",
+      "title": "Finding a Volume Using a Double Integral",
+      "has_solution": true
+    },
+    {
+      "number": "5.33",
+      "title": "Finding an Area Using a Double Integral in Polar Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.34",
+      "title": "Finding Area Between Two Polar Curves",
+      "has_solution": true
+    },
+    {
+      "number": "5.35",
+      "title": "Evaluating an Improper Double Integral in Polar Coordinates",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "5.17",
+    "5.18",
+    "5.19",
+    "5.20",
+    "5.21",
+    "5.22"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "122",
+    "123",
+    "124",
+    "125",
+    "126",
+    "127",
+    "128",
+    "129",
+    "130",
+    "131",
+    "132",
+    "133",
+    "134",
+    "135",
+    "136",
+    "137",
+    "138",
+    "139",
+    "140",
+    "141",
+    "142",
+    "143",
+    "144",
+    "145",
+    "146",
+    "147",
+    "148",
+    "149",
+    "150",
+    "151",
+    "152",
+    "153",
+    "154",
+    "155",
+    "156",
+    "157",
+    "158",
+    "159",
+    "160",
+    "161",
+    "162",
+    "163",
+    "164",
+    "165",
+    "166",
+    "167",
+    "168",
+    "169",
+    "170",
+    "171",
+    "172",
+    "173",
+    "174",
+    "175",
+    "176",
+    "177",
+    "178",
+    "179",
+    "180"
+  ],
+  "exercises_with_answer": [
+    "123",
+    "125",
+    "127",
+    "129",
+    "131",
+    "133",
+    "135",
+    "137",
+    "139",
+    "141",
+    "143",
+    "145",
+    "147",
+    "149",
+    "151",
+    "153",
+    "155",
+    "157",
+    "159",
+    "161",
+    "163",
+    "165",
+    "167",
+    "169",
+    "171",
+    "173",
+    "175",
+    "177"
+  ],
+  "exercises_without_answer": [
+    "122",
+    "124",
+    "126",
+    "128",
+    "130",
+    "132",
+    "134",
+    "136",
+    "138",
+    "140",
+    "142",
+    "144",
+    "146",
+    "148",
+    "150",
+    "152",
+    "154",
+    "156",
+    "158",
+    "160",
+    "162",
+    "164",
+    "166",
+    "168",
+    "170",
+    "172",
+    "174",
+    "176",
+    "178",
+    "179",
+    "180"
+  ],
+  "equations": 27,
+  "inline_math": 400,
+  "images_unnumbered": [
+    "image-5-3-1.jpg",
+    "image-5-3-2.jpg",
+    "image-5-3-3.jpg",
+    "image-5-3-4.jpg",
+    "image-5-3-5.jpg",
+    "image-5-3-6.jpg",
+    "image-5-3-7.jpg",
+    "image-5-3-8.jpg",
+    "image-5-3-9.jpg",
+    "image-5-3-10.jpg",
+    "image-5-3-11.jpg",
+    "image-5-3-12.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Polar Rectangular Regions of Integration",
+    "General Polar Regions of Integration",
+    "Polar Areas and Volumes"
+  ],
+  "images": [
+    {
+      "file": "fig-5-28.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cdf2c652ee3d6ef3dd876f66a69d497f8564054e",
+      "alt": "This figure consists of three figures labeled a, b, and c. In figure a, a sector of an annulus is shown in the polar coordinate plane with radii a and b and angles alpha and beta from the theta = 0 axis. In figure b, this sector of an annulus is cut up into subsectors in a manner similar to the way in which previous spaces were cut up into subrectangles. In figure c, one of these subsectors is shown with angle Delta theta, distance between inner and outer radii Delta r, and area Delta A = r* sub theta Delta r Delta theta, where the center point is given as (r* sub i j, theta* sub i j).",
+      "openstax_width": "970",
+      "openstax_height": "339"
+    },
+    {
+      "file": "fig-5-29.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9de081934d6d5d051f32fc61a17f96a38ae3ee1c",
+      "alt": "In x y z space, there is a surface f (r, theta). On the x y plane, a series of subsectors of annuli are drawn as in the previous figure with radius between annuli Delta r and angle between subsectors Delta theta. A subsector from the surface f(r, theta) is projected down onto one of these subsectors. This subsector has center point marked (r* sub i j, theta* sub i j).",
+      "openstax_width": "273",
+      "openstax_height": "307"
+    },
+    {
+      "file": "fig-5-30.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8741c3fd59e04d20af62a0dfd713574f4811e2e5",
+      "alt": "Half an annulus R is drawn with inner radius 1 and outer radius 3. That is, the inner semicircle is given by x squared + y squared = 1, whereas the outer semicircle is given by x squared + y squared = 9.",
+      "openstax_width": "267",
+      "openstax_height": "234"
+    },
+    {
+      "file": "fig-5-31.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a1ab0b9aa46483e31fb625a7dee55baf6dfab4e0",
+      "alt": "Two semicircles are drawn in the second and third quadrants, with equations x squared + y squared = 1 and x squared + y squared = 2.",
+      "openstax_width": "293",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-5-32.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a495e17d3cad8e532b55391cb74d4ce3fc52c9f6",
+      "alt": "A region D is shown in polar coordinates with edges given by theta = alpha, theta = beta, r = h2(theta), and r = h1(theta).",
+      "openstax_width": "354",
+      "openstax_height": "333"
+    },
+    {
+      "file": "fig-5-33.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c57c0583426ce1799b1f15c94fa51420b8f0e838",
+      "alt": "A region D is given as the top half of a cardioid with equation r = 1 + cos theta.",
+      "openstax_width": "425",
+      "openstax_height": "360"
+    },
+    {
+      "file": "fig-5-34.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1ba609c2f79b04235d1b5350b6f4fab6ba09a3b5",
+      "alt": "The paraboloid z = 1 minus x squared minus y squared is shown, which in this graph looks like a sheet with the middle gently puffed up and the corners anchored.",
+      "openstax_width": "487",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-5-35.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e27973c919d87d34141f6b2149c6c6053d0fb6d8",
+      "alt": "A paraboloid with equation z = 4 minus x squared minus y squared is intersected by a cylinder with equation (x minus 1) squared + y squared = 1.",
+      "openstax_width": "419",
+      "openstax_height": "500"
+    },
+    {
+      "file": "fig-5-36.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e2a73cc014934276e4e7553cb689d20d98b9fc55",
+      "alt": "This figure consists of three figures. The first is simply a paraboloid that opens up. The second shows the region D bounded by x = 0, y = x, and x + y = 2 with a vertical double-sided arrow within the region. The second shows the same region but in polar coordinates, so the lines bounding D are theta = pi/2, r = 2/(cos theta + sin theta), and theta = pi/4, with a double-sided arrow that has one side pointed at the origin.",
+      "openstax_width": "848",
+      "openstax_height": "305"
+    },
+    {
+      "file": "fig-5-37.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e0ccd96d2693a04b358eb225bdd0d5eb7a112867",
+      "alt": "A cone given by z = 2 minus the square root of (x squared plus y squared) and a circle given by x squared plus y squared = 4. The cone is above the circle in xyz space.",
+      "openstax_width": "556",
+      "openstax_height": "533"
+    },
+    {
+      "file": "fig-5-38.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2c843eb6859a8ca1d33bc32095b993932bb36f45",
+      "alt": "A rose with eight petals given by r = cos (4 theta).",
+      "openstax_width": "360",
+      "openstax_height": "360"
+    },
+    {
+      "file": "fig-5-39.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/79fb0c17e51ec2ee9059bd2c60c53a628969eb0b",
+      "alt": "A cardioid with equation 1 + cos theta is shown overlapping a circle given by r = 3 cos theta, which is a circle of radius 3 with center (1.5, 0). The area bounded by the x axis, the cardioid, and the dashed line connecting the origin to the intersection of the cardioid and circle on the r = 2 line is shaded.",
+      "openstax_width": "657",
+      "openstax_height": "644"
+    },
+    {
+      "file": "image-5-3-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cb7dd45281aa660c1cdf32310cc83afe793111f7",
+      "alt": "Half an annulus D is drawn in the first and second quadrants with inner radius 3 and outer radius 5.",
+      "openstax_width": "417",
+      "openstax_height": "241"
+    },
+    {
+      "file": "image-5-3-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/308c6537ebcdbdf2af8febc1daa48b7977cca2a2",
+      "alt": "A sector of an annulus D is drawn between theta = pi/4 and theta = pi/2 with inner radius 3 and outer radius 5.",
+      "openstax_width": "230",
+      "openstax_height": "241"
+    },
+    {
+      "file": "image-5-3-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8faf6839e4e6a03506ba82c59d8509c96abd8df1",
+      "alt": "Half of an annulus D is drawn between theta = pi/4 and theta = 5 pi/4 with inner radius 3 and outer radius 5.",
+      "openstax_width": "417",
+      "openstax_height": "422"
+    },
+    {
+      "file": "image-5-3-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8ed0154cfb26c6e0041affb7de38b1eb7cf02d1a",
+      "alt": " A sector of an annulus D is drawn between theta = 3 pi/4 and theta = 5 pi/4 with inner radius 3 and outer radius 5.",
+      "openstax_width": "417",
+      "openstax_height": "422"
+    },
+    {
+      "file": "image-5-3-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2b488b7c794a912126a0c17a645aaf7f61f67d07",
+      "alt": "A region D is given that is bounded by y = 0, x = 1, x = 5, and y = x, that is, a right triangle with a corner cut off.",
+      "openstax_width": "413",
+      "openstax_height": "429"
+    },
+    {
+      "file": "image-5-3-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a00cf25732f5aab86264acf88c6d83f66b5fb2e8",
+      "alt": "A region D is drawn between y = x and y = x squared, which looks like a deformed lens, with the bulbous part below the straight part.",
+      "openstax_width": "427",
+      "openstax_height": "429"
+    },
+    {
+      "file": "image-5-3-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2b9c3c94c4da1381ec60913f0a695dc0d5a47c80",
+      "alt": "A region D is drawn in the first quadrant petal of the four petal rose given by r = sin (2 theta).",
+      "openstax_width": "360",
+      "openstax_height": "360"
+    },
+    {
+      "file": "image-5-3-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a2fa64411544f80984073eae18c1453ddb9f8b7c",
+      "alt": "The first/fourth-quadrant petal of the four-petal rose given by r = cos (2 theta) is shown.",
+      "openstax_width": "435",
+      "openstax_height": "435"
+    },
+    {
+      "file": "image-5-3-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b615661cf8e88eb7febbdf460fbf87cae43df7d4",
+      "alt": "The first-quadrant petal of the four-petal rose given by r = 3sin (2 theta) is shown.",
+      "openstax_width": "429",
+      "openstax_height": "430"
+    },
+    {
+      "file": "image-5-3-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a6977863fe90ee89bc946be330a15b36cffa6d1d",
+      "alt": "A spherical ring is shown, that is, a sphere with a cylindrical hole going all the way through it.",
+      "openstax_width": "247",
+      "openstax_height": "251"
+    },
+    {
+      "file": "image-5-3-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/327182926f6c89f4e55c6a6738d392ccbf4b973a",
+      "alt": "A sphere of radius R has a circle inside of it h units from the top of the sphere. This circle has radius a, which is less than R.",
+      "openstax_width": "414",
+      "openstax_height": "414"
+    },
+    {
+      "file": "image-5-3-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/172258b8c56b9dc1ff157107ba0eb0e8fde3f199",
+      "alt": "A sphere has two parallel circles inside of it h units apart. The upper circle has radius b, and the lower circle has radius a. Note that a > b.",
+      "openstax_width": "414",
+      "openstax_height": "414"
+    }
+  ],
+  "answers_found": 34,
+  "unmapped_mathml": []
+}

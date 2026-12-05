@@ -1,0 +1,250 @@
+{
+  "figures": [
+    "4.14",
+    "4.15",
+    "4.16",
+    "4.17",
+    "4.18",
+    "4.19",
+    "4.20"
+  ],
+  "definitions": 8,
+  "rules": [],
+  "theorems": [
+    "4.1",
+    "4.2",
+    "4.3",
+    "4.4"
+  ],
+  "examples": [
+    {
+      "number": "4.8",
+      "title": "Finding the Limit of a Function of Two Variables",
+      "has_solution": true
+    },
+    {
+      "number": "4.9",
+      "title": "Limits That Fail to Exist",
+      "has_solution": true
+    },
+    {
+      "number": "4.10",
+      "title": "Limit of a Function at a Boundary Point",
+      "has_solution": true
+    },
+    {
+      "number": "4.11",
+      "title": "Demonstrating Continuity for a Function of Two Variables",
+      "has_solution": true
+    },
+    {
+      "number": "4.12",
+      "title": "More Examples of Continuity of a Function of Two Variables",
+      "has_solution": true
+    },
+    {
+      "number": "4.13",
+      "title": "Finding the Limit of a Function of Three Variables",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "4.6",
+    "4.7",
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "111"
+  ],
+  "exercises_with_answer": [
+    "61",
+    "63",
+    "65",
+    "67",
+    "69",
+    "71",
+    "73",
+    "75",
+    "77",
+    "79",
+    "81",
+    "83",
+    "85",
+    "87",
+    "89",
+    "91",
+    "93",
+    "95",
+    "97",
+    "99",
+    "101",
+    "103",
+    "105",
+    "107",
+    "109",
+    "111"
+  ],
+  "exercises_without_answer": [
+    "60",
+    "62",
+    "64",
+    "66",
+    "68",
+    "70",
+    "72",
+    "74",
+    "76",
+    "78",
+    "80",
+    "82",
+    "84",
+    "86",
+    "88",
+    "90",
+    "92",
+    "94",
+    "96",
+    "98",
+    "100",
+    "102",
+    "104",
+    "106",
+    "108",
+    "110"
+  ],
+  "equations": 39,
+  "inline_math": 427,
+  "images_unnumbered": [
+    "image-4-2-1.jpg",
+    "image-4-2-2.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Limit of a Function of Two Variables",
+    "Interior Points and Boundary Points",
+    "Continuity of Functions of Two Variables",
+    "Functions of Three or More Variables"
+  ],
+  "images": [
+    {
+      "file": "fig-4-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ee3aa76c2cadf54d9abd56499cdb7962b1a8d4e3",
+      "alt": "On the xy plane, the point (2, 1) is shown, which is the center of a circle of radius δ.",
+      "openstax_width": "423",
+      "openstax_height": "197"
+    },
+    {
+      "file": "fig-4-15.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/679fec55c05e513b5ee36c7d8a6efc4bec5b43a1",
+      "alt": "In xyz space, a function is drawn with point L. This point L is the center of a circle of radius ॉ, with points L ± ॉ marked. On the xy plane, there is a point (a, b) drawn with a circle of radius δ around it. This is denoted the δ-disk. There are dashed lines up from the δ-disk to make a disk on the function, which is called the image of delta disk. Then there are dashed lines from this disk to the circle around the point L, which is called the ॉ-neighborhood of L.",
+      "openstax_width": "646",
+      "openstax_height": "581"
+    },
+    {
+      "file": "fig-4-16.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/df79907274210c40ac54a7040e390066afaac994",
+      "alt": "In xyz space, the function f(x, y) = 2xy/(3x2 + y2) is shown, which is a slightly twisted plane, with values of 0 along the line y = 0 and values of ½ along the line y = x.",
+      "openstax_width": "451",
+      "openstax_height": "288"
+    },
+    {
+      "file": "fig-4-17.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a534e52fae8b2f183d472456e4a363fd324ec41d",
+      "alt": "On the xy plane, a closed shape is drawn. There is a point (–1, 1) drawn on the inside of the shape, and there is a point (2, 3) drawn on the boundary. Both of these points are the centers of small circles.",
+      "openstax_width": "417",
+      "openstax_height": "422"
+    },
+    {
+      "file": "fig-4-18.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4c1f2b7ea299242f63b1ffc131daade150329adf",
+      "alt": "A circle with radius 5 centered at the origin with its interior filled in.",
+      "openstax_width": "417",
+      "openstax_height": "422"
+    },
+    {
+      "file": "fig-4-19.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/39d35ed1792d0e50e2b21c29d153248e674ecc52",
+      "alt": "The upper hemisphere in xyz space with radius 5 and center the origin.",
+      "openstax_width": "353",
+      "openstax_height": "378"
+    },
+    {
+      "file": "fig-4-20.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0c8cc40554ec818e0b485bf3f56b1155b7f056ac",
+      "alt": "A shape is shown labeled the domain of g with point (x, y) inside of it. From the domain of g there is an arrow marked g pointing to the range of g, which is a straight line with point z on it. The range of g is also marked the domain of f. Then there is another arrow marked f from this shape to a line marked range of f.",
+      "openstax_width": "856",
+      "openstax_height": "228"
+    },
+    {
+      "file": "image-4-2-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a80507a49861a63ecd11ea62b46f7bf45caaf3d8",
+      "alt": "On xyz space, there is a shape drawn that decreases to 0 as x and y increase or decrease but that increases greatly closer to the origin. It increases to such an extent that the graph is cut off above z = 10, which coincides with a circle of radius 0.6 around (0, 0, 10).",
+      "openstax_width": "447",
+      "openstax_height": "338"
+    },
+    {
+      "file": "image-4-2-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2db47cf14340578e2220a0713890a53088f14674",
+      "alt": "A series of five concentric circles, with radii 3, 2.75, 2.5, 2.2, and 1.75. The areas between the circles are colored, with the darkest color between the circles of radii 3 and 2.75.",
+      "openstax_width": "342",
+      "openstax_height": "347"
+    }
+  ],
+  "answers_found": 32,
+  "unmapped_mathml": []
+}

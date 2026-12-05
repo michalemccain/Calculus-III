@@ -1,0 +1,144 @@
+%---
+% chapter: 2
+% section: 3
+% subsection: 1
+% title: The Dot Product and Its Properties
+%---
+% Source: OpenStax Calculus Volume 3, section 2.3, https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We have already learned how to add and subtract vectors. In this chapter, we investigate two types of vector multiplication. The first type of vector multiplication is called the dot product, based on the notation we use for it, and it is defined as follows:
+
+\begin{definition}
+\boxnumber{}
+The \textbf{dot product} of vectors $\mathbf{\text{u}}=\langle u_{1},u_{2},u_{3}\rangle$ and $\mathbf{\text{v}}=\langle v_{1},v_{2},v_{3}\rangle$ is given by the sum of the products of the components
+
+\[
+\mathbf{\text{u}}\cdot \mathbf{\text{v}}=u_{1}v_{1}+u_{2}v_{2}+u_{3}v_{3}.
+\]
+\end{definition}
+
+Note that if $\mathbf{u}$ and $\mathbf{v}$ are two-dimensional vectors, we calculate the dot product in a similar fashion. Thus, if $\mathbf{\text{u}}=\langle u_{1},u_{2}\rangle$ and $\mathbf{\text{v}}=\langle v_{1},v_{2}\rangle ,$ then
+
+\[
+\mathbf{\text{u}}\cdot \mathbf{\text{v}}=u_{1}v_{1}+u_{2}v_{2}.
+\]
+
+When two vectors are combined under addition or subtraction, the result is a vector. When two vectors are combined using the dot product, the result is a scalar. For this reason, the dot product is often called the \emph{scalar product}. It may also be called the \emph{inner product}.
+
+\begin{example}[Calculating Dot Products]
+\boxnumber{2.21}
+\label{ex-2-21}
+\begin{enumerate}[a.]
+\item Find the dot product of $\mathbf{\text{u}}=\langle 3,5,2\rangle$ and $\mathbf{\text{v}}=\langle -1,3,0\rangle .$
+\item Find the scalar product of $\mathbf{\text{p}}=10\mathbf{\text{i}}-4\mathbf{\text{j}}+7\mathbf{\text{k}}$ and $\mathbf{\text{q}}=-2\mathbf{\text{i}}+\mathbf{\text{j}}+6\mathbf{\text{k}}.$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Substitute the vector components into the formula for the dot product: \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\cdot \mathbf{\text{v}} & =u_{1}v_{1}+u_{2}v_{2}+u_{3}v_{3} \\ & =3(-1)+5(3)+2(0)=-3+15+0=12. \end{array}
+\]
+\item The calculation is the same if the vectors are written using standard unit vectors. We still have three components for each vector to substitute into the formula for the dot product: \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{p}}\cdot \mathbf{\text{q}} & =u_{1}v_{1}+u_{2}v_{2}+u_{3}v_{3} \\ & =10(-2)+(-4)(1)+(7)(6)=-20-4+42=18. \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.21}
+\label{cp-2-21}
+Find $\mathbf{\text{u}}\cdot \mathbf{\text{v}},$ where $\mathbf{\text{u}}=\langle 2,9,-1\rangle$ and $\mathbf{\text{v}}=\langle -3,1,-4\rangle .$
+\begin{solution}
+7
+\end{solution}
+\end{exercise}
+
+Like vector addition and subtraction, the dot product has several algebraic properties. We prove three of these properties and leave the rest as exercises.
+
+\begin{theorem}[Properties of the Dot Product]
+\boxnumber{2.3}
+\label{thm-2-3}
+Let $\mathbf{\text{u}},$ $\mathbf{\text{v}},$ and $\mathbf{\text{w}}$ be vectors, and let \emph{c} be a scalar.
+
+\[
+\begin{array}{lccrllccl} \text{i.} & & & \mathbf{\text{u}}\cdot \mathbf{\text{v}} & = & \mathbf{\text{v}}\cdot \mathbf{\text{u}} & & & \text{Commutative property} \\ \text{ii.} & & & \mathbf{\text{u}}\cdot (\mathbf{\text{v}}+\mathbf{\text{w}}) & = & \mathbf{\text{u}}\cdot \mathbf{\text{v}}+\mathbf{\text{u}}\cdot \mathbf{\text{w}} & & & \text{Distributive property} \\ \text{iii.} & & & c(\mathbf{\text{u}}\cdot \mathbf{\text{v}}) & = & (c\mathbf{\text{u}})\cdot \mathbf{\text{v}}=\mathbf{\text{u}}\cdot (c\mathbf{\text{v}}) & & & \text{Associative property} \\ \text{iv.} & & & \mathbf{\text{v}}\cdot \mathbf{\text{v}} & = & {\| \mathbf{\text{v}}\| }^{2} & & & \text{Property of magnitude} \end{array}
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+Let $\mathbf{\text{u}}=\langle u_{1},u_{2},u_{3}\rangle$ and $\mathbf{\text{v}}=\langle v_{1},v_{2},v_{3}\rangle .$ Then
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\cdot \mathbf{\text{v}} & =\langle u_{1},u_{2},u_{3}\rangle \cdot \langle v_{1},v_{2},v_{3}\rangle \\ & =u_{1}v_{1}+u_{2}v_{2}+u_{3}v_{3} \\ & =v_{1}u_{1}+v_{2}u_{2}+v_{3}u_{3} \\ & =\langle v_{1},v_{2},v_{3}\rangle \cdot \langle u_{1},u_{2},u_{3}\rangle \\ & =\mathbf{\text{v}}\cdot \mathbf{\text{u}}. \end{array}
+\]
+
+The associative property looks like the associative property for real-number multiplication, but pay close attention to the difference between scalar and vector objects:
+
+\[
+\begin{array}{rl} c(\mathbf{\text{u}}\cdot \mathbf{\text{v}}) & =c(u_{1}v_{1}+u_{2}v_{2}+u_{3}v_{3}) \\ & =c(u_{1}v_{1})+c(u_{2}v_{2})+c(u_{3}v_{3}) \\ & =(cu_{1})v_{1}+(cu_{2})v_{2}+(cu_{3})v_{3} \\ & =\langle cu_{1},cu_{2},cu_{3}\rangle \cdot \langle v_{1},v_{2},v_{3}\rangle \\ & =c\langle u_{1},u_{2},u_{3}\rangle \cdot \langle v_{1},v_{2},v_{3}\rangle \\ & =(c\mathbf{\text{u}})\cdot \mathbf{\text{v}}. \end{array}
+\]
+
+The proof that $c(\mathbf{\text{u}}\cdot \mathbf{\text{v}})=\mathbf{\text{u}}\cdot (c\mathbf{\text{v}})$ is similar.
+
+The fourth property shows the relationship between the magnitude of a vector and its dot product with itself:
+
+\[
+\begin{array}{rl} \mathbf{\text{v}}\cdot \mathbf{\text{v}} & =\langle v_{1},v_{2},v_{3}\rangle \cdot \langle v_{1},v_{2},v_{3}\rangle \\ & ={(v_{1})}^{2}+{(v_{2})}^{2}+{(v_{3})}^{2} \\ & ={\left[ \sqrt{{(v_{1})}^{2}+{(v_{2})}^{2}+{(v_{3})}^{2}} \right] }^{2} \\ & ={\| \mathbf{\text{v}}\| }^{2}. \end{array}
+\]
+
+□
+
+Note that the definition of the dot product yields $\mathbf{0}\cdot \mathbf{\text{v}}=0.$ By property iv., if $\mathbf{\text{v}}\cdot \mathbf{\text{v}}=0,$ then $\mathbf{\text{v}}=\mathbf{0}.$
+
+\begin{example}[Using Properties of the Dot Product]
+\boxnumber{2.22}
+\label{ex-2-22}
+Let $\mathbf{\text{a}}=\langle 1,2,-3\rangle ,$ $\mathbf{\text{b}}=\langle 0,2,4\rangle ,$ and $\mathbf{\text{c}}=\langle 5,-1,3\rangle .$ Find each of the following products.
+
+\begin{enumerate}[a.]
+\item $(\mathbf{\text{a}}\cdot \mathbf{\text{b}})\mathbf{\text{c}}$
+\item $\mathbf{\text{a}}\cdot (2\mathbf{\text{c}})$
+\item ${\| \mathbf{\text{b}}\| }^{2}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Note that this expression asks for the scalar multiple of \textbf{c} by $\mathbf{\text{a}}\cdot \mathbf{\text{b}}:$ \newline
+
+\[
+\begin{array}{rl} (\mathbf{\text{a}}\cdot \mathbf{\text{b}})\mathbf{\text{c}} & =(\langle 1,2,-3\rangle \cdot \langle 0,2,4\rangle )\langle 5,-1,3\rangle \\ & =(1(0)+2(2)+(-3)(4))\langle 5,-1,3\rangle \\ & =-8\langle 5,-1,3\rangle \\ & =\langle -40,8,-24\rangle . \end{array}
+\]
+\item This expression is a dot product of vector \textbf{a} and scalar multiple 2\textbf{c}: \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{a}}\cdot (2\mathbf{\text{c}}) & =2(\mathbf{\text{a}}\cdot \mathbf{\text{c}}) \\ & =2(\langle 1,2,-3\rangle \cdot \langle 5,-1,3\rangle ) \\ & =2(1(5)+2(-1)+(-3)(3)) \\ & =2(-6)=-12. \end{array}
+\]
+\item Simplifying this expression is a straightforward application of the dot product: \newline
+
+\[
+{\| \mathbf{\text{b}}\| }^{2}=\mathbf{\text{b}}\cdot \mathbf{\text{b}}=\langle 0,2,4\rangle \cdot \langle 0,2,4\rangle =0^{2}+2^{2}+4^{2}=0+4+16=20.
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.22}
+\label{cp-2-22}
+Find the following products for $\mathbf{\text{p}}=\langle 7,0,2\rangle ,$ $\mathbf{\text{q}}=\langle -2,2,-2\rangle ,$ and $\mathbf{\text{r}}=\langle 0,2,-3\rangle .$
+
+\begin{enumerate}[a.]
+\item $(\mathbf{\text{r}}\cdot \mathbf{\text{p}})\mathbf{\text{q}}$
+\item ${\| \mathbf{\text{p}}\| }^{2}$
+\end{enumerate}
+\begin{solution}
+a. $(\mathbf{\text{r}}\cdot \mathbf{\text{p}})\mathbf{\text{q}}=\langle 12,-12,12\rangle ;$ b. ${\| \mathbf{\text{p}}\| }^{2}=53$
+\end{solution}
+\end{exercise}

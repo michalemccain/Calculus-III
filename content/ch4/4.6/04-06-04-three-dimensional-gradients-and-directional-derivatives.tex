@@ -1,0 +1,124 @@
+%---
+% chapter: 4
+% section: 6
+% subsection: 4
+% title: Three-Dimensional Gradients and Directional Derivatives
+%---
+% Source: OpenStax Calculus Volume 3, section 4.6, https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The definition of a gradient can be extended to functions of more than two variables.
+
+\begin{definition}
+\boxnumber{}
+Let $w=f(x,y,z)$ be a function of three variables such that $f_{x},f_{y},\text{and}\, f_{z}$ exist. The vector $\nabla f(x,y,z)$ is called the gradient of $f$ and is defined as
+
+\[
+\nabla f(x,y,z)=f_{x}(x,y,z)\mathbf{i}+f_{y}(x,y,z)\mathbf{j}+f_{z}(x,y,z)\mathbf{k}.
+\]
+
+$\nabla f(x,y,z)$ can also be written as $\text{grad}\, f(x,y,z).$
+\end{definition}
+
+Calculating the gradient of a function in three variables is very similar to calculating the gradient of a function in two variables. First, we calculate the partial derivatives $f_{x},f_{y},$ and $f_{z},$ and then we use \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167793443483}{Equation 4.40}.
+
+\begin{example}[Finding Gradients in Three Dimensions]
+\boxnumber{4.36}
+\label{ex-4-36}
+Find the gradient $\nabla f(x,y,z)$ of each of the following functions:
+
+\begin{enumerate}[a.]
+\item $f(x,y,z)=5x^{2}-2xy+y^{2}-4yz+z^{2}+3xz$
+\item $f(x,y,z)=e^{-2z}\sin \, 2x\, \cos \, 2y$
+\end{enumerate}
+\begin{solution}
+For both parts a. and b., we first calculate the partial derivatives $f_{x},f_{y},$ and $f_{z},$ then use \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167793443483}{Equation 4.40}.
+
+\begin{enumerate}[a.]
+\item \newline $\begin{array}{ccc} f_{x}(x,y,z) & = & 10x-2y+3z,\, f_{y}(x,y,z)=-2x+2y-4z\, \text{and}\, f_{z}(x,y,z)=3x-4y+2z,\, \text{so} \\ \nabla f(x,y,z) & = & f_{x}(x,y,z)\mathbf{i}+f_{y}(x,y,z)\mathbf{j}+f_{z}(x,y,z)\mathbf{k} \\ & = & (10x-2y+3z)\mathbf{i}+(-2x+2y-4z)\mathbf{j}+(3x-4y+2z)\mathbf{k}. \end{array}$
+\item \newline $\begin{array}{ccc} f_{x}(x,y,z) & = & 2e^{-2z}\cos \, 2x\, \cos \, 2y,\, f_{y}(x,y,z)=-2e^{-2z}\sin \, 2x\, \sin \, 2y\, \text{and} \\ f_{z}(x,y,z) & = & -2e^{-2z}\sin \, 2x\, \cos \, 2y,\, \text{so} \\ \nabla f(x,y,z) & = & f_{x}(x,y,z)\mathbf{i}+f_{y}(x,y,z)\mathbf{j}+f_{z}(x,y,z)\mathbf{k} \\ & = & (2e^{-2z}\cos \, 2x\, \cos \, 2y)\mathbf{i}+(-2e^{-2z}\sin \ 2x\ \sin \ 2y)\mathbf{j}+(-2e^{-2z}\sin \ 2x\ \cos \ 2y)\mathbf{k} \\ & = & 2e^{-2z}(\cos \, 2x\, \cos \, 2y\, \text{i}-\sin \, 2x\, \sin \, 2y\, \text{j}-\sin \, 2x\, \cos \, 2y\, \text{k}). \end{array}$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.32}
+\label{cp-4-32}
+Find the gradient $\nabla f(x,y,z)$ of $f(x,y,z)=\frac{x^{2}-3y^{2}+z^{2}}{2x+y-4z}.$
+\begin{solution}
+$\begin{array}{rl} \nabla f(x,y,z) & =\frac{2x^{2}+2xy+6y^{2}-8xz-2z^{2}}{{(2x+y-4z)}^{2}}\mathbf{i}-\frac{x^{2}+12xy+3y^{2}-24yz+z^{2}}{{(2x+y-4z)}^{2}}\mathbf{j} \\ & +\frac{4x^{2}-12y^{2}-4z^{2}+4xz+2yz}{{(2x+y-4z)}^{2}}\mathbf{k}. \end{array}$
+\end{solution}
+\end{exercise}
+
+The directional derivative can also be generalized to functions of three variables. To determine a direction in three dimensions, a vector with three components is needed. This vector is a unit vector, and the components of the unit vector are called \emph{directional cosines}. Given a three-dimensional unit vector $\mathbf{u}$ in standard form (i.e., the initial point is at the origin), this vector forms three different angles with the positive $x-,y-,$ and \emph{z-}axes. Let’s call these angles $\alpha ,\beta ,$ and $\gamma .$ Then the directional cosines are given by $\cos \, \alpha ,\cos \, \beta ,$ and $\cos \, \gamma .$ These are the components of the unit vector $\mathbf{u};$ since $\mathbf{u}$ is a unit vector, it is true that ${\cos }^{2}\alpha +{\cos }^{2}\beta +{\cos }^{2}\gamma =1.$
+
+\begin{definition}
+\boxnumber{}
+Suppose $w=f(x,y,z)$ is a function of three variables with a domain of $D.$ Let $(x_{0},y_{0},z_{0})\in D$ and let $\text{u}=\cos \, \alpha \mathbf{i}+\cos \, \beta \mathbf{j}+\cos \, \gamma \mathbf{k}$ be a unit vector. Then, the directional derivative of $f$ in the direction of $u$ is given by
+
+\[
+D_{\mathbf{u}}f(x_{0},y_{0},z_{0})=\lim _{t\to 0}\dfrac{f(x_{0}+t\, \cos \, \alpha ,y_{0}+t\, \cos \, \beta ,z_{0}+t\, \cos \, \gamma )-f(x_{0},y_{0},z_{0})}{t},
+\]
+
+provided the limit exists.
+\end{definition}
+
+We can calculate the directional derivative of a function of three variables by using the gradient, leading to a formula that is analogous to \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167794125596}{Equation 4.38}.
+
+\begin{theorem}[Directional Derivative of a Function of Three Variables]
+\boxnumber{4.15}
+\label{thm-4-15}
+Let $f(x,y,z)$ be a differentiable function of three variables and let $\mathbf{u}=\cos \, \alpha \mathbf{i}+\cos \, \beta \mathbf{j}+\cos \, \gamma \mathbf{k}$ be a unit vector. Then, the directional derivative of $f$ in the direction of $\mathbf{u}$ is given by
+
+\[
+\begin{array}{rl} D_{\mathbf{u}}f(x,y,z) & =\nabla f(x,y,z)\cdot \mathbf{u} \\ & =f_{x}(x,y,z)\cos \, \alpha +f_{y}(x,y,z)\cos \, \beta +f_{z}(x,y,z)\cos \, \gamma . \end{array}
+\]
+\end{theorem}
+
+The three angles $\alpha ,\beta ,\, \text{and}\, \gamma$ determine the unit vector $\mathbf{u}.$ In practice, we can use an arbitrary (nonunit) vector, then divide by its magnitude to obtain a unit vector in the desired direction.
+
+\begin{example}[Finding a Directional Derivative in Three Dimensions]
+\boxnumber{4.37}
+\label{ex-4-37}
+Calculate $D_{\mathbf{u}}f(1,-2,3)$ in the direction of $\text{v}=-\mathbf{i}+2\mathbf{j}+2\mathbf{k}$ for the function
+
+\[
+f(x,y,z)=5x^{2}-2xy+y^{2}-4yz+z^{2}+3xz.
+\]
+\begin{solution}
+First, we find the magnitude of $\mathbf{v}:$
+
+\[
+\| \mathbf{v}\| =\sqrt{{(-1)}^{2}+{(2)}^{2}+{(2)}^{2}}=3.
+\]
+
+Therefore, $\frac{\mathbf{v}}{\| \mathbf{v}\|}=\frac{-\mathbf{i}+2\mathbf{j}+2\mathbf{k}}{3}=-\frac{1}{3}\mathbf{i}+\frac{2}{3}\mathbf{j}+\frac{2}{3}\mathbf{k}$ is a unit vector in the direction of $\mathbf{v},$ so $\cos \, \alpha =-\frac{1}{3},\cos \, \beta =\frac{2}{3},\, \text{and}\, \cos \, \gamma =\frac{2}{3}.$ Next, we calculate the partial derivatives of $f:$
+
+\[
+\begin{array}{rll} f_{x}(x,y,z) & = & 10x-2y+3z \\ f_{y}(x,y,z) & = & -2x+2y-4z \\ f_{z}(x,y,z) & = & -4y+2z+3x, \end{array}
+\]
+
+then substitute them into \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167794172303}{Equation 4.42}:
+
+\[
+\begin{array}{rl} D_{\mathbf{u}}f(x,y,z) & =f_{x}(x,y,z)\cos \, \alpha +f_{y}(x,y,z)\cos \, \beta +f_{z}(x,y,z)\cos \, \gamma \\ & =(10x-2y+3z)\left( -\dfrac{1}{3} \right) +(-2x+2y-4z)\left( \dfrac{2}{3} \right) +(-4y+2z+3x)\left( \dfrac{2}{3} \right) \\ & =-\dfrac{10x}{3}+\dfrac{2y}{3}-\dfrac{3z}{3}-\dfrac{4x}{3}+\dfrac{4y}{3}-\dfrac{8z}{3}-\dfrac{8y}{3}+\dfrac{4z}{3}+\dfrac{6x}{3} \\ & =-\dfrac{8x}{3}-\dfrac{2y}{3}-\dfrac{7z}{3}. \end{array}
+\]
+
+Last, to find $D_{\mathbf{u}}f(1,-2,3),$ we substitute $x=1,y=-2,\, \text{and}\, z=3:$
+
+\[
+\begin{array}{rl} D_{\mathbf{u}}f(1,-2,3) & =-\dfrac{8(1)}{3}-\dfrac{2(-2)}{3}-\dfrac{7(3)}{3} \\ & =-\dfrac{8}{3}+\dfrac{4}{3}-\dfrac{21}{3} \\ & =-\dfrac{25}{3}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.33}
+\label{cp-4-33}
+Calculate $D_{\mathbf{u}}f(x,y,z)$ and $D_{\mathbf{u}}f(0,-2,5)$ in the direction of $\text{v}=-3\mathbf{i}+12\mathbf{j}-4\mathbf{k}$ for the function $f(x,y,z)=3x^{2}+xy-2y^{2}+4yz-z^{2}+2xz.$
+\begin{solution}
+$\begin{array}{rll} D_{\mathbf{u}}f(x,y,z) & = & -\frac{3}{13}(6x+y+2z)+\frac{12}{13}(x-4y+4z)-\frac{4}{13}(2x+4y-2z) \\ D_{\mathbf{u}}f(0,-2,5) & = & \frac{384}{13} \end{array}$
+\end{solution}
+\end{exercise}

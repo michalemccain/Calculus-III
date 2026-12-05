@@ -1,0 +1,208 @@
+%---
+% chapter: 5
+% section: 2
+% subsection: 5
+% title: Improper Double Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 5.2, https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+An \textbf{improper double integral} is an integral $\iint _{D}f\, dA$ where either $D$ is an unbounded region or $f$ is an unbounded function. For example, $D=\{(x,y)||x-y|\ge 2\}$ is an unbounded region, and the function $f(x,y)=1/(1-x^{2}-2y^{2})$ over the ellipse $x^{2}+2y^{2}\le 1$ is an unbounded function. Hence, both of the following integrals are improper integrals:
+
+\begin{enumerate}[i.]
+\item $\iint _{D}xy\, dA$ where $D=\{(x,y)||x-y|\ge 2\};$
+\item $\iint _{D}\dfrac{1}{1-x^{2}-2y^{2}}dA$ where $D=\{(x,y)|x^{2}+2y^{2}\le 1\}.$
+\end{enumerate}
+
+In this section we would like to deal with improper integrals of functions over rectangles or simple regions such that $f$ has only finitely many discontinuities. Not all such improper integrals can be evaluated; however, a form of Fubini’s theorem does apply for some types of improper integrals.
+
+\begin{theorem}[Fubini’s Theorem for Improper Integrals]
+\boxnumber{5.6}
+\label{thm-5-6}
+If $D$ is a bounded rectangle or simple region in the plane defined by $\{(x,y):\, a\le x\le b,g(x)\le y\le h(x)\}$ and also by $\{(x,y):\, c\le y\le d,j(y)\le x\le k(y)\}$ and $f$ is a nonnegative function on $D$ with finitely many discontinuities in the interior of $D,$ then
+
+\[
+\iint _{D}f\, dA=\int _{x=a}^{x=b}\, \int _{y=g(x)}^{y=h(x)}f(x,y)dy\, dx=\int _{y=c}^{y=d}\, \int _{x=j(y)}^{x=k(y)}f(x,y)dx\, dy.
+\]
+\end{theorem}
+
+It is very important to note that we required that the function be nonnegative on $D$ for the theorem to work. We consider only the case where the function has finitely many discontinuities inside $D.$
+
+\begin{example}[Evaluating a Double Improper Integral]
+\boxnumber{5.20}
+\label{ex-5-20}
+Consider the function $f(x,y)=\frac{e^{y}}{y}$ over the region $D=\left\{ (x,y):\, 0\le x\le 1,x\le y\le \sqrt{x} \right\} .$
+
+Notice that the function is nonnegative and continuous at all points on $D$ except $(0,0).$ Use Fubini’s theorem to evaluate the improper integral.
+\begin{solution}
+First we plot the region $D$ (Figure \ref{fig-5-26}); then we express it in another way.
+
+\rasterfigure{fig-5-26}{fig-5-26.jpg}{The function $f$ is continuous at all points of the region $D$ except $(0,0).$}{The line y = x is shown, as is y = the square root of x.}
+
+The other way to express the same region $D$ is
+
+\[
+D=\{(x,y):\, 0\le y\le 1,y^{2}\le x\le y\}.
+\]
+
+Thus we can use Fubini’s theorem for improper integrals and evaluate the integral as
+
+\[
+\int _{y=0}^{y=1}\, \int _{x=y^{2}}^{x=y}\dfrac{e^{y}}{y}dx\, dy.
+\]
+
+Therefore, we have
+
+\[
+\int _{y=0}^{y=1}\, \int _{x=y^{2}}^{x=y}\dfrac{e^{y}}{y}dx\, dy=\int _{y=0}^{y=1}\dfrac{e^{y}}{y}{x|}_{x=y^{2}}^{x=y}dy=\int _{y=0}^{y=1}\dfrac{e^{y}}{y}(y-y^{2})dy=\int _{0}^{1}(e^{y}-ye^{y})dy=e-2.
+\]
+\end{solution}
+\end{example}
+
+As mentioned before, we also have an improper integral if the region of integration is unbounded. Suppose now that the function $f$ is continuous in an unbounded rectangle $R.$
+
+\begin{theorem}[Improper Integrals on an Unbounded Region]
+\boxnumber{5.7}
+\label{thm-5-7}
+If $R$ is an unbounded rectangle such as $R=\{(x,y):\, a\le x<\infty ,c\le y<\infty \},$ then when the limit exists, we have $\iint _{R}f(x,y)dA=\lim _{(b,d)\to (\infty ,\infty )}\int _{a}^{b}\left( \int _{c}^{d}f(x,y)dy \right) dx=\lim _{(b,d)\to (\infty ,\infty )}\int _{c}^{d}\left( \int _{a}^{b}f(x,y)dx \right) dy.$
+\end{theorem}
+
+The following example shows how this theorem can be used in certain cases of improper integrals.
+
+\begin{example}[Evaluating a Double Improper Integral]
+\boxnumber{5.21}
+\label{ex-5-21}
+Evaluate the integral $\iint _{R}xye^{-x^{2}-y^{2}}dA$ where $R$ is the first quadrant of the plane.
+\begin{solution}
+The region $R$ is the first quadrant of the plane, which is unbounded. So
+
+\[
+\begin{array}{rl} \iint _{R}xye^{-x^{2}-y^{2}}dA & =\lim _{(b,d)\to (\infty ,\infty )}\int _{x=0}^{x=b}\left( \int _{y=0}^{y=d}xye^{-x^{2}-y^{2}}dy \right) dx=\lim _{(b,d)\to (\infty ,\infty )}\int _{y=0}^{y=d}\left( \int _{x=0}^{x=b}xye^{-x^{2}-y^{2}}dx \right) dy \\ & =\lim _{(b,d)\to (\infty ,\infty )}\dfrac{1}{4}(1-e^{-b^{2}})(1-e^{-d^{2}})=\dfrac{1}{4} \end{array}
+\]
+
+Thus, $\iint _{R}xye^{-x^{2}-y^{2}}dA$ is convergent and the value is $\frac{1}{4}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.15}
+\label{cp-5-15}
+Evaluate the improper integral $\iint _{D}\dfrac{y}{\sqrt{1-x^{2}-y^{2}}}dA$ where $D=\{(x,y)|x\ge 0,y\ge 0,x^{2}+y^{2}\le 1\}.$
+\begin{solution}
+$\frac{\pi}{4}$
+\end{solution}
+\end{exercise}
+
+In some situations in probability theory, we can gain insight into a problem when we are able to use double integrals over general regions. Before we go over an example with a double integral, we need to set a few definitions and become familiar with some important properties.
+
+\begin{definition}
+\boxnumber{}
+Consider a pair of continuous random variables $X$ and $Y,$ such as the birthdays of two people or the number of sunny and rainy days in a month. The joint density function $f$ of $X$ and $Y$ satisfies the probability that $(X,Y)$ lies in a certain region $D:$
+
+\[
+P((X,Y)\in D)=\iint _{D}f(x,y)dA.
+\]
+
+Since the probabilities can never be negative and must lie between $0$ and $1,$ the joint density function satisfies the following inequality and equation:
+
+\[
+f(x,y)\ge 0\, \text{and}\, \iint _{R^{2}}f(x,y)dA=1.
+\]
+\end{definition}
+
+\begin{definition}
+\boxnumber{}
+The variables $X$ and $Y$ are said to be independent random variables if their joint density function is the product of their individual density functions:
+
+\[
+f(x,y)=f_{1}(x)f_{2}(y).
+\]
+\end{definition}
+
+\begin{example}[Application to Probability]
+\boxnumber{5.22}
+\label{ex-5-22}
+At Sydney’s Restaurant, customers must wait an average of $15$ minutes for a table. From the time they are seated until they have finished their meal requires an additional $40$ minutes, on average. What is the probability that a customer spends less than an hour and a half at the diner, assuming that waiting for a table and completing the meal are independent events?
+\begin{solution}
+Waiting times are mathematically modeled by exponential density functions, with $m$ being the average waiting time, as
+
+\[
+f(t)=\{\begin{array}{ll} 0 & \text{if}\, t<0, \\ \dfrac{1}{m}e^{-t/m} & \text{if}\, t\ge 0. \end{array}
+\]
+
+If $X$ and $Y$ are random variables for ‘waiting for a table’ and ‘completing the meal,’ then the probability density functions are, respectively,
+
+\[
+f_{1}(x)=\{\begin{array}{ll} 0 & \text{if}\, x<0, \\ \dfrac{1}{15}e^{-x/15} & \text{if}\, x\ge 0. \end{array}\, \text{and}\, f_{2}(y)=\{\begin{array}{ll} 0 & \text{if}\, y<0, \\ \dfrac{1}{40}e^{-y/40} & \text{if}\, y\ge 0. \end{array}
+\]
+
+Clearly, the events are independent and hence the joint density function is the product of the individual functions
+
+\[
+f(x,y)=f_{1}(x)f_{2}(y)=\{\begin{array}{ll} 0 & \text{if}\, x<0\, \text{or}\, y<0, \\ \dfrac{1}{600}e^{-x/15}e^{-y/60} & \text{if}\, x,y\ge 0. \end{array}
+\]
+
+We want to find the probability that the combined time $X+Y$ is less than $90$ minutes. In terms of geometry, it means that the region $D$ is in the first quadrant bounded by the line $x+y=90$ (Figure \ref{fig-5-27}).
+
+\rasterfigure{fig-5-27}{fig-5-27.jpg}{The region of integration for a joint probability density function.}{The line x + y = 90 is shown.}
+
+Hence, the probability that $(X,Y)$ is in the region $D$ is
+
+\[
+P(X+Y\le 90)=P((X,Y)\in D)=\iint _{D}f(x,y)dA=\iint _{D}\dfrac{1}{600}e^{-x/15}e^{-y/40}dA.
+\]
+
+Since $x+y=90$ is the same as $y=90-x,$ we have a region of Type I, so
+
+\[
+\begin{array}{rcl} D & = & \{(x,y)|0\le x\le 90,0\le y\le 90-x\}, \\ P(X+Y\le 90) & = & \begin{array}{lc} \dfrac{1}{600} & \int _{x=0}^{x=90}\int _{y=0}^{y=90-x}e^{-x/15}e^{-y/40}dy\ dx \end{array} \\ & = & \begin{array}{lc} \dfrac{1}{600} & \int _{x=0}^{x=90}\int _{y=0}^{y=90-x}e^{-(x/15+y/40)}dy\ dx=0.8328. \end{array} \end{array}
+\]
+
+Thus, there is an $83.28\%$ chance that a customer spends less than an hour and a half at the restaurant.
+\end{solution}
+\end{example}
+
+Another important application in probability that can involve improper double integrals is the calculation of expected values. First we define this concept and then show an example of a calculation.
+
+\begin{definition}
+\boxnumber{}
+In probability theory, we denote the expected values $E(X)$ and $E(Y),$ respectively, as the most likely outcomes of the events. The expected values $E(X)$ and $E(Y)$ are given by
+
+\[
+E(X)=\iint _{S}xf(x,y)dA\, \text{and}\, E(Y)=\iint _{S}yf(x,y)dA,
+\]
+
+where $S$ is the sample space of the random variables $X$ and $Y.$
+\end{definition}
+
+\begin{example}[Finding Expected Value]
+\boxnumber{5.23}
+\label{ex-5-23}
+Find the expected time for the events ‘waiting for a table’ and ‘completing the meal’ in Example \ref{ex-5-22}.
+\begin{solution}
+Using the first quadrant of the rectangular coordinate plane as the sample space, we have improper integrals for $E(X)$ and $E(Y).$ The expected time for a table is
+
+\[
+\begin{array}{rl} E(X) & =\iint _{S}x\dfrac{1}{600}e^{-x/15}e^{-y/40}dA=\dfrac{1}{600}\int _{x=0}^{x=\infty}\, \int _{y=0}^{y=\infty}xe^{-x/15}e^{-y/40}dA \\ & =\dfrac{1}{600}\lim _{(a,b)\to (\infty ,\infty )}\int _{x=0}^{x=a}\, \int _{y=0}^{y=b}xe^{-x/15}e^{-y/40}dx\, dy \\ & =\dfrac{1}{600}\left( \lim _{a\to \infty}\int _{x=0}^{x=a}xe^{-x/15}dx \right) \left( \lim _{b\to \infty}\int _{y=0}^{y=b}e^{-y/40}dy \right) \\ & =\dfrac{1}{600}({(\lim _{a\to \infty}(-15e^{-x/15}(x+15)))|}_{x=0}^{x=a})({(\lim _{b\to \infty}(-40e^{-y/40}))|}_{y=0}^{y=b}) \\ & =\dfrac{1}{600}(\lim _{a\to \infty}(-15e^{-a/15}(x+15)+225))(\lim _{b\to \infty}(-40e^{-b/40}+40)) \\ & =\dfrac{1}{600}(225)(40) \\ & =15. \end{array}
+\]
+
+A similar calculation shows that $E(Y)=40.$ This means that the expected values of the two random events are the average waiting time and the average dining time, respectively.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.16}
+\label{cp-5-16}
+The joint density function for two random variables $X$ and $Y$ is given by
+
+\[
+f(x,y)=\begin{array}{ll} \dfrac{1}{16250}(x^{2}+y^{2}) & \text{if}\, 0\le x\le 15,0\le y\le 10 \\ 0 & \text{otherwise} \end{array}
+\]
+
+Find the probability that $X$ is at most $10$ and $Y$ is at least $5.$
+\begin{solution}
+$\frac{11}{39}\approx 0.282$
+\end{solution}
+\end{exercise}

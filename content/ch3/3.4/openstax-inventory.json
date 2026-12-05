@@ -1,0 +1,341 @@
+{
+  "figures": [
+    "3.11",
+    "3.12",
+    "3.13",
+    "3.14",
+    "3.15",
+    "3.16",
+    "3.17",
+    "3.18",
+    "3.19",
+    "3.20",
+    "3.21",
+    "3.22"
+  ],
+  "definitions": 1,
+  "rules": [],
+  "theorems": [
+    "3.7",
+    "3.8",
+    "3.9"
+  ],
+  "examples": [
+    {
+      "number": "3.14",
+      "title": "Studying Motion Along a Parabola",
+      "has_solution": true
+    },
+    {
+      "number": "3.15",
+      "title": "Finding Components of Acceleration",
+      "has_solution": true
+    },
+    {
+      "number": "3.16",
+      "title": "Motion of a Cannonball",
+      "has_solution": true
+    },
+    {
+      "number": "3.17",
+      "title": "Using Kepler’s Third Law for Nonheliocentric Orbits",
+      "has_solution": true
+    },
+    {
+      "number": "3.18",
+      "title": "Chapter Opener: Halley’s Comet",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "3.14",
+    "3.15",
+    "3.16",
+    "3.17"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "155",
+    "156",
+    "157",
+    "158",
+    "159",
+    "160",
+    "161",
+    "162",
+    "163",
+    "164",
+    "165",
+    "166",
+    "167",
+    "168",
+    "169",
+    "170",
+    "171",
+    "172",
+    "173",
+    "174",
+    "175",
+    "176",
+    "177",
+    "178",
+    "179",
+    "180",
+    "181",
+    "182",
+    "183",
+    "184",
+    "185",
+    "186",
+    "187",
+    "188",
+    "189",
+    "190",
+    "191",
+    "192",
+    "193",
+    "194",
+    "195",
+    "196",
+    "197",
+    "198",
+    "199",
+    "200",
+    "201"
+  ],
+  "exercises_with_answer": [
+    "155",
+    "157",
+    "159",
+    "161",
+    "163",
+    "165",
+    "167",
+    "169",
+    "171",
+    "173",
+    "175",
+    "177",
+    "179",
+    "181",
+    "183",
+    "185",
+    "187",
+    "189",
+    "191",
+    "193",
+    "195",
+    "197",
+    "201"
+  ],
+  "exercises_without_answer": [
+    "156",
+    "158",
+    "160",
+    "162",
+    "164",
+    "166",
+    "168",
+    "170",
+    "172",
+    "174",
+    "176",
+    "178",
+    "180",
+    "182",
+    "184",
+    "186",
+    "188",
+    "190",
+    "192",
+    "194",
+    "196",
+    "198",
+    "199",
+    "200"
+  ],
+  "equations": 58,
+  "inline_math": 262,
+  "images_unnumbered": [
+    "image-3-4-1.jpg",
+    "image-3-4-2.jpg",
+    "image-3-4-3.jpg",
+    "image-3-4-4.jpg",
+    "image-3-4-5.jpg",
+    "image-3-4-6.jpg",
+    "image-3-4-7.jpg"
+  ],
+  "warnings": [
+    "unhandled block <table None []>",
+    "unhandled block <thead None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <th None []>",
+    "unhandled block <th None []>",
+    "unhandled block <th None []>",
+    "unhandled block <tbody None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled note 'Media'",
+    "unhandled note 'Media'",
+    "unhandled note 'Student Project'",
+    "unhandled block <h4 title ['os-subtitle']>",
+    "unhandled block <sub None []>"
+  ],
+  "subsections": [
+    "Motion Vectors in the Plane and in Space",
+    "Components of the Acceleration Vector",
+    "Projectile Motion",
+    "Kepler’s Laws"
+  ],
+  "images": [
+    {
+      "file": "fig-3-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ca5fc8aa08a35dbdbc49a6df6ea243753e94d110",
+      "alt": "This figure is the graph of a curve in the first quadrant. The curve begins on the y axis slightly above y=2 and decreases to the x-axis at x=5. On the curve is a tangent vector labeled “v(1)” and is pointing towards the x-axis.",
+      "openstax_width": "342",
+      "openstax_height": "346"
+    },
+    {
+      "file": "fig-3-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c8c00065cc657a7c4a21135f3df6009756607700",
+      "alt": "This figure represents a curving road. On the road is a car. At the car there are two vectors. The first vector is tangent to the back of the car. The second vector comes out of the front of the car in the direction the car is heading. Both of the vectors are labeled “velocity vectors”.",
+      "openstax_width": "731",
+      "openstax_height": "306"
+    },
+    {
+      "file": "fig-3-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e0a9a3c9aebab8b940ca0b9c46a31e5ff4631353",
+      "alt": "This figure is a car. The path the car is traveling is an increasing curve represented by a dotted line. The center of the car is labeled “tsub0” on the curve. From this point there are two vectors that are orthogonal to each other. The first vector is asubt and the second vector is asubn. In between these two vectors is a vector labeled “a”. It has angle theta between vector a and asubt.",
+      "openstax_width": "561",
+      "openstax_height": "392"
+    },
+    {
+      "file": "fig-3-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ec51230969000cada4faf062e94e2470d3df0ce9",
+      "alt": "This figure has a curve representing the path of a car. The curve decreases and increases. There are two circles along the path The first circle has point A where the curve meets the circle. At point A there are three vectors. The first vector is asubt and is tangent to the curve at A. The second vector is asubr and is orthogonal to vector asubt. In between these vectors is vector a. The second circle has point B where the curve meets the circle. At point A there are three vectors. The first vector is asubt and is tangent to the curve at A. The second vector is asubr and is orthogonal to vector asubt. In between these vectors is vector a.",
+      "openstax_width": "640",
+      "openstax_height": "253"
+    },
+    {
+      "file": "fig-3-15.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b5d463b904634e33acca2b3db5863bc2f25a2e14",
+      "alt": "This figure is a ball falling in a vertical path. The ball is at the top at the initial position. From the ball a vector is drawn vertically downward labeled “acceleration”. The vertical line is labeled “distance”. At the bottom of the line it is labeled “final position”. There is also grass at the bottom of the figure.",
+      "openstax_width": "439",
+      "openstax_height": "401"
+    },
+    {
+      "file": "fig-3-16.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b2f4a22ecef03a9bf9ea2481104d466b58c462b2",
+      "alt": "This figure has an upside down parabolic curve representing projectile motion. The figure is labeled “constant horizontal velocity; constant vertical acceleration”. The curve is in the first quadrant beginning and ending on the x-axis. The height of the curve is labeled “H”. The distance on the x-axis is labeled “R”. Angle theta represents the direction of the projectile at the origin. Five points are labeled on the graph with vectors. The vectors are labeled “v” with subscripts representing directions.",
+      "openstax_width": "650",
+      "openstax_height": "352"
+    },
+    {
+      "file": "fig-3-17.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/64487cf58409cc4202e15e24eb300cca01e497f9",
+      "alt": "This figure has a cannon at the edge of a cliff aimed upwards. There is a cannonball coming out of the cannon. The path of the cannonball is an upside down parabola represented with a broken line. The maximum height is labeled with “?”. The height of the cliff is 100 feet.",
+      "openstax_width": "692",
+      "openstax_height": "412"
+    },
+    {
+      "file": "fig-3-18.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3c080e04a28c753207283b8ecd22c89692fd3d4c",
+      "alt": "This figure is an elliptical curve labeled “planets orbit”. The sun is represented towards the left inside the ellipse, at a focal point. Along the ellipse there are points A,B,C,D,E,F. There are line segments from the sun to each point.",
+      "openstax_width": "417",
+      "openstax_height": "345"
+    },
+    {
+      "file": "fig-3-19.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6756f46ac04f668ec598f56da9638738c70665c8",
+      "alt": "This figure is an ellipse with a circle to the left on the inside at a focal point. The circle represents the sun. On the ellipse is a smaller circle representing Earth. The line segment drawn between the circles is labeled “gravitational force”.",
+      "openstax_width": "378",
+      "openstax_height": "286"
+    },
+    {
+      "file": "image-3-4-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5930ad06dff77b8b282d4105860e3f5cd3f6a0f5",
+      "alt": "This is a picture of Halley’s Comet. It is a bright ball of light towards the right of the picture with a tail of trailing light. There are also stars throughout the picture.",
+      "openstax_width": "325",
+      "openstax_height": "246"
+    },
+    {
+      "file": "fig-3-20.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7614c075b8abafef3ca13e9c6bbd8fc1ee21045a",
+      "alt": "This figure has two graphics. The first is a circle with a car on the circle. The circle is labeled “overhead view”. From the car there is a vector labeled “v” tangent to the circle. There is also a vector towards the center from the car labeled “a”. The second graphic is labeled “front view”. It is the car at an angle. The angle is labeled “theta”. The height of the cars tilt is labeled “h”.",
+      "openstax_width": "709",
+      "openstax_height": "276"
+    },
+    {
+      "file": "fig-3-21.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1a132c5a327d72a33ccbb1c0eeb5de7fe3feccb0",
+      "alt": "This figure is the front of a car tilted to the left. The angle of the tilt is theta. From the center of the car are three vectors. The first vector is labeled “N” and is coming out of the top of the car perpendicular to the car. The second vector is coming out of the bottom of the car labeled “mg”. The third vector is labeled “f” and is coming out of the side of the car, orthogonal to “N”.",
+      "openstax_width": "334",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-3-22.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b6bb4211eb2629884503905afacf46a37eb88d2f",
+      "alt": "This figure has two graphics. The first is a picture of a raceway. There are cars on the track and fans in the stands. The second graphic is an oval drawing of a raceway. The inner radius of a curve is labeled “211 ft” and the width of the radius is labeled “40 ft”.",
+      "openstax_width": "900",
+      "openstax_height": "304"
+    },
+    {
+      "file": "image-3-4-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a4ed256e248f0f00ce9bac422ec04d89359aa354",
+      "alt": "This figure is a curve in the xy plane. The curve begins in the fourth quadrant towards the y-axis, intersects below 0 to the x axis, then bends around to intersect the positive y-axis and increasing through the first quadrant.",
+      "openstax_width": "454",
+      "openstax_height": "273"
+    },
+    {
+      "file": "image-3-4-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f67f2bfe5742fb19425b26c96dc32e41cfd05d8a",
+      "alt": "This figure is a curve in 3 dimensions. It is inside of a box. The box represents an octant. The curve begins in the bottom of the box, from the lower left, and bends through the box to the other side, in the lower right.",
+      "openstax_width": "460",
+      "openstax_height": "427"
+    },
+    {
+      "file": "image-3-4-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f54ea99a963baf485dfbfa7beb1ddc04f3e2da7e",
+      "alt": "This figure is a curve in the first octant. It is semicircles connected representing humps. It begins at the origin and touches the x axis at 4pi, and 8pi.",
+      "openstax_width": "417",
+      "openstax_height": "273"
+    },
+    {
+      "file": "image-3-4-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/28f6610abee683431cc3f1f6d95505d806ac2a28",
+      "alt": "This figure is a curve in 3 dimensions. It is inside of a box. The box represents an octant. The curve is connected in the box, from the lower left, and bends through the box to the upper right.",
+      "openstax_width": "398",
+      "openstax_height": "387"
+    },
+    {
+      "file": "image-3-4-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/97dda6a5666738239bfc804c76a103ab939385b0",
+      "alt": "This figure is a curve in the fourth quadrant. The curve is decreasing. It begins at the origin and decreases into the fourth quadrant. Answer the following questions.",
+      "openstax_width": "462",
+      "openstax_height": "346"
+    },
+    {
+      "file": "image-3-4-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8a9c773220896ae10e0a57dee0567460b9b08162",
+      "alt": "This figure is a curve in 3 dimensions. It is inside of a box. The box represents an octant. The curve begins in the bottom of the box, from the lower left, and bends through the box to the other side, in the upper left.",
+      "openstax_width": "413",
+      "openstax_height": "504"
+    }
+  ],
+  "answers_found": 27,
+  "unmapped_mathml": []
+}

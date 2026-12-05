@@ -1,0 +1,26 @@
+%---
+% chapter: 6
+% section: 4
+% subsection: 1
+% title: Extending the Fundamental Theorem of Calculus
+%---
+% Source: OpenStax Calculus Volume 3, section 6.4, https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall that the Fundamental Theorem of Calculus says that
+
+\[
+\int _{a}^{b}F'(x)dx=F(b)-F(a).
+\]
+
+As a geometric statement, this equation says that the integral over the region below the graph of $F'(x)$ and above the line segment $[a,b]$ depends only on the value of \emph{F} at the endpoints \emph{a} and \emph{b} of that segment. Since the numbers \emph{a} and \emph{b} are the boundary of the line segment $[a,b],$ the theorem says we can calculate integral $\int _{a}^{b}F'(x)dx$ based on information about the boundary of line segment $[a,b]$ (Figure \ref{fig-6-32}). The same idea is true of the Fundamental Theorem for Line Integrals:
+
+\[
+\int _{C}{\nabla}f\cdot d\mathbf{\text{r}}=f(\mathbf{\text{r}}(b))-f(\mathbf{\text{r}}(a)).
+\]
+
+When we have a potential function (an “antiderivative”), we can calculate the line integral based solely on information about the boundary of curve \emph{C}.
+
+\rasterfigure{fig-6-32}{fig-6-32.jpg}{The Fundamental Theorem of Calculus says that the integral over line segment $[a,b]$ depends only on the values of the antiderivative at the endpoints of $[a,b].$}{A graph in quadrant 1 of a generic function f(x). It is an increasing concave up function for the first quarter, an increasing concave down function for the second quarter, a decreasing concave down function for the third quarter, and an increasing concave down function for the last quarter. In the second quarter, a point a is marked on the x axis, and in the third quarter, a point b is marked on the x axis. The area under the curve and between a and b is shaded. This area is labeled the integral from a to b of f(x) dx.}
+
+\textbf{Green’s theorem} takes this idea and extends it to calculating double integrals. Green’s theorem says that we can calculate a double integral over region \emph{D} based solely on information about the boundary of \emph{D}. Green’s theorem also says we can calculate a line integral over a simple closed curve \emph{C} based solely on information about the region that \emph{C} encloses. In particular, Green’s theorem connects a double integral over region \emph{D} to a line integral around the boundary of \emph{D}.

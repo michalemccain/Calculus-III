@@ -1,0 +1,146 @@
+%---
+% chapter: 1
+% section: 5
+% subsection: 3
+% title: Hyperbolas
+%---
+% Source: OpenStax Calculus Volume 3, section 1.5, https://openstax.org/books/calculus-volume-3/pages/1-5-conic-sections
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+A hyperbola can also be defined in terms of distances. In the case of a hyperbola, there are two foci and two directrices. Hyperbolas also have two asymptotes.
+
+\begin{definition}
+\boxnumber{}
+A hyperbola is the set of all points where the difference between their distances from two fixed points (the foci) is constant.
+\end{definition}
+
+A graph of a typical hyperbola appears as follows.
+
+\rasterfigure{fig-1-51}{fig-1-51.jpg}{A typical hyperbola in which the difference of the distances from any point on the ellipse to the foci is constant. The transverse axis is also called the major axis, and the conjugate axis is also called the minor axis.}{A hyperbola is drawn with center at the origin. The vertices are at (a, 0) and (−a, 0); the foci are labeled F1 and F2 and are at (c, 0) and (−c, 0). The asymptotes are drawn, and lines are drawn from the vertices to the asymptotes; the intersections of these lines are connected by other lines to make a rectangle; the shorter axis is called the conjugate axis and the larger axis is called the transverse axis. The distance from the x axis to either line forming the rectangle is b.}
+
+The derivation of the equation of a hyperbola in standard form is virtually identical to that of an ellipse. One slight hitch lies in the definition: The difference between two numbers is always positive. Let \emph{P} be a point on the hyperbola with coordinates $(x,y).$ Then the definition of the hyperbola gives $|d(P,F_{1})-d(P,F_{2})|=\text{constant}.$ To simplify the derivation, assume that \emph{P} is on the right branch of the hyperbola, so the absolute value bars drop. If it is on the left branch, then the subtraction is reversed. The vertex of the right branch has coordinates $(a,0),$ so
+
+\[
+d(P,F_{1})-d(P,F_{2})=(c+a)-(c-a)=2a.
+\]
+
+This equation is therefore true for any point on the hyperbola. Returning to the coordinates $(x,y)$ for \emph{P}:
+
+\[
+\begin{array}{rll} d(P,F_{1})-d(P,F_{2}) & = & 2a \\ \sqrt{{(x+c)}^{2}+y^{2}}-\sqrt{{(x-c)}^{2}+y^{2}} & = & 2a. \end{array}
+\]
+
+Add the second radical from both sides and square both sides:
+
+\[
+\begin{array}{rll} \sqrt{{(x-c)}^{2}+y^{2}} & = & 2a+\sqrt{{(x+c)}^{2}+y^{2}} \\ {(x-c)}^{2}+y^{2} & = & 4a^{2}+4a\sqrt{{(x+c)}^{2}+y^{2}}+{(x+c)}^{2}+y^{2} \\ x^{2}-2cx+c^{2}+y^{2} & = & 4a^{2}+4a\sqrt{{(x+c)}^{2}+y^{2}}+x^{2}+2cx+c^{2}+y^{2} \\ -2cx & = & 4a^{2}+4a\sqrt{{(x+c)}^{2}+y^{2}}+2cx. \end{array}
+\]
+
+Now isolate the radical on the right-hand side and square again:
+
+\[
+\begin{array}{rll} -2cx & = & 4a^{2}+4a\sqrt{{(x+c)}^{2}+y^{2}}+2cx \\ 4a\sqrt{{(x+c)}^{2}+y^{2}} & = & -4a^{2}-4cx \\ \sqrt{{(x+c)}^{2}+y^{2}} & = & -a-\dfrac{cx}{a} \\ {(x+c)}^{2}+y^{2} & = & a^{2}+2cx+\dfrac{c^{2}x^{2}}{a^{2}} \\ x^{2}+2cx+c^{2}+y^{2} & = & a^{2}+2cx+\dfrac{c^{2}x^{2}}{a^{2}} \\ x^{2}+c^{2}+y^{2} & = & a^{2}+\dfrac{c^{2}x^{2}}{a^{2}}. \end{array}
+\]
+
+Isolate the variables on the left-hand side of the equation and the constants on the right-hand side:
+
+\[
+\begin{array}{rll} x^{2}-\dfrac{c^{2}x^{2}}{a^{2}}+y^{2} & = & a^{2}-c^{2} \\ \dfrac{(a^{2}-c^{2})x^{2}}{a^{2}}+y^{2} & = & a^{2}-c^{2}. \end{array}
+\]
+
+Finally, divide both sides by $a^{2}-c^{2}.$ This gives the equation
+
+\[
+\dfrac{x^{2}}{a^{2}}+\dfrac{y^{2}}{a^{2}-c^{2}}=1.
+\]
+
+We now define \emph{b} so that $b^{2}=c^{2}-a^{2}.$ This is possible because $c>a.$ Therefore the equation of the hyperbola becomes
+
+\[
+\dfrac{x^{2}}{a^{2}}-\dfrac{y^{2}}{b^{2}}=1.
+\]
+
+Finally, if the center of the hyperbola is moved from the origin to the point $(h,k),$ we have the following standard form of a hyperbola.
+
+\begin{theorem}[Equation of a Hyperbola in Standard Form]
+\boxnumber{1.10}
+\label{thm-1-10}
+Consider the hyperbola with center $(h,k),$ a horizontal major axis, and a vertical minor axis. Then the equation of this hyperbola is
+
+\[
+\dfrac{{(x-h)}^{2}}{a^{2}}-\dfrac{{(y-k)}^{2}}{b^{2}}=1
+\]
+
+and the foci are located at $(h\pm c,k),$ where $c^{2}=a^{2}+b^{2}.$ The equations of the asymptotes are given by $y=k\pm \frac{b}{a}(x-h).$ The equations of the directrices are
+
+\[
+x=h\pm \dfrac{a^{2}}{\sqrt{a^{2}+b^{2}}}=h\pm \dfrac{a^{2}}{c}.
+\]
+
+If the major axis is vertical, then the equation of the hyperbola becomes
+
+\[
+\dfrac{{(y-k)}^{2}}{a^{2}}-\dfrac{{(x-h)}^{2}}{b^{2}}=1
+\]
+
+and the foci are located at $(h,k\pm c),$ where $c^{2}=a^{2}+b^{2}.$ The equations of the asymptotes are given by $y=k\pm \frac{a}{b}(x-h).$ The equations of the directrices are
+
+\[
+y=k\pm \dfrac{a^{2}}{\sqrt{a^{2}+b^{2}}}=k\pm \dfrac{a^{2}}{c}.
+\]
+\end{theorem}
+
+If the major axis (transverse axis) is horizontal, then the hyperbola is called horizontal, and if the major axis is vertical then the hyperbola is called vertical. The equation of a hyperbola is in general form if it is in the form $Ax^{2}+By^{2}+Cx+Dy+E=0,$ where \emph{A} and \emph{B} have opposite signs. In order to convert the equation from general to standard form, use the method of completing the square.
+
+\begin{example}[Finding the Standard Form of a Hyperbola]
+\boxnumber{1.21}
+\label{ex-1-21}
+Put the equation $9x^{2}-16y^{2}+36x+32y-124=0$ into standard form and graph the resulting hyperbola. What are the equations of the asymptotes?
+\begin{solution}
+First add 124 to both sides of the equation:
+
+\[
+9x^{2}-16y^{2}+36x+32y=124.
+\]
+
+Next group the \emph{x} terms together and the \emph{y} terms together, then factor out the common factors:
+
+\[
+\begin{array}{rll} (9x^{2}+36x)-(16y^{2}-32y) & = & 124 \\ 9(x^{2}+4x)-16(y^{2}-2y) & = & 124. \end{array}
+\]
+
+We need to determine the constant that, when added inside each set of parentheses, results in a perfect square. In the first set of parentheses, take half the coefficient of \emph{x} and square it. This gives ${\left( \frac{4}{2} \right) }^{2}=4.$ In the second set of parentheses, take half the coefficient of \emph{y} and square it. This gives ${\left( \frac{-2}{2} \right) }^{2}=1.$ Add these inside each pair of parentheses. Since the first set of parentheses has a 9 in front, we are actually adding 36 to the left-hand side. Similarly, we are subtracting 16 from the second set of parentheses. Therefore the equation becomes
+
+\[
+\begin{array}{l} 9(x^{2}+4x+4)-16(y^{2}-2y+1)=124+36-16 \\ 9(x^{2}+4x+4)-16(y^{2}-2y+1)=144. \end{array}
+\]
+
+Next factor both sets of parentheses and divide by 144:
+
+\[
+\begin{array}{rll} 9{(x+2)}^{2}-16{(y-1)}^{2} & = & 144 \\ \dfrac{9{(x+2)}^{2}}{144}-\dfrac{16{(y-1)}^{2}}{144} & = & 1 \\ \dfrac{{(x+2)}^{2}}{16}-\dfrac{{(y-1)}^{2}}{9} & = & 1. \end{array}
+\]
+
+The equation is now in standard form. Comparing this to \href{https://openstax.org/books/calculus-volume-3/pages/1-5-conic-sections#fs-id1167793379067}{Equation 1.15} gives $h=-2,$ $k=1,$ $a=4,$ and $b=3.$ This is a horizontal hyperbola with center at $(-2,1)$ and asymptotes given by the equations $y=1\pm \frac{3}{4}(x+2).$ The graph of this hyperbola appears in the following figure.
+
+\rasterfigure{fig-1-52}{fig-1-52.jpg}{Graph of the hyperbola in Example \ref{ex-1-21}.}{A hyperbola is drawn with equation 9x2 − 16y2 + 36x + 32y – 124 = 0. It has center at (−2, 1), and the hyperbolas are open to the left and right.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.20}
+\label{cp-1-20}
+Put the equation $4y^{2}-9x^{2}+16y+18x-29=0$ into standard form and graph the resulting hyperbola. What are the equations of the asymptotes?
+\begin{solution}
+$\frac{{(y+2)}^{2}}{9}-\frac{{(x-1)}^{2}}{4}=1.$ This is a vertical hyperbola. Asymptotes $y=-2\pm \frac{3}{2}(x-1).$
+
+\rasterimage{image-1-5-4.jpg}{A hyperbola is drawn with equation 4y2 – 9x2 + 16x + 18y – 29 = 0. It has center at (1, −2), and the hyperbolas are open to the top and bottom.}
+\end{solution}
+\end{exercise}
+
+Hyperbolas also have interesting reflective properties. A ray directed toward one focus of a hyperbola is reflected by a hyperbolic mirror toward the other focus. This concept is illustrated in the following figure.
+
+\rasterfigure{fig-1-53}{fig-1-53.jpg}{A hyperbolic mirror used to collect light from distant stars.}{A hyperbola is drawn that is open to the right and left. There is a ray pointing to a point on the right hyperbola marked “Light from star.” It hits a “Mirror surface” and bounces to the focus on the other side of the hyperbola. There is dashed line from where the point hits the mirror surface to the focus on that side of the hyperbola.}
+
+This property of the hyperbola has important applications. It is used in radio direction finding (since the difference in signals from two towers is constant along hyperbolas), and in the construction of mirrors inside telescopes (to reflect light coming from the parabolic mirror to the eyepiece). Another interesting fact about hyperbolas is that for a comet entering the solar system, if the speed is great enough to escape the Sun’s gravitational pull, then the path that the comet takes as it passes through the solar system is hyperbolic.

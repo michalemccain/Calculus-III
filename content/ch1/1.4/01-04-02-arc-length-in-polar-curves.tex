@@ -1,0 +1,81 @@
+%---
+% chapter: 1
+% section: 4
+% subsection: 2
+% title: Arc Length in Polar Curves
+%---
+% Source: OpenStax Calculus Volume 3, section 1.4, https://openstax.org/books/calculus-volume-3/pages/1-4-area-and-arc-length-in-polar-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Here we derive a formula for the arc length of a curve defined in polar coordinates.
+
+In rectangular coordinates, the arc length of a parameterized curve $(x(t),y(t))$ for $a\le t\le b$ is given by
+
+\[
+L=\int _{a}^{b}\sqrt{{\left( \dfrac{dx}{dt} \right) }^{2}+{\left( \dfrac{dy}{dt} \right) }^{2}}dt.
+\]
+
+In polar coordinates we define the curve by the equation $r=f(\theta ),$ where $\alpha \le \theta \le \beta .$ In order to adapt the arc length formula for a polar curve, we use the equations
+
+\[
+x=r\, \cos \, \theta =f(\theta )\, \cos \, \theta \, \text{and}\, y=r\, \sin \, \theta =f(\theta )\, \sin \, \theta ,
+\]
+
+and we replace the parameter \emph{t} by $\theta .$ Then
+
+\[
+\begin{array}{l} \dfrac{dx}{d\theta}=f'(\theta )\, \cos \, \theta -f(\theta )\, \sin \, \theta \\ \dfrac{dy}{d\theta}=f'(\theta )\, \sin \, \theta +f(\theta )\, \cos \, \theta . \end{array}
+\]
+
+We replace $dt$ by $d\theta ,$ and the lower and upper limits of integration are $\alpha$ and $\beta ,$ respectively. Then the arc length formula becomes
+
+\[
+\begin{array}{rl} L & =\int _{a}^{b}\sqrt{{\left( \dfrac{dx}{dt} \right) }^{2}+{\left( \dfrac{dy}{dt} \right) }^{2}}dt \\ & =\int _{\alpha}^{\beta}\sqrt{{\left( \dfrac{dx}{d\theta} \right) }^{2}+{\left( \dfrac{dy}{d\theta} \right) }^{2}}d\theta \\ & =\int _{\alpha}^{\beta}\sqrt{{(f'(\theta )\, \cos \, \theta -f(\theta )\, \sin \, \theta )}^{2}+{(f'(\theta )\, \sin \, \theta +f(\theta )\, \cos \, \theta )}^{2}}d\theta \\ & =\int _{\alpha}^{\beta}\sqrt{{(f'(\theta ))}^{2}({\cos }^{2}\theta +{\sin }^{2}\theta )+{(f(\theta ))}^{2}({\cos }^{2}\theta +{\sin }^{2}\theta )}d\theta \\ & =\int _{\alpha}^{\beta}\sqrt{{(f'(\theta ))}^{2}+{(f(\theta ))}^{2}}d\theta \\ & =\int _{\alpha}^{\beta}\sqrt{r^{2}+{\left( \dfrac{dr}{d\theta} \right) }^{2}}d\theta . \end{array}
+\]
+
+This gives us the following theorem.
+
+\begin{theorem}[Arc Length of a Curve Defined by a Polar Function]
+\boxnumber{1.7}
+\label{thm-1-7}
+Let $f$ be a function whose derivative is continuous on an interval $\alpha \le \theta \le \beta .$ The length of the graph of $r=f(\theta )$ from $\theta =\alpha$ to $\theta =\beta$ is
+
+\[
+L=\int _{\alpha}^{\beta}\sqrt{{[f(\theta )]}^{2}+{[f'(\theta )]}^{2}}d\theta =\int _{\alpha}^{\beta}\sqrt{r^{2}+{\left( \dfrac{dr}{d\theta} \right) }^{2}}d\theta .
+\]
+\end{theorem}
+
+\begin{example}[Finding the Arc Length of a Polar Curve]
+\boxnumber{1.18}
+\label{ex-1-18}
+Find the arc length of the cardioid $r=2+2\, \cos \, \theta .$
+\begin{solution}
+When $\theta =0,r=2+2\, \cos \, 0=4.$ Furthermore, as $\theta$ goes from $0$ to $2{\pi},$ the cardioid is traced out exactly once. Therefore these are the limits of integration. Using $f(\theta )=2+2\, \cos \, \theta ,$ $\alpha =0,$ and $\beta =2{\pi},$ \href{https://openstax.org/books/calculus-volume-3/pages/1-4-area-and-arc-length-in-polar-coordinates#fs-id1167793300660}{Equation 1.10} becomes
+
+\[
+\begin{array}{rl} L & =\int _{\alpha}^{\beta}\sqrt{{[f(\theta )]}^{2}+{[f'(\theta )]}^{2}}\, d\theta \\ & =\int _{0}^{2\pi}\sqrt{{[2+2\, \cos \, \theta ]}^{2}+{[-2\, \sin \, \theta ]}^{2}}\, d\theta \\ & =\int _{0}^{2\pi}\sqrt{4+8\, \cos \, \theta +4\, {\cos }^{2}\, \theta +4\, {\sin }^{2}\, \theta}\, d\theta \\ & =\int _{0}^{2\pi}\sqrt{4+8\, \cos \, \theta +4({\cos }^{2}\, \theta +{\sin }^{2}\, \theta )}\, d\theta \\ & =\int _{0}^{2\pi}\sqrt{8+8\, \cos \, \theta}\, d\theta \\ & =2\int _{0}^{2\pi}\sqrt{2+2\, \cos \, \theta}\, d\theta . \end{array}
+\]
+
+Next, using the identity $\cos (2\alpha )=2\, {\cos }^{2}\alpha -1,$ add 1 to both sides and multiply by 2. This gives $2+2\, \cos (2\alpha )=4\, {\cos }^{2}\alpha .$ Substituting $\alpha =\theta /2$ gives $2+2\, \cos \, \theta =4\, {\cos }^{2}(\theta /2),$ so the integral becomes
+
+\[
+\begin{array}{rl} L & =2\int _{0}^{2\pi}\sqrt{2+2\, \cos \, \theta}d\theta \\ & =2\int _{0}^{2\pi}\sqrt{4\, {\cos }^{2}\left( \dfrac{\theta}{2} \right)}d\theta \\ & =2\int _{0}^{2\pi}2\left| \cos \left( \dfrac{\theta}{2} \right) \right| d\theta . \end{array}
+\]
+
+The absolute value is necessary because the cosine is negative for some values in its domain. To resolve this issue, change the limits from $0$ to $\pi$ and double the answer. This strategy works because cosine is positive between $0$ and $\frac{\pi}{2}.$ Thus,
+
+\[
+\begin{array}{rl} L & =4\int _{0}^{2\pi}\left| \cos \left( \dfrac{\theta}{2} \right) \right| d\theta \\ & =8\int _{0}^{\pi}\cos \left( \dfrac{\theta}{2} \right) \, d\theta \\ & =8{(2\, \sin \left( \dfrac{\theta}{2} \right) )}_{0}^{\pi} \\ & =16. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.17}
+\label{cp-1-17}
+Find the total arc length of $r=3\, \sin \, \theta .$
+\begin{solution}
+$s=3\pi$
+\end{solution}
+\end{exercise}

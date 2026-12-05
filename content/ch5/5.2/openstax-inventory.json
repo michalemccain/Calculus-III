@@ -1,0 +1,479 @@
+{
+  "figures": [
+    "5.12",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.16",
+    "5.17",
+    "5.18",
+    "5.19",
+    "5.20",
+    "5.21",
+    "5.22",
+    "5.23",
+    "5.24",
+    "5.25",
+    "5.26",
+    "5.27"
+  ],
+  "definitions": 6,
+  "rules": [],
+  "theorems": [
+    "5.3",
+    "5.4",
+    "5.5",
+    "5.6",
+    "5.7"
+  ],
+  "examples": [
+    {
+      "number": "5.11",
+      "title": "Describing a Region as Type I and Also as Type II",
+      "has_solution": true
+    },
+    {
+      "number": "5.12",
+      "title": "Evaluating an Iterated Integral over a Type I Region",
+      "has_solution": true
+    },
+    {
+      "number": "5.13",
+      "title": "Evaluating an Iterated Integral over a Type II Region",
+      "has_solution": true
+    },
+    {
+      "number": "5.14",
+      "title": "Decomposing Regions",
+      "has_solution": true
+    },
+    {
+      "number": "5.15",
+      "title": "Changing the Order of Integration",
+      "has_solution": true
+    },
+    {
+      "number": "5.16",
+      "title": "Evaluating an Iterated Integral by Reversing the Order of Integration",
+      "has_solution": true
+    },
+    {
+      "number": "5.17",
+      "title": "Finding the Volume of a Tetrahedron",
+      "has_solution": true
+    },
+    {
+      "number": "5.18",
+      "title": "Finding the Area of a Region",
+      "has_solution": true
+    },
+    {
+      "number": "5.19",
+      "title": "Finding an Average Value",
+      "has_solution": true
+    },
+    {
+      "number": "5.20",
+      "title": "Evaluating a Double Improper Integral",
+      "has_solution": true
+    },
+    {
+      "number": "5.21",
+      "title": "Evaluating a Double Improper Integral",
+      "has_solution": true
+    },
+    {
+      "number": "5.22",
+      "title": "Application to Probability",
+      "has_solution": true
+    },
+    {
+      "number": "5.23",
+      "title": "Finding Expected Value",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "5.7",
+    "5.8",
+    "5.9",
+    "5.10",
+    "5.11",
+    "5.12",
+    "5.13",
+    "5.14",
+    "5.15",
+    "5.16"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100",
+    "101",
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "111",
+    "112",
+    "113",
+    "114",
+    "115",
+    "116",
+    "117",
+    "118",
+    "119",
+    "120",
+    "121"
+  ],
+  "exercises_with_answer": [
+    "61",
+    "63",
+    "65",
+    "67",
+    "69",
+    "71",
+    "73",
+    "75",
+    "77",
+    "79",
+    "81",
+    "83",
+    "85",
+    "87",
+    "89",
+    "91",
+    "93",
+    "95",
+    "97",
+    "99",
+    "101",
+    "103",
+    "105",
+    "109",
+    "111",
+    "113",
+    "115",
+    "117",
+    "119"
+  ],
+  "exercises_without_answer": [
+    "60",
+    "62",
+    "64",
+    "66",
+    "68",
+    "70",
+    "72",
+    "74",
+    "76",
+    "78",
+    "80",
+    "82",
+    "84",
+    "86",
+    "88",
+    "90",
+    "92",
+    "94",
+    "96",
+    "98",
+    "100",
+    "102",
+    "104",
+    "106",
+    "107",
+    "108",
+    "110",
+    "112",
+    "114",
+    "116",
+    "118",
+    "120",
+    "121"
+  ],
+  "equations": 39,
+  "inline_math": 566,
+  "images_unnumbered": [
+    "image-5-2-1.jpg",
+    "image-5-2-2.jpg",
+    "image-5-2-3.jpg",
+    "image-5-2-4.jpg",
+    "image-5-2-5.jpg",
+    "image-5-2-6.jpg",
+    "image-5-2-7.jpg",
+    "image-5-2-8.jpg",
+    "image-5-2-9.jpg",
+    "image-5-2-10.jpg",
+    "image-5-2-11.jpg",
+    "image-5-2-12.jpg",
+    "image-5-2-13.jpg",
+    "image-5-2-14.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "General Regions of Integration",
+    "Double Integrals over Nonrectangular Regions",
+    "Changing the Order of Integration",
+    "Calculating Volumes, Areas, and Average Values",
+    "Improper Double Integrals"
+  ],
+  "images": [
+    {
+      "file": "fig-5-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/25d71efc69dba9e3665e5141cb0147a6641e6785",
+      "alt": "A rectangle R with a shape D inside of it. Inside D, there is a point labeled g(x, y) = f(x, y). Outside D but still inside R, there is a point labeled g(x, y) = 0.",
+      "openstax_width": "417",
+      "openstax_height": "310"
+    },
+    {
+      "file": "fig-5-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/394f8146fd4edafc28bd2c3d7d344b538c16081e",
+      "alt": "The graphs showing a region marked D. In all instances, between a and b, there is a shape that is defined by two functions g1(x) and g2(x). In one instance, the two functions do not touch; in another instance, they touch at the end point a, and in the last instance they touch at both end points.",
+      "openstax_width": "963",
+      "openstax_height": "274"
+    },
+    {
+      "file": "fig-5-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b6117cb7aea9285cdd8e57681ad0858dfbe1318a",
+      "alt": "The graphs show a region marked D. In all instances, between c and d, there is a shape that is defined by two vertically oriented functions x = h1(y) and x = h2(y). In one instance, the two functions do not touch; in the other instance, they touch at the end point c.",
+      "openstax_width": "665",
+      "openstax_height": "310"
+    },
+    {
+      "file": "fig-5-15.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cffe0a268fa743d2a34177dfd906933f722ac06a",
+      "alt": "The region D is drawn between two functions, namely, y = the square root of x and y = x3.",
+      "openstax_width": "503",
+      "openstax_height": "277"
+    },
+    {
+      "file": "fig-5-16.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6a2e926832ff844811b20b6c8d2a8d87aa2d8c58",
+      "alt": "A triangle marked D drawn with lines y = 1/2 x and y = 1, with vertices (0, 0), (2, 1), and (0, 1). Here, there is a pair of red arrows reaching vertically from one edge to the other.",
+      "openstax_width": "251",
+      "openstax_height": "160"
+    },
+    {
+      "file": "fig-5-17.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ca9e412e810766f3b1b45578f2cb8b74ac1f0655",
+      "alt": "A triangle marked D drawn with lines x = 2y and y = 1, with vertices (0, 0), (2, 1), and (0, 1). Here there is a pair of red arrows reaching horizontally from one edge to the other.",
+      "openstax_width": "229",
+      "openstax_height": "160"
+    },
+    {
+      "file": "fig-5-18.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9867840d2d68468f48308f6bee65b2fdfccbd601",
+      "alt": "This figure consists of two figures labeled a and b. In figure a, a region is bounded by y = the square root of the quantity (x + 3), y = the negative of the square root of the quantity (x + 3), and y = x minus 3, which has points of intersection (6, 3), (1, negative 2), and (0, negative 3). There are vertical lines in the shape, and it is noted that this is a type I region: integrate first with respect to y. In figure b, a region is bounded by x = y2 minus 3 and x = y + 3, which has points of intersection (6, 3), (1, negative 2), and (0, negative 3). There are horizontal lines in the shape, and it is noted that this is a type II region: integrate first with respect to x.",
+      "openstax_width": "891",
+      "openstax_height": "372"
+    },
+    {
+      "file": "fig-5-19.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/798e9fa26a64e08d297c993bf7be4406f53049a2",
+      "alt": "A complicated shape enclosed by the lines y = (x + 2) squared, x = 16y minus y cubed, x = negative 2, and y = negative 4. This graph has intersection points (0, 4), (negative 2, 0), (0, negative 4), and (negative 2, negative 4).",
+      "openstax_width": "342",
+      "openstax_height": "347"
+    },
+    {
+      "file": "fig-5-20.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/62eea1432292bd0925bb430eb6a51076d2c31ce5",
+      "alt": "The same complicated shape enclosed by the lines y = (x + 2) squared, x = 16y minus y cubed, x = negative 2, and y = negative 4. This graph has intersection points (0, 4), (negative 2, 0), (0, negative 4), and (negative 2, negative 4). The area in the first quadrant is marked as D2 and a Type II region. The region in the second quadrant is marked as D1 and is a Type I region. The region in the third quadrant is marked as D3 and is a Type II region.",
+      "openstax_width": "342",
+      "openstax_height": "347"
+    },
+    {
+      "file": "fig-5-21.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/639d08877095dc2e0cf44d5bd5fe3df57edf07ae",
+      "alt": "This figure consists of two figures labeled Type I and Type II. In the Type I figure, a curve is given as y = 2 minus x squared, which forms a shape with the x and y axes. There is a vertical line with arrows on the end of it within this shape. In the Type II figure, a curve is given as x = the square root of the quantity (2 minus y), which forms a shape with the x and y axes. There is a horizontal line with arrows on the end of it within this shape.",
+      "openstax_width": "560",
+      "openstax_height": "278"
+    },
+    {
+      "file": "fig-5-22.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1f04a97ce3c6044143c36f4946fd5c64bfade1fc",
+      "alt": "The line y = 1 minus x is drawn, and it is also marked as x = 1 minus y. There is a shaded region around x = 0 that comes from the y axis, which projects down to make a shaded region marked y = 0 from the x axis.",
+      "openstax_width": "262",
+      "openstax_height": "240"
+    },
+    {
+      "file": "fig-5-23.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e823684630829c105630b33d7f043d53943f3836",
+      "alt": "This figure shows a tetrahedron bounded by x = 0, y = 0, z = 0, and 2x + 3y = 6 (or z = 6 minus 2x minus 3y).",
+      "openstax_width": "845",
+      "openstax_height": "461"
+    },
+    {
+      "file": "fig-5-24.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5b0fa90022dd3d69f2da5c5a109049b4ca005007",
+      "alt": "The line y = 2 x (also marked x = y/2) is shown, as is y = x squared (also marked x = the square root of y). There are vertical and horizontal shadings giving for small stretch of this region, denoting that it can be treated as a Type I or Type II area.",
+      "openstax_width": "231",
+      "openstax_height": "315"
+    },
+    {
+      "file": "fig-5-25.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ae17410e9bf4a1c9e868f417937d0e3e78985b6d",
+      "alt": "The lines x = y and x = the square root of y bound a shaded region. There are horizontal dashed lines marked throughout the region.",
+      "openstax_width": "380",
+      "openstax_height": "385"
+    },
+    {
+      "file": "fig-5-26.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1a69b00ab3c874a737f10f99b7addfb93ed27363",
+      "alt": "The line y = x is shown, as is y = the square root of x.",
+      "openstax_width": "454",
+      "openstax_height": "460"
+    },
+    {
+      "file": "fig-5-27.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b7137238273746d333f19ee7e8f77f35efce95db",
+      "alt": "The line x + y = 90 is shown.",
+      "openstax_width": "456",
+      "openstax_height": "460"
+    },
+    {
+      "file": "image-5-2-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a52540ff13dc7f0a1cdca32b473ad20477345f7a",
+      "alt": "A region is bounded by y = 1 + x cubed, y = x cubed, x = 0, and x = 1.",
+      "openstax_width": "309",
+      "openstax_height": "383"
+    },
+    {
+      "file": "image-5-2-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/180ccf6903b002a57dcf874120be976297eeeebd",
+      "alt": "A region is bounded by y = 1 + sin x, y = sin x, x = 0, and x = pi/2.",
+      "openstax_width": "379",
+      "openstax_height": "383"
+    },
+    {
+      "file": "image-5-2-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f064b8ad672d1b6e8124b17995b1d9d47172eea9",
+      "alt": "A region is bounded by x = negative 1 + y squared and x = the square root of the quantity (1 minus y squared).",
+      "openstax_width": "417",
+      "openstax_height": "497"
+    },
+    {
+      "file": "image-5-2-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/06c3522ebd2c3b74bee389381357bc9079d5214c",
+      "alt": "A region is bounded by x = negative 10 + y, x = 10 minus y, and y = 0.",
+      "openstax_width": "417",
+      "openstax_height": "572"
+    },
+    {
+      "file": "image-5-2-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b83393d548b3f3dd7f175e70d157263c38119f99",
+      "alt": "A region is bounded by x = pi/2, y = 0, and x = negative 1 + y.",
+      "openstax_width": "302",
+      "openstax_height": "314"
+    },
+    {
+      "file": "image-5-2-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/026ca08b92f8905b3ca1528e972331b666adbe19",
+      "alt": "A region is bounded by y = 0 and y = negative 1 + x squared.",
+      "openstax_width": "228",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-5-2-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/68f391d516d6f200f9e5d8c7b884d8d5f9539b08",
+      "alt": "A region is bounded by y = 1 + x to the fifth power, y = 3 minus x squared, and x = 0.",
+      "openstax_width": "309",
+      "openstax_height": "285"
+    },
+    {
+      "file": "image-5-2-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ed0c5eeecb2183350d0e8ebc5b37bdbe2b2f0091",
+      "alt": "A region is bounded by y = cos x, y = 4 + cos x, x = negative 1, and x = 1.",
+      "openstax_width": "338",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-5-2-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/753cba9535c2902bc60f55520783d1502208a95f",
+      "alt": "A region is bounded by y = negative 4 + x squared and y = 4 minus x squared.",
+      "openstax_width": "308",
+      "openstax_height": "209"
+    },
+    {
+      "file": "image-5-2-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/47d7fabf1f6d27dfd736f7f8b0301d42bfa54576",
+      "alt": "A region is bounded by y to the fourth power = 1 minus x and y to the fourth power = 1 + x.",
+      "openstax_width": "247",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-5-2-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/324f544826fe294bedc31d351aff657ab6a40c02",
+      "alt": "A region is bounded by y = sin x, y = x to the fourth power, and x = 0.",
+      "openstax_width": "271",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-5-2-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1f6a72700a45558515bb5cdccd6d4f23d08f1c04",
+      "alt": "A region is bounded by y = cos x, y = x cubed, and x = 0.",
+      "openstax_width": "271",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-5-2-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ab30a21ca7aca518be5f59360abec042dcc7c038",
+      "alt": "An equilateral triangle with additional regions consisting of three arcs of a circle with radius equal to the length of the side of the triangle. These arcs connect two adjacent vertices, and the radius is taken from the opposite vertex.",
+      "openstax_width": "302",
+      "openstax_height": "299"
+    },
+    {
+      "file": "image-5-2-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e08eda3e0cb92fbae76ef642f09a91cedba6cb0b",
+      "alt": "A right triangle with points A, B, and C. Point B has the right angle. There are two lunes drawn from A to B and from B to C with outer diameters AB and AC, respectively, and with the inner boundaries formed by the circumcircle of the triangle ABC.",
+      "openstax_width": "219",
+      "openstax_height": "236"
+    }
+  ],
+  "answers_found": 39,
+  "unmapped_mathml": []
+}

@@ -1,0 +1,116 @@
+/* =====================================================================
+   SITE SETTINGS: the one file to edit for the whole book's look.
+   Change a value here, rebuild (or push a branch for a preview), and
+   every page changes. docs/STYLE-SETTINGS.md explains each line.
+
+   theme.css reads these --set-* values and turns them into the detailed
+   tokens the layout, boxes, controls and figures use. Edit theme.css only
+   for fine-grained tweaks that have no setting here.
+   ===================================================================== */
+
+:root {
+  /* ===== FONTS ===== */
+  --set-font-text:                         "Tinos", "Source Serif 4", "Liberation Serif", "Times New Roman", Times, serif;  /* Body text font (paragraphs, math captions) */
+  --set-font-ui:                           "Source Sans 3", "Helvetica Neue", Helvetica, Arial, sans-serif;  /* Headings, navigation, boxes, buttons */
+  --set-font-size-base:                    18px;  /* Base text size; every rem size scales from it */
+  --set-line-height-text:                  1.22;  /* Line spacing of paragraphs */
+  --set-font-size-h1:                      1.67rem;  /* Page title (h1) size */
+  --set-font-size-h2:                      1.5rem;  /* Subsection heading size */
+  --set-font-size-box-text:                1.05rem;  /* Text size inside Definition/Example/Exercise boxes */
+  --set-font-size-nav:                     0.86rem;  /* Contents sidebar text size */
+
+  /* ===== PAGE COLORS ===== */
+  --set-color-page-bg:                     #ffffff;  /* Page / box body background */
+  --set-color-text:                        #000000;  /* Main text color */
+  --set-color-muted:                       #666666;  /* Gray secondary text */
+  --set-color-heading:                     #005773;  /* Section titles and accents */
+  --set-color-link:                        #454f99;  /* Links */
+  --set-color-link-hover:                  #ff8000;  /* Links on hover */
+  --set-color-hover:                       #ff8000;  /* Hover accent (buttons) */
+  --set-color-rule:                        #d9d9d9;  /* Thin lines and frames */
+  --set-color-focus:                       #004d99;  /* Keyboard focus ring */
+
+  /* ===== HEADER, NAVIGATION, FOOTER ===== */
+  --set-color-header-bg:                   #f7f7f7;  /* Top bar background */
+  --set-color-header-rule:                 #d9d9d9;  /* Top bar bottom line */
+  --set-color-footer-bg:                   #f7f7f7;  /* Footer and callout background */
+  --set-color-nav-current:                 #ededed;  /* Highlight behind the current page in Contents */
+  --set-nav-width:                         16rem;  /* Contents sidebar width */
+  --set-nav-width-mid:                     16rem;  /* Sidebar width on mid-size screens */
+  --set-content-width:                     42rem;  /* Max width of the reading column */
+  --set-header-height:                     3.6rem;  /* Top bar height */
+
+  /* ===== DEFINITION BOX (light brown, always open) ===== */
+  --set-definition-bar:                    #efe3d0;  /* Header bar fill */
+  --set-definition-bar-border:             #e2d2b8;  /* Line under the header bar */
+  --set-definition-label:                  #6b4a2b;  /* "Definition" label text */
+  --set-definition-accent:                 #b08a5e;  /* Thick left accent bar */
+
+  /* ===== EXAMPLE BOX (gray, Show/Hide) ===== */
+  --set-example-bar:                       #e8edf4;  /* Header bar fill */
+  --set-example-label:                     #5b6673;  /* "Example" label text */
+  --set-example-accent:                    #9aa4b0;  /* Thick left accent bar */
+  --set-example-border:                    #d5dbe3;  /* Thin outline */
+  --set-example-divider:                   #dde2e9;  /* Line between problem and solution */
+  --set-example-toggle:                    #1b5fbf;  /* "Show" button text */
+  --set-example-toggle-open:               #b04f00;  /* "Hide" button text */
+  --set-example-toggle-open-hover:         #8a3e00;  /* "Hide" on hover */
+
+  /* ===== EXERCISE + CHECKPOINT BOX (blue, Show Solution / Hide Solution) ===== */
+  --set-exercise-bar:                      #e8ecfb;  /* Header bar fill */
+  --set-exercise-label:                    #3c4a9e;  /* Label text */
+  --set-exercise-accent:                   #5b6fd6;  /* Thick left accent bar */
+  --set-exercise-border:                   #cfd5ee;  /* Thin outline */
+  --set-exercise-divider:                  #d8ddef;  /* Line between problem and answer */
+  --set-exercise-toggle:                   #3c4a9e;  /* "Show Solution" text */
+  --set-exercise-toggle-hover:             #2e3a80;  /* "Show Solution" on hover */
+  --set-exercise-toggle-open:              #3c4a9e;  /* "Hide Solution" text */
+  --set-exercise-toggle-open-hover:        #2e3a80;  /* "Hide Solution" on hover */
+
+  /* ===== OTHER BOXES ===== */
+  --set-theorem-color:                     #00754d;  /* Theorem label color */
+  --set-quickcheck-bg:                     #ededed;  /* Quick Check (interactive checkpoint) background */
+  --set-approach-bg:                       #e7f5ea;  /* "How to Approach" callout fill */
+  --set-approach-border:                   #b4dcbc;  /* "How to Approach" outline */
+  --set-approach-heading:                  #25623a;  /* "How to Approach" heading */
+
+  /* ===== BOX SHAPE ===== */
+  --set-box-radius:                        8px;  /* Corner rounding of Definition/Example/Exercise boxes */
+  --set-box-radius-theorem:                8px;  /* Corner rounding of Theorem boxes */
+  --set-box-border-width:                  1px;  /* Box outline thickness */
+  --set-box-accent-width:                  6px;  /* Left accent bar thickness */
+  --set-radius-small:                      5px;  /* Figure frame corner rounding */
+  --set-radius-button:                     3px;  /* Button corner rounding */
+  --set-border-width:                      1px;  /* Default thin border */
+
+  /* ===== SPACING SCALE (used everywhere) ===== */
+  --set-space-1:                           0.25rem;
+  --set-space-2:                           0.5rem;
+  --set-space-3:                           0.7rem;
+  --set-space-4:                           1rem;
+  --set-space-5:                           1.25rem;
+  --set-space-6:                           1.5rem;
+  --set-space-7:                           2rem;
+  --set-space-8:                           2.5rem;
+
+  /* ===== FIGURE + PLOT PALETTE (interactive figures read these) ===== */
+  --set-plot-red:                          #eb1c45;  /* Curve 1, x-axis */
+  --set-plot-cyan:                         #00a1d9;  /* Curve 2 */
+  --set-plot-green:                        #009966;  /* Curve 3, y-axis */
+  --set-plot-orange:                       #ff8000;  /* Curve 4, highlights */
+  --set-plot-blue:                         #0066cc;  /* Curve 6, z-axis */
+  --set-plot-bg:                           #fdfdfd;  /* Plot background */
+  --set-figure-frame-bg:                   #f2f2f2;  /* Gray frame around figures */
+  --set-figure-caption:                    #005496;  /* Figure caption color */
+  --set-surface-top:                       #d99933;  /* 3D surface: top side color */
+  --set-surface-bottom:                    #879b91;  /* 3D surface: underside color */
+  --set-surface-bottom-light:              #afbcb6;  /* 3D surface: underside highlight */
+  --set-plot-line-width:                   2px;  /* Curve thickness */
+  --set-plot-grid:                         #d3d3d3;  /* Grid lines */
+  --set-plot-label-size:                   13px;  /* Axis label size */
+
+  /* ===== PREVIEW BANNER (preview builds only; never on the live site) ===== */
+  --set-preview-bg:                        #fff1c2;  /* Banner fill */
+  --set-preview-text:                      #5a3d00;  /* Banner text */
+  --set-preview-border:                    #e0b84a;  /* Banner bottom line */
+}

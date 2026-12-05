@@ -1,0 +1,64 @@
+%---
+% chapter: 3
+% section: 2
+% subsection: 2
+% title: Tangent Vectors and Unit Tangent Vectors
+%---
+% Source: OpenStax Calculus Volume 3, section 3.2, https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall from the \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/3-introduction}{Introduction to Derivatives} that the derivative at a point can be interpreted as the slope of the tangent line to the graph at that point. In the case of a vector-valued function, the derivative provides a tangent vector to the curve represented by the function. Consider the vector-valued function $\mathbf{\text{r}}(t)=\cos \, t\, \mathbf{\text{i}}+\sin \, t\, \mathbf{\text{j}}.$ The derivative of this function is $\mathbf{r'}(t)=-\sin \, t\, \mathbf{\text{i}}+\cos \, t\, \mathbf{\text{j}}.$ If we substitute the value $t=\pi /6$ into both functions we get
+
+\[
+\mathbf{\text{r}}\left( \dfrac{\pi}{6} \right) =\dfrac{\sqrt{3}}{2}\, \mathbf{\text{i}}+\dfrac{1}{2}\, \mathbf{\text{j}}\quad \text{and}\quad \mathbf{r'}\left( \dfrac{\pi}{6} \right) =-\dfrac{1}{2}\, \mathbf{\text{i}}+\dfrac{\sqrt{3}}{2}\, \mathbf{\text{j}}.
+\]
+
+The graph of this function appears in Figure \ref{fig-3-5}, along with the vectors $\mathbf{\text{r}}\left( \frac{\pi}{6} \right)$ and $\mathbf{r'}\left( \frac{\pi}{6} \right) .$
+
+\rasterfigure{fig-3-5}{fig-3-5.jpg}{The tangent line at a point is calculated from the derivative of the vector-valued function $\mathbf{\text{r}}(t).$}{This figure is the graph of a circle represented by the vector-valued function r(t) = cost i + sint j. It is a circle centered at the origin with radius of 1, and counter-clockwise orientation. It has a vector from the origin pointing to the curve and labeled r(pi/6). At the same point on the circle there is a tangent vector labeled “r’(pi/6)”.}
+
+Notice that the vector $\mathbf{r'}\left( \frac{\pi}{6} \right)$ is tangent to the circle at the point corresponding to $t=\pi /6.$ This is an example of a \textbf{tangent vector} to the plane curve defined by $\mathbf{\text{r}}(t)=\cos \, t\, \mathbf{\text{i}}+\sin \, t\, \mathbf{\text{j}}.$
+
+\begin{definition}
+\boxnumber{}
+Let C be a curve defined by a vector-valued function \textbf{r,} and assume that $\mathbf{r'}(t)$ exists when $t=t_{0}.$ A tangent vector \textbf{v} at $t=t_{0}$ is any vector such that, when the tail of the vector is placed at point $\mathbf{\text{r}}(t_{0})$ on the graph, vector \textbf{v} is tangent to curve \emph{C.} Vector $\mathbf{r'}(t_{0})$ is an example of a tangent vector at point $t=t_{0}.$ Furthermore, assume that $\mathbf{r'}(t)\ne \, \mathbf{0}.$ The \textbf{principal unit tangent vector} at \emph{t} is defined to be
+
+\[
+\mathbf{\text{T}}(t)=\dfrac{\mathbf{r'}(t)}{{\|}\, \mathbf{r'}(t){\|}},
+\]
+
+provided ${\|}\, \mathbf{r'}(t){\|}\ne 0.$
+\end{definition}
+
+The unit tangent vector is exactly what it sounds like: a unit vector that is tangent to the curve. To calculate a unit tangent vector, first find the derivative $\mathbf{r'}(t).$ Second, calculate the magnitude of the derivative. The third step is to divide the derivative by its magnitude.
+
+\begin{example}[Finding a Unit Tangent Vector]
+\boxnumber{3.7}
+\label{ex-3-7}
+Find the unit tangent vector for each of the following vector-valued functions:
+
+\begin{enumerate}[a.]
+\item $\mathbf{\text{r}}(t)=\cos \, t\, \mathbf{\text{i}}+\sin \, t\, \mathbf{\text{j}}$
+\item $\mathbf{\text{u}}(t)=(3t^{2}+2t)\, \mathbf{\text{i}}+(2-4t^{3})\, \mathbf{\text{j}}+(6t+5)\, \mathbf{\text{k}}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item \newline $\begin{array}{lrll} \text{First step:} & \mathbf{r'}(t) & = & \mathrm{-sin}\, t\, \mathbf{\text{i}}+\cos \, t\, \mathbf{\text{j}} \\ \text{Second step:} & {\|}\, \mathbf{r'}(t){\|} & = & \sqrt{{(-\sin \, t)}^{2}+{(\cos \, t)}^{2}}=1 \\ \text{Third step:} & \mathbf{\text{T}}(t) & = & \frac{\mathbf{r'}(t)}{{\|}\, \mathbf{r'}(t){\|}}=\frac{{-}\text{sin}\, t\, \mathbf{\text{i}}+\cos \, t\, \mathbf{\text{j}}}{1}={-}\text{sin}\, t\, \mathbf{\text{i}}+\cos \, t\, \mathbf{\text{j}} \end{array}$
+\item \newline $\begin{array}{lrll} \text{First step:} & \mathbf{u'}(t) & = & (6t+2)\, \mathbf{\text{i}}-12t^{2}\, \mathbf{\text{j}}+6\, \mathbf{\text{k}} \\ \text{Second step:} & {\|}\, \mathbf{u'}(t){\|} & = & \sqrt{{(6t+2)}^{2}+{(-12t^{2})}^{2}+6^{2}} \\ & & = & \sqrt{144t^{4}+36t^{2}+24t+40} \\ & & = & 2\sqrt{36t^{4}+9t^{2}+6t+10} \\ \text{Third step:} & \mathbf{\text{T}}(t) & = & \frac{\mathbf{u'}(t)}{{\|}\, \mathbf{u'}(t){\|}}=\frac{(6t+2)\, \mathbf{\text{i}}-12t^{2}\, \mathbf{\text{j}}+6\, \mathbf{\text{k}}}{2\sqrt{36t^{4}+9t^{2}+6t+10}} \\ & & = & \frac{3t+1}{\sqrt{36t^{4}+9t^{2}+6t+10}}\, \mathbf{\text{i}}-\frac{6t^{2}}{\sqrt{36t^{4}+9t^{2}+6t+10}}\, \mathbf{\text{j}}+\frac{3}{\sqrt{36t^{4}+9t^{2}+6t+10}}\, \mathbf{\text{k}} \end{array}$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.7}
+\label{cp-3-7}
+Find the unit tangent vector for the vector-valued function
+
+\[
+\mathbf{\text{r}}(t)=(t^{2}-3)\, \mathbf{\text{i}}+(2t+1)\, \mathbf{\text{j}}+(t-2)\, \mathbf{\text{k}}.
+\]
+\begin{solution}
+$\mathbf{\text{T}}(t)=\frac{2t}{\sqrt{4t^{2}+5}}\, \mathbf{\text{i}}+\frac{2}{\sqrt{4t^{2}+5}}\, \mathbf{\text{j}}+\frac{1}{\sqrt{4t^{2}+5}}\, \mathbf{\text{k}}$
+\end{solution}
+\end{exercise}

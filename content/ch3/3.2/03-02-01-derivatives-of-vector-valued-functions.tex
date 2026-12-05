@@ -1,0 +1,209 @@
+%---
+% chapter: 3
+% section: 2
+% subsection: 1
+% title: Derivatives of Vector-Valued Functions
+%---
+% Source: OpenStax Calculus Volume 3, section 3.2, https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Now that we have seen what a vector-valued function is and how to take its limit, the next step is to learn how to differentiate a vector-valued function. The definition of the derivative of a vector-valued function is nearly identical to the definition of a real-valued function of one variable. However, because the range of a vector-valued function consists of vectors, the same is true for the range of the derivative of a vector-valued function.
+
+\begin{definition}
+\boxnumber{}
+The \textbf{derivative of a vector-valued function} $\mathbf{\text{r}}(t)$ is
+
+\[
+\mathbf{r'}(t)=\lim _{{\Delta}t\to 0}\dfrac{\mathbf{\text{r}}(t+{\Delta}t)-\mathbf{\text{r}}(t)}{{\Delta}t},
+\]
+
+provided the limit exists. If $\mathbf{r'}(t)$ exists, then \textbf{r} is differentiable at \emph{t.} If $\mathbf{r'}(t)$ exists for all \emph{t} in an open interval $(a,b),$ then \textbf{r} is differentiable over the interval $(a,b).$ For the function to be differentiable over the closed interval $[a,b],$ the following two limits must exist as well:
+
+\[
+\mathbf{r'}(a)=\lim _{{\Delta}t\to 0^{+}}\dfrac{\mathbf{\text{r}}(a+{\Delta}t)-\mathbf{\text{r}}(a)}{{\Delta}t}\; \text{and}\; \mathbf{r'}(b)=\lim _{{\Delta}t\to 0^{-}}\dfrac{\mathbf{\text{r}}(b+{\Delta}t)-\mathbf{\text{r}}(b)}{{\Delta}t}.
+\]
+\end{definition}
+
+Many of the rules for calculating derivatives of real-valued functions can be applied to calculating the derivatives of vector-valued functions as well. Recall that the derivative of a real-valued function can be interpreted as the slope of a tangent line or the instantaneous rate of change of the function. The derivative of a vector-valued function can be understood to be an instantaneous rate of change as well; for example, when the function represents the position of an object at a given point in time, the derivative represents its velocity at that same point in time.
+
+We now demonstrate taking the derivative of a vector-valued function.
+
+\begin{example}[Finding the Derivative of a Vector-Valued Function]
+\boxnumber{3.4}
+\label{ex-3-4}
+Use the definition to calculate the derivative of the function
+
+\[
+\mathbf{\text{r}}(t)=(3t+4)\, \mathbf{\text{i}}+(t^{2}-4t+3)\, \mathbf{\text{j}}.
+\]
+\begin{solution}
+Let’s use \href{https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions#fs-id1169739012267}{Equation 3.5}:
+
+\[
+\begin{array}{rl} \mathbf{r'}(t) & =\lim _{{\Delta}t\to 0}\dfrac{\mathbf{\text{r}}(t+{\Delta}t)-\mathbf{\text{r}}(t)}{{\Delta}t} \\ & =\lim _{{\Delta}t\to 0}\dfrac{[(3(t+{\Delta}t)+4)\, \mathbf{\text{i}}+({(t+{\Delta}t)}^{2}-4(t+{\Delta}t)+3)\, \mathbf{\text{j}}]-[(3t+4)\, \mathbf{\text{i}}+(t^{2}-4t+3)\, \mathbf{\text{j}}]}{{\Delta}t} \\ & =\lim _{{\Delta}t\to 0}\dfrac{(3t+3{\Delta}t+4)\, \mathbf{\text{i}}-(3t+4)\, \mathbf{\text{i}}+(t^{2}+2t{\Delta}t+{({\Delta}t)}^{2}-4t-4{\Delta}t+3)\, \mathbf{\text{j}}-(t^{2}-4t+3)\, \mathbf{\text{j}}}{{\Delta}t} \\ & =\lim _{{\Delta}t\to 0}\dfrac{(3{\Delta}t)\, \mathbf{\text{i}}+(2t{\Delta}t+{({\Delta}t)}^{2}-4{\Delta}t)\, \mathbf{\text{j}}}{{\Delta}t} \\ & =\lim _{{\Delta}t\to 0}(3\, \mathbf{\text{i}}+(2t+{\Delta}t-4)\, \mathbf{\text{j}}) \\ & =3\, \mathbf{\text{i}}+(2t-4)\, \mathbf{\text{j}}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.4}
+\label{cp-3-4}
+Use the definition to calculate the derivative of the function $\mathbf{\text{r}}(t)=(2t^{2}+3)\, \mathbf{\text{i}}+(5t-6)\, \mathbf{\text{j}}.$
+\begin{solution}
+$\mathbf{r'}(t)=4t\, \mathbf{\text{i}}+5\, \mathbf{\text{j}}$
+\end{solution}
+\end{exercise}
+
+Notice that in the calculations in Example \ref{ex-3-4}, we could also obtain the answer by first calculating the derivative of each component function, then putting these derivatives back into the vector-valued function. This is always true for calculating the derivative of a vector-valued function, whether it is in two or three dimensions. We state this in the following theorem. The proof of this theorem follows directly from the definitions of the limit of a vector-valued function and the derivative of a vector-valued function.
+
+\begin{theorem}[Differentiation of Vector-Valued Functions]
+\boxnumber{3.2}
+\label{thm-3-2}
+Let \emph{f, g,} and \emph{h} be differentiable functions of \emph{t.}
+
+\begin{enumerate}[i.]
+\item If $\mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}},$ then $\mathbf{r'}(t)=f'(t)\, \mathbf{\text{i}}+g'(t)\, \mathbf{\text{j}}.$
+\item If $\mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}+h(t)\, \mathbf{\text{k}},$ then $\mathbf{r'}(t)=f'(t)\, \mathbf{\text{i}}+g'(t)\, \mathbf{\text{j}}+h'(t)\, \mathbf{\text{k}}.$
+\end{enumerate}
+\end{theorem}
+
+\begin{example}[Calculating the Derivative of Vector-Valued Functions]
+\boxnumber{3.5}
+\label{ex-3-5}
+Use Differentiation of Vector-Valued \ref{thm-3-2} to calculate the derivative of each of the following functions.
+
+\begin{enumerate}[a.]
+\item $\mathbf{\text{r}}(t)=(6t+8)\, \mathbf{\text{i}}+(4t^{2}+2t-3)\, \mathbf{\text{j}}$
+\item $\mathbf{\text{r}}(t)=3\, \cos \, t\, \mathbf{\text{i}}+4\, \sin \, t\, \mathbf{\text{j}}$
+\item $\mathbf{\text{r}}(t)=e^{t}\sin \, t\, \mathbf{\text{i}}+e^{t}\cos \, t\, \mathbf{\text{j}}-e^{2t}\, \mathbf{\text{k}}$
+\end{enumerate}
+\begin{solution}
+We use Differentiation of Vector-Valued \ref{thm-3-2} and what we know about differentiating functions of one variable.
+
+\begin{enumerate}[a.]
+\item The first component of $\mathbf{\text{r}}(t)=(6t+8)\, \mathbf{\text{i}}+(4t^{2}+2t-3)\, \mathbf{\text{j}}$ is $f(t)=6t+8.$ The second component is $g(t)=4t^{2}+2t-3.$ We have $f'(t)=6$ and $g'(t)=8t+2,$ so the theorem gives $\mathbf{r'}(t)=6\, \mathbf{\text{i}}+(8t+2)\, \mathbf{\text{j}}.$
+\item The first component is $f(t)=3\, \cos \, t$ and the second component is $g(t)=4\, \sin \, t.$ We have $f'(t)=-3\, \sin \, t$ and $g'(t)=4\, \cos \, t,$ so we obtain $\mathbf{r'}(t)=-3\, \sin \, t\, \mathbf{\text{i}}+4\, \cos \, t\, \mathbf{\text{j}}.$
+\item The first component of $\mathbf{\text{r}}(t)=e^{t}\sin \, t\, \mathbf{\text{i}}+e^{t}\cos \, t\, \mathbf{\text{j}}-e^{2t}\, \mathbf{\text{k}}$ is $f(t)=e^{t}\sin \, t,$ the second component is $g(t)=e^{t}\cos \, t,$ and the third component is $h(t)=-e^{2t}.$ We have $f'(t)=e^{t}(\sin \, t+\cos \, t),$ $g'(t)=e^{t}(\cos \, t-\sin \, t),$ and $h'(t)=-2e^{2t},$ so the theorem gives $\mathbf{r'}(t)=e^{t}(\sin \, t+\cos \, t)\, \mathbf{\text{i}}+e^{t}(\cos \, t-\sin \, t)\, \mathbf{\text{j}}-2e^{2t}\, \mathbf{\text{k}}.$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.5}
+\label{cp-3-5}
+Calculate the derivative of the function
+
+\[
+\mathbf{\text{r}}(t)=(t\, \ln \, t)\, \mathbf{\text{i}}+(5e^{t})\, \mathbf{\text{j}}+(\cos \, t-\sin \, t)\, \mathbf{\text{k}}.
+\]
+\begin{solution}
+$\mathbf{r'}(t)=(1+\ln \, t)\, \mathbf{\text{i}}+5e^{t}\, \mathbf{\text{j}}-(\sin \, t+\cos \, t)\, \mathbf{\text{k}}$
+\end{solution}
+\end{exercise}
+
+We can extend to vector-valued functions the properties of the derivative that we presented in the \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/3-introduction}{Introduction to Derivatives}. In particular, the constant multiple rule, the sum and difference rules, the product rule, and the chain rule all extend to vector-valued functions. However, in the case of the product rule, there are actually three extensions: (1) for a real-valued function multiplied by a vector-valued function, (2) for the dot product of two vector-valued functions, and (3) for the cross product of two vector-valued functions.
+
+\begin{theorem}[Properties of the Derivative of Vector-Valued Functions]
+\boxnumber{3.3}
+\label{thm-3-3}
+Let \textbf{r} and \textbf{u} be differentiable vector-valued functions of \emph{t}, let \emph{f} be a differentiable real-valued function of \emph{t,} and let \emph{c} be a scalar.
+
+\[
+\begin{array}{lcrllcl} \text{i.} & & \dfrac{d}{dt}[c\, \mathbf{\text{r}}(t)] & = & c\, \mathbf{r'}(t) & & \text{Scalar multiple} \\ \text{ii.} & & \dfrac{d}{dt}[\, \mathbf{\text{r}}(t)\pm \, \mathbf{\text{u}}(t)] & = & \mathbf{r'}(t)\pm \, \mathbf{u'}(t) & & \text{Sum and difference} \\ \text{iii.} & & \dfrac{d}{dt}[f(t)\, \mathbf{\text{u}}(t)] & = & f'(t)\, \mathbf{\text{u}}(t)+f(t)\, \mathbf{u'}(t) & & \text{Scalar product} \\ \text{iv.} & & \dfrac{d}{dt}[\, \mathbf{\text{r}}(t)\cdot \, \mathbf{\text{u}}(t)] & = & \mathbf{r'}(t)\cdot \, \mathbf{\text{u}}(t)+\, \mathbf{\text{r}}(t)\cdot \, \mathbf{u'}(t) & & \text{Dot product} \\ \text{v.} & & \dfrac{d}{dt}[\, \mathbf{\text{r}}(t)\, \times \, \mathbf{\text{u}}(t)] & = & \mathbf{r'}(t)\, \times \, \mathbf{\text{u}}(t)+\, \mathbf{\text{r}}(t)\, \times \, \mathbf{u'}(t) & & \text{Cross product} \\ \text{vi.} & & \dfrac{d}{dt}[\, \mathbf{\text{r}}(f(t))] & = & \mathbf{r'}(f(t))\cdot f'(t) & & \text{Chain rule} \\ \text{vii.} & & \text{If}\, \mathbf{\text{r}}(t)\cdot \, \mathbf{\text{r}}(t) & = & c,\, \text{then}\, \mathbf{\text{r}}(t)\cdot \, \mathbf{r'}(t)=0. & & \end{array}
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+The proofs of the first two properties follow directly from the definition of the derivative of a vector-valued function. The third property can be derived from the first two properties, along with the product rule from the \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/3-introduction}{Introduction to Derivatives}. Let $\mathbf{\text{u}}(t)=g(t)\, \mathbf{\text{i}}+h(t)\, \mathbf{\text{j}}.$ Then
+
+\[
+\begin{array}{rl} \dfrac{d}{dt}[f(t)\, \mathbf{\text{u}}(t)] & =\dfrac{d}{dt}[f(t)(g(t)\, \mathbf{\text{i}}+h(t)\, \mathbf{\text{j}})] \\ & =\dfrac{d}{dt}[f(t)g(t)\, \mathbf{\text{i}}+f(t)h(t)\, \mathbf{\text{j}}] \\ & =\dfrac{d}{dt}[f(t)g(t)]\, \mathbf{\text{i}}+\dfrac{d}{dt}[f(t)h(t)]\, \mathbf{\text{j}} \\ & =(f'(t)g(t)+f(t)g'(t))\, \mathbf{\text{i}}+(f'(t)h(t)+f(t)h'(t))\, \mathbf{\text{j}} \\ & =f'(t)\, \mathbf{\text{u}}(t)+f(t)\, \mathbf{u'}(t). \end{array}
+\]
+
+To prove property iv. let $\mathbf{\text{r}}(t)=f_{1}(t)\, \mathbf{\text{i}}+g_{1}(t)\, \mathbf{\text{j}}$ and $\mathbf{\text{u}}(t)=f_{2}(t)\, \mathbf{\text{i}}+g_{2}(t)\, \mathbf{\text{j}}.$ Then
+
+\[
+\begin{array}{rl} \dfrac{d}{dt}[\, \mathbf{\text{r}}(t)\cdot \, \mathbf{\text{u}}(t)] & =\dfrac{d}{dt}[f_{1}(t)f_{2}(t)+g_{1}(t)g_{2}(t)] \\ & =f_{1}{}'(t)f_{2}(t)+f_{1}(t)f_{2}{}'(t)+g_{1}{}'(t)g_{2}(t)+g_{1}(t)g_{2}{}'(t) \\ & =f_{1}{}'(t)f_{2}(t)+g_{1}{}'(t)g_{2}(t)+f_{1}(t)f_{2}{}'(t)+g_{1}(t)g_{2}{}'(t) \\ & =(f_{1}{}'\, \mathbf{\text{i}}+g_{1}{}'\, \mathbf{\text{j}})\cdot (f_{2}\, \mathbf{\text{i}}+g_{2}\, \mathbf{\text{j}})+(f_{1}\, \mathbf{\text{i}}+g_{1}\, \mathbf{\text{j}})\cdot (f_{2}{}'\, \mathbf{\text{i}}+g_{2}{}'\, \mathbf{\text{j}}) \\ & =\mathbf{r'}(t)\cdot \, \mathbf{\text{u}}(t)+\, \mathbf{\text{r}}(t)\cdot \, \mathbf{u'}(t). \end{array}
+\]
+
+The proof of property v. is similar to that of property iv. Property vi. can be proved using the chain rule. Last, property vii. follows from property iv:
+
+\[
+\begin{array}{rll} \dfrac{d}{dt}[\, \mathbf{\text{r}}(t)\cdot \, \mathbf{\text{r}}(t)] & = & \dfrac{d}{dt}[c] \\ \mathbf{r'}(t)\cdot \, \mathbf{\text{r}}(t)+\, \mathbf{\text{r}}(t)\cdot \, \mathbf{r'}(t) & = & 0 \\ 2\, \mathbf{\text{r}}(t)\cdot \, \mathbf{r'}(t) & = & 0 \\ \mathbf{\text{r}}(t)\cdot \, \mathbf{r'}(t) & = & 0. \end{array}
+\]
+
+□
+
+Now for some examples using these properties.
+
+\begin{example}[Using the Properties of Derivatives of Vector-Valued Functions]
+\boxnumber{3.6}
+\label{ex-3-6}
+Given the vector-valued functions
+
+\[
+\mathbf{\text{r}}(t)=(6t+8)\, \mathbf{\text{i}}+(4t^{2}+2t-3)\, \mathbf{\text{j}}+5t\, \mathbf{\text{k}}
+\]
+
+and
+
+\[
+\mathbf{\text{u}}(t)=(t^{2}-3)\, \mathbf{\text{i}}+(2t+4)\, \mathbf{\text{j}}+(t^{3}-3t)\, \mathbf{\text{k}},
+\]
+
+calculate each of the following derivatives using the properties of the derivative of vector-valued functions.
+
+\begin{enumerate}[a.]
+\item $\frac{d}{dt}[\, \mathbf{\text{r}}(t)\cdot \, \mathbf{\text{u}}(t)]$
+\item $\frac{d}{dt}[\, \mathbf{\text{u}}(t)\, \times \, \mathbf{u'}(t)]$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item We have $\mathbf{r'}(t)=6\, \mathbf{\text{i}}+(8t+2)\, \mathbf{\text{j}}+5\, \mathbf{\text{k}}$ and $\mathbf{u'}(t)=2t\, \mathbf{\text{i}}+2\, \mathbf{\text{j}}+(3t^{2}-3)\, \mathbf{\text{k}}.$ Therefore, according to property iv.: \newline
+
+\[
+\begin{array}{rl} \dfrac{d}{dt}[\, \mathbf{\text{r}}(t)\cdot \, \mathbf{\text{u}}(t)] & =\mathbf{r'}(t)\cdot \, \mathbf{\text{u}}(t)+\, \mathbf{\text{r}}(t)\cdot \, \mathbf{u'}(t) \\ & =(6\, \mathbf{\text{i}}+(8t+2)\, \mathbf{\text{j}}+5\, \mathbf{\text{k}})\cdot ((t^{2}-3)\, \mathbf{\text{i}}+(2t+4)\, \mathbf{\text{j}}+(t^{3}-3t)\, \mathbf{\text{k}}) \\ & \quad +((6t+8)\, \mathbf{\text{i}}+(4t^{2}+2t-3)\, \mathbf{\text{j}}+5t\, \mathbf{\text{k}})\cdot (2t\, \mathbf{\text{i}}+2\, \mathbf{\text{j}}+(3t^{2}-3)\, \mathbf{\text{k}}) \\ & =6(t^{2}-3)+(8t+2)(2t+4)+5(t^{3}-3t) \\ & \quad +2t(6t+8)+2(4t^{2}+2t-3)+5t(3t^{2}-3) \\ & =20t^{3}+42t^{2}+26t-16. \end{array}
+\]
+\item First, we need to adapt property v. for this problem: \newline
+
+\[
+\dfrac{d}{dt}[\, \mathbf{\text{u}}(t)\, \times \, \mathbf{u'}(t)]=\mathbf{u'}(t)\, \times \, \mathbf{u'}(t)+\, \mathbf{\text{u}}(t)\, \times \, \mathbf{\text{u}{''}}(t).
+\]
+
+\newline
+
+Recall that the cross product of any vector with itself is zero. Furthermore, $\mathbf{\text{u}{''}}(t)$ represents the second derivative of $\mathbf{\text{u}}(t):$
+
+\newline
+
+\[
+\mathbf{\text{u}{''}}(t)=\dfrac{d}{dt}[\, \mathbf{u'}(t)]=\dfrac{d}{dt}[2t\, \mathbf{\text{i}}+2\, \mathbf{\text{j}}+(3t^{2}-3)\, \mathbf{\text{k}}]=2\, \mathbf{\text{i}}+6t\, \mathbf{\text{k}}.
+\]
+
+\newline
+
+Therefore,
+
+\newline
+
+\[
+\begin{array}{rl} \dfrac{d}{dt}[\, \mathbf{\text{u}}(t)\, \times \, \mathbf{u'}(t)] & =\mathbf{0}+((t^{2}-3)\, \mathbf{\text{i}}+(2t+4)\, \mathbf{\text{j}}+(t^{3}-3t)\, \mathbf{\text{k}})\, \times \, (2\, \mathbf{\text{i}}+6t\, \mathbf{\text{k}}) \\ & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ t^{2}-3 & 2t+4 & t^{3}-3t \\ 2 & 0 & 6t \end{vmatrix} \\ & =6t(2t+4)\, \mathbf{\text{i}}-(6t(t^{2}-3)-2(t^{3}-3t))\, \mathbf{\text{j}}-2(2t+4)\, \mathbf{\text{k}} \\ & =(12t^{2}+24t)\, \mathbf{\text{i}}+(12t-4t^{3})\, \mathbf{\text{j}}-(4t+8)\, \mathbf{\text{k}}. \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.6}
+\label{cp-3-6}
+Given the vector-valued functions $\mathbf{\text{r}}(t)=\cos \, t\, \mathbf{\text{i}}+\sin \, t\, \mathbf{\text{j}}-e^{2t}\, \mathbf{\text{k}}$ and $\mathbf{\text{u}}(t)=t\, \mathbf{\text{i}}+\sin \, t\, \mathbf{\text{j}}+\cos \, t\, \mathbf{\text{k}},$ calculate $\frac{d}{dt}[\, \mathbf{\text{r}}(t)\cdot \, \mathbf{r'}(t)]$ and $\frac{d}{dt}[\, \mathbf{\text{u}}(t)\, \times \, \mathbf{\text{r}}(t)].$
+\begin{solution}
+$\frac{d}{dt}[\, \mathbf{\text{r}}(t)\cdot \, \mathbf{r'}(t)]=8e^{4t}$
+
+$\begin{array}{l} \frac{d}{dt}[\, \mathbf{\text{u}}(t)\, \times \, \mathbf{\text{r}}(t)] \\ =-(e^{2t}(\cos \, t+2\, \sin \, t)+\cos \, 2t)\, \mathbf{\text{i}}+(e^{2t}(2t+1)-\sin \, 2t)\, \mathbf{\text{j}}+(t\, \cos \, t+\sin \, t-\cos \, 2t)\, \mathbf{\text{k}} \end{array}$
+\end{solution}
+\end{exercise}

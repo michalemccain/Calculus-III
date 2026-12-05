@@ -1,0 +1,143 @@
+%---
+% chapter: 2
+% section: 6
+% subsection: 2
+% title: Quadric Surfaces
+%---
+% Source: OpenStax Calculus Volume 3, section 2.6, https://openstax.org/books/calculus-volume-3/pages/2-6-quadric-surfaces
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We have learned about surfaces in three dimensions described by first-order equations; these are planes. Some other common types of surfaces can be described by second-order equations. We can view these surfaces as three-dimensional extensions of the conic sections we discussed earlier: the ellipse, the parabola, and the hyperbola. We call these graphs quadric surfaces.
+
+\begin{definition}
+\boxnumber{}
+\textbf{Quadric surfaces} are the graphs of equations that can be expressed in the form
+
+\[
+Ax^{2}+By^{2}+Cz^{2}+Dxy+Exz+Fyz+Gx+Hy+Jz+K=0.
+\]
+\end{definition}
+
+When a quadric surface intersects a coordinate plane, the trace is a conic section.
+
+An \textbf{ellipsoid} is a surface described by an equation of the form $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}+\frac{z^{2}}{c^{2}}=1.$ Set $x=0$ to see the trace of the ellipsoid in the \emph{yz}-plane. To see the traces in the \emph{xy}- and \emph{xz}-planes, set $z=0$ and $y=0,$ respectively. Notice that, if $a=b,$ the trace in the \emph{xy}-plane is a circle. Similarly, if $a=c,$ the trace in the \emph{xz}-plane is a circle and, if $b=c,$ then the trace in the \emph{yz}-plane is a circle. A sphere, then, is an ellipsoid with $a=b=c.$
+
+\begin{example}[Sketching an Ellipsoid]
+\boxnumber{2.56}
+\label{ex-2-56}
+Sketch the ellipsoid $\frac{x^{2}}{2^{2}}+\frac{y^{2}}{3^{2}}+\frac{z^{2}}{5^{2}}=1.$
+\begin{solution}
+Start by sketching the traces. To find the trace in the \emph{xy}-plane, set $z=0:$ $\frac{x^{2}}{2^{2}}+\frac{y^{2}}{3^{2}}=1$ (see Figure \ref{fig-2-81}). To find the other traces, first set $y=0$ and then set $x=0.$
+
+\rasterfigure{fig-2-81}{fig-2-81.jpg}{(a) This graph represents the trace of equation $\frac{x^{2}}{2^{2}}+\frac{y^{2}}{3^{2}}+\frac{z^{2}}{5^{2}}=1$ in the \emph{xy}-plane, when we set $z=0.$ (b) When we set $y=0,$ we get the trace of the ellipsoid in the \emph{xz}-plane, which is an ellipse. (c) When we set $x=0,$ we get the trace of the ellipsoid in the \emph{yz}-plane, which is also an ellipse.}{This figure has three images. The first image is an oval centered around the origin of the rectangular coordinate system. It intersects the x axis at -2 and 2. It intersects the y-axis at -3 and 3. The second image is an oval centered around the origin of the rectangular coordinate system. It intersects the x-axis at -2 and 2 and the y-axis at -5 and 5. The third image is an oval centered around the origin of the rectangular coordinate system. It intersects the x-axis at -3 and 3 and the y-axis at -5 and 5.}
+
+Now that we know what traces of this solid look like, we can sketch the surface in three dimensions (Figure \ref{fig-2-82}).
+
+\rasterfigure{fig-2-82}{fig-2-82.jpg}{(a) The traces provide a framework for the surface. (b) The center of this ellipsoid is the origin.}{This figure has two images. The first image is a vertical ellipse. There two curves drawn with dashed lines around the center horizontally and vertically to give the image a 3-dimensional shape. The second image is a solid elliptical shape with the center at the origin of the 3-dimensional coordinate system.}
+\end{solution}
+\end{example}
+
+The trace of an ellipsoid is an ellipse in each of the coordinate planes. However, this does not have to be the case for all quadric surfaces. Many quadric surfaces have traces that are different kinds of conic sections, and this is usually indicated by the name of the surface. For example, if a surface can be described by an equation of the form $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=\frac{z}{c},$ then we call that surface an \textbf{elliptic paraboloid}. The trace in the \emph{xy}-plane is an ellipse, but the traces in the \emph{xz}-plane and \emph{yz}-plane are parabolas (Figure \ref{fig-2-83}). Other elliptic paraboloids can have other orientations simply by interchanging the variables to give us a different variable in the linear term of the equation $\frac{x^{2}}{a^{2}}+\frac{z^{2}}{c^{2}}=\frac{y}{b}$ or $\frac{y^{2}}{b^{2}}+\frac{z^{2}}{c^{2}}=\frac{x}{a}.$
+
+\rasterfigure{fig-2-83}{fig-2-83.jpg}{This quadric surface is called an \emph{elliptic paraboloid}.}{This figure is the image of a surface. It is in the 3-dimensional coordinate system on top of the origin. A cross section of this surface parallel to the x y plane would be an ellipse.}
+
+\begin{example}[Identifying Traces of Quadric Surfaces]
+\boxnumber{2.57}
+\label{ex-2-57}
+Describe the traces of the elliptic paraboloid $x^{2}+\frac{y^{2}}{2^{2}}=\frac{z}{5}.$
+\begin{solution}
+To find the trace in the \emph{xy}-plane, set $z=0:$ $x^{2}+\frac{y^{2}}{2^{2}}=0.$ The trace in the plane $z=0$ is simply one point, the origin. Since a single point does not tell us what the shape is, we can move up the \emph{z}-axis to an arbitrary plane to find the shape of other traces of the figure.
+
+The trace in plane $z=5$ is the graph of equation $x^{2}+\frac{y^{2}}{2^{2}}=1,$ which is an ellipse. In the \emph{xz}-plane, the equation becomes $z=5x^{2}.$ The trace is a parabola in this plane and in any plane with the equation $y=b.$
+
+In planes parallel to the \emph{yz}-plane, the traces are also parabolas, as we can see in the following figure.
+
+\rasterfigure{fig-2-84}{fig-2-84.jpg}{(a) The paraboloid $x^{2}+\frac{y^{2}}{2^{2}}=\frac{z}{5}.$ (b) The trace in plane $z=5.$ (c) The trace in the \emph{xz}-plane. (d) The trace in the \emph{yz}-plane.}{This figure has four images. The first image is the image of a surface. It is in the 3-dimensional coordinate system on top of the origin. A cross section of this surface parallel to the x y plane would be an ellipse. A cross section parallel to the x z plane would be a parabola. A cross section of the surface parallel to the y z plane would be a parabola. The second image is the cross section parallel to the x y plane and is an ellipse. The third image is the cross section parallel to the x z plane and is a parabola. The fourth image is the cross section parallel to the y z plane and is a parabola.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.53}
+\label{cp-2-53}
+A hyperboloid of one sheet is any surface that can be described with an equation of the form $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}-\frac{z^{2}}{c^{2}}=1.$ Describe the traces of the hyperboloid of one sheet given by equation $\frac{x^{2}}{3^{2}}+\frac{y^{2}}{2^{2}}-\frac{z^{2}}{5^{2}}=1.$
+\begin{solution}
+The traces parallel to the \emph{xy}-plane are ellipses and the traces parallel to the \emph{xz}- and \emph{yz}-planes are hyperbolas. Specifically, the trace in the \emph{xy}-plane is ellipse $\frac{x^{2}}{3^{2}}+\frac{y^{2}}{2^{2}}=1,$ the trace in the \emph{xz}-plane is hyperbola $\frac{x^{2}}{3^{2}}-\frac{z^{2}}{5^{2}}=1,$ and the trace in the \emph{yz}-plane is hyperbola $\frac{y^{2}}{2^{2}}-\frac{z^{2}}{5^{2}}=1$ (see the following figure).
+
+\rasterimage{image-2-6-2.jpg}{This figure has four images. The first image is an ellipse centered at the origin of a rectangular coordinate system. It intersects the x axis at -3 and 3. It intersects the y axis at -2 and 2. The second image is the graph of a hyperbola. It is two curves one opening in the negative x direction and a symmetric one in the positive x direction. The third image is the graph of a hyperbola in the y z plane. It is opening in the negative y direction and a symmetric curve opening in the positive y direction. The fourth image is a 3-dimensional surface. It top and bottom cross sections would be circular. A vertical intersection would be a hyperbola.}
+\end{solution}
+\end{exercise}
+
+Hyperboloids of one sheet have some fascinating properties. For example, they can be constructed using straight lines, such as in the sculpture in Figure \ref{fig-2-85}(a). In fact, cooling towers for nuclear power plants are often constructed in the shape of a hyperboloid. The builders are able to use straight steel beams in the construction, which makes the towers very strong while using relatively little material (Figure \ref{fig-2-85}(b)).
+
+\rasterfigure{fig-2-85}{fig-2-85.jpg}{(a) A sculpture in the shape of a hyperboloid can be constructed of straight lines. (b) Cooling towers for nuclear power plants are often built in the shape of a hyperboloid.}{This figure has two images. The first image is a sculpture made of parallel sticks, curved together in a circle with a hyperbolic cross section. The second image is a nuclear power plant. The towers are hyperbolic shaped.}
+
+\begin{example}[Chapter Opener: Finding the Focus of a Parabolic Reflector]
+\boxnumber{2.58}
+\label{ex-2-58}
+Energy hitting the surface of a parabolic reflector is concentrated at the focal point of the reflector (Figure \ref{fig-2-86}). If the surface of a parabolic reflector is described by equation $\frac{x^{2}}{100}+\frac{y^{2}}{100}=\frac{z}{4},$ where is the focal point of the reflector?
+
+\rasterfigure{fig-2-86}{fig-2-86.jpg}{Energy reflects off of the parabolic reflector and is collected at the focal point. (credit: modification of CGP Grey, Wikimedia Commons)}{This figure has two images. The first image is a picture of satellite dishes with parabolic reflectors. The second image is a parabolic curve on a line segment. The bottom of the curve is at point V. There is a line segment perpendicular to the other line segment through V. There is a point on this line segment labeled F. There are 3 lines from F to the parabola, intersecting at P sub 1, P sub 2, and P sub 3. There are also three vertical lines from P sub 1 to Q sub 1, from P sub 2 to Q sub 2, and from P sub 3 to Q sub 3.}
+\begin{solution}
+Since \emph{z} is the first-power variable, the axis of the reflector corresponds to the \emph{z}-axis. The coefficients of $x^{2}$ and $y^{2}$ are equal, so the cross-section of the paraboloid perpendicular to the \emph{z}-axis is a circle. We can consider a trace in the \emph{xz}-plane or the \emph{yz}-plane; the result is the same. Setting $y=0,$ the trace is a parabola opening up along the \emph{z}-axis, with standard equation $x^{2}=4pz,$ where $p$ is the focal length of the parabola. In this case, this equation becomes $x^{2}=100\cdot \frac{z}{4}=4pz$ or $25=4p.$ So \emph{p} is $6.25$ m, which tells us that the focus of the paraboloid is $6.25$ m up the axis from the vertex. Because the vertex of this surface is the origin, the focal point is $(0,0,6.25).$
+\end{solution}
+\end{example}
+
+Seventeen standard quadric surfaces can be derived from the general equation
+
+\[
+Ax^{2}+By^{2}+Cz^{2}+Dxy+Exz+Fyz+Gx+Hy+Jz+K=0.
+\]
+
+The following figures summarizes the most important ones.
+
+In the following two figures, the “axis” of a quadric surface may or may not be an axis of symmetry. However, all traces on the surface formed by any plane perpendicular to an “axis” will be of the same conic section type.
+
+\rasterfigure{fig-2-87}{fig-2-87.jpg}{Characteristics of Common Quadratic Surfaces: Ellipsoid, \textbf{Hyperboloid of One Sheet}, \textbf{Hyperboloid of Two Sheets}.}{This figure is of a table with two columns and three rows. The three rows represent the first 6 quadric surfaces: ellipsoid, hyperboloid of one sheet, and hyperboloid of two sheets. The equations and traces are in the first column. The second column has the graphs of the surfaces. The ellipsoid graph is a vertical oblong round shape. The hyperboloid of one sheet is circular on the top and the bottom and narrow in the middle. The hyperboloid in two sheets has two parabolic domes opposite of each other.}
+
+\rasterfigure{fig-2-88}{fig-2-88.jpg}{Characteristics of Common Quadratic Surfaces: \textbf{Elliptic Cone}, \textbf{Elliptic Paraboloid}, Hyperbolic Paraboloid.}{This figure is of a table with two columns and three rows. The three rows represent the second 6 quadric surfaces: elliptic cone, elliptic paraboloid, and hyperbolic paraboloid. The equations and traces are in the first column. The second column has the graphs of the surfaces. The elliptic cone has two cones touching at the points. The elliptic paraboloid is similar to a cone but oblong. The hyperbolic paraboloid has a bend in the middle similar to a saddle.}
+
+\begin{example}[Identifying Equations of Quadric Surfaces]
+\boxnumber{2.59}
+\label{ex-2-59}
+Identify the surfaces represented by the given equations.
+
+\begin{enumerate}[a.]
+\item $16x^{2}+9y^{2}+16z^{2}=144$
+\item $9x^{2}-18x+4y^{2}+16y-36z+25=0$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item The $x,y,$ and $z$ terms are all squared, and are all positive, so this is probably an ellipsoid. However, let’s put the equation into the standard form for an ellipsoid just to be sure. We have \newline
+
+\[
+16x^{2}+9y^{2}+16z^{2}=144.
+\]
+
+\newline  Dividing through by 144 gives \newline
+
+\[
+\dfrac{x^{2}}{9}+\dfrac{y^{2}}{16}+\dfrac{z^{2}}{9}=1.
+\]
+
+\newline  So, this is, in fact, an ellipsoid, centered at the origin.
+\item We first notice that the $z$ term is raised only to the first power, so this is either an elliptic paraboloid or a hyperbolic paraboloid. We also note there are $x$ terms and $y$ terms that are not squared, so this quadric surface is not centered at the origin. We need to complete the square to put this equation in one of the standard forms. We have \newline
+
+\[
+\begin{array}{rll} 9x^{2}-18x+4y^{2}+16y-36z+25 & = & 0 \\ 9x^{2}-18x+4y^{2}+16y+25 & = & 36z \\ 9(x^{2}-2x)+4(y^{2}+4y)+25 & = & 36z \\ 9(x^{2}-2x+1-1)+4(y^{2}+4y+4-4)+25 & = & 36z \\ 9{(x-1)}^{2}-9+4{(y+2)}^{2}-16+25 & = & 36z \\ 9{(x-1)}^{2}+4{(y+2)}^{2} & = & 36z \\ \dfrac{{(x-1)}^{2}}{4}+\dfrac{{(y+2)}^{2}}{9} & = & z. \end{array}
+\]
+
+\newline  This is an elliptic paraboloid centered at $(1,2,0).$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.54}
+\label{cp-2-54}
+Identify the surface represented by equation $9x^{2}+y^{2}-z^{2}+2z-10=0.$
+\begin{solution}
+Hyperboloid of one sheet, centered at $(0,0,1)$
+\end{solution}
+\end{exercise}

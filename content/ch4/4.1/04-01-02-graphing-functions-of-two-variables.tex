@@ -1,0 +1,62 @@
+%---
+% chapter: 4
+% section: 1
+% subsection: 2
+% title: Graphing Functions of Two Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.1, https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Suppose we wish to graph the function $z=f(x,y).$ This function has two independent variables $(x\, \text{and}\, y)$ and one dependent variable $(z).$ When graphing a function $y=f(x)$ of one variable, we use the Cartesian plane. We are able to graph any ordered pair $(x,y)$ in the plane, and every point in the plane has an ordered pair $(x,y)$ associated with it. With a function of two variables, each ordered pair $(x,y)$ in the domain of the function is mapped to a real number $z.$ Therefore, the graph of the function $f$ consists of ordered triples $(x,y,z).$ The graph of a function $z=(x,y)$ of two variables is called a \textbf{surface}.
+
+To understand more completely the concept of plotting a set of ordered triples to obtain a surface in three-dimensional space, imagine the $(x,y)$ coordinate system laying flat. Then, every point in the domain of the function $f$ has a unique $z\text{-value}$ associated with it. If $z$ is positive, then the graphed point is located above the $\text{xy}\text{-plane,}$ if $z$ is negative, then the graphed point is located below the $\text{xy}\text{-plane}.$ The set of all the graphed points becomes the two-dimensional surface that is the graph of the function $f.$
+
+\begin{example}[Graphing Functions of Two Variables]
+\boxnumber{4.2}
+\label{ex-4-2}
+Create a graph of each of the following functions:
+
+\begin{enumerate}[a.]
+\item $g(x,y)=\sqrt{9-x^{2}-y^{2}}$
+\item $f(x,y)=x^{2}+y^{2}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item In Example \ref{ex-4-1}, we determined that the domain of $g(x,y)=\sqrt{9-x^{2}-y^{2}}$ is $\{(x,y)\in \mathbb{R}^{2}|x^{2}+y^{2}\le 9\}$ and the range is $\{z\in \mathbb{R}|0\le z\le 3\}.$ When $x^{2}+y^{2}=9$ we have $g(x,y)=0.$ Therefore any point on the circle of radius $3$ centered at the origin in the $x,y\text{-plane}$ maps to $z=0$ in $\mathbb{R}^{3}.$ If $x^{2}+y^{2}=8,$ then $g(x,y)=1,$ so any point on the circle of radius $2\sqrt{2}$ centered at the origin in the $x,y\text{-plane}$ maps to $z=1$ in $\mathbb{R}^{3}.$ As $x^{2}+y^{2}$ gets closer to zero, the value of \emph{z} approaches 3. When $x^{2}+y^{2}=0,$ then $g(x,y)=3.$ This is the origin in the $x,y\text{-plane}.$ If $x^{2}+y^{2}$ is equal to any other value between $0\, \text{and}\, 9,$ then $g(x,y)$ equals some other constant between $0\, \text{and}\, 3.$ The surface described by this function is a hemisphere centered at the origin with radius $3$ as shown in the following graph. \newline
+
+\rasterfigure{fig-4-4}{fig-4-4.jpg}{Graph of the hemisphere represented by the given function of two variables.}{A hemisphere with center at the origin. The equation z = g(x, y) = the square root of the quantity (9 – x2 – y2) is given.}
+\item This function also contains the expression $x^{2}+y^{2}.$ Setting this expression equal to various values starting at zero, we obtain circles of increasing radius. The minimum value of $f(x,y)=x^{2}+y^{2}$ is zero (attained when $x=y=0.).$ When $x=0,$ the function becomes $z=y^{2},$ and when $y=0,$ then the function becomes $z=x^{2}.$ These are cross-sections of the graph, and are parabolas. Recall from \href{https://openstax.org/books/calculus-volume-3/pages/2-introduction}{Introduction to Vectors in Space} that the name of the graph of $f(x,y)=x^{2}+y^{2}$ is a \emph{paraboloid}. The graph of $f$ appears in the following graph. \newline
+
+\rasterfigure{fig-4-5}{fig-4-5.jpg}{A paraboloid is the graph of the given function of two variables.}{A paraboloid with vertex at the origin. The equation z = f(x, y) = x2 + y2 is given.}
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{example}[Nuts and Bolts]
+\boxnumber{4.3}
+\label{ex-4-3}
+A profit function for a hardware manufacturer is given by
+
+\[
+f(x,y)=16-{(x-3)}^{2}-{(y-2)}^{2},
+\]
+
+where $x$ is the number of nuts sold per month (measured in thousands) and $y$ represents the number of bolts sold per month (measured in thousands). Profit is measured in thousands of dollars. Sketch a graph of this function.
+\begin{solution}
+This function is a polynomial function in two variables. The domain of $f$ consists of $(x,y)$ coordinate pairs that yield a nonnegative profit:
+
+\[
+\begin{array}{l} 16-{(x-3)}^{2}-{(y-2)}^{2}\ge 0 \\ {(x-3)}^{2}+{(y-2)}^{2}\le 16. \end{array}
+\]
+
+This is a disk of radius $4$ centered at $(3,2).$ A further restriction is that both $x\, \text{and}\, y$ must be nonnegative. When $x=3$ and $y=2,$ $f(x,y)=16.$ Note that it is possible for either value to be a noninteger; for example, it is possible to sell $2.5$ thousand nuts in a month. The domain, therefore, contains thousands of points, so we can consider all points within the disk. For any $z<16,$ we can solve the equation $f(x,y)=z:$
+
+\[
+\begin{array}{rll} 16-{(x-3)}^{2}-{(y-2)}^{2} & = & z \\ {(x-3)}^{2}+{(y-2)}^{2} & = & 16-z. \end{array}
+\]
+
+Since $z<16,$ we know that $16-z>0,$ so the previous equation describes a circle with radius $\sqrt{16-z}$ centered at the point $(3,2).$ Therefore. the range of $f(x,y)$ is $\{z\in \mathbb{R}|z\le 16\}.$ The graph of $f(x,y)$ is also a paraboloid, and this paraboloid points downward as shown.
+
+\rasterfigure{fig-4-6}{fig-4-6.jpg}{The graph of the given function of two variables is also a paraboloid.}{A paraboloid center seemingly on the positive z axis. The equation z = f(x, y) = 16 – (x – 3)2 – (y – 2)2 is given.}
+\end{solution}
+\end{example}

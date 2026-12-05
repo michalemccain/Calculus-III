@@ -1,0 +1,150 @@
+%---
+% chapter: 4
+% section: 8
+% subsection: 2
+% title: Problems with Two Constraints
+%---
+% Source: OpenStax Calculus Volume 3, section 4.8, https://openstax.org/books/calculus-volume-3/pages/4-8-lagrange-multipliers
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The method of Lagrange multipliers can be applied to problems with more than one constraint. In this case the optimization function, $w$ is a function of three variables:
+
+\[
+w=f(x,y,z)
+\]
+
+and it is subject to two constraints:
+
+\[
+g(x,y,z)=0\, \text{and}\, h(x,y,z)=0.
+\]
+
+There are two Lagrange multipliers, $\lambda _{1}$ and $\lambda _{2},$ and the system of equations becomes
+
+\[
+\begin{array}{rll} \nabla f(x_{0},y_{0},z_{0}) & = & \lambda _{1}\nabla g(x_{0},y_{0},z_{0})+\lambda _{2}\nabla h(x_{0},y_{0},z_{0}) \\ g(x_{0},y_{0},z_{0}) & = & 0 \\ h(x_{0},y_{0},z_{0}) & = & 0. \end{array}
+\]
+
+\begin{example}[Lagrange Multipliers with Two Constraints]
+\boxnumber{4.45}
+\label{ex-4-45}
+Find the local extreme values of the function
+
+\[
+f(x,y,z)=x^{2}+y^{2}+z^{2}
+\]
+
+subject to the constraints $z^{2}=x^{2}+y^{2}$ and $x+y-z+1=0.$
+\begin{solution}
+Let’s follow the problem-solving strategy:
+
+\begin{enumerate}
+\item The optimization function is $f(x,y,z)=x^{2}+y^{2}+z^{2}.$ To determine the constraint functions, we first subtract $z^{2}$ from both sides of the first constraint, which gives $x^{2}+y^{2}-z^{2}=0,$ so $g(x,y,z)=x^{2}+y^{2}-z^{2}.$ The second constraint function is $h(x,y,z)=x+y-z+1.$
+\item We then calculate the gradients of $f,g,\, \text{and}\, h:$ \newline
+
+\[
+\begin{array}{l} \nabla f(x,y,z)=2x\mathbf{i}+2y\mathbf{j}+2z\mathbf{k} \\ \nabla g(x,y,z)=2x\mathbf{i}+2y\mathbf{j}-2z\mathbf{k} \\ \nabla h(x,y,z)=\mathbf{i}+\mathbf{j}-\mathbf{k}. \end{array}
+\]
+
+\newline  The equation $\nabla f(x_{0},y_{0},z_{0})=\lambda _{1}\nabla g(x_{0},y_{0},z_{0})+\lambda _{2}\nabla h(x_{0},y_{0},z_{0})$ becomes \newline
+
+\[
+2x_{0}\mathbf{i}+2y_{0}\mathbf{j}+2z_{0}\mathbf{k}=\lambda _{1}(2x_{0}\mathbf{i}+2y_{0}\mathbf{j}-2z_{0}\mathbf{k})+\lambda _{2}(\mathbf{i}+\mathbf{j}-\mathbf{k}),
+\]
+
+\newline  which can be rewritten as \newline
+
+\[
+2x_{0}\mathbf{i}+2y_{0}\mathbf{j}+2z_{0}\mathbf{k}=(2\lambda _{1}x_{0}+\lambda _{2})\mathbf{i}+(2\lambda _{1}y_{0}+\lambda _{2})\mathbf{j}-(2\lambda _{1}z_{0}+\lambda _{2})\mathbf{k}.
+\]
+
+\newline  Next, we set the coefficients of $\mathbf{i}\, ,\, \mathbf{j}\text{, and}\, \mathbf{k}$ equal to each other: \newline
+
+\[
+\begin{array}{l} 2x_{0}=2\lambda _{1}x_{0}+\lambda _{2} \\ 2y_{0}=2\lambda _{1}y_{0}+\lambda _{2} \\ 2z_{0}=-2\lambda _{1}z_{0}-\lambda _{2}. \end{array}
+\]
+
+\newline  The two equations that arise from the constraints are $z_{0}{}^{2}=x_{0}{}^{2}+y_{0}{}^{2}$ and $x_{0}+y_{0}-z_{0}+1=0.$ Combining these equations with the previous three equations gives \newline
+
+\[
+\begin{array}{rll} 2x_{0} & = & 2\lambda _{1}x_{0}+\lambda _{2} \\ 2y_{0} & = & 2\lambda _{1}y_{0}+\lambda _{2} \\ 2z_{0} & = & -2\lambda _{1}z_{0}-\lambda _{2} \\ z_{0}{}^{2} & = & x_{0}{}^{2}+y_{0}{}^{2} \\ x_{0}+y_{0}-z_{0}+1 & = & 0. \end{array}
+\]
+\item The first three equations contain the variable $\lambda _{2}.$ Solving the third equation for $\lambda _{2}$ and replacing into the first and second equations reduces the number of equations to four: \newline
+
+\[
+\begin{array}{rll} 2x_{0} & = & 2\lambda _{1}x_{0}-2\lambda _{1}z_{0}-2z_{0} \\ 2y_{0} & = & 2\lambda _{1}y_{0}-2\lambda _{1}z_{0}-2z_{0} \\ z_{0}{}^{2} & = & x_{0}{}^{2}+y_{0}{}^{2} \\ x_{0}+y_{0}-z_{0}+1 & = & 0. \end{array}
+\]
+
+\newline  Next, we solve the first and second equation for $\lambda _{1}.$ The first equation gives $\lambda _{1}=\frac{x_{0}+z_{0}}{x_{0}-z_{0}},$ the second equation gives $\lambda _{1}=\frac{y_{0}+z_{0}}{y_{0}-z_{0}}.$ We set the right-hand side of each equation equal to each other and cross-multiply: \newline
+
+\[
+\begin{array}{rll} \dfrac{x_{0}+z_{0}}{x_{0}-z_{0}} & = & \dfrac{y_{0}+z_{0}}{y_{0}-z_{0}} \\ (x_{0}+z_{0})(y_{0}-z_{0}) & = & (x_{0}-z_{0})(y_{0}+z_{0}) \\ x_{0}y_{0}-x_{0}z_{0}+y_{0}z_{0}-z_{0}{}^{2} & = & x_{0}y_{0}+x_{0}z_{0}-y_{0}z_{0}-z_{0}2 \\ 2y_{0}z_{0}-2x_{0}z_{0} & = & 0 \\ 2z_{0}(y_{0}-x_{0}) & = & 0. \end{array}.
+\]
+
+\newline  Therefore, either $z_{0}=0$ or $y_{0}=x_{0}.$ If $z_{0}=0,$ then the first constraint becomes $0=x_{0}{}^{2}+y_{0}{}^{2}.$ The only real solution to this equation is $x_{0}=0$ and $y_{0}=0,$ which gives the ordered triple $(0,0,0).$ This point does not satisfy the second constraint, so it is not a solution. \newline  Next, we consider $y_{0}=x_{0},$ which reduces the number of equations to three: \newline
+
+\[
+\begin{array}{rll} y_{0} & = & x_{0} \\ z_{0}{}^{2} & = & x_{0}{}^{2}+y_{0}{}^{2} \\ x_{0}+y_{0}-z_{0}+1 & = & 0. \end{array}
+\]
+
+\newline  We substitute the first equation into the second and third equations: \newline
+
+\[
+\begin{array}{rll} z_{0}{}^{2} & = & x_{0}{}^{2}+x_{0}{}^{2} \\ x_{0}+x_{0}-z_{0}+1 & = & 0. \end{array}
+\]
+
+\newline  Then, we solve the second equation for $z_{0},$ which gives $z_{0}=2x_{0}+1.$ We then substitute this into the first equation, \newline
+
+\[
+\begin{array}{rll} z_{0}{}^{2} & = & 2x_{0}{}^{2} \\ {(2x_{0}+1)}^{2} & = & 2x_{0}{}^{2} \\ 4x_{0}{}^{2}+4x_{0}+1 & = & 2x_{0}{}^{2} \\ 2x_{0}{}^{2}+4x_{0}+1 & = & 0, \end{array}
+\]
+
+\newline  and use the quadratic formula to solve for $x_{0}:$ \newline
+
+\[
+x_{0}=\dfrac{-4\pm \sqrt{4^{2}-4(2)(1)}}{2(2)}=\dfrac{-4\pm \sqrt{8}}{4}=\dfrac{-4\pm 2\sqrt{2}}{4}=-1\pm \dfrac{\sqrt{2}}{2}.
+\]
+
+\newline  Recall $y_{0}=x_{0},$ so this solves for $y_{0}$ as well. Then, $z_{0}=2x_{0}+1,$ so \newline
+
+\[
+z_{0}=2x_{0}+1=2\left( -1\pm \dfrac{\sqrt{2}}{2} \right) +1=-2+1\pm \sqrt{2}=-1\pm \sqrt{2}.
+\]
+
+\newline  Therefore, there are two ordered triplet solutions: \newline
+
+\[
+\left( -1+\dfrac{\sqrt{2}}{2},-1+\dfrac{\sqrt{2}}{2},-1+\sqrt{2} \right) \, \text{and}\, \left( -1-\dfrac{\sqrt{2}}{2},-1-\dfrac{\sqrt{2}}{2},-1-\sqrt{2} \right) .
+\]
+\item We substitute $\left( -1+\frac{\sqrt{2}}{2},-1+\frac{\sqrt{2}}{2},-1+\sqrt{2} \right)$ into $f(x,y,z)=x^{2}+y^{2}+z^{2},$ which gives \newline
+
+\[
+\begin{array}{rl} f\left( -1+\dfrac{\sqrt{2}}{2},-1+\dfrac{\sqrt{2}}{2},-1+\sqrt{2} \right) & ={\left( -1+\dfrac{\sqrt{2}}{2} \right) }^{2}+{\left( -1+\dfrac{\sqrt{2}}{2} \right) }^{2}+{\left( -1+\sqrt{2} \right) }^{2} \\ & =\left( 1-\sqrt{2}+\dfrac{1}{2} \right) +\left( 1-\sqrt{2}+\dfrac{1}{2} \right) +\left( 1-2\sqrt{2}+2 \right) \\ & =6-4\sqrt{2}. \end{array}
+\]
+
+\newline  Then, we substitute $\left( -1-\frac{\sqrt{2}}{2},-1-\frac{\sqrt{2}}{2},-1-\sqrt{2} \right)$ into $f(x,y,z)=x^{2}+y^{2}+z^{2},$ which gives \newline
+
+\[
+\begin{array}{rl} f\left( -1-\dfrac{\sqrt{2}}{2},-1-\dfrac{\sqrt{2}}{2},-1-\sqrt{2} \right) & ={\left( -1-\dfrac{\sqrt{2}}{2} \right) }^{2}+{\left( -1-\dfrac{\sqrt{2}}{2} \right) }^{2}+{\left( -1-\sqrt{2} \right) }^{2} \\ & =\left( 1+\sqrt{2}+\dfrac{1}{2} \right) +\left( 1+\sqrt{2}+\dfrac{1}{2} \right) +\left( 1+2\sqrt{2}+2 \right) \\ & =6+4\sqrt{2}. \end{array}
+\]
+
+\newline  $6+4\sqrt{2}$ and $6-4\sqrt{2}$ are the local extreme values of $f(x,y,z),$ subject to the given constraints.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.40}
+\label{cp-4-40}
+Use the method of Lagrange multipliers to find the minimum value of the function
+
+\[
+f(x,y,z)=x^{2}+y^{2}+z^{2}
+\]
+
+subject to the constraints $2x+y+2z=9$ and $5x+5y+7z=29.$
+\begin{solution}
+$f(2,1,2)=9$ is a minimum.
+\end{solution}
+\end{exercise}

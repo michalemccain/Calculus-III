@@ -14,6 +14,7 @@
   <title>{% if not_found %}Page not found — {{ book.title }}{% elif is_glossary|default(false) %}Glossary — {{ book.title }}{% elif page %}{{ page.number_label }} {{ page.subsection_title }} — {{ book.title }}{% else %}{{ book.title }} · {{ book.subtitle }}{% endif %}</title>
   <meta name="description" content="{{ book.description | trim }}">
   <meta name="author" content="{{ book.author }}, {{ book.institution }}">
+  {% if preview %}<meta name="robots" content="noindex, nofollow">{% endif %}
   <link rel="stylesheet" href="{{ rel('assets/theme.css') }}">
   <link rel="stylesheet" href="{{ rel('assets/katex.min.css') }}">
   <link rel="stylesheet" href="{{ rel('assets/textbook.css') }}">
@@ -22,6 +23,14 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
+  {% if preview %}
+  <div class="preview-banner" role="note">
+    <strong class="preview-banner__tag">PREVIEW, not the live book</strong>
+    <span>Branch <code>{{ preview.branch }}</code> · {{ preview.sha }} · built {{ preview.built }}</span>
+    {% if preview.gallery %}<a href="{{ rel(preview.gallery) }}">Figure gallery</a>{% endif %}
+    <a href="{{ preview.live_url }}">Live book</a>
+  </div>
+  {% endif %}
 
   <header class="site-header">
     <div class="site-header__inner">
@@ -80,7 +89,7 @@
               {% for section in chapter.sections %}
               <li class="toc__section{% if page and page.chapter == chapter.number and page.section == section.number %} is-current-section{% endif %}">
                 {% if section.href %}
-                <a href="{{ rel(section.href) }}">{{ section.number_label }} {{ section.title }}</a>
+                <a href="{{ rel(section.href) }}">{{ section.number_label }} {{ section.title }}</a>{% if section.draft %} <span class="tag tag--draft">Draft</span>{% endif %}
                 {% else %}
                 <span class="toc__coming-soon">{{ section.number_label }} {{ section.title }}</span>
                 {% endif %}
@@ -130,6 +139,11 @@
         </article>
         {% elif page %}
         <article class="article">
+          {% if page.draft %}
+          <p class="placeholder-banner placeholder-banner--draft" role="note">
+            Draft: imported from OpenStax and not yet reviewed. It appears only on the preview site, not in the live book.
+          </p>
+          {% endif %}
           {% if page.placeholder %}
           <p class="placeholder-banner" role="note">
             Placeholder section — sample math for layout and build checks, not textbook prose.
@@ -143,13 +157,13 @@
         <article class="article article--home">
           <h1>{{ book.title }}</h1>
           <p class="lede">{{ book.subtitle }} by {{ book.author }}, {{ book.institution }}.</p>
-          <p>This is the Interactive Lessons for Calculus III (MATH V21C) at Ventura College. Sections 2.1, Vectors in the Plane, and 2.2, Vectors in Three Dimensions, are available below. Later sections will appear as they are written.</p>
+          <p>{{ book.home_intro | default('') | trim }}</p>
           <nav class="home-toc" aria-label="Book contents">
             {% for chapter in toc %}
             <section class="home-toc__chapter">
               <h2>Chapter {{ chapter.number }}. {{ chapter.title }}</h2>
               {% for section in chapter.sections %}
-              <h3>{{ section.number_label }} {{ section.title }}</h3>
+              <h3>{{ section.number_label }} {{ section.title }}{% if section.draft %} <span class="tag tag--draft">Draft</span>{% endif %}</h3>
               {% if section.subsections %}
               <ol>
                 {% for sub in section.subsections %}

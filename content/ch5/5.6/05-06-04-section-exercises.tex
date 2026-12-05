@@ -1,0 +1,527 @@
+%---
+% chapter: 5
+% section: 6
+% subsection: 4
+% title: Section 5.6 Exercises
+%---
+% Source: OpenStax Calculus Volume 3, section 5.6, https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In the following exercises, the region $R$ occupied by a lamina is shown in a graph. Find the mass of $R$ with the density function $\rho .$
+
+\begin{exercise}
+\boxnumber{297}
+\label{exr-5-6-297}
+$R$ is the triangular region with vertices $(0,0),(0,3),$ and $(6,0);\rho (x,y)=xy.$
+
+\rasterimage{image-5-6-1.jpg}{A right triangle bounded by the x and y axes and the line y = negative x/2 + 3.}
+\begin{solution}
+$\frac{27}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{298}
+\label{exr-5-6-298}
+$R$ is the triangular region with vertices $(0,0),(1,1),$ $(0,5);\rho (x,y)=x+y.$
+
+\rasterimage{image-5-6-2.jpg}{A triangle bounded by the y axis, the line x = y, and the line y = negative 4x + 5.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{299}
+\label{exr-5-6-299}
+$R$ is the rectangular region with vertices $(0,0),(0,3),(6,3),$ and $(6,0);$ $\rho (x,y)=\sqrt{xy}.$
+
+\rasterimage{image-5-6-3.jpg}{A rectangle bounded by the x and y axes and the lines x = 6 and y = 3.}
+\begin{solution}
+$24\sqrt{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{300}
+\label{exr-5-6-300}
+$R$ is the rectangular region with vertices $(0,1),(0,3),(3,3),$ and $(3,1);$ $\rho (x,y)=x^{2}y.$
+
+\rasterimage{image-5-6-4.jpg}{A rectangle bounded by the y axis, the lines y = 1 and 3, and the line x = 3.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{301}
+\label{exr-5-6-301}
+$R$ is the trapezoidal region determined by the lines $y=-\frac{1}{4}x+\frac{5}{2},y=0,y=2,$ and $x=0;$ $\rho (x,y)=3xy.$
+
+\rasterimage{image-5-6-5.jpg}{A trapezoid bounded by the x and y axes, the line y = 2, and the line y = negative x/4 + 2.5.}
+\begin{solution}
+$76$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{302}
+\label{exr-5-6-302}
+$R$ is the trapezoidal region determined by the lines $y=0,y=1,y=x,$ and $y=-x+3;\rho (x,y)=2x+y.$
+
+\rasterimage{image-5-6-6.jpg}{A trapezoid bounded by the x axis, the line y = 1, the line y = x, and the line y = negative x + 3.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{303}
+\label{exr-5-6-303}
+$R$ is the disk of radius $2$ centered at $(1,2);$ $\rho (x,y)=x^{2}+y^{2}-2x-4y+5.$
+
+\rasterimage{image-5-6-7.jpg}{A circle with radius 2 centered at (1, 2), which is tangent to the x axis at (1, 0).}
+\begin{solution}
+$8\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{304}
+\label{exr-5-6-304}
+$R$ is the unit disk; $\rho (x,y)=3x^{4}+6x^{2}y^{2}+3y^{4}.$
+
+\rasterimage{image-5-6-8.jpg}{A circle with radius 1 and center the origin.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{305}
+\label{exr-5-6-305}
+$R$ is the region enclosed by the ellipse $x^{2}+4y^{2}=1;\rho (x,y)=1.$
+
+\rasterimage{image-5-6-9.jpg}{An ellipse with center the origin, major axis 2, and minor axis 0.5.}
+\begin{solution}
+$\frac{\pi}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{306}
+\label{exr-5-6-306}
+$R=\{(x,y)|9x^{2}+y^{2}\le 1,x\ge 0,y\ge 0\};$ $\rho (x,y)=\sqrt{9x^{2}+y^{2}}.$
+
+\rasterimage{image-5-6-10.jpg}{The quarter section of an ellipse in the first quadrant with center the origin, major axis 2, and minor axis roughly 0.64.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{307}
+\label{exr-5-6-307}
+$R$ is the region bounded by $y=x,y=-x,y=x+2,y=-x+2;$ $\rho (x,y)=1.$
+
+\rasterimage{image-5-6-11.jpg}{A square with side length square root of 2 rotated 45 degrees, with corners at the origin, (2, 0), (1, 1), and (negative 1, 1).}
+\begin{solution}
+$2$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{308}
+\label{exr-5-6-308}
+$R$ is the region bounded by $y=\frac{1}{x},y=\frac{2}{x},y=1,$ and $y=2;\rho (x,y)=4(x+y).$
+
+\rasterimage{image-5-6-12.jpg}{A complex region between 2 and 1 that sweeps down and to the right with boundaries y = 1/x and y = 2/x.}
+\end{exercise}
+
+In the following exercises, consider a lamina occupying the region $R$ and having the density function $\rho$ given in the preceding group of exercises. Use a computer algebra system (CAS) to answer the following questions.
+
+\begin{enumerate}[a.]
+\item Find the moments $M_{x}$ and $M_{y}$ about the $x\text{-axis}$ and $y\text{-axis,}$ respectively.
+\item Calculate and plot the center of mass of the lamina.
+\item \textbf{[T]} Use a CAS to locate the center of mass on the graph of $R.$
+\end{enumerate}
+
+\begin{exercise}
+\boxnumber{309}
+\label{exr-5-6-309}
+\textbf{[T]} $R$ is the triangular region with vertices $(0,0),(0,3),$ and $(6,0);\rho (x,y)=xy.$
+\begin{solution}
+a. $M_{x}=\frac{81}{5},M_{y}=\frac{162}{5};$ b. $\overline{x}=\frac{12}{5},\overline{y}=\frac{6}{5};$ \newline c.
+
+\rasterimage{image-5-6-13.jpg}{A triangular region R bounded by the x and y axes and the line y = negative x/2 + 3, with a point marked at (12/5, 6/5).}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{310}
+\label{exr-5-6-310}
+\textbf{[T]} $R$ is the triangular region with vertices $(0,0),(1,1),\text{and}\, (0,5);\rho (x,y)=x+y.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{311}
+\label{exr-5-6-311}
+\textbf{[T]} $R$ is the rectangular region with vertices $(0,0),(0,3),(6,3),\text{and}\, (6,0);$ $\rho (x,y)=\sqrt{xy}.$
+\begin{solution}
+a. $M_{x}=\frac{216\sqrt{2}}{5},M_{y}=\frac{432\sqrt{2}}{5};$ b. $\overline{x}=\frac{18}{5},\overline{y}=\frac{9}{5};$ \newline c.
+
+\rasterimage{image-5-6-14.jpg}{A rectangle R bounded by the x and y axes and the lines x = 6 and y = 3 with point marked (18/5, 9/5).}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{312}
+\label{exr-5-6-312}
+\textbf{[T]} $R$ is the rectangular region with vertices $(0,1),(0,3),(3,3),\text{and}\, (3,1);$ $\rho (x,y)=x^{2}y.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{313}
+\label{exr-5-6-313}
+\textbf{[T]} $R$ is the trapezoidal region determined by the lines $y=-\frac{1}{4}x+\frac{5}{2},y=0,$ $y=2,\text{and}\, x=0;$ $\rho (x,y)=3xy.$
+\begin{solution}
+a. $M_{x}=\frac{368}{5},M_{y}=\frac{1552}{5};$ b. $\overline{x}=\frac{388}{95},\overline{y}=\frac{92}{95};$ \newline c.
+
+\rasterimage{image-5-6-15.jpg}{A trapezoid R bounded by the x and y axes, the line y = 2, and the line y = negative x/4 + 2.5 with the point marked (92/95, 388/95).}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{314}
+\label{exr-5-6-314}
+\textbf{[T]} $R$ is the trapezoidal region determined by the lines $y=0,y=1,y=x,$ and $y=-x+3;\rho (x,y)=2x+y.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{315}
+\label{exr-5-6-315}
+\textbf{[T]} $R$ is the disk of radius $2$ centered at $(1,2);$ $\rho (x,y)=x^{2}+y^{2}-2x-4y+5.$
+\begin{solution}
+a. $M_{x}=16\pi ,M_{y}=8\pi ;$ b. $\overline{x}=1,\overline{y}=2;$ \newline c.
+
+\rasterimage{image-5-6-16.jpg}{A circle with radius 2 centered at (1, 2), which is tangent to the x axis at (1, 0) and has pointed marked at the center (1, 2).}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{316}
+\label{exr-5-6-316}
+\textbf{[T]} $R$ is the unit disk; $\rho (x,y)=3x^{4}+6x^{2}y^{2}+3y^{4}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{317}
+\label{exr-5-6-317}
+\textbf{[T]} $R$ is the region enclosed by the ellipse $x^{2}+4y^{2}=1;\rho (x,y)=1.$
+\begin{solution}
+a. $M_{x}=0,M_{y}=0;$ b. $\overline{x}=0,\overline{y}=0;$ \newline c.
+
+\rasterimage{image-5-6-17.jpg}{An ellipse R with center the origin, major axis 2, and minor axis 0.5, with point marked at the origin.}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{318}
+\label{exr-5-6-318}
+\textbf{[T]} $R=\{(x,y)|9x^{2}+y^{2}\le 1,x\ge 0,y\ge 0\};$ $\rho (x,y)=\sqrt{9x^{2}+y^{2}}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{319}
+\label{exr-5-6-319}
+\textbf{[T]} $R$ is the region bounded by $y=x,y=-x,y=x+2,$ and $y=-x+2;$ $\rho (x,y)=1.$
+\begin{solution}
+a. $M_{x}=2,M_{y}=0;$ b. $\overline{x}=0,\overline{y}=1;$ \newline c.
+
+\rasterimage{image-5-6-18.jpg}{A square R with side length square root of 2 rotated 45 degrees, with corners at the origin, (2, 0), (1, 1), and (negative 1, 1). A point is marked at (0, 1).}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{320}
+\label{exr-5-6-320}
+\textbf{[T]} $R$ is the region bounded by $y=\frac{1}{x},$ $y=\frac{2}{x},y=1,\text{and}\, y=2;$ $\rho (x,y)=4(x+y).$
+\end{exercise}
+
+In the following exercises, consider a lamina occupying the region $R$ and having the density function $\rho$ given in the first two groups of Exercises.
+
+\begin{enumerate}[a.]
+\item Find the moments of inertia $I_{x},I_{y},$ and $I_{0}$ about the $x\text{-axis},$ $y\text{-axis},$ and origin, respectively.
+\item Find the radii of gyration with respect to the $x\text{-axis},$ $y\text{-axis},$ and origin, respectively.
+\end{enumerate}
+
+\begin{exercise}
+\boxnumber{321}
+\label{exr-5-6-321}
+$R$ is the triangular region with vertices $(0,0),(0,3),$ and $(6,0);\rho (x,y)=xy.$
+\begin{solution}
+a. $I_{x}=\frac{243}{10},I_{y}=\frac{486}{5},\text{and}\, I_{0}=\frac{243}{2};$ b. $R_{x}=\frac{3\sqrt{5}}{5},R_{y}=\frac{6\sqrt{5}}{5},\text{and}\, R_{0}=3$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{322}
+\label{exr-5-6-322}
+$R$ is the triangular region with vertices $(0,0),(1,1),$ and $(0,5);\rho (x,y)=x+y.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{323}
+\label{exr-5-6-323}
+$R$ is the rectangular region with vertices $(0,0),(0,3),(6,3),$ and $(6,0);\rho (x,y)=\sqrt{xy}.$
+\begin{solution}
+a. $I_{x}=\frac{648\sqrt{2}}{7},I_{y}=\frac{2592\sqrt{2}}{7},\text{and}\, I_{0}=\frac{3240\sqrt{2}}{7};$ b. $R_{y}=\frac{3\sqrt{21}}{7},R_{x}=\frac{6\sqrt{21}}{7},\text{and}\, R_{0}=\frac{3\sqrt{105}}{7}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{324}
+\label{exr-5-6-324}
+$R$ is the rectangular region with vertices $(0,1),(0,3),(3,3),$ and $(3,1);\rho (x,y)=x^{2}y.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{325}
+\label{exr-5-6-325}
+$R$ is the trapezoidal region determined by the lines $y=-\frac{1}{4}x+\frac{5}{2},y=0,y=2,$ and $x=0;\rho (x,y)=3xy.$
+\begin{solution}
+a. $I_{x}=88,I_{y}=1560,\text{and}\, I_{0}=1648;$ b. $R_{x}=\frac{\sqrt{418}}{19},R_{y}=\frac{\sqrt{7410}}{19},$ and $R_{0}=\frac{2\sqrt{1957}}{19}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{326}
+\label{exr-5-6-326}
+$R$ is the trapezoidal region determined by the lines $y=0,y=1,y=x,$ and $y=-x+3;\rho (x,y)=2x+y.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{327}
+\label{exr-5-6-327}
+$R$ is the disk of radius $2$ centered at $(1,2);$ $\rho (x,y)=x^{2}+y^{2}-2x-4y+5.$
+\begin{solution}
+a. $I_{x}=\frac{128\pi}{3},I_{y}=\frac{56\pi}{3},\text{and}\, I_{0}=\frac{184\pi}{3};$ b. $R_{x}=\frac{4\sqrt{3}}{3},R_{y}=\frac{\sqrt{21}}{3},$ and $R_{0}=\frac{\sqrt{69}}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{328}
+\label{exr-5-6-328}
+$R$ is the unit disk; $\rho (x,y)=3x^{4}+6x^{2}y^{2}+3y^{4}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{329}
+\label{exr-5-6-329}
+$R$ is the region enclosed by the ellipse $x^{2}+4y^{2}=1;\rho (x,y)=1.$
+\begin{solution}
+a. $I_{x}=\frac{\pi}{32},I_{y}=\frac{\pi}{8},\text{and}\, I_{0}=\frac{5\pi}{32};$ b. $R_{x}=\frac{1}{4},R_{y}=\frac{1}{2},\text{and}\, R_{0}=\frac{\sqrt{5}}{4}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{330}
+\label{exr-5-6-330}
+$R=\{(x,y)|9x^{2}+y^{2}\le 1,x\ge 0,y\ge 0\};\rho (x,y)=\sqrt{9x^{2}+y^{2}}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{331}
+\label{exr-5-6-331}
+$R$ is the region bounded by $y=x,y=-x,y=x+2,\text{and}\, y=-x+2;$ $\rho (x,y)=1.$
+\begin{solution}
+a. $I_{x}=\frac{7}{3},I_{y}=\frac{1}{3},\text{and}\, I_{0}=\frac{8}{3};$ b. $R_{x}=\frac{\sqrt{42}}{6},R_{y}=\frac{\sqrt{6}}{6},\text{and}\, R_{0}=\frac{2\sqrt{3}}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{332}
+\label{exr-5-6-332}
+$R$ is the region bounded by $y=\frac{1}{x},y=\frac{2}{x},y=1,\text{and}\, y=2;\rho (x,y)=4(x+y).$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{333}
+\label{exr-5-6-333}
+Let $Q$ be the solid unit cube. Find the mass of the solid if its density $\rho$ is equal to the square of the distance of an arbitrary point of $Q$ to the $xy\text{-plane}.$
+\begin{solution}
+$m=\frac{1}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{334}
+\label{exr-5-6-334}
+Let $Q$ be the solid unit hemisphere. Find the mass of the solid if its density $\rho$ is equal to the distance of an arbitrary point of $Q$ to the origin.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{335}
+\label{exr-5-6-335}
+The solid $Q$ of constant density $1$ is situated inside the sphere $x^{2}+y^{2}+z^{2}=16$ and outside the sphere $x^{2}+y^{2}+z^{2}=1.$ Show that the center of mass of the solid is not located within the solid.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{336}
+\label{exr-5-6-336}
+Find the mass of the solid $Q=\{(x,y,z)|1\le x^{2}+z^{2}\le 25,y\le 1-x^{2}-z^{2}\}$ whose density is $\rho (x,y,z)=k,$ where $k>0.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{337}
+\label{exr-5-6-337}
+\textbf{[T]} The solid $Q=\{(x,y,z)|x^{2}+y^{2}\le 9,0\le z\le 1,x\ge 0,y\ge 0\}$ has density equal to the distance to the $xy\text{-plane}.$ Use a CAS to answer the following questions.
+
+\begin{enumerate}[a.]
+\item Find the mass of $Q.$
+\item Find the moments $M_{xy},M_{xz},\text{and}\, M_{yz}$ about the $xy\text{-plane,}$ $xz\text{-plane,}$ and $yz\text{-plane,}$ respectively.
+\item Find the center of mass of $Q.$
+\item Graph $Q$ and locate its center of mass.
+\end{enumerate}
+\begin{solution}
+a. $m=\frac{9\pi}{8};$ b. $M_{xy}=\frac{3\pi}{4},M_{xz}=\frac{9}{2},M_{yz}=\frac{9}{2};$ c. $\overline{x}=\frac{4}{\pi},\overline{y}=\frac{4}{\pi},\overline{z}=\frac{2}{3};$ d. the solid $Q$ and its center of mass are shown in the following figure.
+
+\rasterimage{image-5-6-19.jpg}{A quarter cylinder in the first quadrant with height 1 and radius 3. A point is marked at (9/(2 pi), 9/(2 pi), 2/3).}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{338}
+\label{exr-5-6-338}
+Consider the solid $Q=\{(x,y,z)|0\le x\le 1,0\le y\le 2,0\le z\le 3\}$ with the density function $\rho (x,y,z)=x+y+1.$
+
+\begin{enumerate}[a.]
+\item Find the mass of $Q.$
+\item Find the moments $M_{xy},M_{xz},\text{and}\, M_{yz}$ about the $xy\text{-plane,}$ $xz\text{-plane,}$ and $yz\text{-plane,}$ respectively.
+\item Find the center of mass of $Q.$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{339}
+\label{exr-5-6-339}
+\textbf{[T]} The solid $Q$ has the mass given by the triple integral $\int _{-1}^{1}\, \int _{0}^{\frac{\pi}{4}}\, \int _{0}^{1}r^{2}dr\, d\theta \, dz.$ Use a CAS to answer the following questions.
+
+\begin{enumerate}[a.]
+\item Show that the center of mass of $Q$ is located in the $xy\text{-plane.}$
+\item Graph $Q$ and locate its center of mass.
+\end{enumerate}
+\begin{solution}
+a. $\overline{x}=\frac{3\sqrt{2}}{2\pi},\overline{y}=\frac{3\left( 2-\sqrt{2} \right)}{2\pi},\overline{z}=0;$ b. the solid $Q$ and its center of mass are shown in the following figure.
+
+\rasterimage{image-5-6-20.jpg}{A wedge from a cylinder in the first quadrant with height 2, radius 1, and angle roughly 45 degrees. A point is marked at (3 times the square root of 2/(2 pi), 3 times (2 minus the square root of 2)/(2 pi), 0).}
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{340}
+\label{exr-5-6-340}
+The solid $Q$ is bounded by the planes $x+4y+z=8,x=0,y=0,\text{and}\, z=0.$ Its density at any point is equal to the distance to the $xz\text{-plane}.$ Find the moment of inertia $I_{y}$ of the solid about the $xz\text{-plane}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{341}
+\label{exr-5-6-341}
+The solid $Q$ is bounded by the planes $x+y+z=3,$ $x=0,y=0,$ and $z=0.$ Its density is $\rho (x,y,z)=x+ay,$ where $a>0.$ Show that the center of mass of the solid is located in the plane $z=\frac{3}{5}$ for any value of $a.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{342}
+\label{exr-5-6-342}
+Let $Q$ be the solid situated outside the sphere $x^{2}+y^{2}+z^{2}=z$ and inside the upper hemisphere $x^{2}+y^{2}+z^{2}=R^{2},$ where $R>1.$ If the density of the solid is $\rho (x,y,z)=\frac{1}{\sqrt{x^{2}+y^{2}+z^{2}}},$ find $R$ such that the mass of the solid is $\frac{7\pi}{2}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{343}
+\label{exr-5-6-343}
+The mass of a solid $Q$ is given by $\int _{0}^{2\sqrt{2}}\, \int _{0}^{\sqrt{8-x^{2}}}\, \int _{\sqrt{x^{2}+y^{2}}}^{\sqrt{16-x^{2}-y^{2}}}{(x^{2}+y^{2}+z^{2})}^{n}dz\, dy\, dx,$ where $n$ is an integer. Determine $n$ such that the mass of the solid is $\left( 2-\sqrt{2} \right) \pi .$
+\begin{solution}
+$n=-1$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{344}
+\label{exr-5-6-344}
+Let $Q$ be the solid above the cone $x^{2}+y^{2}=z^{2}$ and below the sphere $x^{2}+y^{2}+z^{2}-4kz=0.$ Its density is a constant $k>0.$ Find $k$ such that the center of mass of the solid is situated $7$ units from the origin.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{345}
+\label{exr-5-6-345}
+The solid $Q=\{(x,y,z)|0\le x^{2}+y^{2}\le 16,x\ge 0,y\ge 0,0\le z\le x\}$ has the density $\rho (x,y,z)=k.$ Show that the moment $M_{xy}$ about the $xy\text{-plane}$ is half of the moment $M_{yz}$ about the $yz\text{-plane}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{346}
+\label{exr-5-6-346}
+The solid $Q$ is bounded by the cylinder $x^{2}+y^{2}=a^{2},$ the paraboloid $b^{2}-z=x^{2}+y^{2},$ and the $xy\text{-plane,}$ where $0<a<b.$ Find the mass of the solid if its density is given by $\rho (x,y,z)=\sqrt{x^{2}+y^{2}}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{347}
+\label{exr-5-6-347}
+Let $Q$ be a solid of constant density $k,$ where $k>0,$ that is located in the first octant, inside the circular cone $x^{2}+y^{2}=9{(z-1)}^{2},$ and above the plane $z=0.$ Show that the moment $M_{xy}$ about the $xy\text{-plane}$ is the same as the moment $M_{yz}$ about the $yz\text{-plane}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{348}
+\label{exr-5-6-348}
+The solid $Q$ has the mass given by the triple integral $\int _{0}^{1}\, \int _{0}^{\pi /2}\, \int _{0}^{r^{2}}(r^{4}+r)dz\, d\theta \, dr.$
+
+\begin{enumerate}[a.]
+\item Find the density of the solid in rectangular coordinates.
+\item Find the moment $M_{xy}$ about the $xy\text{-plane}.$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{349}
+\label{exr-5-6-349}
+The solid $Q$ has the moment of inertia $I_{x}$ about the $yz\text{-plane}$ given by the triple integral $\int _{0}^{2}\, \int _{-\sqrt{4-y^{2}}}^{\sqrt{4-y^{2}}}\, \int _{\frac{1}{2}(x^{2}+y^{2})}^{\sqrt{x^{2}+y^{2}}}(y^{2}+z^{2})(x^{2}+y^{2})dz\, dx\, dy.$
+
+\begin{enumerate}[a.]
+\item Find the density of $Q.$
+\item Find the moment of inertia $I_{z}$ about the $xy\text{-plane.}$
+\end{enumerate}
+\begin{solution}
+a. $\rho (x,y,z)=x^{2}+y^{2};$ b. $\frac{16\pi}{7}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{350}
+\label{exr-5-6-350}
+The solid $Q$ has the mass given by the triple integral $\int _{0}^{\pi /4}\, \int _{0}^{2\, \sec \, \theta}\, \int _{0}^{1}(r^{3}\cos \, \theta \, \sin \, \theta +2r)dz\, dr\, d\theta .$
+
+\begin{enumerate}[a.]
+\item Find the density of the solid in rectangular coordinates.
+\item Find the moment $M_{xz}$ about the $xz\text{-plane.}$
+\end{enumerate}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{351}
+\label{exr-5-6-351}
+Let $Q$ be the solid bounded by the $xy\text{-plane},$ the cylinder $x^{2}+y^{2}=a^{2},$ and the plane $z=1,$ where $a>1$ is a real number. Find the moment $M_{xy}$ of the solid about the $xy\text{-plane}$ if its density given in cylindrical coordinates is $\rho (r,\theta ,z)=\frac{d^{2}f}{dr^{2}}(r),$ where $f$ is a differentiable function with the first and second derivatives continuous and differentiable on $(0,a).$
+\begin{solution}
+$M_{xy}=\pi (f(0)-f(a)+af'(a))$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{352}
+\label{exr-5-6-352}
+A solid $Q$ has a volume given by $\iint _{D}\int _{a}^{b}dz\, dA,$ where $D$ is the projection of the solid onto the $xy\text{-plane}$ and $a<b$ are real numbers, and its density does not depend on the variable $z.$ Show that its center of mass lies in the plane $z=\frac{a+b}{2}.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{353}
+\label{exr-5-6-353}
+Consider the solid enclosed by the cylinder $x^{2}+z^{2}=a^{2}$ and the planes $y=b$ and $y=c,$ where $a>0$ and $b<c$ are real numbers. The density of $Q$ is given by $\rho (x,y,z)=f'(y),$ where $f$ is a differential function whose derivative is continuous on $(b,c).$ Show that if $f(b)=f(c),$ then the moment of inertia about the $xz\text{-plane}$ of $Q$ is null.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{354}
+\label{exr-5-6-354}
+\textbf{[T]} The average density of a solid $Q$ is defined as $\rho _{ave}=\frac{1}{V(Q)}\iiint _{Q}\rho (x,y,z)dV=\frac{m}{V(Q)},$ where $V(Q)$ and $m$ are the volume and the mass of $Q,$ respectively. If the density of the unit ball centered at the origin is $\rho (x,y,z)=e^{-x^{2}-y^{2}-z^{2}},$ use a CAS to find its average density. Round your answer to three decimal places.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{355}
+\label{exr-5-6-355}
+Show that the moments of inertia $I_{x},I_{y},\text{and}\, I_{z}$ about the $yz\text{-plane,}$ $xz\text{-plane,}$ and $xy\text{-plane,}$ respectively, of the unit ball centered at the origin whose density is $\rho (x,y,z)=e^{-x^{2}-y^{2}-z^{2}}$ are the same. Round your answer to two decimal places.
+\begin{solution}
+$I_{x}=I_{y}=I_{z}≃0.84$
+\end{solution}
+\end{exercise}

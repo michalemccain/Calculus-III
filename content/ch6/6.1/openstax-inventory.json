@@ -1,0 +1,508 @@
+{
+  "figures": [
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.6",
+    "6.7",
+    "6.8",
+    "6.9",
+    "6.10",
+    "6.11"
+  ],
+  "definitions": 2,
+  "rules": [],
+  "theorems": [
+    "6.1",
+    "6.2"
+  ],
+  "examples": [
+    {
+      "number": "6.1",
+      "title": "Finding a Vector Associated with a Given Point",
+      "has_solution": true
+    },
+    {
+      "number": "6.2",
+      "title": "Drawing a Radial Vector Field",
+      "has_solution": true
+    },
+    {
+      "number": "6.3",
+      "title": "Chapter Opener: Drawing a Rotational Vector Field",
+      "has_solution": true
+    },
+    {
+      "number": "6.4",
+      "title": "Sketching a Vector Field",
+      "has_solution": true
+    },
+    {
+      "number": "6.5",
+      "title": "Velocity Field of a Fluid",
+      "has_solution": true
+    },
+    {
+      "number": "6.6",
+      "title": "A Unit Vector Field",
+      "has_solution": true
+    },
+    {
+      "number": "6.7",
+      "title": "Sketching a Vector Field in Three Dimensions",
+      "has_solution": true
+    },
+    {
+      "number": "6.8",
+      "title": "Describing a Gravitational Vector Field",
+      "has_solution": true
+    },
+    {
+      "number": "6.9",
+      "title": "Sketching a Gradient Vector Field",
+      "has_solution": true
+    },
+    {
+      "number": "6.10",
+      "title": "Verifying a Potential Function",
+      "has_solution": true
+    },
+    {
+      "number": "6.11",
+      "title": "Verifying a Potential Function",
+      "has_solution": true
+    },
+    {
+      "number": "6.12",
+      "title": "Showing a Vector Field Is Not Conservative",
+      "has_solution": true
+    },
+    {
+      "number": "6.13",
+      "title": "Showing a Vector Field Is Not Conservative",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "6.1",
+    "6.2",
+    "6.3",
+    "6.4",
+    "6.5",
+    "6.6",
+    "6.7",
+    "6.8",
+    "6.9",
+    "6.10",
+    "6.11",
+    "6.12"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38"
+  ],
+  "exercises_with_answer": [
+    "1",
+    "3",
+    "5",
+    "7",
+    "9",
+    "11",
+    "13",
+    "15",
+    "17",
+    "19",
+    "21",
+    "23",
+    "25",
+    "27",
+    "29",
+    "31",
+    "33",
+    "35",
+    "37"
+  ],
+  "exercises_without_answer": [
+    "2",
+    "4",
+    "6",
+    "8",
+    "10",
+    "12",
+    "14",
+    "16",
+    "18",
+    "20",
+    "22",
+    "24",
+    "26",
+    "28",
+    "30",
+    "32",
+    "34",
+    "36",
+    "38"
+  ],
+  "equations": 14,
+  "inline_math": 382,
+  "images_unnumbered": [
+    "image-6-1-1.jpg",
+    "image-6-1-2.jpg",
+    "image-6-1-3.jpg",
+    "image-6-1-4.jpg",
+    "image-6-1-5.jpg",
+    "image-6-1-6.jpg",
+    "image-6-1-7.jpg",
+    "image-6-1-8.jpg",
+    "image-6-1-9.jpg",
+    "image-6-1-10.jpg",
+    "image-6-1-11.jpg",
+    "image-6-1-12.jpg",
+    "image-6-1-13.jpg",
+    "image-6-1-14.jpg",
+    "image-6-1-15.jpg",
+    "image-6-1-16.jpg"
+  ],
+  "warnings": [
+    "unhandled block <table None ['unnumbered']>",
+    "unhandled block <tbody None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <table None ['unnumbered']>",
+    "unhandled block <tbody None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <table None ['unnumbered']>",
+    "unhandled block <tbody None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>"
+  ],
+  "subsections": [
+    "Examples of Vector Fields",
+    "Drawing a Vector Field",
+    "Gradient Fields"
+  ],
+  "images": [
+    {
+      "file": "fig-6-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/002d1ab4426fc9a13dba06963dbc56979a289aed",
+      "alt": "Two images, labeled A and B. Image A shows the gravitational field exerted by two astronomical bodies on a small object. The earth is on the left, and the moon is on the right. The earth is surrounded by long arrows pointing towards its center arranged in concentric circles. There is a break in the circle on the right, across from the moon. The moon is surrounded by smaller arrows that curve out and to the right. Image B shows the vector velocity field of water on the surface of a river with a large rock in the middle. The arrows tend to point at the same angle as the riverbank. Where the river meets the rock, the arrows point around the rock. After the rock, the some arrows point forward, and others turn back to the rock. The water flows fastest towards the middle of the river and around the rock and slowest along the riverbank.",
+      "openstax_width": "731",
+      "openstax_height": "841"
+    },
+    {
+      "file": "fig-6-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a515bf55e63aec0da2e23a54e69e393ac7485fb7",
+      "alt": "Visual representations of a radial vector field on a coordinate field. The arrows are stretching away from the origin in a radial pattern. The magnitudes increase the further the arrows are from the origin, so the lines are longer. The second version shows concentric circles around the origin to highlight the radial pattern.",
+      "openstax_width": "717",
+      "openstax_height": "1107"
+    },
+    {
+      "file": "image-6-1-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3cf67d5dac9bd33321e9bc7ec5d1058a892732f5",
+      "alt": "A visual representation of the given radial field in a coordinate plane. The magnitudes increase further from the origin. The arrow seem to be stretching away from the origin in a rectangular shape.",
+      "openstax_width": "717",
+      "openstax_height": "497"
+    },
+    {
+      "file": "fig-6-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/dc1c17f35ff4f1559d82e4922f942bee41e04cce",
+      "alt": "A photograph of a hurricane, showing the rotation around its eye.",
+      "openstax_width": "325",
+      "openstax_height": "215"
+    },
+    {
+      "file": "fig-6-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0262ed9020ac9975013b56fb2d2ffcaf3369ea2f",
+      "alt": "A visual representation of the given vector field in a coordinate plane with two additional diagrams with notation. The first representation shows the vector field. The arrows are circling the origin in a clockwise motion. The second representation shows concentric circles, highlighting the radial pattern. The The third representation shows the concentric circles. It also shows arrows for the radial vector <a,b> for all points (a,b). Each is perpendicular to the arrows in the given vector field.",
+      "openstax_width": "740",
+      "openstax_height": "728"
+    },
+    {
+      "file": "fig-6-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e405ebf1952b90354bb445f6a1c49514548fced9",
+      "alt": "A visual representation of the given vector field in a coordinate plane. The magnitude is larger closer to the origin. The arrows are rotating the origin clockwise. It could be use to model whirlpool motion of a fluid.",
+      "openstax_width": "493",
+      "openstax_height": "497"
+    },
+    {
+      "file": "image-6-1-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6eee6eb850f7abdd9e1a92ee88b52affee439f04",
+      "alt": "A visual representation of a rotational vector field in a coordinate plane. The arrows circle the origin in a counterclockwise manner.",
+      "openstax_width": "717",
+      "openstax_height": "497"
+    },
+    {
+      "file": "fig-6-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1b546a45e269cbd3f23bef66396482e36c67e9bd",
+      "alt": "A visual representation of the given vector field in three dimensions. The arrows always have x and y components of 1. The z component changes according to the height. The closer z comes to 0, the smaller the z component becomes, and the further away z is from 0, the larger the z component becomes.",
+      "openstax_width": "388",
+      "openstax_height": "383"
+    },
+    {
+      "file": "image-6-1-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f4df58c08b7a3d13c4189be8fbdeb9d2cb7ca547",
+      "alt": "A visual representation of the given vector field in three dimensions. The x and z components are always 2 and 1, respectively. The y component is z/2. The closer z comes to zero, the smaller the y component is, and the further away z is from zero, the larger the y component is.",
+      "openstax_width": "388",
+      "openstax_height": "383"
+    },
+    {
+      "file": "fig-6-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/402d536f7b8d9535d73cedf0749b381641280ce3",
+      "alt": "A visual representation of the given gravitational vector field in three dimensions. The magnitudes of the vectors increase as the vectors get closer to the origin. The arrows point in, towards the mass at the origin.",
+      "openstax_width": "368",
+      "openstax_height": "399"
+    },
+    {
+      "file": "fig-6-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b91be2eedc7aabbebf23e61b81fb423f0410f70e",
+      "alt": "A visual representation of the given gradient vector field in two dimensions. The arrows point up above the x axis and down below the x axis, and they point left on the left side of the y axis and to the right on the right side of the y axis. The further the arrows are from zero, the more vertical they are, and the closer the arrows are to zero, the more horizontal they are.",
+      "openstax_width": "667",
+      "openstax_height": "395"
+    },
+    {
+      "file": "image-6-1-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1aedb73de8ba7efe67fbe21831e8ab5491f8b89f",
+      "alt": "A visual representation of the given given vector in two dimensions. The arrows seem to be forming several ovals. The first is around the origin, where the arrows curve to the right above and below the x axis. The closer the arrows are to the x axis, the flatter they are. There appear to be six other ovals, three on either side of the central one. The vectors get longer as they get farther from the origin, and then they start to get shorter again.",
+      "openstax_width": "717",
+      "openstax_height": "497"
+    },
+    {
+      "file": "fig-6-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/516e6d511466956acbd12fe82171045a9794197b",
+      "alt": "A visual representation of the given gradient field. The arrows are flatter the closer they are to the x axis and more vertical the further they are from the x axis. The arrows point left to the left of the y axis, and they point to the right to the right of the y axis. They point up above the x axis and down below the x axis. Several level curves are drawn, each asymptotically approaching the axes. As the level curves get closer together, the magnitude of the gradient vectors increases.",
+      "openstax_width": "667",
+      "openstax_height": "395"
+    },
+    {
+      "file": "fig-6-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0b7976b357e7d7bfaf5b84aa0ac2a8557b2e2906",
+      "alt": "A visual representation of the given directional field in two dimensions. The arrows in quadrant 1point to the right. Closer to the y axis, they point down, but they quickly cuve and soon point up at at roughly 90-degree angle. The closer the arrows are to the x axis, the more vertical they are. Quadrant 2 is a reflection of quadrant 1. In quadrant 3, the arrows are more vertical the closer they are to the x and y axes. They point up and to the right. The further they are from the axes, the closer the arrows are to a 90-degree angle. Quadrant 4 is a reflection of quadrant 3.",
+      "openstax_width": "717",
+      "openstax_height": "497"
+    },
+    {
+      "file": "image-6-1-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a50e1ddde3653836bed3632b2be8a89816996ab6",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further they are from the origin. They stretch away from the origin in a radial pattern.",
+      "openstax_width": "417",
+      "openstax_height": "347"
+    },
+    {
+      "file": "image-6-1-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f9ac8b38b5fa714cedd2cb2954c296676986edb6",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further they are from the origin and the further to the left and right they are from the y axis. The arrows asymptotically curve down and to the right in quadrant 1, down and to the left in quadrant 2, up and to the left in quadrant 3, and up and to the right in quadrant four.",
+      "openstax_width": "417",
+      "openstax_height": "347"
+    },
+    {
+      "file": "image-6-1-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d34038f2d192db6b22fe16e54d9c5af5906f6577",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further away from the origin they are and, even more so, the further away from the y axis they are. They stretch out away from the origin in a radial manner.",
+      "openstax_width": "417",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-6-1-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ee368dba199a7074c8d64a3e26d2f642f3f5bb9d",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further away they are from the x axis. The arrows form two radial patterns, one on each side of the y axis. The patterns are clockwise.",
+      "openstax_width": "417",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-6-1-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2a7e11e79809b9c933e92a5c532d753f86c9711a",
+      "alt": "A visual representation of a vector field in three dimensions. The arrows seem to get smaller as both the z component gest close to zero and the x component gets larger, and as both the y and z components get larger. The arrows seem to converge in both of those directions as well.",
+      "openstax_width": "394",
+      "openstax_height": "412"
+    },
+    {
+      "file": "image-6-1-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7df714b3b26a3b589fb41309416450ba3663a5a2",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows circle the origin in a counterclockwise manner. The arrows are larger the further they are from the origin.",
+      "openstax_width": "417",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-6-1-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/01e0bfff7ab1f2d7119c126e6fc7c7aed73495a2",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further away from the origin they are, particularly to the left and right of the y axis. They point to the left and to the right on the left and right sides of the y axis, respectively. They point down above the x axis and up below the x axis. The closer to the x axis, the flatter they are. The closer to the y axis they are, the more vertical they are.",
+      "openstax_width": "417",
+      "openstax_height": "347"
+    },
+    {
+      "file": "image-6-1-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/526b83c6958c9534b7678d98080340d8bb2d3402",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further away from the origin they are. They stretch out and away from the origin in a radial pattern.",
+      "openstax_width": "417",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-6-1-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d901375109d423a016cb03374dff907d622efec0",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further away they are from the y axis. They curve in towards the orgin in a spiral pattern, with the arrows curving in from the right to the right of the y axis and curving in from the left to the left of the y axis. The arrows in quadrants 1 and 3 are flatter, and the arrows in quadrants 2 and 4 are more vertical.",
+      "openstax_width": "417",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-6-1-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/531a2f28a3c69cd48ffbbe926615611357af28c6",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further away from the y axis they are. They are completely flat and point to the right on the right side of the y axis and point to the left on the left side of the y axis.",
+      "openstax_width": "417",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-6-1-15.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/dcffe50d5ff03fe61395885a8825cc457f29ab86",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further away from y axis they are. The arrows are pointing out from the origin in a spiral shape. In quadrant 1, the arrows are more vertical and curve up. In quadrant 2, the arrows are more horizontal and curve down. In quadrant 3, the arrows are more vertical and curve down. In quadrant 4, the arrows are more horizontal and curve up. Each quadrant’s arrows merge into the two on either side of it.",
+      "openstax_width": "417",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-6-1-16.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1a0a90098883e189d037882d84c86f0df80d8516",
+      "alt": "A visual representation of a vector field in two dimensions. The arrows are larger the further away they are from the x axis and y axis in quadrants 2 and 4. The arrows are all at a roughly 90-degree angle. They point up on the right side of the y axis and down on the left side of the y axis.",
+      "openstax_width": "417",
+      "openstax_height": "272"
+    }
+  ],
+  "answers_found": 31,
+  "unmapped_mathml": []
+}

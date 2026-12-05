@@ -1,0 +1,55 @@
+%---
+% chapter: 5
+% section: 4
+% subsection: 4
+% title: Average Value of a Function of Three Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 5.4, https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall that we found the average value of a function of two variables by evaluating the double integral over a region on the plane and then dividing by the area of the region. Similarly, we can find the average value of a function in three variables by evaluating the triple integral over a solid region and then dividing by the volume of the solid.
+
+\begin{theorem}[Average Value of a Function of Three Variables]
+\boxnumber{5.11}
+\label{thm-5-11}
+If $f(x,y,z)$ is integrable over a solid bounded region $E$ with positive volume $V(E),$ then the average value of the function is
+
+\[
+f_{\text{ave}}=\dfrac{1}{V(E)}\iiint _{E}f(x,y,z)dV.
+\]
+
+Note that the volume is $V(E)=\iiint _{E}1dV.$
+\end{theorem}
+
+\begin{example}[Finding an Average Temperature]
+\boxnumber{5.42}
+\label{ex-5-42}
+The temperature at a point $(x,y,z)$ of a solid $E$ bounded by the coordinate planes and the plane $x+y+z=1$ is $T(x,y,z)=(xy+8z+20)\text{°}\text{C}.$ Find the average temperature over the solid.
+\begin{solution}
+Use the theorem given above and the triple integral to find the numerator and the denominator. Then do the division. Notice that the plane $x+y+z=1$ has intercepts $(1,0,0),(0,1,0),$ and $(0,0,1).$ The region $E$ looks like
+
+\[
+E=\{(x,y,z)|0\le x\le 1,0\le y\le 1-x,0\le z\le 1-x-y\}.
+\]
+
+Hence the triple integral of the temperature is
+
+\[
+\iiint _{E}f(x,y,z)dV=\int _{x=0}^{x=1}\, \int _{y=0}^{y=1-x}\, \int _{z=0}^{z=1-x-y}(xy+8z+20)dz\, dy\, dx=\dfrac{147}{40}.
+\]
+
+The volume evaluation is $V(E)=\iiint _{E}1dV=\int _{x=0}^{x=1}\, \int _{y=0}^{y=1-x}\, \int _{z=0}^{z=1-x-y}1dz\, dy\, dx=\dfrac{1}{6}.$
+
+Hence the average value is $T_{\text{ave}}=\frac{147/40}{1/6}=\frac{6(147)}{40}=\frac{441}{20}$ degrees Celsius.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.26}
+\label{cp-5-26}
+Find the average value of the function $f(x,y,z)=xyz$ over the cube with sides of length $4$ units in the first octant with one vertex at the origin and edges parallel to the coordinate axes.
+\begin{solution}
+$f_{\text{ave}}=8$
+\end{solution}
+\end{exercise}

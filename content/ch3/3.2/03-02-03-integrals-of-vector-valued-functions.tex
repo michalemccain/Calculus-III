@@ -1,0 +1,107 @@
+%---
+% chapter: 3
+% section: 2
+% subsection: 3
+% title: Integrals of Vector-Valued Functions
+%---
+% Source: OpenStax Calculus Volume 3, section 3.2, https://openstax.org/books/calculus-volume-3/pages/3-2-calculus-of-vector-valued-functions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We introduced antiderivatives of real-valued functions in \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/4-10-antiderivatives}{Antiderivatives} and definite integrals of real-valued functions in \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-2/pages/1-2-the-definite-integral}{The Definite Integral}. Each of these concepts can be extended to vector-valued functions. Also, just as we can calculate the derivative of a vector-valued function by differentiating the component functions separately, we can calculate the antiderivative in the same manner. Furthermore, the Fundamental Theorem of Calculus applies to vector-valued functions as well.
+
+The antiderivative of a vector-valued function appears in applications. For example, if a vector-valued function represents the velocity of an object at time \emph{t}, then its antiderivative represents position. Or, if the function represents the acceleration of the object at a given time, then the antiderivative represents its velocity.
+
+\begin{definition}
+\boxnumber{}
+Let \emph{f, g,} and \emph{h} be integrable real-valued functions over the closed interval $[a,b].$
+
+\begin{enumerate}
+\item The \textbf{indefinite integral of a vector-valued function} $\mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}$ is \newline
+
+\[
+\int [f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}]dt=[\, \int f(t)dt]\, \mathbf{\text{i}}+[\, \int g(t)dt]\, \mathbf{\text{j}}.
+\]
+
+\newline  The \textbf{definite integral of a vector-valued function} is \newline
+
+\[
+\int _{a}^{b}[f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}]dt=[\, \int _{a}^{b}f(t)dt]\, \mathbf{\text{i}}+[\, \int _{a}^{b}g(t)dt]\, \mathbf{\text{j}}.
+\]
+\item The indefinite integral of a vector-valued function $\mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}+h(t)\, \mathbf{\text{k}}$ is \newline
+
+\[
+\int [f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}+h(t)\, \mathbf{\text{k}}]dt=[\, \int f(t)dt]\, \mathbf{\text{i}}+[\, \int g(t)dt]\, \mathbf{\text{j}}+[\, \int h(t)dt]\, \mathbf{\text{k}}.
+\]
+
+\newline  The definite integral of the vector-valued function is \newline
+
+\[
+\int _{a}^{b}[f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}+h(t)\, \mathbf{\text{k}}]dt=[\, \int _{a}^{b}f(t)dt]\, \mathbf{\text{i}}+[\, \int _{a}^{b}g(t)dt]\, \mathbf{\text{j}}+[\, \int _{a}^{b}h(t)dt]\, \mathbf{\text{k}}.
+\]
+\end{enumerate}
+\end{definition}
+
+Since the indefinite integral of a vector-valued function involves indefinite integrals of the component functions, each of these component integrals contains an integration constant. They can all be different. For example, in the two-dimensional case, we can have
+
+\[
+\int f(t)dt=F(t)+C_{1}\, \text{and}\, \int g(t)dt=G(t)+C_{2},
+\]
+
+where \emph{F} and \emph{G} are antiderivatives of \emph{f} and \emph{g,} respectively. Then
+
+\[
+\begin{array}{rl} \int [f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}]dt & =[\, \int f(t)dt]\, \mathbf{\text{i}}+[\, \int g(t)dt]\, \mathbf{\text{j}} \\ & =(F(t)+C_{1})\, \mathbf{\text{i}}+(G(t)+C_{2})\, \mathbf{\text{j}} \\ & =F(t)\, \mathbf{\text{i}}+G(t)\, \mathbf{\text{j}}+C_{1}\, \mathbf{\text{i}}+C_{2}\, \mathbf{\text{j}} \\ & =F(t)\, \mathbf{\text{i}}+G(t)\, \mathbf{\text{j}}+\, \mathbf{\text{C}}, \end{array}
+\]
+
+where $\mathbf{\text{C}}=C_{1}\, \mathbf{\text{i}}+C_{2}\, \mathbf{\text{j}}.$ Therefore, the integration constant becomes a constant vector.
+
+\begin{example}[Integrating Vector-Valued Functions]
+\boxnumber{3.8}
+\label{ex-3-8}
+Calculate each of the following integrals:
+
+\begin{enumerate}[a.]
+\item $\int [(3t^{2}+2t)\, \mathbf{\text{i}}+(3t-6)\, \mathbf{\text{j}}+(6t^{3}+5t^{2}-4)\, \mathbf{\text{k}}]\, dt$
+\item $\int [\langle t,t^{2},t^{3}\rangle \, \times \, \langle t^{3},t^{2},t\rangle ]\, dt$
+\item $\int _{0}^{\pi /3}[\sin \, 2t\, \mathbf{\text{i}}+\tan \, t\, \mathbf{\text{j}}+e^{-2t}\, \mathbf{\text{k}}]\, dt$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item We use the first part of the definition of the integral of a space curve: \newline
+
+\[
+\begin{array}{l} \int [(3t^{2}+2t)\, \mathbf{\text{i}}+(3t-6)\, \mathbf{\text{j}}+(6t^{3}+5t^{2}-4)\, \mathbf{\text{k}}]dt \\ \qquad =[\, \int 3t^{2}+2t\, dt]\, \mathbf{\text{i}}+[\, \int 3t-6dt]\, \mathbf{\text{j}}+[\, \int 6t^{3}+5t^{2}-4dt]\, \mathbf{\text{k}} \\ \qquad =(t^{3}+t^{2})\, \mathbf{\text{i}}+\left( \dfrac{3}{2}t^{2}-6t \right) \, \mathbf{\text{j}}+\left( \dfrac{3}{2}t^{4}+\dfrac{5}{3}t^{3}-4t \right) \, \mathbf{\text{k}}+\, \mathbf{\text{C}}. \end{array}
+\]
+\item First calculate $\langle t,t^{2},t^{3}\rangle \, \times \, \langle t^{3},t^{2},t\rangle :$ \newline
+
+\[
+\begin{array}{rl} \langle t,t^{2},t^{3}\rangle \, \times \, \langle t^{3},t^{2},t\rangle & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ t & t^{2} & t^{3} \\ t^{3} & t^{2} & t \end{vmatrix} \\ & =(t^{2}(t)-t^{3}(t^{2}))\, \mathbf{\text{i}}-(t^{2}-t^{3}(t^{3}))\, \mathbf{\text{j}}+(t(t^{2})-t^{2}(t^{3}))\, \mathbf{\text{k}} \\ & =(t^{3}-t^{5})\, \mathbf{\text{i}}+(t^{6}-t^{2})\, \mathbf{\text{j}}+(t^{3}-t^{5})\, \mathbf{\text{k}}. \end{array}
+\]
+
+\newline  Next, substitute this back into the integral and integrate: \newline
+
+\[
+\begin{array}{rl} \int [\langle t,t^{2},t^{3}\rangle \, \times \, \langle t^{3},t^{2},t\rangle ]dt & =\int (t^{3}-t^{5})\, \mathbf{\text{i}}+(t^{6}-t^{2})\, \mathbf{\text{j}}+(t^{3}-t^{5})\, \mathbf{\text{k}}\, dt \\ & =\left( \dfrac{t^{4}}{4}-\dfrac{t^{6}}{6} \right) \, \mathbf{\text{i}}+\left( \dfrac{t^{7}}{7}-\dfrac{t^{3}}{3} \right) \, \mathbf{\text{j}}+\left( \dfrac{t^{4}}{4}-\dfrac{t^{6}}{6} \right) \, \mathbf{\text{k}}+\, \mathbf{\text{C}}. \end{array}
+\]
+\item Use the second part of the definition of the integral of a space curve: \newline
+
+\[
+\begin{array}{l} \int _{0}^{\pi /3}[\sin \, 2t\, \mathbf{\text{i}}+\tan \, t\, \mathbf{\text{j}}+e^{-2t}\, \mathbf{\text{k}}]dt \\ =[\, \int _{0}^{\pi /3}\sin \, 2tdt]\, \mathbf{\text{i}}+[\, \int _{0}^{\pi /3}\tan \, tdt]\, \mathbf{\text{j}}+[\, \int _{0}^{\pi /3}e^{-2t}dt]\, \mathbf{\text{k}} \\ ={\left( -\dfrac{1}{2}\cos \, 2t \right) |}_{0}^{\pi /3}\, \mathbf{\text{i}}-{(\ln (\cos \, t))|}_{0}^{\pi /3}\, \mathbf{\text{j}}-{\left( \dfrac{1}{2}e^{-2t} \right) |}_{0}^{\pi /3}\, \mathbf{\text{k}} \\ =\left( -\dfrac{1}{2}\cos \, \dfrac{2\pi}{3}+\dfrac{1}{2}\cos \, 0 \right) \, \mathbf{\text{i}}-\left( \ln \left( \cos \, \dfrac{\pi}{3} \right) -\ln (\cos \, 0) \right) \, \mathbf{\text{j}}-\left( \dfrac{1}{2}e^{-2\pi /3}-\dfrac{1}{2}e^{-2(0)} \right) \, \mathbf{\text{k}} \\ =\left( \dfrac{1}{4}+\dfrac{1}{2} \right) \, \mathbf{\text{i}}-(-\ln \, 2)\, \mathbf{\text{j}}-\left( \dfrac{1}{2}e^{-2\pi /3}-\dfrac{1}{2} \right) \, \mathbf{\text{k}} \\ =\dfrac{3}{4}\, \mathbf{\text{i}}+(\ln \, 2)\, \mathbf{\text{j}}+\left( \dfrac{1}{2}-\dfrac{1}{2}e^{-2\pi /3} \right) \, \mathbf{\text{k}}. \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.8}
+\label{cp-3-8}
+Calculate the following integral:
+
+\[
+\int _{1}^{3}[(2t+4)\, \mathbf{\text{i}}+(3t^{2}-4t)\, \mathbf{\text{j}}]dt.
+\]
+\begin{solution}
+$\int _{1}^{3}[(2t+4)\, \mathbf{\text{i}}+(3t^{2}-4t)\, \mathbf{\text{j}}]dt=16\, \mathbf{\text{i}}+10\, \mathbf{\text{j}}$
+\end{solution}
+\end{exercise}

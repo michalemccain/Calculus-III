@@ -1,0 +1,126 @@
+%---
+% chapter: 6
+% section: 5
+% subsection: 2
+% title: Curl
+%---
+% Source: OpenStax Calculus Volume 3, section 6.5, https://openstax.org/books/calculus-volume-3/pages/6-5-divergence-and-curl
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The second operation on a vector field that we examine is the curl, which measures the extent of rotation of the field about a point. Suppose that \textbf{F} represents the velocity field of a fluid. Then, the curl of \textbf{F} at point \emph{P} is a vector that measures the tendency of particles near \emph{P} to rotate about the axis that points in the direction of this vector. The magnitude of the curl vector at \emph{P} measures how quickly the particles rotate around this axis. In other words, the curl at a point is a measure of the vector field’s “spin” at that point. Visually, imagine placing a paddlewheel into a fluid at \emph{P}, with the axis of the paddlewheel aligned with the curl vector (Figure \ref{fig-6-54}). The curl measures the tendency of the paddlewheel to rotate.
+
+\rasterfigure{fig-6-54}{fig-6-54.jpg}{To visualize curl at a point, imagine placing a small paddlewheel into the vector field at a point.}{A diagram of a small paddlewheel in water. Arrows are drawn surrounding the center in a counterclockwise circle. At the center, the height is labeled n.}
+
+Consider the vector fields in Figure \ref{fig-6-50}. In part (a), the vector field is constant and there is no spin at any point. Therefore, we expect the curl of the field to be zero, and this is indeed the case. Part (b) shows a rotational field, so the field has spin. In particular, if you place a paddlewheel into a field at any point so that the axis of the wheel is perpendicular to a plane, the wheel rotates counterclockwise. Therefore, we expect the curl of the field to be nonzero, and this is indeed the case (the curl is $2\mathbf{\text{k}}).$
+
+To see what curl is measuring globally, imagine dropping a leaf into the fluid. As the leaf moves along with the fluid flow, the curl measures the tendency of the leaf to rotate. If the curl is zero, then the leaf doesn’t rotate as it moves through the fluid.
+
+\begin{definition}
+\boxnumber{}
+If $\mathbf{\text{F}}=\langle P,Q,R\rangle$ is a vector field in $\mathbb{R}^{3},$ and $P_{x},\ P_{y},\ P_{z},\ Q_{y},\ Q_{x},\ Q_{z},\ R_{z},\ R_{x},\ \mathrm{and}\ R_{y}$ all exist, then the \textbf{curl} of \textbf{F} is defined by
+
+\[
+\begin{array}{rl} \text{curl}\, \mathbf{\text{F}} & =(R_{y}-Q_{z})\mathbf{\text{i}}+(P_{z}-R_{x})\mathbf{\text{j}}+(Q_{x}-P_{y})\mathbf{\text{k}} \\ & =\left( \dfrac{\partial R}{\partial y}-\dfrac{\partial Q}{\partial z} \right) \mathbf{\text{i}}+\left( \dfrac{\partial P}{\partial z}-\dfrac{\partial R}{\partial x} \right) \mathbf{\text{j}}+\left( \dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y} \right) \mathbf{\text{k}}. \end{array}
+\]
+
+Note that the curl of a vector field is a vector field, in contrast to divergence.
+\end{definition}
+
+The definition of curl can be difficult to remember. To help with remembering, we use the notation $\nabla \, \times \, \mathbf{\text{F}}$ to stand for a “determinant” that gives the curl formula:
+
+\[
+\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ P & Q & R \end{vmatrix}.
+\]
+
+The determinant of this matrix is
+
+\[
+(R_{y}-Q_{z})\mathbf{\text{i}}-(R_{x}-P_{z})\mathbf{\text{j}}+(Q_{x}-P_{y})\mathbf{\text{k}}=(R_{y}-Q_{z})\mathbf{\text{i}}+(P_{z}-R_{x})\mathbf{\text{j}}+(Q_{x}-P_{y})\mathbf{\text{k}}=\text{curl}\, \mathbf{\text{F}}.
+\]
+
+Thus, this matrix is a way to help remember the formula for curl. Keep in mind, though, that the word \emph{determinant} is used very loosely. A determinant is not really defined on a matrix with entries that are three vectors, three operators, and three functions.
+
+If $\mathbf{\text{F}}=\langle P,Q\rangle$ is a vector field in $\mathbb{R}^{2},$ then the curl of \textbf{F}, by definition, is
+
+\[
+\text{curl}\, \mathbf{\text{F}}=(Q_{x}-P_{y})\mathbf{\text{k}}=\left( \dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y} \right) \mathbf{\text{k}}.
+\]
+
+\begin{example}[Finding the Curl of a Three-Dimensional Vector Field]
+\boxnumber{6.52}
+\label{ex-6-52}
+Find the curl of $\mathbf{\text{F}}(P,Q,R)=\langle x^{2}z,e^{y}+xz,xyz\rangle .$
+\begin{solution}
+The curl is
+
+\[
+\begin{array}{rl} \text{curl}\, \mathbf{\text{F}} & =\nabla \, \times \, \mathbf{\text{F}} \\ & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ \partial /\partial x & \partial /\partial y & \partial /\partial z \\ P & Q & R \end{vmatrix} \\ & =(R_{y}-Q_{z})\mathbf{\text{i}}+(P_{z}-R_{x})\mathbf{\text{j}}+(Q_{x}-P_{y})\mathbf{\text{k}} \\ & =(xz-x)\mathbf{\text{i}}+(x^{2}-yz)\mathbf{\text{j}}+z\mathbf{\text{k}}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.43}
+\label{cp-6-43}
+Find the curl of $\mathbf{\text{F}}=\langle \sin \, x\, \cos \, z,\sin \, y\, \sin \, z,\cos \, x\, \cos \, y\rangle$ at point $\left( 0,\frac{\pi}{2},\frac{\pi}{2} \right) .$
+\begin{solution}
+$-\mathbf{\text{i}}$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Finding the Curl of a Two-Dimensional Vector Field]
+\boxnumber{6.53}
+\label{ex-6-53}
+Find the curl of $\mathbf{\text{F}}=\langle P,Q\rangle =\langle y,0\rangle .$
+\begin{solution}
+Notice that this vector field consists of vectors that are all parallel. In fact, each vector in the field is parallel to the \emph{x}-axis. This fact might lead us to the conclusion that the field has no spin and that the curl is zero. To test this theory, note that
+
+\[
+\text{curl}\, \mathbf{\text{F}}=(Q_{x}-P_{y})\mathbf{\text{k}}=-\mathbf{\text{k}}\ne 0.
+\]
+
+Therefore, this vector field does have spin. To see why, imagine placing a paddlewheel at any point in the first quadrant (Figure \ref{fig-6-55}). The larger magnitudes of the vectors at the top of the wheel cause the wheel to rotate. The wheel rotates in the clockwise (negative) direction, causing the coefficient of the curl to be negative.
+
+\rasterfigure{fig-6-55}{fig-6-55.jpg}{Vector field $\mathbf{\text{F}}(x,y)=\langle y,0\rangle$ consists of vectors that are all parallel.}{Two vector field diagrams consisting of vectors that are all parallel. The closer they are to the x axis, the shorter the arrows are. Above the x axis, the arrows point to the right, and below the x axis, the arrows point to the left.}
+\end{solution}
+\end{example}
+
+Note that if $\mathbf{\text{F}}=\langle P,Q\rangle$ is a vector field in a plane, then $\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{k}}=(Q_{x}-P_{y})\mathbf{\text{k}}\cdot \mathbf{\text{k}}=Q_{x}-P_{y}.$ Therefore, the circulation form of Green’s theorem is sometimes written as
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\iint _{D}\text{curl}\, \mathbf{\text{F}}\cdot \mathbf{\text{k}}dA,
+\]
+
+where \emph{C} is a simple closed curve and \emph{D} is the region enclosed by \emph{C}. Therefore, the circulation form of Green’s theorem can be written in terms of the curl. If we think of curl as a derivative of sorts, then Green’s theorem says that the “derivative” of \textbf{F} on a region can be translated into a line integral of \textbf{F} along the boundary of the region. This is analogous to the Fundamental Theorem of Calculus, in which the derivative of a function $f$ on line segment $[a,b]$ can be translated into a statement about $f$ on the boundary of $[a,b].$ Using curl, we can see the circulation form of Green’s theorem is a higher-dimensional analog of the Fundamental Theorem of Calculus.
+
+We can now use what we have learned about curl to show that gravitational fields have no “spin.” Suppose there is an object at the origin with mass $m_{1}$ at the origin and an object with mass $m_{2}.$ Recall that the gravitational force that object 1 exerts on object 2 is given by field
+
+\[
+\mathbf{\text{F}}(x,y,z)=-Gm_{1}m_{2}\left\langle \dfrac{x}{{(x^{2}+y^{2}+z^{2})}^{3/2}},\dfrac{y}{{(x^{2}+y^{2}+z^{2})}^{3/2}},\dfrac{z}{{(x^{2}+y^{2}+z^{2})}^{3/2}} \right\rangle .
+\]
+
+\begin{example}[Determining the Spin of a Gravitational Field]
+\boxnumber{6.54}
+\label{ex-6-54}
+Show that a gravitational field has no spin.
+\begin{solution}
+To show that \textbf{F} has no spin, we calculate its curl. Let $P(x,y,z)=\frac{x}{{(x^{2}+y^{2}+z^{2})}^{3/2}},$ $Q(x,y,z)=\frac{y}{{(x^{2}+y^{2}+z^{2})}^{3/2}},$ and $R(x,y,z)=\frac{z}{{(x^{2}+y^{2}+z^{2})}^{3/2}}.$ Then,
+
+\[
+\begin{array}{rl} \text{curl}\, \mathbf{\text{F}} & =-Gm_{1}m_{2}[(R_{y}-Q_{z})\mathbf{\text{i}}+(P_{z}-R_{x})\mathbf{\text{j}}+(Q_{x}-P_{y})\mathbf{\text{k}}] \\ & =-Gm_{1}m_{2}\left[ \begin{array}{l} \left( \dfrac{-3yz}{{(x^{2}+y^{2}+z^{2})}^{5/2}}-\left( \dfrac{-3yz}{{(x^{2}+y^{2}+z^{2})}^{5/2}} \right) \right) \mathbf{\text{i}} \\ +\left( \dfrac{-3xz}{{(x^{2}+y^{2}+z^{2})}^{5/2}}-\left( \dfrac{-3xz}{{(x^{2}+y^{2}+z^{2})}^{5/2}} \right) \right) \mathbf{\text{j}} \\ +\left( \dfrac{-3xy}{{(x^{2}+y^{2}+z^{2})}^{5/2}}-\left( \dfrac{-3xy}{{(x^{2}+y^{2}+z^{2})}^{5/2}} \right) \right) \mathbf{\text{k}} \end{array} \right] \\ & =0. \end{array}
+\]
+
+Since the curl of the gravitational field is zero, the field has no spin.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.44}
+\label{cp-6-44}
+Field $\mathbf{\text{v}}(x,y)=\left\langle -\frac{y}{x^{2}+y^{2}},\frac{x}{x^{2}+y^{2}} \right\rangle$ models the flow of a fluid. Show that if you drop a leaf into this fluid, as the leaf moves over time, the leaf does not rotate.
+\begin{solution}
+$\text{curl}\, \mathbf{\text{v}}=\mathbf{0}$
+\end{solution}
+\end{exercise}

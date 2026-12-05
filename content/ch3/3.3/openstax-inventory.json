@@ -1,0 +1,328 @@
+{
+  "figures": [
+    "3.6",
+    "3.7",
+    "3.8",
+    "3.9",
+    "3.10"
+  ],
+  "definitions": 2,
+  "rules": [],
+  "theorems": [
+    "3.4",
+    "3.5",
+    "3.6"
+  ],
+  "examples": [
+    {
+      "number": "3.9",
+      "title": "Finding the Arc Length",
+      "has_solution": true
+    },
+    {
+      "number": "3.10",
+      "title": "Finding an Arc-Length Parameterization",
+      "has_solution": true
+    },
+    {
+      "number": "3.11",
+      "title": "Finding Curvature",
+      "has_solution": true
+    },
+    {
+      "number": "3.12",
+      "title": "Finding the Principal Unit Normal Vector and Binormal Vector",
+      "has_solution": true
+    },
+    {
+      "number": "3.13",
+      "title": "Finding the Equation of an Osculating Circle",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "3.9",
+    "3.10",
+    "3.11",
+    "3.12",
+    "3.13"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "102",
+    "103",
+    "104",
+    "105",
+    "106",
+    "107",
+    "108",
+    "109",
+    "110",
+    "111",
+    "112",
+    "113",
+    "114",
+    "115",
+    "116",
+    "117",
+    "118",
+    "119",
+    "120",
+    "121",
+    "122",
+    "123",
+    "124",
+    "125",
+    "126",
+    "127",
+    "128",
+    "129",
+    "130",
+    "131",
+    "132",
+    "133",
+    "134",
+    "135",
+    "136",
+    "137",
+    "138",
+    "139",
+    "140",
+    "141",
+    "142",
+    "143",
+    "144",
+    "145",
+    "146",
+    "147",
+    "148",
+    "149",
+    "150",
+    "151",
+    "152",
+    "153",
+    "154"
+  ],
+  "exercises_with_answer": [
+    "103",
+    "105",
+    "107",
+    "109",
+    "111",
+    "113",
+    "115",
+    "117",
+    "119",
+    "121",
+    "123",
+    "125",
+    "127",
+    "129",
+    "131",
+    "133",
+    "135",
+    "137",
+    "139",
+    "141",
+    "143",
+    "145",
+    "147",
+    "149",
+    "151",
+    "153"
+  ],
+  "exercises_without_answer": [
+    "102",
+    "104",
+    "106",
+    "108",
+    "110",
+    "112",
+    "114",
+    "116",
+    "118",
+    "120",
+    "122",
+    "124",
+    "126",
+    "128",
+    "130",
+    "132",
+    "134",
+    "136",
+    "138",
+    "140",
+    "142",
+    "144",
+    "146",
+    "148",
+    "150",
+    "152",
+    "154"
+  ],
+  "equations": 57,
+  "inline_math": 286,
+  "images_unnumbered": [
+    "image-3-3-1.jpg",
+    "image-3-3-2.jpg",
+    "image-3-3-3.jpg",
+    "image-3-3-4.jpg",
+    "image-3-3-5.jpg",
+    "image-3-3-6.jpg",
+    "image-3-3-7.jpg",
+    "image-3-3-8.jpg",
+    "image-3-3-9.jpg",
+    "image-3-3-10.jpg",
+    "image-3-3-11.jpg",
+    "image-3-3-12.jpg",
+    "image-3-3-13.jpg",
+    "image-3-3-14.jpg"
+  ],
+  "warnings": [
+    "unhandled note 'Media'",
+    "unhandled note 'Media'"
+  ],
+  "subsections": [
+    "Arc Length for Vector Functions",
+    "Arc-Length Parameterization",
+    "Curvature",
+    "The Normal and Binormal Vectors"
+  ],
+  "images": [
+    {
+      "file": "fig-3-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/47ad276ee120fe8a70c0b0ec9f9bd2059d6ce56f",
+      "alt": "This figure is the graph of a curve. The curve rises and falls in the first quadrant. Along the curve, where the curve changes from decreasing to increasing there is a circle. The bottom of the circle curves the same as the graph of the curve. There is also a second smaller circle where the curve goes from increasing to decreasing. Part of the circle falls on the curve. Both circles have the radius r represented.",
+      "openstax_width": "379",
+      "openstax_height": "196"
+    },
+    {
+      "file": "image-3-3-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/10acbe2681f464a7e6b500ae123bde058eb755f4",
+      "alt": "This figure is the graph of a curve in 3 dimensions. The curve is a helix that spirals around the z-axis. It begins below the xy plane and spirals up with orientation.",
+      "openstax_width": "321",
+      "openstax_height": "478"
+    },
+    {
+      "file": "image-3-3-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/63366be79228a1d2a95b48f59080b40f0b8fd9c7",
+      "alt": "This figure is the graph of a semicircle. It is in the first quadrant. The semicircle begins at the origin and stops at 4 on the x-axis. The semicircle represents the function f(x) = the square root of (4x-x^2).",
+      "openstax_width": "267",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-3-3-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5a065f569edf3ac7609347083e6d44ac6ec6e053",
+      "alt": "This figure is the graph of a circle centered at the origin with radius of 2. The orientation of the circle is clockwise. It represents the vector-valued function r(t) = 4costi – 4 sintj.",
+      "openstax_width": "448",
+      "openstax_height": "422"
+    },
+    {
+      "file": "image-3-3-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7102c62c6c4410bf6614973b8504b90fe82ada7b",
+      "alt": "This figure is the graph of a circle centered at the origin with radius of 2. The orientation of the circle is clockwise. It represents the vector-valued function r(t) = 4costi – 4 sintj. On the circle in the first quadrant is a vector pointing inward. It is labeled “principal unit normal vector”.",
+      "openstax_width": "438",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-3-3-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/44a2b7f244d4b09d1844fac557505f289e4eb81c",
+      "alt": "This figure is a curve in 3 dimensions. It is inside of a box. The box represents the first octant. The curve starts at the bottom right of the box and curves through the box in a parabolic curve to the top.",
+      "openstax_width": "420",
+      "openstax_height": "504"
+    },
+    {
+      "file": "fig-3-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e80b90cb1cc0dba6df58f6953627df357ed4bf2b",
+      "alt": "This figure is the graph of a curve increasing and decreasing. Along the curve at 4 different points are 3 vectors at each point. The first vector is labeled “T” and is tangent to the curve at the point. The second vector is labeled “N” and is normal to the curve at the point. The third vector is labeled “B” and is orthogonal to T and N.",
+      "openstax_width": "677",
+      "openstax_height": "321"
+    },
+    {
+      "file": "fig-3-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6ba02e676256de8676d85e1da127aed758af79a8",
+      "alt": "This figure is the graph of a curve with a circle in the middle. The bottom of the circle is the same as part of the curve. Inside of the circle is a vector labeled “r”. It starts at point “P” on the circle and points towards the radius. There is also a line segment perpendicular to the radius and tangent to point P.",
+      "openstax_width": "721",
+      "openstax_height": "305"
+    },
+    {
+      "file": "fig-3-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/03247f9ec7ed75ba9b0e908d749995216105e0bb",
+      "alt": "This figure is the graph of a cubic function y = x^3-3x+1. The curve increases, reaches a maximum at x=-1, decreases passing through the y-axis at 1, then reaching a minimum at x =1 before increasing again.",
+      "openstax_width": "342",
+      "openstax_height": "347"
+    },
+    {
+      "file": "fig-3-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/be3c82ed468841017a8eba155c44305365d9685a",
+      "alt": "This figure is the graph of a cubic function y = x^3-3x+1. The curve increases, reaches a maximum at x=-1, decreases passing through the y-axis at 1, then reaching a minimum at x =1 before increasing again. There is a small circle inside of the bend of the cure at x = 1.",
+      "openstax_width": "342",
+      "openstax_height": "347"
+    },
+    {
+      "file": "image-3-3-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b01244b2ab94cdd8d5d219de0b5e155a0cae109a",
+      "alt": "This figure is the graph of the function y = 2x^2-4x+5. The curve is a parabola opening up with vertex at (1, 3).",
+      "openstax_width": "362",
+      "openstax_height": "347"
+    },
+    {
+      "file": "image-3-3-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9e4d35df99cb033f1a76d3ed63ef28bde93673a0",
+      "alt": "This figure is the graph of a curve beginning at the origin and increasing.",
+      "openstax_width": "246",
+      "openstax_height": "241"
+    },
+    {
+      "file": "image-3-3-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6a7cb9e6cc5d207b3a468b48294623a83f3ded5a",
+      "alt": "This figure is the graph of a curve in 3 dimensions. It is inside of a box. The box represents an octant. The curve begins in the upper right corner of the box and bends through the box to the other side.",
+      "openstax_width": "456",
+      "openstax_height": "552"
+    },
+    {
+      "file": "image-3-3-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/573fa2808155942f967b4d920be0df93e050b035",
+      "alt": "This figure is the graph of a curve in the first quadrant. It begins approximately at 0.20 on the y axis and increases to approximately where x = 0.3. Then the curve decreases, meeting the x-axis at 1.0.",
+      "openstax_width": "440",
+      "openstax_height": "317"
+    },
+    {
+      "file": "image-3-3-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9ea71c49f888c0089724a91c4cb6a22cdeaebe7f",
+      "alt": "This figure is the graph of a curve in 3 dimensions. It is inside of a box. The box represents an octant. The curve begins in the upper left corner of the box and bends through the box to the bottom of the other side.",
+      "openstax_width": "436",
+      "openstax_height": "311"
+    },
+    {
+      "file": "image-3-3-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/92c977a00951423f7eeaff672962b56f0c4caea5",
+      "alt": "This figure is the graph of a curve in 3 dimensions. It is inside of a box. The box represents an octant. The curve begins in the bottom left corner of the box and bends through the box to the upper left side.",
+      "openstax_width": "448",
+      "openstax_height": "519"
+    },
+    {
+      "file": "image-3-3-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f95eada6f6a0ea9cbe75c134a3d35aacff848c2b",
+      "alt": "This figure is the graph of a curve above the x-axis. The curve decreases in the second quadrant, passes through the y-axis at y=20. Then it intersects the origin. The curve loops at the origin, increasing back through y=20 into the first quadrant.",
+      "openstax_width": "342",
+      "openstax_height": "347"
+    },
+    {
+      "file": "image-3-3-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5b2c6e6358a6da38aee13f08f602269b8dbc83c5",
+      "alt": "This figure is the graph of an ellipse. The ellipse is oval along the x-axis. It is centered at the origin and intersects the y-axis at -4 and 4.",
+      "openstax_width": "417",
+      "openstax_height": "422"
+    },
+    {
+      "file": "image-3-3-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6185b390de9d3aa1bc108cbbdad1eaea26392b2f",
+      "alt": "This figure is the graph of a curve in 3 dimensions. It is inside of a box. The box represents an octant. The curve has a parabolic shape in the middle of the box.",
+      "openstax_width": "381",
+      "openstax_height": "377"
+    }
+  ],
+  "answers_found": 31,
+  "unmapped_mathml": []
+}

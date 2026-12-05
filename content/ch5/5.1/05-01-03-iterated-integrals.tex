@@ -1,0 +1,211 @@
+%---
+% chapter: 5
+% section: 1
+% subsection: 3
+% title: Iterated Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 5.1, https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+So far, we have seen how to set up a double integral and how to obtain an approximate value for it. We can also imagine that evaluating double integrals by using the definition can be a very lengthy process if we choose larger values for $m$ and $n.$ Therefore, we need a practical and convenient technique for computing double integrals. In other words, we need to learn how to compute double integrals without employing the definition that uses limits and double sums.
+
+The basic idea is that the evaluation becomes easier if we can break a double integral into single integrals by integrating first with respect to one variable and then with respect to the other. The key tool we need is called an iterated integral.
+
+\begin{definition}
+\boxnumber{}
+Assume $a,b,c,$ and $d$ are real numbers. We define an \textbf{iterated integral} for a function $f(x,y)$ over the rectangular region $R$ $=[a,b]\, \times \, [c,d]$ as
+
+\begin{enumerate}[a.]
+\item \newline
+
+\[
+\int _{a}^{b}\, \int _{c}^{d}f(x,y)dy\, dx=\int _{a}^{b}\left[ \int _{c}^{d}f(x,y)dy \right] dx
+\]
+\item \newline
+
+\[
+\int _{c}^{d}\, \int _{a}^{b}f(x,y)dx\, dy=\int _{c}^{d}\left[ \int _{a}^{b}f(x,y)dx \right] dy.
+\]
+\end{enumerate}
+\end{definition}
+
+The notation $\int _{a}^{b}\left[ \int _{c}^{d}f(x,y)dy \right] dx$ means that we integrate $f(x,y)$ with respect to \emph{y} while holding \emph{x} constant. Similarly, the notation $\int _{c}^{d}\left[ \int _{a}^{b}f(x,y)dx \right] dy$ means that we integrate $f(x,y)$ with respect to \emph{x} while holding \emph{y} constant. The fact that double integrals can be split into iterated integrals is expressed in Fubini’s theorem. Think of this theorem as an essential tool for evaluating double integrals.
+
+\begin{theorem}[Fubini’s Theorem]
+\boxnumber{5.2}
+\label{thm-5-2}
+Suppose that $f(x,y)$ is a function of two variables that is continuous over a rectangular region $R=\{(x,y)\in \mathbb{R}^{2}|a\le x\le b,\text{c}\le \text{y}\le \text{d}\}.$ Then we see from Figure \ref{fig-5-7} that the double integral of $f$ over the region equals an iterated integral,
+
+\[
+\iint _{R}f(x,y)dA=\iint _{R}f(x,y)dx\, dy=\int _{a}^{b}\, \int _{c}^{d}f(x,y)dy\, dx=\int _{c}^{d}\, \int _{a}^{b}f(x,y)dx\, dy.
+\]
+
+More generally, \textbf{Fubini’s theorem} is true if $f$ is bounded on $R$ and $f$ is discontinuous only on a finite number of continuous curves. In other words, $f$ has to be integrable over $R.$
+\end{theorem}
+
+\rasterfigure{fig-5-7}{fig-5-7.jpg}{(a) Integrating first with respect to $y$ and then with respect to $x$ to find the area $A(x)$ and then the volume \emph{V}; (b) integrating first with respect to $x$ and then with respect to $y$ to find the area $A(y)$ and then the volume \emph{V}.}{This figure consists of two figures marked a and b. In figure a, in xyz space, a surface is shown that is given by the function f(x, y). A point x is chosen on the x axis, and at this point, it it written fix x. From this point, a plane is projected perpendicular to the xy plane along the line with value x. This plane is marked Area A(x), and the entire space under the surface is marked V. Similarly, in figure b, in xyz space, a surface is shown that is given by the function f(x, y). A point y is chosen on the y axis, and at this point, it it written fix y. From this point, a plane is projected perpendicular to the xy plane along the line with value y. This plane is marked Area A(y), and the entire space under the surface is marked V.}
+
+\begin{example}[Using Fubini’s Theorem]
+\boxnumber{5.2}
+\label{ex-5-2}
+Use Fubini’s theorem to compute the double integral $\iint _{R}f(x,y)dA$ where $f(x,y)=x$ and $R=[0,2]\, \times \, [0,1].$
+\begin{solution}
+Fubini’s theorem offers an easier way to evaluate the double integral by the use of an iterated integral. Note how the boundary values of the region \emph{R} become the upper and lower limits of integration.
+
+\[
+\begin{array}{rl} \iint _{R}f(x,y)dA & =\iint _{R}f(x,y)dx\, dy \\ & =\int _{y=0}^{y=1}\int _{x=0}^{x=2}x\, dx\, dy \\ & =\int _{y=0}^{y=1}\left[ {\dfrac{x^{2}}{2}|}_{x=0}^{x=2} \right] dy \\ & =\int _{y=0}^{y=1}2dy={2y|}_{y=0}^{y=1}=2. \end{array}
+\]
+\end{solution}
+\end{example}
+
+The double integration in this example is simple enough to use Fubini’s theorem directly, allowing us to convert a double integral into an iterated integral. Consequently, we are now ready to convert all double integrals to iterated integrals and demonstrate how the properties listed earlier can help us evaluate double integrals when the function $f(x,y)$ is more complex. Note that the order of integration can be changed (see Example \ref{ex-5-7}).
+
+\begin{example}[Illustrating Properties i and ii]
+\boxnumber{5.3}
+\label{ex-5-3}
+Evaluate the double integral $\iint _{R}(xy-3xy^{2})dA$ where $R=\{(x,y)|0\le x\le 2,1\le y\le 2\}.$
+\begin{solution}
+This function has two pieces: one piece is $xy$ and the other is $3xy^{2}.$ Also, the second piece has a constant $3.$ Notice how we use properties i and ii to help evaluate the double integral.
+
+\[
+\begin{array}{lccc} \quad \iint _{R}(xy-3xy^{2})dA & & & \\ =\iint _{R}xy\, dA+\iint _{R}(-3xy^{2})dA & & & \text{Property i: Integral of a sum is the sum of the integrals.} \\ =\int _{y=1}^{y=2}\int _{x=0}^{x=2}xy\, dx\, dy-\int _{y=1}^{y=2}\int _{x=0}^{x=2}3xy^{2}dx\, dy & & & \text{Convert double integrals to iterated integrals.} \\ =\int _{y=1}^{y=2}{\left( \frac{x^{2}}{2}y \right) |}_{x=0}^{x=2}dy-3\int _{y=1}^{y=2}{\left( \frac{x^{2}}{2}y^{2} \right) |}_{x=0}^{x=2}dy & & & \text{Integrate with respect to}\, x,\text{holding}\, y\, \text{constant.} \\ =\int _{y=1}^{y=2}2y\, dy-\int _{y=1}^{y=2}6y^{2}dy & & & \text{Property ii: Placing the constant before the integral.} \\ =2\int _{1}^{2}y\, dy-6\int _{1}^{2}y^{2}dy & & & \text{Integrate with respect to}\, y. \\ ={2\frac{y^{2}}{2}|}_{1}^{2}-{6\frac{y^{3}}{3}|}_{1}^{2} & & & \\ ={y^{2}|}_{1}^{2}-{2y^{3}|}_{1}^{2} & & & \\ =(4-1)-2(8-1) & & & \\ =3-2(7)=3-14=-11. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Illustrating Property v.]
+\boxnumber{5.4}
+\label{ex-5-4}
+Over the region $R=\{(x,y)|1\le x\le 3,1\le y\le 2\},$ we have $2\le x^{2}+y^{2}\le 13.$ Find a lower and an upper bound for the integral $\iint _{R}(x^{2}+y^{2})dA.$
+\begin{solution}
+For a lower bound, integrate the constant function 2 over the region $R.$ For an upper bound, integrate the constant function 13 over the region $R.$
+
+\[
+\begin{array}{rll} \int _{1}^{2}\int _{1}^{3}2dx\, dy & = & \int _{1}^{2}[{2x|}_{1}^{3}]dy=\int _{1}^{2}2(2)dy={4y|}_{1}^{2}=4(2-1)=4 \\ \int _{1}^{2}\int _{1}^{3}13dx\, dy & = & \int _{1}^{2}[{13x|}_{1}^{3}]dy=\int _{1}^{2}13(2)dy={26y|}_{1}^{2}=26(2-1)=26. \end{array}
+\]
+
+Hence, we obtain $4\le \iint _{R}(x^{2}+y^{2})dA\le 26.$
+\end{solution}
+\end{example}
+
+\begin{example}[Illustrating Property vi]
+\boxnumber{5.5}
+\label{ex-5-5}
+Evaluate the integral $\iint _{R}e^{y}\cos \, x\, dA$ over the region $R=\left\{ (x,y)|0\le x\le \frac{\pi}{2},0\le y\le 1 \right\} .$
+\begin{solution}
+This is a great example for property vi because the function $f(x,y)$ is clearly the product of two single-variable functions $e^{y}$ and $\cos \, x.$ Thus we can split the integral into two parts and then integrate each one as a single-variable integration problem.
+
+\[
+\begin{array}{rl} \iint _{R}e^{y}\cos \, x\, dA & =\int _{0}^{1}\int _{0}^{\pi /2}e^{y}\cos \, x\, dx\, dy \\ & =(\int _{0}^{1}e^{y}dy)(\int _{0}^{\pi /2}\cos \, x\, dx) \\ & =({e^{y}|}_{0}^{1})({\sin \, x|}_{0}^{\pi /2}) \\ & =e-1. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.2}
+\label{cp-5-2}
+\begin{enumerate}[a.]
+\item Use the properties of the double integral and Fubini’s theorem to evaluate the integral \newline
+
+\[
+\int _{0}^{1}\int _{-1}^{3}(3-x+4y)dy\, dx.
+\]
+\item Show that $0\le \iint _{R}\sin \, \pi x\, \cos \, \pi y\, dA\le \dfrac{1}{32}$ where $R=\left[ 0,\frac{1}{4} \right] \times \left[ \frac{1}{4},\frac{1}{2} \right] .$
+\end{enumerate}
+\begin{solution}
+a. 26 b. Answers may vary.
+\end{solution}
+\end{exercise}
+
+As we mentioned before, when we are using rectangular coordinates, the double integral over a region $R$ denoted by $\iint _{R}f(x,y)dA$ can be written as $\iint _{R}f(x,y)dx\, dy$ or $\iint _{R}f(x,y)dy\, dx.$ The next example shows that the results are the same regardless of which order of integration we choose.
+
+\begin{example}[Evaluating an Iterated Integral in Two Ways]
+\boxnumber{5.6}
+\label{ex-5-6}
+Let’s return to the function $f(x,y)=3x^{2}-y$ from Example \ref{ex-5-1}, this time over the rectangular region $R=[0,2]\, \times \, [0,3].$ Use Fubini’s theorem to evaluate $\iint _{R}f(x,y)dA$ in two different ways:
+
+\begin{enumerate}[a.]
+\item First integrate with respect to \emph{y} and then with respect to \emph{x};
+\item First integrate with respect to \emph{x} and then with respect to \emph{y}.
+\end{enumerate}
+\begin{solution}
+Figure \ref{fig-5-7} shows how the calculation works in two different ways.
+
+\begin{enumerate}[a.]
+\item First integrate with respect to \emph{y} and then integrate with respect to \emph{x}: \newline
+
+\[
+\begin{array}{rl} \iint _{R}f(x,y)dA & =\int _{x=0}^{x=2}\int _{y=0}^{y=3}(3x^{2}-y)dy\, dx \\ & =\int _{x=0}^{x=2}\left( \int _{y=0}^{y=3}(3x^{2}-y)dy \right) dx=\int _{x=0}^{x=2}\left[ {3x^{2}y-\dfrac{y^{2}}{2}|}_{y=0}^{y=3} \right] dx \\ & =\int _{x=0}^{x=2}\left( 9x^{2}-\frac{9}{2} \right) dx={3x^{3}-\frac{9}{2}x|}_{x=0}^{x=2}=15. \end{array}
+\]
+\item First integrate with respect to \emph{x} and then integrate with respect to \emph{y}: \newline
+
+\[
+\begin{array}{rl} \iint _{R}f(x,y)dA & =\int _{y=0}^{y=3}\int _{x=0}^{x=2}(3x^{2}-y)dx\, dy \\ & =\int _{y=0}^{y=3}(\int _{x=0}^{x=2}(3x^{2}-y)dx)dy=\int _{y=0}^{y=3}[{x^{3}-xy|}_{x=0}^{x=2}]dy \\ & =\int _{y=0}^{y=3}(8-2y)dy={8y-y^{2}|}_{y=0}^{y=3}=15. \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.3}
+\label{cp-5-3}
+Evaluate $\int _{y=-3}^{y=2}\int _{x=3}^{x=5}(2-3x^{2}+y^{2})dx\, dy.$
+\begin{solution}
+$-\frac{1340}{3}$
+\end{solution}
+\end{exercise}
+
+In the next example we see that it can actually be beneficial to switch the order of integration to make the computation easier. We will come back to this idea several times in this chapter.
+
+\begin{example}[Switching the Order of Integration]
+\boxnumber{5.7}
+\label{ex-5-7}
+Consider the double integral $\iint _{R}x\, \sin (xy)dA$ over the region $R=\{(x,y)|0\le x\le \pi ,1\le y\le 2\}$ (Figure \ref{fig-5-8}).
+
+\begin{enumerate}[a.]
+\item Express the double integral in two different ways.
+\item Analyze whether evaluating the double integral in one way is easier than the other and why.
+\item Evaluate the integral. \newline
+
+\rasterfigure{fig-5-8}{fig-5-8.jpg}{The function $z=f(x,y)=x\, \sin (xy)$ over the rectangular region $R=[0,\pi ]\, \times \, [1,2].$}{The function z = f(x, y) = x sin(xy) is shown, which starts with z = 0 along the x axis. Then, the function increases roughly as a normal sin function would, but then skews a bit and decreases as x increases after pi/2.}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item We can express $\iint _{R}x\, \sin (xy)dA$ in the following two ways: first by integrating with respect to $y$ and then with respect to $x;$ second by integrating with respect to $x$ and then with respect to $y.$ \newline
+
+\[
+\begin{array}{lccc} \quad \iint _{R}x\, \sin (xy)dA & & & \\ =\int _{x=0}^{x=\pi}\, \int _{y=1}^{y=2}x\, \sin (xy)dy\, dx & & & \text{Integrate first with respect to}\, y. \\ =\int _{y=1}^{y=2}\, \int _{x=0}^{x=\pi}x\, \sin (xy)dx\, dy & & & \text{Integrate first with respect to}\, x. \end{array}
+\]
+\item If we want to integrate with respect to \emph{y} first and then integrate with respect to $x,$ we see that we can use the substitution $u=xy,$ which gives $du=x\, dy.$ Hence the inner integral is simply $\int \sin \, u\, du$ and we can change the limits to be functions of \emph{x}, \newline
+
+\[
+\iint _{R}x\, \sin (xy)dA=\int _{x=0}^{x=\pi}\, \int _{y=1}^{y=2}x\, \sin (xy)dy\, dx=\int _{x=0}^{x=\pi}\left[ \int _{u=x}^{u=2x}\sin (u)du \right] dx.
+\]
+
+\newline  However, integrating with respect to $x$ first and then integrating with respect to $y$ requires integration by parts for the inner integral, with $u=x$ and $dv=\sin (xy)dx.$ \newline  Then $du=dx$ and $v=-\frac{\cos (xy)}{y},$ so \newline
+
+\[
+\iint _{R}x\, \sin (xy)dA=\int _{y=1}^{y=2}\, \int _{x=0}^{x=\pi}x\, \sin (xy)dx\, dy=\int _{y=1}^{y=2}\left[ -{\dfrac{x\, \cos (xy)}{y}|}_{x=0}^{x=\pi}+\dfrac{1}{y}\int _{x=0}^{x=\pi}\cos (xy)dx \right] dy.
+\]
+
+\newline  Since the evaluation is getting complicated, we will only do the computation that is easier to do, which is clearly the first method.
+\item Evaluate the double integral using the easier way. \newline
+
+\[
+\begin{array}{rl} \iint _{R}x\, \sin (xy)dA & =\int _{x=0}^{x=\pi}\, \int _{y=1}^{y=2}x\, \sin (xy)dy\, dx \\ & =\int _{x=0}^{x=\pi}\left[ \int _{u=x}^{u=2x}\sin (u)du \right] dx=\int _{x=0}^{x=\pi}[{-\cos \, u|}_{u=x}^{u=2x}]dx=\int _{x=0}^{x=\pi}(-\cos \, 2x+\cos \, x)dx \\ & ={-\frac{1}{2}\sin \, 2x+\sin \, x|}_{x=0}^{x=\pi}=0. \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.4}
+\label{cp-5-4}
+Evaluate the integral $\iint _{R}xe^{xy}dA$ where $R=[0,1]\, \times \, [0,\ln \, 5].$
+\begin{solution}
+$\frac{4-\ln \, 5}{\ln \, 5}$
+\end{solution}
+\end{exercise}

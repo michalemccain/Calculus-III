@@ -1,0 +1,203 @@
+%---
+% chapter: 5
+% section: 7
+% subsection: 4
+% title: Change of Variables for Triple Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 5.7, https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Changing variables in triple integrals works in exactly the same way. Cylindrical and spherical coordinate substitutions are special cases of this method, which we demonstrate here.
+
+Suppose that $G$ is a region in $uvw\text{-space}$ and is mapped to $D$ in $xyz\text{-space}$ (Figure \ref{fig-5-80}) by a one-to-one $C^{1}$ transformation $T(u,v,w)=(x,y,z)$ where $x=g(u,v,w),$ $y=h(u,v,w),$ and $z=k(u,v,w).$
+
+\rasterfigure{fig-5-80}{fig-5-80.jpg}{A region $G$ in $uvw\text{-space}$ mapped to a region $D$ in $xyz\text{-space}.$}{On the left-hand side of this figure, there is a region G in u v w space. Then there is an arrow from this graph to the right-hand side of the figure marked with x = g(u, v, w), y = h(u, v, w), and z = k(u, v, w). On the right-hand side of this figure there is a region D in xyz space.}
+
+Then any function $F(x,y,z)$ defined on $D$ can be thought of as another function $H(u,v,w)$ that is defined on $G:$
+
+\[
+F(x,y,z)=F(g(u,v,w),h(u,v,w),k(u,v,w))=H(u,v,w).
+\]
+
+Now we need to define the Jacobian for three variables.
+
+\begin{definition}
+\boxnumber{}
+The Jacobian determinant $J(u,v,w)$ in three variables is defined as follows:
+
+\[
+J(u,v,w)=\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial y}{\partial u} & & \dfrac{\partial z}{\partial u} \\ \dfrac{\partial x}{\partial v} & & \dfrac{\partial y}{\partial v} & & \dfrac{\partial z}{\partial v} \\ \dfrac{\partial x}{\partial w} & & \dfrac{\partial y}{\partial w} & & \dfrac{\partial z}{\partial w} \end{vmatrix}.
+\]
+
+This is also the same as
+
+\[
+J(u,v,w)=\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial x}{\partial v} & & \dfrac{\partial x}{\partial w} \\ \dfrac{\partial y}{\partial u} & & \dfrac{\partial y}{\partial v} & & \dfrac{\partial y}{\partial w} \\ \dfrac{\partial z}{\partial u} & & \dfrac{\partial z}{\partial v} & & \dfrac{\partial z}{\partial w} \end{vmatrix}.
+\]
+
+The Jacobian can also be simply denoted as $\frac{\partial (x,y,z)}{\partial (u,v,w)}.$
+\end{definition}
+
+With the transformations and the Jacobian for three variables, we are ready to establish the theorem that describes change of variables for triple integrals.
+
+\begin{theorem}[Change of Variables for Triple Integrals]
+\boxnumber{5.15}
+\label{thm-5-15}
+Let $T(u,v,w)=(x,y,z)$ where $x=g(u,v,w),y=h(u,v,w),$ and $z=k(u,v,w),$ be a one-to-one $C^{1}$ transformation, with a nonzero Jacobian, that maps the region $G$ in the $uvw\text{-space}$ into the region $R$ in the $xyz\text{-space}.$ As in the two-dimensional case, if $F$ is continuous on $R,$ then
+
+\[
+\begin{array}{rl} \iiint _{R}F(x,y,z)dV & =\iiint _{G}F(g(u,v,w),h(u,v,w),k(u,v,w))\left| \dfrac{\partial (x,y,z)}{\partial (u,v,w)} \right| du\, dv\, dw \\ & =\iiint _{G}H(u,v,w)|J(u,v,w)|du\, dv\, dw. \end{array}
+\]
+\end{theorem}
+
+Let us now see how changes in triple integrals for cylindrical and spherical coordinates are affected by this theorem. We expect to obtain the same formulas as in \href{https://openstax.org/books/calculus-volume-3/pages/5-5-triple-integrals-in-cylindrical-and-spherical-coordinates}{Triple Integrals in Cylindrical and Spherical Coordinates}.
+
+\begin{example}[Obtaining Formulas in Triple Integrals for Cylindrical and Spherical Coordinates]
+\boxnumber{5.72}
+\label{ex-5-72}
+Derive the formula in triple integrals for
+
+\begin{enumerate}[a.]
+\item cylindrical and
+\item spherical coordinates.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item For cylindrical coordinates, the transformation is $T(r,\theta ,z)=(x,y,z)$ from the Cartesian $r\theta z\text{-plane}$ to the Cartesian $xyz\text{-plane}$ (Figure \ref{fig-5-81}). Here $x=r\, \cos \, \theta ,$ $y=r\, \sin \, \theta ,$ and $z=z.$ The Jacobian for the transformation is \newline
+
+\[
+\begin{array}{rl} J(r,\theta ,z) & =\dfrac{\partial (x,y,z)}{\partial (r,\theta ,z)}=\begin{vmatrix} \dfrac{\partial x}{\partial r} & & \dfrac{\partial x}{\partial \theta} & & \dfrac{\partial x}{\partial z} \\ \dfrac{\partial y}{\partial r} & & \dfrac{\partial y}{\partial \theta} & & \dfrac{\partial y}{\partial z} \\ \dfrac{\partial z}{\partial r} & & \dfrac{\partial z}{\partial \theta} & & \dfrac{\partial z}{\partial z} \end{vmatrix} \\ & =\begin{vmatrix} \cos \, \theta & & -r\, \sin \, \theta & & 0 \\ \sin \, \theta & & r\, \cos \, \theta & & 0 \\ 0 & & 0 & & 1 \end{vmatrix}=r\, \cos ^{2}\theta +r\, \sin ^{2}\theta =r({\cos }^{2}\theta +{\sin }^{2}\theta )=r. \end{array}
+\]
+
+\newline  We know that $r\ge 0,$ so $|J(r,\theta ,z)|=r.$ Then the triple integral is \newline
+
+\[
+\iiint _{D}f(x,y,z)dV=\iiint _{G}f(r\, \cos \, \theta ,r\, \sin \, \theta ,z)r\, dr\, d\theta \, dz.
+\]
+
+\newline
+
+\rasterfigure{fig-5-81}{fig-5-81.jpg}{The transformation from rectangular coordinates to cylindrical coordinates can be treated as a change of variables from region $G$ in $r\theta z\text{-space}$ to region $D$ in $xyz\text{-space}.$}{On the left-hand side of this figure, there is a cube G with sides parallel to the coordinate axes in cylindrical coordinate space. Then there is an arrow from this graph to the right-hand side of the figure marked with x = r cos theta, y = r sin theta, and z = z. On the right-hand side of this figure there is a region D in x y z space that is a thick annulus. The top is labeled z = constant, the flat vertical side is labeled theta = constant, and the outermost side is labeled r = constant.}
+\item For spherical coordinates, the transformation is $T(\rho ,\theta ,\varphi )=(x,y,z)$ from the Cartesian $p\theta \varphi \text{-plane}$ to the Cartesian $xyz\text{-plane}$ (Figure \ref{fig-5-82}). Here $x=\rho \, \sin \, \varphi \, \cos \, \theta ,$ $y=\rho \, \sin \, \varphi \, \sin \, \theta ,$ and $z=\rho \, \cos \, \varphi .$ The Jacobian for the transformation is \newline
+
+\[
+J(\rho ,\theta ,\varphi )=\dfrac{\partial (x,y,z)}{\partial (\rho ,\theta ,\varphi )}=\begin{vmatrix} \dfrac{\partial x}{\partial \rho} & & \dfrac{\partial x}{\partial \theta} & & \dfrac{\partial x}{\partial \varphi} \\ \dfrac{\partial y}{\partial \rho} & & \dfrac{\partial y}{\partial \theta} & & \dfrac{\partial y}{\partial \varphi} \\ \dfrac{\partial z}{\partial \rho} & & \dfrac{\partial z}{\partial \theta} & & \dfrac{\partial z}{\partial \varphi} \end{vmatrix}=\begin{vmatrix} \sin \, \varphi \, \cos \, \theta & & \rho \, \sin \, \varphi \, \sin \, \theta & & \rho \, \cos \, \varphi \, \cos \, \theta \\ \sin \, \varphi \, \sin \, \theta & & \rho \, \sin \, \varphi \, \cos \, \theta & & \rho \, \cos \, \varphi \, \sin \, \theta \\ \cos \, \phi & & 0 & & -\rho \, \sin \, \varphi \end{vmatrix}.
+\]
+
+\newline  Expanding the determinant with respect to the third row: \newline
+
+\[
+\begin{array}{r} =\cos \, \varphi \begin{vmatrix} -\rho \, \sin \, \varphi \, \sin \, \theta & & \rho \, \cos \, \varphi \, \cos \, \theta \\ \rho \, \sin \, \varphi \, \sin \, \theta & & \rho \, \cos \, \varphi \, \sin \, \theta \end{vmatrix}-\rho \, \sin \, \varphi \begin{vmatrix} \sin \, \varphi \, \cos \, \theta & & -\rho \, \sin \, \varphi \, \sin \, \theta \\ \sin \, \varphi \, \sin \, \theta & & \rho \, \sin \, \varphi \, \cos \, \theta \end{vmatrix} \\ =\cos \, \varphi (-\rho ^{2}\sin \, \varphi \, \cos \, \varphi \, {\sin }^{2}\theta -\rho ^{2}\sin \, \varphi \, \cos \, \varphi \, {\cos }^{2}\theta ) \\ \quad -\rho \, \sin \, \varphi (\rho \, {\sin }^{2}\varphi \, {\cos }^{2}\theta +\rho \, {\sin }^{2}\varphi \, {\sin }^{2}\theta ) \\ =-\rho ^{2}\sin \, \varphi \, \cos ^{2}\varphi ({\sin }^{2}\theta +{\cos }^{2}\theta )-\rho ^{2}\sin \, \varphi \, \sin ^{2}\varphi ({\sin }^{2}\theta +{\cos }^{2}\theta ) \\ =-\rho ^{2}\sin \, \varphi \, \cos ^{2}\varphi -\rho ^{2}\sin \, \varphi \, \sin ^{2}\varphi \\ =-\rho ^{2}\sin \, \varphi ({\cos }^{2}\varphi +{\sin }^{2}\varphi )=-\rho ^{2}\sin \, \varphi . \end{array}
+\]
+
+\newline  Since $0\le \varphi \le \pi ,$ we must have $\sin \, \varphi \ge 0.$ Thus $|J(\rho ,\theta ,\varphi )|=|-\rho ^{2}\sin \, \varphi |=\rho ^{2}\sin \, \varphi .$
+
+\rasterfigure{fig-5-82}{fig-5-82.jpg}{The transformation from rectangular coordinates to spherical coordinates can be treated as a change of variables from region $G$ in $\rho \theta \varphi \text{-space}$ to region $D$ in $xyz\text{-space}.$}{On the left-hand side of this figure, there is a cube G with sides parallel to the coordinate axes in rho phi theta space. Then there is an arrow from this graph to the right-hand side of the figure marked with x = rho sin phi cos theta, y = rho sin phi sin theta, and z = rho cos phi. On the right-hand side of this figure there is a region D in xyz space that is a thick annulus and has the point (x, y, z) shown as being equal to (rho, phi, theta). The top is labeled phi = constant, the flat vertical side is labeled theta = constant, and the outermost side is labeled rho = constant.}
+
+\newline  Then the triple integral becomes \newline
+
+\[
+\iiint _{D}f(x,y,z)dV=\iiint _{G}f(\rho \, \sin \, \varphi \, \cos \, \theta ,\rho \, \sin \, \varphi \, \sin \, \theta ,\rho \, \cos \, \varphi )\rho ^{2}\sin \, \varphi \, d\rho \, d\varphi \, d\theta .
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+Let’s try another example with a different substitution.
+
+\begin{example}[Evaluating a Triple Integral with a Change of Variables]
+\boxnumber{5.73}
+\label{ex-5-73}
+Evaluate the triple integral
+
+\[
+\int _{0}^{3}\, \int _{0}^{4}\, \int _{y/2}^{(y/2)+1}\left( x+\dfrac{z}{3} \right) dx\, dy\, dz
+\]
+
+in $xyz\text{-space}$ by using the transformation
+
+\[
+u=(2x-y)/2,v=y/2,\text{and}\, w=z/3.
+\]
+
+Then integrate over an appropriate region in $uvw\text{-space}.$
+\begin{solution}
+As before, some kind of sketch of the region $G$ in $xyz\text{-space}$ over which we have to perform the integration can help identify the region $D$ in $uvw\text{-space}$ (Figure \ref{fig-5-83}). Clearly $G$ in $xyz\text{-space}$ is bounded by the planes $x=y/2,x=(y/2)+1,y=0,$ $y=4,$ $z=0,\text{and}\, z=4.$ We also know that we have to use $u=(2x-y)/2,v=y/2,\text{and}\, w=z/3$ for the transformations. We need to solve for $x,y,\text{and}\, z.$ Here we find that $x=u+v,$ $y=2v,$ and $z=3w.$
+
+Using elementary algebra, we can find the corresponding surfaces for the region $G$ and the limits of integration in $uvw\text{-space}.$ It is convenient to list these equations in a table.
+
+Equations in $xyz$ for the region $D$
+
+Corresponding equations in $uvw$ for the region $G$
+
+Limits for the integration in $uvw$
+
+$x=y/2$
+
+$u+v=2v/2=v$
+
+$u=0$
+
+$x=y/2$
+
+$u+v=(2v/2)+1=v+1$
+
+$u=1$
+
+$y=0$
+
+$2v=0$
+
+$v=0$
+
+$y=4$
+
+$2v=4$
+
+$v=2$
+
+$z=0$
+
+$3w=0$
+
+$w=0$
+
+$z=3$
+
+$3w=3$
+
+$w=1$
+
+\rasterfigure{fig-5-83}{fig-5-83.jpg}{The region $G$ in $uvw\text{-space}$ is transformed to region $D$ in $xyz\text{-space}.$}{On the left-hand side of this figure, there is a box G with sides 1, 2, and 1 along the u, v, and w axes, respectively. Then there is an arrow from this graph to the right-hand side of the figure marked with x = u + v, y = 2v, and z = 3w. On the right-hand side of this figure there is a region D in xyz space that is a rotated box with sides 1, 4, and 3 along the x, y, and z axes. The rear plane is marked x = y/2 or y = 2x. The front plane is marked x = y/2 + 1 or y = 2x minus 2.}
+
+Now we can calculate the Jacobian for the transformation:
+
+\[
+J(u,v,w)=\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial x}{\partial v} & & \dfrac{\partial x}{\partial w} \\ \dfrac{\partial y}{\partial u} & & \dfrac{\partial y}{\partial v} & & \dfrac{\partial y}{\partial w} \\ \dfrac{\partial z}{\partial u} & & \dfrac{\partial z}{\partial v} & & \dfrac{\partial z}{\partial w} \end{vmatrix}=\begin{vmatrix} 1 & & 1 & & 0 \\ 0 & & 2 & & 0 \\ 0 & & 0 & & 3 \end{vmatrix}=6.
+\]
+
+The function to be integrated becomes
+
+\[
+f(x,y,z)=x+\dfrac{z}{3}=u+v+\dfrac{3w}{3}=u+v+w.
+\]
+
+We are now ready to put everything together and complete the problem.
+
+\[
+\begin{array}{l} \quad \int _{0}^{3}\, \int _{0}^{4}\, \int _{y/2}^{(y/2)+1}\left( x+\dfrac{z}{3} \right) dx\, dy\, dz \\ =\int _{0}^{1}\, \int _{0}^{2}\, \int _{0}^{1}(u+v+w)|J(u,v,w)|du\, dv\, dw=\int _{0}^{1}\, \int _{0}^{2}\, \int _{0}^{1}(u+v+w)|6|du\, dv\, dw \\ =6\int _{0}^{1}\, \int _{0}^{2}\, \int _{0}^{1}(u+v+w)du\, dv\, dw=6{\int _{0}^{1}\, \int _{0}^{2}\left[ \dfrac{u^{2}}{2}+vu+wu \right] }_{0}^{1}dv\, dw \\ =6\int _{0}^{1}\, \int _{0}^{2}\left( \dfrac{1}{2}+v+w \right) dv\, dw=6{\int _{0}^{1}\left[ \dfrac{1}{2}v+\dfrac{v^{2}}{2}+wv \right] }_{0}^{2}dw \\ =6\int _{0}^{1}(3+2w)dw=6{[3w+w^{2}]}_{0}^{1}=24. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.48}
+\label{cp-5-48}
+Let $D$ be the region in $xyz\text{-space}$ defined by $1\le x\le 2,0\le xy\le 2,\text{and}\, 0\le z\le 1.$
+
+Evaluate $\iiint _{D}(x^{2}y+3xyz)dx\, dy\, dz$ by using the transformation $u=x,v=xy,$ and $w=3z.$
+\begin{solution}
+$\int _{0}^{3}\, \int _{0}^{2}\, \int _{1}^{2}\left( \dfrac{v}{3}+\dfrac{vw}{3u} \right) du\, dv\, dw=2+\ln \, 8$
+\end{solution}
+\end{exercise}

@@ -1,0 +1,162 @@
+%---
+% chapter: 4
+% section: 3
+% subsection: 4
+% title: Partial Differential Equations
+%---
+% Source: OpenStax Calculus Volume 3, section 4.3, https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-2/pages/4-introduction}{Introduction to Differential Equations}, we studied differential equations in which the unknown function had one independent variable. A \textbf{partial differential equation} is an equation that involves an unknown function of more than one independent variable and one or more of its partial derivatives. Examples of partial differential equations are
+
+\[
+u_{t}=c^{2}(u_{xx}+u_{yy})
+\]
+
+(heat equation in two dimensions)
+
+\[
+u_{tt}=c^{2}(u_{xx}+u_{yy})
+\]
+
+(wave equation in two dimensions)
+
+\[
+u_{xx}+u_{yy}=0
+\]
+
+(Laplace’s equation in two dimensions)
+
+In the first two equations, the unknown function $u$ has three independent variables—$t,x,\, \text{and}\, y$—and $c$ is an arbitrary constant. The independent variables $x\, \text{and}\, y$ are considered to be spatial variables, and the variable $t$ represents time. In Laplace’s equation, the unknown function $u$ has two independent variables $x\, \text{and}\, y.$
+
+\begin{example}[A Solution to the Wave Equation]
+\boxnumber{4.20}
+\label{ex-4-20}
+Verify that
+
+\[
+u(x,y,t)=5\, \sin (3\pi x)\sin (4\pi y)\cos (10\pi t)
+\]
+
+is a solution to the wave equation
+
+\[
+u_{tt}=4(u_{xx}+u_{yy}).
+\]
+\begin{solution}
+First, we calculate $u_{tt},u_{xx},$ and $u_{yy}:$
+
+\[
+\begin{array}{rll} u_{tt} & = & \dfrac{\partial}{\partial t}\left[ \dfrac{\partial u}{\partial t} \right] \\ & = & \dfrac{\partial}{\partial t}[5\, \sin (3\pi x)\sin (4\pi y)(-10\pi \, \sin (10\pi t))] \\ & = & \dfrac{\partial}{\partial t}[-50\pi \, \sin (3\pi x)\sin (4\pi y)\sin (10\pi t)] \\ & = & -500\pi ^{2}\sin (3\pi x)\sin (4\pi y)\cos (10\pi t) \\ u_{xx} & = & \dfrac{\partial}{\partial x}\left[ \dfrac{\partial u}{\partial x} \right] \\ & = & \dfrac{\partial}{\partial x}[15\pi \, \cos (3\pi x)\sin (4\pi y)\cos (10\pi t)] \\ & = & -45\pi ^{2}\sin (3\pi x)\sin (4\pi y)\cos (10\pi t) \\ u_{yy} & = & \dfrac{\partial}{\partial y}\left[ \dfrac{\partial u}{\partial y} \right] \\ & = & \dfrac{\partial}{\partial y}[5\, \sin (3\pi x)(4\pi \, \cos (4\pi y))\cos (10\pi t)] \\ & = & \dfrac{\partial}{\partial y}[20\pi \, \sin (3\pi x)\cos (4\pi y)\cos (10\pi t)] \\ & = & -80\pi ^{2}\sin (3\pi x)\sin (4\pi y)\cos (10\pi t). \end{array}
+\]
+
+Next, we substitute each of these into the right-hand side of \href{https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives#fs-id1167793401357}{Equation 4.20} and simplify:
+
+\[
+\begin{array}{rl} 4(u_{xx}+u_{yy}) & =4(-45\pi ^{2}\sin (3\pi x)\sin (4\pi y)\cos (10\pi t)+-80\pi ^{2}\sin (3\pi x)\sin (4\pi y)\cos (10\pi t)) \\ & =4(-125\pi ^{2}\sin (3\pi x)\sin (4\pi y)\cos (10\pi t)) \\ & =-500\pi ^{2}\sin (3\pi x)\sin (4\pi y)\cos (10\pi t) \\ & =u_{tt}. \end{array}
+\]
+
+This verifies the solution.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.18}
+\label{cp-4-18}
+Verify that $u(x,y,t)=2\, \sin \left( \frac{x}{3} \right) \sin \left( \frac{y}{4} \right) e^{-25t/16}$ is a solution to the heat equation
+
+\[
+u_{t}=9(u_{xx}+u_{yy}).
+\]
+\end{exercise}
+
+Since the solution to the two-dimensional heat equation is a function of three variables, it is not easy to create a visual representation of the solution. We can graph the solution for fixed values of \emph{t}, which amounts to snapshots of the heat distributions at fixed times. These snapshots show how the heat is distributed over a two-dimensional surface as time progresses. The graph of the preceding solution at time $t=0$ appears in the following figure. As time progresses, the extremes level out, approaching zero as \emph{t} approaches infinity.
+
+\rasterfigure{fig-4-23}{fig-4-23.jpg}{}{A complicated curve in xyz space with many sinusoidally alternating local maxima and minima.}
+
+If we consider the heat equation in one dimension, then it is possible to graph the solution over time. The heat equation in one dimension becomes
+
+\[
+u_{t}=c^{2}u_{xx},
+\]
+
+where $c^{2}$ represents the thermal diffusivity of the material in question. A solution of this differential equation can be written in the form
+
+\[
+u_{m}(x,t)=e^{-\pi ^{2}m^{2}c^{2}t}\sin (m\pi x)
+\]
+
+where $m$ is any positive integer. A graph of this solution using $m=1$ appears in Figure \ref{fig-4-24}, where the initial temperature distribution over a wire of length $1$ is given by $u(x,0)=\sin \, \pi x.$ Notice that as time progresses, the wire cools off. This is seen because, from left to right, the highest temperature (which occurs in the middle of the wire) decreases and changes color from red to blue.
+
+\rasterfigure{fig-4-24}{fig-4-24.jpg}{Graph of a solution of the heat equation in one dimension over time.}{A curve in xtu space with a local maximum at (0.5, 0, 12). From this maximum, the values decrease with increasing t and for any value of x.}
+
+Lord Kelvin and the Age of Earth
+
+\rasterfigure{fig-4-25}{fig-4-25.jpg}{(a) William Thomson (Lord Kelvin), 1824-1907, was a British physicist and electrical engineer; (b) Kelvin used the heat diffusion equation to estimate the age of Earth (credit: modification of work by NASA).}{This figure consists of two figures marked a and b. Figure a show Lord Kelvin, dressed well and with a beard. Figure b shows an image of the planet Earth taken from space.}
+
+During the late 1800s, the scientists of the new field of geology were coming to the conclusion that Earth must be “millions and millions” of years old. At about the same time, Charles Darwin had published his treatise on evolution. Darwin’s view was that evolution needed many millions of years to take place, and he made a bold claim that the Weald chalk fields, where important fossils were found, were the result of $300$ million years of erosion.
+
+At that time, eminent physicist William Thomson (Lord Kelvin) used an important partial differential equation, known as the \emph{heat diffusion equation}, to estimate the age of Earth by determining how long it would take Earth to cool from molten rock to what we had at that time. His conclusion was a range of $20\, \text{to}\, 400$ million years, but most likely about $50$ million years. For many decades, the proclamations of this irrefutable icon of science did not sit well with geologists or with Darwin.
+
+Read Kelvin’s \href{http://www.openstax.org/l/20_KelEarthAge}{paper} on estimating the age of the Earth.
+
+Kelvin made reasonable assumptions based on what was known in his time, but he also made several assumptions that turned out to be wrong. One incorrect assumption was that Earth is solid and that the cooling was therefore via conduction only, hence justifying the use of the diffusion equation. But the most serious error was a forgivable one—omission of the fact that Earth contains radioactive elements that continually supply heat beneath Earth’s mantle. The discovery of radioactivity came near the end of Kelvin’s life and he acknowledged that his calculation would have to be modified.
+
+Kelvin used the simple one-dimensional model applied only to Earth’s outer shell, and derived the age from graphs and the roughly known temperature gradient near Earth’s surface. Let’s take a look at a more appropriate version of the diffusion equation in radial coordinates, which has the form
+
+\[
+\dfrac{\partial T}{\partial t}=K\left[ \dfrac{\partial ^{2}T}{\partial ^{2}r}+\dfrac{2}{r}\, \dfrac{\partial T}{\partial r} \right] .
+\]
+
+Here, $T(r,t)$ is temperature as a function of $r$ (measured from the center of Earth) and time $t.$ $K$ is the heat conductivity—for molten rock, in this case. The standard method of solving such a partial differential equation is by separation of variables, where we express the solution as the product of functions containing each variable separately. In this case, we would write the temperature as
+
+\[
+T(r,t)=R(r)f(t).
+\]
+
+\begin{enumerate}
+\item Substitute this form into \href{https://openstax.org/books/calculus-volume-3/pages/4-3-partial-derivatives#fs-id1167793263380}{Equation 4.13} and, noting that $f(t)$ is constant with respect to distance $(r)$ and $R(r)$ is constant with respect to time $(t),$ show that \newline
+
+\[
+\dfrac{1}{f}\, \dfrac{\partial f}{\partial t}=\dfrac{K}{R}\left[ \dfrac{\partial ^{2}R}{\partial r^{2}}+\dfrac{2}{r}\, \dfrac{\partial R}{\partial r} \right] .
+\]
+\item This equation represents the separation of variables we want. The left-hand side is only a function of $t$ and the right-hand side is only a function of $r,$ and they must be equal for all values of $r\, \text{and}\, t.$ Therefore, they both must be equal to a constant. Let’s call that constant $-\lambda ^{2}.$ (The convenience of this choice is seen on substitution.) So, we have \newline
+
+\[
+\dfrac{1}{f}\, \dfrac{\partial f}{\partial t}=-\lambda ^{2}\quad \text{and}\quad \dfrac{K}{R}\left[ \dfrac{\partial ^{2}R}{\partial r^{2}}+\dfrac{2}{r}\, \dfrac{\partial R}{\partial r} \right] =-\lambda ^{2}.
+\]
+
+\newline  Now, we can verify through direct substitution for each equation that the solutions are $f(t)=Ae^{-\lambda ^{2}t}$ and $R(r)=B\left( \frac{\sin \, \alpha r}{r} \right) +C\left( \frac{\cos \, \alpha r}{r} \right) ,$ where $\alpha =\lambda /\sqrt{K}.$ Note that $f(t)=Ae^{+\lambda n^{2}t}$ is also a valid solution, so we could have chosen $+\lambda ^{2}$ for our constant. Can you see why it would not be valid for this case as time increases?
+\item Let’s now apply boundary conditions.
+
+\begin{enumerate}[a.]
+\item The temperature must be finite at the center of Earth, $r=0.$ Which of the two constants, $B$ or $C,$ must therefore be zero to keep $R$ finite at $r=0?$ (Recall that $\sin (\alpha r)/r\to \alpha =$ as $r\to 0,$ but $\cos (\alpha r)/r$ behaves very differently.)
+\item Kelvin argued that when magma reaches Earth’s surface, it cools very rapidly. A person can often touch the surface within weeks of the flow. Therefore, the surface reached a moderate temperature very early and remained nearly constant at a surface temperature $T_{s}.$ For simplicity, let’s set $T=0\, \text{at}\, r=R_{E}$ and find $\alpha$ such that this is the temperature there for all time $t.$ (Kelvin took the value to be $300\, \text{K}\approx 80\text{°}\text{F}.$ We can add this $300\, \text{K}$ constant to our solution later.) For this to be true, the sine argument must be zero at $r=R_{E}.$ Note that $\alpha$ has an infinite series of values that satisfies this condition. Each value of $\alpha$ represents a valid solution (each with its own value for $A).$ The total or general solution is the sum of all these solutions.
+\item At $t=0,$ we assume that all of Earth was at an initial hot temperature $T_{0}$ (Kelvin took this to be about $7000\, \text{K}.)$ The application of this boundary condition involves the more advanced application of Fourier coefficients. As noted in part b. each value of $\alpha _{n}$ represents a valid solution, and the general solution is a sum of all these solutions. This results in a series solution: \newline
+
+\[
+T(r,t)=\left( \dfrac{T_{0}R_{\text{E}}}{\pi} \right) \sum _{n}\dfrac{{(-1)}^{n-1}}{n}e^{-\lambda n^{2}t}\dfrac{\sin (\alpha _{n}r)}{r},\text{where}\, \alpha _{n}=n\pi /R_{\text{E}}.
+\]
+\end{enumerate}
+\end{enumerate}
+
+Note how the values of $\alpha _{n}$ come from the boundary condition applied in part b. The term $\frac{-1^{n-1}}{n}$ is the constant $A_{n}$ for each term in the series, determined from applying the Fourier method. Letting $\beta =\frac{\pi}{R_{\text{E}}},$ examine the first few terms of this solution shown here and note how $\lambda ^{2}$ in the exponential causes the higher terms to decrease quickly as time progresses:
+
+\[
+T(r,t)=\dfrac{T_{0}R_{\text{E}}}{\pi r}\left( \begin{array}{l} e^{-K\beta ^{2}t}(\sin \, \beta r)-\dfrac{1}{2}e^{-4K\beta ^{2}t}(\sin \, 2\beta r)+\dfrac{1}{3}e^{-9K\beta ^{2}t}(\sin \, 3\beta r) \\ -\dfrac{1}{4}e^{-16K\beta ^{2}t}(\sin \, 4\beta r)+\dfrac{1}{5}e^{-25K\beta ^{2}t}(\sin \, 5\beta r)... \end{array} \right) .
+\]
+
+Near time $t=0,$ many terms of the solution are needed for accuracy. Inserting values for the conductivity $K$ and $\beta =\pi /R_{\text{E}}$ for time approaching merely thousands of years, only the first few terms make a significant contribution. Kelvin only needed to look at the solution near Earth’s surface (Figure \ref{fig-4-26}) and, after a long time, determine what time best yielded the estimated temperature gradient known during his era $(1\text{°}\text{F}$ increase per $50\, \text{ft}).$ He simply chose a range of times with a gradient close to this value. In Figure \ref{fig-4-26}, the solutions are plotted and scaled, with the $300-\text{K}$ surface temperature added. Note that the center of Earth would be relatively cool. At the time, it was thought Earth must be solid.
+
+\rasterfigure{fig-4-26}{fig-4-26.jpg}{Temperature versus radial distance from the center of Earth. (a) Kelvin’s results, plotted to scale. (b) A close-up of the results at a depth of $4.0\, \text{mi}$ below Earth’s surface.}{This figure consists of two figures labeled a and b. Figure a shows three curves labeled 20, 50, and 200 million years on a chart showing fraction of the earth’s radius vs. temperature (K). The highest curve is the 20 million one, then the 50 million one, and then the 200 million one, with all of them starting with a mildly decreasing slope until the slope decreases more steeply around x = 0.2 and then they all intersect at roughly (1, 315). Figure b shows a close up near (1, 315) with the x axis marked 4.0 miles below Earth’s surface; the curves all appear linear in this close up, with the slopes increasing as the value of the curve does.}
+
+\textbf{Epilog}
+
+On May $20,1904,$ physicist Ernest Rutherford spoke at the Royal Institution to announce a revised calculation that included the contribution of radioactivity as a source of Earth’s heat. In Rutherford’s own words:
+
+“I came into the room, which was half-dark, and presently spotted Lord Kelvin in the audience, and realised that I was in for trouble at the last part of my speech dealing with the age of the Earth, where my views conflicted with his. To my relief, Kelvin fell fast asleep, but as I came to the important point, I saw the old bird sit up, open an eye and cock a baleful glance at me.
+
+Then a sudden inspiration came, and I said Lord Kelvin had limited the age of the Earth, \emph{provided no new source} [\emph{of heat}] \emph{was discovered}. That prophetic utterance referred to what we are now considering tonight, radium! Behold! The old boy beamed upon me.”
+
+Rutherford calculated an age for Earth of about $500$ million years. Today’s accepted value of Earth’s age is about $4.6$ billion years.

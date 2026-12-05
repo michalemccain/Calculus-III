@@ -1,0 +1,51 @@
+%---
+% chapter: 5
+% section: 1
+% subsection: 2
+% title: Properties of Double Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 5.1, https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The properties of double integrals are very helpful when computing them or otherwise working with them. We list here six properties of double integrals. Properties 1 and 2 are referred to as the linearity of the integral, property 3 is the additivity of the integral, property 4 is the monotonicity of the integral, and property 5 is used to find the bounds of the integral. Property 6 is used if $f(x,y)$ is a product of two functions $g(x)$ and $h(y).$
+
+\begin{theorem}[Properties of Double Integrals]
+\boxnumber{5.1}
+\label{thm-5-1}
+Assume that the functions $f(x,y)$ and $g(x,y)$ are integrable over the rectangular region \emph{R}; \emph{S} and \emph{T} are subregions of \emph{R}; and assume that \emph{m} and \emph{M} are real numbers.
+
+\begin{enumerate}[i.]
+\item The sum $f(x,y)+g(x,y)$ is integrable and \newline
+
+\[
+\iint _{R}[f(x,y)+g(x,y)]dA=\iint _{R}f(x,y)dA+\iint _{R}g(x,y)dA.
+\]
+\item If \emph{c} is a constant, then $cf(x,y)$ is integrable and \newline
+
+\[
+\iint _{R}cf(x,y)dA=c\iint _{R}f(x,y)dA.
+\]
+\item If $R=S\cup T$ and $S\cap T=\emptyset$ except an overlap on the boundaries, then \newline
+
+\[
+\iint _{R}f(x,y)dA=\iint _{S}f(x,y)dA+\iint _{T}f(x,y)dA.
+\]
+\item If $f(x,y)\ge g(x,y)$ for $(x,y)$ in $R,$ then \newline
+
+\[
+\iint _{R}f(x,y)dA\ge \iint _{R}g(x,y)dA.
+\]
+\item If $m\le f(x,y)\le M,$ then \newline
+
+\[
+m\, \times \, A(R)\le \iint _{R}f(x,y)dA\le M\, \times \, A(R).
+\]
+\item In the case where $f(x,y)$ can be factored as a product of a function $g(x)$ of $x$ only and a function $h(y)$ of $y$ only, then over the region $R=\{(x,y)|a\le x\le b,c\le y\le d\},$ the double integral can be written as \newline
+
+\[
+\iint _{R}f(x,y)dA=(\int _{a}^{b}g(x)dx)(\int _{c}^{d}h(y)dy).
+\]
+\end{enumerate}
+\end{theorem}
+
+These properties are used in the evaluation of double integrals, as we will see later. We will become skilled in using these properties once we become familiar with the computational tools of double integrals. So let’s get to that now.

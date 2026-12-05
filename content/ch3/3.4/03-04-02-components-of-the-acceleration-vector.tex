@@ -1,0 +1,123 @@
+%---
+% chapter: 3
+% section: 4
+% subsection: 2
+% title: Components of the Acceleration Vector
+%---
+% Source: OpenStax Calculus Volume 3, section 3.4, https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We can combine some of the concepts discussed in \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature}{Arc Length and Curvature} with the acceleration vector to gain a deeper understanding of how this vector relates to motion in the plane and in space. Recall that the unit tangent vector \textbf{T} and the unit normal vector \textbf{N} form an osculating plane at any point \emph{P} on the curve defined by a vector-valued function $\mathbf{\text{r}}(t).$ The following theorem shows that the acceleration vector $\mathbf{\text{a}}(t)$ lies in the osculating plane and can be written as a linear combination of the unit tangent and the unit normal vectors.
+
+\begin{theorem}[The Plane of the Acceleration Vector]
+\boxnumber{3.7}
+\label{thm-3-7}
+The acceleration vector $\mathbf{\text{a}}(t)$ of an object moving along a curve traced out by a twice-differentiable function $\mathbf{\text{r}}(t)$ lies in the plane formed by the unit tangent vector $\mathbf{\text{T}}(t)$ and the principal unit normal vector $\mathbf{\text{N}}(t)$ to \emph{C.} Furthermore,
+
+\[
+\mathbf{\text{a}}(t)=v'(t)\, \mathbf{\text{T}}(t)+{[v(t)]}^{2}\kappa \, \mathbf{\text{N}}(t).
+\]
+
+Here, $v(t)$ is the speed of the object and $\kappa$ is the curvature of \emph{C} traced out by $\mathbf{\text{r}}(t).$
+\end{theorem}
+
+\subsection*{Proof}
+
+Because $\mathbf{\text{v}}(t)=\mathbf{r'}(t)$ and $\mathbf{\text{T}}(t)=\frac{\mathbf{r'}(t)}{\| \mathbf{r'}(t)\|},$ we have $\mathbf{\text{v}}(t)=\| \mathbf{r'}(t)\| \mathbf{\text{T}}(t)=v(t)\, \mathbf{\text{T}}(t).$ Now we differentiate this equation:
+
+\[
+\mathbf{\text{a}}(t)=\mathbf{v'}(t)=\dfrac{d}{dt}(v(t)\, \mathbf{\text{T}}(t))=v'(t)\, \mathbf{\text{T}}(t)+v(t)\, \mathbf{T'}(t).
+\]
+
+Since $\mathbf{\text{N}}(t)=\frac{\mathbf{T'}(t)}{\| \mathbf{T'}(t)\|},$ we know $\mathbf{T'}(t)=\| \mathbf{T'}(t)\| \mathbf{\text{N}}(t),$ so
+
+\[
+\mathbf{\text{a}}(t)=v'(t)\, \mathbf{\text{T}}(t)+v(t)\| \mathbf{T'}(t)\| \mathbf{\text{N}}(t).
+\]
+
+A formula for curvature is $\kappa =\frac{\| \mathbf{T'}(t)\|}{\| \mathbf{r'}(t)\|},$ so $\| \mathbf{T'}(t)\| =\kappa \| \mathbf{r'}(t)\| =\kappa v(t).$ This gives $\mathbf{\text{a}}(t)=v'(t)\, \mathbf{\text{T}}(t)+\kappa {(v(t))}^{2}\mathbf{\text{N}}(t).$
+
+□
+
+The coefficients of $\mathbf{\text{T}}(t)$ and $\mathbf{\text{N}}(t)$ are referred to as the \textbf{tangential component of acceleration} and the \textbf{normal component of acceleration}, respectively. We write $a_{\mathbf{\text{T}}}$ to denote the tangential component and $a_{\mathbf{\text{N}}}$ to denote the normal component.
+
+\begin{theorem}[Tangential and Normal Components of Acceleration]
+\boxnumber{3.8}
+\label{thm-3-8}
+Let $\mathbf{\text{r}}(t)$ be a vector-valued function that denotes the position of an object as a function of time. Then $\mathbf{\text{a}}(t)=\mathbf{\text{r}{''}}(t)$ is the acceleration vector. The tangential and normal components of acceleration $a_{\mathbf{\text{T}}}$ and $a_{\mathbf{\text{N}}}$ are given by the formulas
+
+\[
+a_{\mathbf{\text{T}}}=\mathbf{\text{a}}\cdot \mathbf{\text{T}}=\dfrac{\mathbf{\text{v}}\cdot \mathbf{\text{a}}}{\| \mathbf{\text{v}}\|}
+\]
+
+and
+
+\[
+a_{\mathbf{\text{N}}}=\mathbf{\text{a}}\cdot \mathbf{\text{N}}=\dfrac{\| \mathbf{\text{v}}\, \times \, \mathbf{\text{a}}\|}{\| \mathbf{\text{v}}\|}=\sqrt{{\| \mathbf{\text{a}}\| }^{2}-a_{\mathbf{\text{T}}}^{2}}.
+\]
+
+These components are related by the formula
+
+\[
+\mathbf{\text{a}}(t)=a_{\mathbf{\text{T}}}\mathbf{\text{T}}(t)+a_{\mathbf{\text{N}}}\mathbf{\text{N}}(t).
+\]
+
+Here $\mathbf{\text{T}}(t)$ is the unit tangent vector to the curve defined by $\mathbf{\text{r}}(t),$ and $\mathbf{\text{N}}(t)$ is the unit normal vector to the curve defined by $\mathbf{\text{r}}(t).$
+\end{theorem}
+
+The normal component of acceleration is also called the \emph{centripetal component of acceleration} or sometimes the \emph{radial component of acceleration}. To understand centripetal acceleration, suppose you are traveling in a car on a circular track at a constant speed. Then, as we saw earlier, the acceleration vector points toward the center of the track at all times. As a rider in the car, you feel a pull toward the \emph{outside} of the track because you are constantly turning. This sensation acts in the opposite direction of centripetal acceleration. The same holds true for noncircular paths. The reason is that your body tends to travel in a straight line and resists the force resulting from acceleration that push it toward the side. Note that at point \emph{B} in Figure \ref{fig-3-14} the acceleration vector is pointing backward. This is because the car is decelerating as it goes into the curve.
+
+\rasterfigure{fig-3-14}{fig-3-14.jpg}{The tangential and normal components of acceleration can be used to describe the acceleration vector.}{This figure has a curve representing the path of a car. The curve decreases and increases. There are two circles along the path The first circle has point A where the curve meets the circle. At point A there are three vectors. The first vector is asubt and is tangent to the curve at A. The second vector is asubr and is orthogonal to vector asubt. In between these vectors is vector a. The second circle has point B where the curve meets the circle. At point A there are three vectors. The first vector is asubt and is tangent to the curve at A. The second vector is asubr and is orthogonal to vector asubt. In between these vectors is vector a.}
+
+The tangential and normal unit vectors at any given point on the curve provide a frame of reference at that point. The tangential and normal components of acceleration are the projections of the acceleration vector onto \textbf{T} and \textbf{N}, respectively.
+
+\begin{example}[Finding Components of Acceleration]
+\boxnumber{3.15}
+\label{ex-3-15}
+A particle moves in a path defined by the vector-valued function $\mathbf{\text{r}}(t)=t^{2}\mathbf{\text{i}}+(2t-3)\, \mathbf{\text{j}}+(3t^{2}-3t)\, \mathbf{\text{k}},$ where \emph{t} measures time in seconds and distance is measured in feet.
+
+\begin{enumerate}[a.]
+\item Find $a_{\mathbf{\text{T}}}$ and $a_{\mathbf{\text{N}}}$ as functions of \emph{t}.
+\item Find $a_{\mathbf{\text{T}}}$ and $a_{\mathbf{\text{N}}}$ at time $t=2.$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Let’s start with \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169738185179}{Equation 3.23}: \newline
+
+\[
+\begin{array}{rll} \mathbf{\text{v}}(t) & = & \mathbf{r'}(t)=2t\, \mathbf{\text{i}}+2\mathbf{\text{j}}+(6t-3)\, \mathbf{\text{k}} \\ \mathbf{\text{a}}(t) & = & \mathbf{v'}(t)=2\mathbf{\text{i}}+6\mathbf{\text{k}} \\ a_{\mathbf{\text{T}}} & = & \dfrac{\mathbf{\text{v}}\cdot \mathbf{\text{a}}}{\| \mathbf{\text{v}}\|} \\ & = & \dfrac{(2t\, \mathbf{\text{i}}+2\mathbf{\text{j}}+(6t-3)\, \mathbf{\text{k}})\cdot (2\mathbf{\text{i}}+6\mathbf{\text{k}})}{\| 2t\, \mathbf{\text{i}}+2\mathbf{\text{j}}+(6t-3)\, \mathbf{\text{k}}\|} \\ & = & \dfrac{4t+6(6t-3)}{\sqrt{{(2t)}^{2}+2^{2}+{(6t-3)}^{2}}} \\ & = & \dfrac{40t-18}{\sqrt{40t^{2}-36t+13}}. \end{array}
+\]
+
+\newline  Then we apply \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space#fs-id1169738191530}{Equation 3.24}: \newline
+
+\[
+\begin{array}{rl} a_{\mathbf{\text{N}}} & =\sqrt{{\| \mathbf{\text{a}}\| }^{2}-{a\, \mathbf{\text{T}}}^{2}} \\ & =\sqrt{{\| 2\mathbf{\text{i}}+6\mathbf{\text{k}}\| }^{2}-{\left( \dfrac{40t-18}{\sqrt{40t^{2}-36t+13}} \right) }^{2}} \\ & =\sqrt{4+36-\dfrac{{(40t-18)}^{2}}{40t^{2}-36t+13}} \\ & =\sqrt{\dfrac{40(40t^{2}-36t+13)-(1600t^{2}-1440t+324)}{40t^{2}-36t+13}} \\ & =\sqrt{\dfrac{196}{40t^{2}-36t+13}} \\ & =\dfrac{14}{\sqrt{40t^{2}-36t+13}}. \end{array}
+\]
+\item We must evaluate each of the answers from part a. at $t=2:$ \newline
+
+\[
+\begin{array}{rll} a_{\mathbf{\text{T}}}(2) & = & \dfrac{40(2)-18}{\sqrt{40{(2)}^{2}-36(2)+13}} \\ & = & \dfrac{80-18}{\sqrt{160-72+13}}=\dfrac{62}{\sqrt{101}} \\ a_{\mathbf{\text{N}}}(2) & = & \dfrac{14}{\sqrt{40{(2)}^{2}-36(2)+13}} \\ & = & \dfrac{14}{\sqrt{160-72+13}}=\dfrac{14}{\sqrt{101}}. \end{array}
+\]
+
+\newline  The units of acceleration are feet per second squared, as are the units of the normal and tangential components of acceleration.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.15}
+\label{cp-3-15}
+An object moves in a path defined by the vector-valued function $\mathbf{\text{r}}(t)=4t\, \mathbf{\text{i}}+t^{2}\mathbf{\text{j}},$ where \emph{t} measures time in seconds.
+
+\begin{enumerate}[a.]
+\item Find $a_{\mathbf{\text{T}}}$ and $a_{\mathbf{\text{N}}}$ as functions of \emph{t}.
+\item Find $a_{\mathbf{\text{T}}}$ and $a_{\mathbf{\text{N}}}$ at time $t=-3.$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item $\begin{array}{ccc} \mathbf{v}(t) & = & \mathbf{r}'(t)=4\mathbf{i}+2t\, \mathbf{j} \\ \mathbf{a}(t) & = & \mathbf{v}'(t)=2\mathbf{j} \\ a_{\mathbf{\text{T}}} & = & \frac{2t}{\sqrt{t^{2}+4}},a_{\mathbf{\text{N}}}=\frac{4}{\sqrt{4+t^{2}}} \end{array}$
+\item $a_{\mathbf{\text{T}}}(-3)=-\frac{6\sqrt{13}}{13},a_{\mathbf{\text{N}}}(-3)=\frac{2\sqrt{13}}{13}$
+\end{enumerate}
+\end{solution}
+\end{exercise}

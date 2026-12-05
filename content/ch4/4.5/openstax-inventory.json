@@ -1,0 +1,213 @@
+{
+  "figures": [
+    "4.34",
+    "4.35",
+    "4.36",
+    "4.37",
+    "4.38"
+  ],
+  "definitions": 0,
+  "rules": [],
+  "theorems": [
+    "4.8",
+    "4.9",
+    "4.10",
+    "4.11"
+  ],
+  "examples": [
+    {
+      "number": "4.26",
+      "title": "Using the Chain Rule",
+      "has_solution": true
+    },
+    {
+      "number": "4.27",
+      "title": "Using the Chain Rule for Two Variables",
+      "has_solution": true
+    },
+    {
+      "number": "4.28",
+      "title": "Using the Generalized Chain Rule",
+      "has_solution": true
+    },
+    {
+      "number": "4.29",
+      "title": "Drawing a Tree Diagram",
+      "has_solution": true
+    },
+    {
+      "number": "4.30",
+      "title": "Implicit Differentiation by Partial Derivatives",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "4.23",
+    "4.24",
+    "4.25",
+    "4.26",
+    "4.27"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "215",
+    "216",
+    "217",
+    "218",
+    "219",
+    "220",
+    "221",
+    "222",
+    "223",
+    "224",
+    "225",
+    "226",
+    "227",
+    "228",
+    "229",
+    "230",
+    "231",
+    "232",
+    "233",
+    "234",
+    "235",
+    "236",
+    "237",
+    "238",
+    "239",
+    "240",
+    "241",
+    "242",
+    "243",
+    "244",
+    "245",
+    "246",
+    "247",
+    "248",
+    "249",
+    "250",
+    "251",
+    "252",
+    "253",
+    "254",
+    "255",
+    "256",
+    "257",
+    "258",
+    "259"
+  ],
+  "exercises_with_answer": [
+    "215",
+    "217",
+    "219",
+    "221",
+    "223",
+    "225",
+    "227",
+    "229",
+    "233",
+    "235",
+    "237",
+    "239",
+    "241",
+    "243",
+    "245",
+    "249",
+    "251",
+    "253",
+    "255",
+    "257"
+  ],
+  "exercises_without_answer": [
+    "216",
+    "218",
+    "220",
+    "222",
+    "224",
+    "226",
+    "228",
+    "230",
+    "231",
+    "232",
+    "234",
+    "236",
+    "238",
+    "240",
+    "242",
+    "244",
+    "246",
+    "247",
+    "248",
+    "250",
+    "252",
+    "254",
+    "256",
+    "258",
+    "259"
+  ],
+  "equations": 54,
+  "inline_math": 390,
+  "images_unnumbered": [
+    "image-4-5-1.jpg",
+    "image-4-5-2.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Chain Rules for One or Two Independent Variables",
+    "The Generalized Chain Rule",
+    "Implicit Differentiation"
+  ],
+  "images": [
+    {
+      "file": "fig-4-34.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ce8851a87ff3fb99be5a11461faae417a6e33312",
+      "alt": "A diagram that starts with z = f(x, y). Along the first branch, it is written ∂z/∂x, then x = x(t), then dx/dt, then t, and finally it says ∂z/∂x dx/dt. Along the other branch, it is written ∂z/∂y, then y = y(t), then dy/dt, then t, and finally it says ∂z/∂y dy/dt.",
+      "openstax_width": "455",
+      "openstax_height": "291"
+    },
+    {
+      "file": "fig-4-35.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/dabdbac5f1db793fc6abf9cb25a97c0fea55ef9b",
+      "alt": "A diagram that starts with z = f(x, y). Along the first branch, it is written ∂z/∂x, then x = g(u, v), at which point it breaks into another two branches: the first subbranch says ∂x/∂u, then u, and finally it says ∂z/∂x ∂x/∂u; the second subbranch says ∂x/∂v, then v, and finally it says ∂z/∂x ∂x/∂v. Along the other branch, it is written ∂z/∂y, then y = h(u, v), at which point it breaks into another two branches: the first subbranch says ∂y/∂u, then u, and finally it says ∂z/∂y ∂y/∂u; the second subbranch says ∂y/∂v, then v, and finally it says ∂z/∂y ∂y/∂v.",
+      "openstax_width": "428",
+      "openstax_height": "336"
+    },
+    {
+      "file": "fig-4-36.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4674471b267067f896528644fda31e43d67ba875",
+      "alt": "A diagram that starts with w = f(x, y, z). Along the first branch, it is written ∂w/∂x, then x = x(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂x ∂x/∂t; the second subbranch says u and then ∂w/∂x ∂x/∂u; and the third subbranch says v and then ∂w/∂x ∂x/∂v. Along the second branch, it is written ∂w/∂y, then y = y(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂y ∂y/∂t; the second subbranch says u and then ∂w/∂y ∂y/∂u; and the third subbranch says v and then ∂w/∂y ∂y/∂v. Along the third branch, it is written ∂w/∂z, then z = z(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂z ∂z/∂t; the second subbranch says u and then ∂w/∂z ∂z/∂u; and the third subbranch says v and then ∂w/∂z ∂z/∂v.",
+      "openstax_width": "587",
+      "openstax_height": "551"
+    },
+    {
+      "file": "image-4-5-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d3f1e8c03699c36194b8f5b08c612be998ec7e09",
+      "alt": "A diagram that starts with w = f(x, y). Along the first branch, it is written ∂w/∂x, then x = x(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂x ∂x/∂t; the second subbranch says u and then ∂w/∂x ∂x/∂u; and the third subbranch says v and then ∂w/∂x ∂x/∂v. Along the second branch, it is written ∂w/∂y, then y = y(t, u, v), at which point it breaks into another three subbranches: the first subbranch says t and then ∂w/∂y ∂y/∂t; the second subbranch says u and then ∂w/∂y ∂y/∂u; and the third subbranch says v and then ∂w/∂y ∂y/∂v.",
+      "openstax_width": "437",
+      "openstax_height": "328"
+    },
+    {
+      "file": "fig-4-37.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/69919e263740443b31fc0a1b5c001ad71a0c6ee5",
+      "alt": "An ellipse with center near (0, –0.7), major axis horizontal and of length roughly 4.5, and minor axis of length roughly 3.",
+      "openstax_width": "331",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-4-38.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2a95f55de3cad86401fd6bc1a446e56be5d9072f",
+      "alt": "A rotated ellipse with equation 3x2 – 2xy + y2 + 4x – 6y – 11 = 0 and with tangent at (2, 1). The equation for the tangent is given by y = 7/4 x – 5/2. The ellipse’s major axis is parallel to the tangent line.",
+      "openstax_width": "492",
+      "openstax_height": "497"
+    },
+    {
+      "file": "image-4-5-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7a9e7147278e64e9247fee6f6bd6ae980958e291",
+      "alt": "A conical frustum (that is, a cone with the pointy end cut off) with height x, larger radius y, and smaller radius x.",
+      "openstax_width": "260",
+      "openstax_height": "183"
+    }
+  ],
+  "answers_found": 28,
+  "unmapped_mathml": []
+}

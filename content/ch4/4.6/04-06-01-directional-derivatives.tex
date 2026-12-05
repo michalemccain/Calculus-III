@@ -1,0 +1,137 @@
+%---
+% chapter: 4
+% section: 6
+% subsection: 1
+% title: Directional Derivatives
+%---
+% Source: OpenStax Calculus Volume 3, section 4.6, https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We start with the graph of a surface defined by the equation $z=f(x,y).$ Given a point $(a,b)$ in the domain of $f,$ we choose a direction to travel from that point. We measure the direction using an angle $\theta ,$ which is measured counterclockwise in the \emph{x}, \emph{y}-plane, starting at zero from the positive \emph{x}-axis (Figure \ref{fig-4-39}). The distance we travel is $h$ and the direction we travel is given by the unit vector $\mathbf{u}=(\cos \, \theta )\mathbf{i}+(\sin \, \theta )\mathbf{j}.$ Therefore, the \emph{z}-coordinate of the second point on the graph is given by $z=f(a+h\, \cos \, \theta ,b+h\, \sin \, \theta ).$
+
+\rasterfigure{fig-4-39}{fig-4-39.jpg}{Finding the directional derivative at a point on the graph of $z=f(x,y).$ The slope of the blue arrow on the graph indicates the value of the directional derivative at that point.}{A shape in xyz space with point (a, b, f(a, b)). From the point, there is an arrow that represents the directional derivative. On the xy plane, the point (a, b) is marked and an angle of size θ is made between the projection of the directional derivative onto the plane and a line parallel to the x axis.}
+
+We can calculate the slope of the secant line by dividing the difference in $z\text{-values}$ by the length of the line segment connecting the two points in the domain. The length of the line segment is $h.$ Therefore, the slope of the secant line is
+
+\[
+m_{\sec}=\dfrac{f(a+h\, \cos \, \theta ,b+h\, \sin \, \theta )-f(a,b)}{h}.
+\]
+
+To find the slope of the tangent line in the same direction, we take the limit as $h$ approaches zero.
+
+\begin{definition}
+\boxnumber{}
+Suppose $z=f(x,y)$ is a function of two variables with a domain of $D.$ Let $(a,b)\in D$ and define $\text{u}=\cos \, \theta \mathbf{i}+\sin \, \theta \mathbf{j}.$ Then the \textbf{directional derivative} of $f$ in the direction of $\mathbf{u}$ is given by
+
+\[
+D_{\mathbf{u}}f(a,b)=\lim _{h\to 0}\dfrac{f(a+h\, \cos \, \theta ,b+h\, \sin \, \theta )-f(a,b)}{h},
+\]
+
+provided the limit exists.
+\end{definition}
+
+\href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167794091761}{Equation 4.36} provides a formal definition of the directional derivative that can be used in many cases to calculate a directional derivative.
+
+\begin{example}[Finding a Directional Derivative from the Definition]
+\boxnumber{4.31}
+\label{ex-4-31}
+Let $\theta =\arccos (3/5).$ Find the directional derivative $D_{\mathbf{u}}f(x,y)$ of $f(x,y)=x^{2}-xy+3y^{2}$ in the direction of $\text{u}=(\cos \, \theta )\mathbf{i}+(\sin \, \theta )\mathbf{j}.$ What is $D_{\mathbf{u}}f(-1,2)?$
+\begin{solution}
+First of all, since $\cos \, \theta =3/5$ and $\theta$ is acute, this implies
+
+\[
+\sin \, \theta =\sqrt{1-{\left( \dfrac{3}{5} \right) }^{2}}=\sqrt{\dfrac{16}{25}}=\dfrac{4}{5}.
+\]
+
+Using $f(x,y)=x^{2}-xy+3y^{2},$ we first calculate $f(x+h\, \cos \, \theta ,y+h\, \sin \, \theta ):$
+
+\[
+\begin{array}{rl} f(x+h\, \cos \, \theta ,y+h\, \sin \, \theta ) & ={(x+h\, \cos \, \theta )}^{2}-(x+h\, \cos \, \theta )(y+h\, \sin \, \theta )+3{(y+h\, \sin \, \theta )}^{2} \\ & =x^{2}+2xh\, \cos \, \theta +h^{2}\cos ^{2}\theta -xy-xh\, \sin \, \theta -yh\, \cos \, \theta \\ & \ {-}\text{h}^{2}\sin \, \theta \, \cos \, \theta +3y^{2}+6yh\, \sin \, \theta +3h^{2}\sin ^{2}\theta \\ & =x^{2}+2xh\left( \dfrac{3}{5} \right) +\dfrac{9h^{2}}{25}-xy-\dfrac{4xh}{5}-\dfrac{3yh}{5}-\dfrac{12h^{2}}{25}+3y^{2} \\ & \ +6yh\left( \dfrac{4}{5} \right) +3h^{2}\left( \dfrac{16}{25} \right) \\ & =x^{2}-xy+3y^{2}+\dfrac{2xh}{5}+\dfrac{9h^{2}}{5}+\dfrac{21yh}{5}. \end{array}
+\]
+
+We substitute this expression into \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167794091761}{Equation 4.36}:
+
+\[
+\begin{array}{rl} D_{\mathbf{u}}f(a,b) & =\lim _{h\to 0}\dfrac{f(a+h\, \cos \, \theta ,b+h\, \sin \, \theta )-f(a,b)}{h} \\ & =\lim _{h\to 0}\dfrac{\left( x^{2}-xy+3y^{2}+\dfrac{2xh}{5}+\dfrac{9h^{2}}{5}+\dfrac{21yh}{5} \right) -(x^{2}-xy+3y^{2})}{h} \\ & =\lim _{h\to 0}\dfrac{\dfrac{2xh}{5}+\dfrac{9h^{2}}{5}+\dfrac{21yh}{5}}{h} \\ & =\lim _{h\to 0}\dfrac{2x}{5}+\dfrac{9h}{5}+\dfrac{21y}{5} \\ & =\dfrac{2x+21y}{5}. \end{array}
+\]
+
+To calculate $D_{\mathbf{u}}f(-1,2),$ we substitute $x=-1$ and $y=2$ into this answer:
+
+\[
+\begin{array}{rl} D_{\mathbf{u}}f(-1,2) & =\dfrac{2(-1)+21(2)}{5} \\ & =\dfrac{-2+42}{5} \\ & =8. \end{array}
+\]
+
+(See the following figure.)
+
+\rasterfigure{fig-4-40}{fig-4-40.jpg}{Finding the directional derivative in a given direction $\mathbf{u}$ at a given point on a surface. The plane is tangent to the surface at the given point $(-1,2,15).$}{The shape f(x, y) = x2 – xy + 3y2 in xyz space with tangent plane at point (–1, 2, 15). There are two arrows from the point, one seemingly along the surface of the shape and the other in a direction on the plane. The one that corresponds to the plane is marked u = 3/5 i + 4/5 j.}
+\end{solution}
+\end{example}
+
+Another approach to calculating a directional derivative involves partial derivatives, as outlined in the following theorem.
+
+\begin{theorem}[Directional Derivative of a Function of Two Variables]
+\boxnumber{4.12}
+\label{thm-4-12}
+Let $z=f(x,y)$ be a function of two variables $x\, \text{and}\, y,$ and assume that $f_{x}$ and $f_{y}$ exist and $f(x,\ y)$ is differentiable everywhere. Then the directional derivative of $f$ in the direction of $\mathbf{u}=\cos \, \theta \mathbf{i}+\sin \, \theta \mathbf{j}$ is given by
+
+\[
+D_{\mathbf{u}}f(x,y)=f_{x}(x,y)\cos \, \theta +f_{y}(x,y)\sin \, \theta .
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+\href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167794091761}{Equation 4.36} states that the directional derivative of \emph{f} in the direction of $\mathbf{u}=\cos \, \theta \mathbf{i}+\sin \, \theta \mathbf{j}$ is given by
+
+\[
+D_{\mathbf{u}}f(a,b)=\lim _{t\to 0}\dfrac{f(a+t\, \cos \, \theta ,b+t\, \sin \, \theta )-f(a,b)}{t}.
+\]
+
+Let $x=a+t\, \cos \, \theta$ and $y=b+t\, \sin \, \theta ,$ and define $g(t)=f(x,y).$ Since $f_{x}$ and $f_{y}$ both exist, and therefore $f$ is differentiable, we can use the chain rule for functions of two variables to calculate $g'(t):$
+
+\[
+\begin{array}{rl} g'(t) & =\dfrac{\partial \text{f}}{\partial \text{x}}\, \dfrac{dx}{dt}+\dfrac{\partial \text{f}}{\partial \text{y}}\, \dfrac{dy}{dt} \\ & =f_{x}(x,y)\cos \, \theta +f_{y}(x,y)\sin \, \theta . \end{array}
+\]
+
+If $t=0,$ then $x=x_{0}(=a)$ and $y=y_{0}(=b),$ so
+
+\[
+g'(0)=f_{x}(x_{0},y_{0})\cos \, \theta +f_{y}(x_{0},y_{0})\sin \, \theta .
+\]
+
+By the definition of $g'(t),$ it is also true that
+
+\[
+\begin{array}{rl} g'(0) & =\lim _{t\to 0}\dfrac{g(t)-g(0)}{t} \\ & =\lim _{t\to 0}\dfrac{f(x_{0}+t\, \cos \, \theta ,y_{0}+t\, \sin \, \theta )-f(x_{0},y_{0})}{t}. \end{array}
+\]
+
+Therefore, $D_{\mathbf{u}}f(x_{0},y_{0})=f_{x}(x,y)\cos \, \theta +f_{y}(x,y)\sin \, \theta .$
+
+□
+
+\begin{example}[Finding a Directional Derivative: Alternative Method]
+\boxnumber{4.32}
+\label{ex-4-32}
+Let $\theta =\arccos (3/5).$ Find the directional derivative $D_{\mathbf{u}}f(x,y)$ of $f(x,y)=x^{2}-xy+3y^{2}$ in the direction of $\mathbf{u}=(\cos \, \theta )\mathbf{i}+(\sin \, \theta )\mathbf{j}.$ What is $D_{\mathbf{u}}f(-1,2)?$
+\begin{solution}
+First, we must calculate the partial derivatives of $f:$
+
+\[
+\begin{array}{l} f_{x}=2x-y \\ f_{y}=-x+6y, \end{array}
+\]
+
+Then we use \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167794071305}{Equation 4.37} with $\theta =\arccos (3/5):$
+
+\[
+\begin{array}{rl} D_{\mathbf{u}}f(x,y) & =f_{x}(x,y)\cos \, \theta +f_{y}(x,y)\sin \, \theta \\ & =(2x-y)\dfrac{3}{5}+(-x+6y)\dfrac{4}{5} \\ & =\dfrac{6x}{5}-\dfrac{3y}{5}-\dfrac{4x}{5}+\dfrac{24y}{5} \\ & =\dfrac{2x+21y}{5}. \end{array}
+\]
+
+To calculate $D_{\mathbf{u}}f(-1,2),$ let $x=-1$ and $y=2:$
+
+\[
+D_{\mathbf{u}}f(-1,2)=\dfrac{2(-1)+21(2)}{5}=\dfrac{-2+42}{5}=8.
+\]
+
+This is the same answer obtained in Example \ref{ex-4-31}.
+\end{solution}
+\end{example}

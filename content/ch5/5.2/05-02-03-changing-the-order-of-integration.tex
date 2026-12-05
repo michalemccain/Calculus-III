@@ -1,0 +1,70 @@
+%---
+% chapter: 5
+% section: 2
+% subsection: 3
+% title: Changing the Order of Integration
+%---
+% Source: OpenStax Calculus Volume 3, section 5.2, https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+As we have already seen when we evaluate an iterated integral, sometimes one order of integration leads to a computation that is significantly simpler than the other order of integration. Sometimes the order of integration does not matter, but it is important to learn to recognize when a change in order will simplify our work.
+
+\begin{example}[Changing the Order of Integration]
+\boxnumber{5.15}
+\label{ex-5-15}
+Reverse the order of integration in the iterated integral $\int _{x=0}^{x=\sqrt{2}}\, \int _{y=0}^{y=2-x^{2}}xe^{x^{2}}dy\, dx.$ Then evaluate the new iterated integral.
+\begin{solution}
+The region as presented is of Type I. To reverse the order of integration, we must first express the region as Type II. Refer to Figure \ref{fig-5-21}.
+
+\rasterfigure{fig-5-21}{fig-5-21.jpg}{Converting a region from Type I to Type II.}{This figure consists of two figures labeled Type I and Type II. In the Type I figure, a curve is given as y = 2 minus x squared, which forms a shape with the x and y axes. There is a vertical line with arrows on the end of it within this shape. In the Type II figure, a curve is given as x = the square root of the quantity (2 minus y), which forms a shape with the x and y axes. There is a horizontal line with arrows on the end of it within this shape.}
+
+We can see from the limits of integration that the region is bounded above by $y=2-x^{2}$ and below by $y=0,$ where $x$ is in the interval $\left[ 0,\sqrt{2} \right] .$ By reversing the order, we have the region bounded on the left by $x=0$ and on the right by $x=\sqrt{2-y}$ where $y$ is in the interval $[0,2].$ We solved $y=2-x^{2}$ in terms of $x$ to obtain $x=\sqrt{2-y}.$
+
+Hence
+
+\[
+\begin{array}{rlccl} \int _{0}^{\sqrt{2}}\, \int _{0}^{2-x^{2}}xe^{x^{2}}dy\, dx & =\int _{0}^{2}\, \int _{0}^{\sqrt{2-y}}xe^{x^{2}}dx\, dy & & & \begin{array}{l} \text{Reverse the order of} \\ \text{integration then use} \\ \text{substitution.} \end{array} \\ & =\int _{0}^{2}\left[ \dfrac{1}{2}{{e^{x}}^{2}|}_{0}^{\sqrt{2-y}} \right] dy=\int _{0}^{2}\dfrac{1}{2}(e^{2-y}-1)dy={-\dfrac{1}{2}(e^{2-y}+y)|}_{0}^{2} & & & \\ & =\dfrac{1}{2}(e^{2}-3). & & & \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Evaluating an Iterated Integral by Reversing the Order of Integration]
+\boxnumber{5.16}
+\label{ex-5-16}
+Consider the iterated integral $\iint _{R}f(x,y)dx\, dy$ where $z=f(x,y)=x-2y$ over a triangular region $R$ that has sides on $x=0,y=0,$ and the line $x+y=1.$ Sketch the region, and then evaluate the iterated integral by
+
+\begin{enumerate}[a.]
+\item integrating first with respect to $y$ and then
+\item integrating first with respect to $x.$
+\end{enumerate}
+\begin{solution}
+A sketch of the region appears in Figure \ref{fig-5-22}.
+
+\rasterfigure{fig-5-22}{fig-5-22.jpg}{A triangular region $R$ for integrating in two ways.}{The line y = 1 minus x is drawn, and it is also marked as x = 1 minus y. There is a shaded region around x = 0 that comes from the y axis, which projects down to make a shaded region marked y = 0 from the x axis.}
+
+We can complete this integration in two different ways.
+
+\begin{enumerate}[a.]
+\item One way to look at it is by first integrating $y$ from $y=0\, \text{to}\, y=1-x$ vertically and then integrating $x$ from $x=0\, \text{to}\, x=1:$ \newline
+
+\[
+\begin{array}{rl} \iint _{R}f(x,y)dx\, dy & =\int _{x=0}^{x=1}\, \int _{y=0}^{y=1-x}(x-2y)dy\, dx=\int _{x=0}^{x=1}{[xy-y^{2}]}_{y=0}^{y=1-x}dx \\ & =\int _{x=0}^{x=1}[x(1-x)-{(1-x)}^{2}]dx=\int _{x=0}^{x=1}[-1+3x-2x^{2}]dx={\left[ -x+\dfrac{3}{2}x^{2}-\dfrac{2}{3}x^{3} \right] }_{x=0}^{x=1}=-\dfrac{1}{6}. \end{array}
+\]
+\item The other way to do this problem is by first integrating $x$ from $x=0\, \text{to}\, x=1-y$ horizontally and then integrating $y$ from $y=0\, \text{to}\, y=1:$ \newline
+
+\[
+\begin{array}{rl} \iint _{R}f(x,y)dx\, dy & =\int _{y=0}^{y=1}\, \int _{x=0}^{x=1-y}(x-2y)dx\, dy=\int _{y=0}^{y=1}{\left[ \dfrac{1}{2}x^{2}-2xy \right] }_{x=0}^{x=1-y}dy \\ & =\int _{y=0}^{y=1}\left[ \dfrac{1}{2}{(1-y)}^{2}-2y(1-y) \right] dy=\int _{y=0}^{y=1}\left[ \dfrac{1}{2}-3y+\dfrac{5}{2}y^{2} \right] dy \\ & ={\left[ \dfrac{1}{2}y-\dfrac{3}{2}y^{2}+\dfrac{5}{6}y^{3} \right] }_{y=0}^{y=1}=-\dfrac{1}{6}. \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.11}
+\label{cp-5-11}
+Evaluate the iterated integral $\iint _{D}(x^{2}+y^{2})dA$ over the region $D$ in the first quadrant between the functions $y=2x$ and $y=x^{2}.$ Evaluate the iterated integral by integrating first with respect to $y$ and then integrating first with resect to $x.$
+\begin{solution}
+$\frac{216}{35}$
+\end{solution}
+\end{exercise}

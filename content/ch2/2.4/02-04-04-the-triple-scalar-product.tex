@@ -1,0 +1,145 @@
+%---
+% chapter: 2
+% section: 4
+% subsection: 4
+% title: The Triple Scalar Product
+%---
+% Source: OpenStax Calculus Volume 3, section 2.4, https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Because the cross product of two vectors is a vector, it is possible to combine the dot product and the cross product. The dot product of a vector with the cross product of two other vectors is called the triple scalar product because the result is a scalar.
+
+\begin{definition}
+\boxnumber{}
+The \textbf{triple scalar product} of vectors $\mathbf{\text{u}},$ $\mathbf{\text{v}},$ and $\mathbf{\text{w}}$ is $\mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}).$
+\end{definition}
+
+\begin{theorem}[Calculating a Triple Scalar Product]
+\boxnumber{2.9}
+\label{thm-2-9}
+The triple scalar product of vectors $\mathbf{\text{u}}=u_{1}\mathbf{\text{i}}+u_{2}\mathbf{\text{j}}+u_{3}\mathbf{\text{k}},$ $\mathbf{\text{v}}=v_{1}\mathbf{\text{i}}+v_{2}\mathbf{\text{j}}+v_{3}\mathbf{\text{k}},$ and $\mathbf{\text{w}}=w_{1}\mathbf{\text{i}}+w_{2}\mathbf{\text{j}}+w_{3}\mathbf{\text{k}}$ is the determinant of the $3\, \times \, 3$ matrix formed by the components of the vectors:
+
+\[
+\mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}})=\begin{vmatrix} u_{1} & u_{2} & u_{3} \\ v_{1} & v_{2} & v_{3} \\ w_{1} & w_{2} & w_{3} \end{vmatrix}.
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+The calculation is straightforward.
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}) & =\langle u_{1},u_{2},u_{3}\rangle \cdot \langle v_{2}w_{3}-v_{3}w_{2},-v_{1}w_{3}+v_{3}w_{1},v_{1}w_{2}-v_{2}w_{1}\rangle \\ & =u_{1}(v_{2}w_{3}-v_{3}w_{2})+u_{2}(-v_{1}w_{3}+v_{3}w_{1})+u_{3}(v_{1}w_{2}-v_{2}w_{1}) \\ & =u_{1}(v_{2}w_{3}-v_{3}w_{2})-u_{2}(v_{1}w_{3}-v_{3}w_{1})+u_{3}(v_{1}w_{2}-v_{2}w_{1}) \\ & =\begin{vmatrix} u_{1} & u_{2} & u_{3} \\ v_{1} & v_{2} & v_{3} \\ w_{1} & w_{2} & w_{3} \end{vmatrix} \end{array}
+\]
+
+□
+
+\begin{example}[Calculating the Triple Scalar Product]
+\boxnumber{2.40}
+\label{ex-2-40}
+Let $\mathbf{\text{u}}=\langle 1,3,5\rangle ,\mathbf{\text{v}}=\langle 2,-1,0\rangle \, \text{and}\, \mathbf{\text{w}}=\langle -3,0,-1\rangle .$ Calculate the triple scalar product $\mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}).$
+\begin{solution}
+Apply Calculating a Triple Scalar \ref{thm-2-9} directly:
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}) & =\begin{vmatrix} 1 & 3 & 5 \\ 2 & -1 & 0 \\ -3 & 0 & -1 \end{vmatrix} \\ & =1\begin{vmatrix} -1 & 0 \\ 0 & -1 \end{vmatrix}-3\begin{vmatrix} 2 & 0 \\ -3 & -1 \end{vmatrix}+5\begin{vmatrix} 2 & -1 \\ -3 & 0 \end{vmatrix} \\ & =(1-0)-3(-2-0)+5(0-3) \\ & =1+6-15=-8. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.39}
+\label{cp-2-39}
+Calculate the triple scalar product $\mathbf{\text{a}}\cdot (\mathbf{\text{b}}\, \times \, \mathbf{\text{c}}),$ where $\mathbf{\text{a}}=\langle 2,-4,1\rangle ,$ $\mathbf{\text{b}}=\langle 0,3,-1\rangle ,$ and $\mathbf{\text{c}}=\langle 5,-3,3\rangle .$
+\begin{solution}
+$17$
+\end{solution}
+\end{exercise}
+
+When we create a matrix from three vectors, we must be careful about the order in which we list the vectors. If we list them in a matrix in one order and then rearrange the rows, the absolute value of the determinant remains unchanged. However, each time two rows switch places, the determinant changes sign:
+
+\[
+\begin{vmatrix} a_{1} & a_{2} & a_{3} \\ b_{1} & b_{2} & b_{3} \\ c_{1} & c_{2} & c_{3} \end{vmatrix}=d\qquad \begin{vmatrix} b_{1} & b_{2} & b_{3} \\ a_{1} & a_{2} & a_{3} \\ c_{1} & c_{2} & c_{3} \end{vmatrix}=-d\qquad \begin{vmatrix} b_{1} & b_{2} & b_{3} \\ c_{1} & c_{2} & c_{3} \\ a_{1} & a_{2} & a_{3} \end{vmatrix}=d\qquad \begin{vmatrix} c_{1} & c_{2} & c_{3} \\ b_{1} & b_{2} & b_{3} \\ a_{1} & a_{2} & a_{3} \end{vmatrix}=-d.
+\]
+
+Verifying this fact is straightforward, but rather messy. Let’s take a look at this with an example:
+
+\[
+\begin{array}{rl} \begin{vmatrix} 1 & 2 & 1 \\ -2 & 0 & 3 \\ 4 & 1 & -1 \end{vmatrix} & =\begin{vmatrix} 0 & 3 \\ 1 & -1 \end{vmatrix}-2\begin{vmatrix} -2 & 3 \\ 4 & -1 \end{vmatrix}+\begin{vmatrix} -2 & 0 \\ 4 & 1 \end{vmatrix} \\ & =(0-3)-2(2-12)+(-2-0)=-3+20-2=15. \end{array}
+\]
+
+Switching the top two rows we have
+
+\[
+\begin{vmatrix} -2 & 0 & 3 \\ 1 & 2 & 1 \\ 4 & 1 & -1 \end{vmatrix}=-2\begin{vmatrix} 2 & 1 \\ 1 & -1 \end{vmatrix}+3\begin{vmatrix} 1 & 2 \\ 4 & 1 \end{vmatrix}=-2(-2-1)+3(1-8)=6-21=-15.
+\]
+
+Rearranging vectors in the triple products is equivalent to reordering the rows in the matrix of the determinant. Let $\mathbf{\text{u}}=u_{1}\mathbf{\text{i}}+u_{2}\mathbf{\text{j}}+u_{3}\mathbf{\text{k}},$ $\mathbf{\text{v}}=v_{1}\mathbf{\text{i}}+v_{2}\mathbf{\text{j}}+v_{3}\mathbf{\text{k}},$ and $\mathbf{\text{w}}=w_{1}\mathbf{\text{i}}+w_{2}\mathbf{\text{j}}+w_{3}\mathbf{\text{k}}.$ Applying Calculating a Triple Scalar \ref{thm-2-9}, we have
+
+\[
+\mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}})=\begin{vmatrix} u_{1} & u_{2} & u_{3} \\ v_{1} & v_{2} & v_{3} \\ w_{1} & w_{2} & w_{3} \end{vmatrix}\quad \text{and}\quad \mathbf{\text{u}}\cdot (\mathbf{\text{w}}\, \times \, \mathbf{\text{v}})=\begin{vmatrix} u_{1} & u_{2} & u_{3} \\ w_{1} & w_{2} & w_{3} \\ v_{1} & v_{2} & v_{3} \end{vmatrix}.
+\]
+
+We can obtain the determinant for calculating $\mathbf{\text{u}}\cdot (\mathbf{\text{w}}\, \times \, \mathbf{\text{v}})$ by switching the bottom two rows of $\mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}).$ Therefore, $\mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}})=-\mathbf{\text{u}}\cdot (\mathbf{\text{w}}\, \times \, \mathbf{\text{v}}).$
+
+Following this reasoning and exploring the different ways we can interchange variables in the triple scalar product lead to the following identities:
+
+\[
+\begin{array}{rll} \mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}) & = & -\mathbf{\text{u}}\cdot (\mathbf{\text{w}}\, \times \, \mathbf{\text{v}}) \\ \mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}) & = & \mathbf{\text{v}}\cdot (\mathbf{\text{w}}\, \times \, \mathbf{\text{u}})=\mathbf{\text{w}}\cdot (\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}). \end{array}
+\]
+
+Let $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ be two vectors in standard position. If $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ are not scalar multiples of each other, then these vectors form adjacent sides of a parallelogram. We saw in Area of a \ref{thm-2-8} that the area of this parallelogram is $\| \mathbf{\text{u}}\, \times \, \mathbf{\text{v}}\| .$ Now suppose we add a third vector $\mathbf{\text{w}}$ that does not lie in the same plane as $\mathbf{\text{u}}$ and $\mathbf{\text{v}}$ but still shares the same initial point. Then these vectors form three edges of a \textbf{parallelepiped}, a three-dimensional prism with six faces that are each parallelograms, as shown in Figure \ref{fig-2-59}. The volume of this prism is the product of the figure’s height and the area of its base. The triple scalar product of $\mathbf{\text{u}},\mathbf{\text{v}},$ and $\mathbf{\text{w}}$ provides a simple method for calculating the volume of the parallelepiped defined by these vectors.
+
+\begin{theorem}[Volume of a Parallelepiped]
+\boxnumber{2.10}
+\label{thm-2-10}
+The volume of a parallelepiped with adjacent edges given by the vectors $\mathbf{\text{u}},\mathbf{\text{v}},\, \text{and}\, \mathbf{\text{w}}$ is the absolute value of the triple scalar product:
+
+\[
+V=|\mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}})|.
+\]
+
+See Figure \ref{fig-2-59}.
+\end{theorem}
+
+Note that, as the name indicates, the triple scalar product produces a scalar. The volume formula just presented uses the absolute value of a scalar quantity.
+
+\rasterfigure{fig-2-59}{fig-2-59.jpg}{The height of the parallelepiped is given by $\| {\text{proj}}_{\text{v}{\times}\text{w}}\mathbf{\text{u}}\| .$}{This figure is a parallelepided, a three dimensional parallelogram. Three of the sides are represented with vectors. The base has vectors v and w. The vertical side has vector u. All three vectors have the same initial point. A perpendicular vector is drawn from this common point. It is labeled “proj sub (v x w) u.”}
+
+\subsection*{Proof}
+
+The area of the base of the parallelepiped is given by $\| \mathbf{\text{v}}\, \times \, \mathbf{\text{w}}\| .$ The height of the figure is given by $\| {\text{proj}}_{\text{v}{\times}\text{w}}\mathbf{\text{u}}\| .$ The volume of the parallelepiped is the product of the height and the area of the base, so we have
+
+\[
+\begin{array}{rl} V & =\| {\text{proj}}_{\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}}\mathbf{\text{u}}\| \| \mathbf{\text{v}}\, \times \, \mathbf{\text{w}}\| \\ & =\left| \dfrac{\mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}})}{\| \mathbf{\text{v}}\, \times \, \mathbf{\text{w}}\|} \right| \| \mathbf{\text{v}}\, \times \, \mathbf{\text{w}}\| \\ & =|\mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}})|. \end{array}
+\]
+
+□
+
+\begin{example}[Calculating the Volume of a Parallelepiped]
+\boxnumber{2.41}
+\label{ex-2-41}
+Let $\mathbf{\text{u}}=\langle -1,-2,1\rangle ,\mathbf{\text{v}}=\langle 4,3,2\rangle ,\, \text{and}\, \mathbf{\text{w}}=\langle 0,-5,-2\rangle .$ Find the volume of the parallelepiped with adjacent edges $\mathbf{\text{u}},\mathbf{\text{v}},\, \text{and}\, \mathbf{\text{w}}$ (Figure \ref{fig-2-60}).
+
+\rasterfigure{fig-2-60}{fig-2-60.jpg}{}{This figure is the 3-dimensional coordinate system. It has three vectors in standard position. The vectors are u = <-1, -2, 1>; v = <4, 3, 2>; and w = <0, -5, -2>.}
+\begin{solution}
+We have
+
+\[
+\begin{array}{rl} \mathbf{\text{u}}\cdot (\mathbf{\text{v}}\, \times \, \mathbf{\text{w}}) & =\begin{vmatrix} -1 & -2 & 1 \\ 4 & 3 & 2 \\ 0 & -5 & -2 \end{vmatrix}=(-1)\begin{vmatrix} 3 & 2 \\ -5 & -2 \end{vmatrix}+2\begin{vmatrix} 4 & 2 \\ 0 & -2 \end{vmatrix}+\begin{vmatrix} 4 & 3 \\ 0 & -5 \end{vmatrix} \\ & =(-1)(-6+10)+2(-8-0)+(-20-0) \\ & =-4-16-20 \\ & =-40. \end{array}
+\]
+
+Thus, the volume of the parallelepiped is $|-40|=40$ units$^{\text{3}}$.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.40}
+\label{cp-2-40}
+Find the volume of the parallelepiped formed by the vectors $\mathbf{\text{a}}=3\mathbf{\text{i}}+4\mathbf{\text{j}}-\mathbf{\text{k}},$ $\mathbf{\text{b}}=2\mathbf{\text{i}}-\mathbf{\text{j}}-\mathbf{\text{k}},$ and $\mathbf{\text{c}}=3\mathbf{\text{j}}+\mathbf{\text{k}}.$
+\begin{solution}
+$8$ units$^{\text{3}}$
+\end{solution}
+\end{exercise}

@@ -1,0 +1,216 @@
+%---
+% chapter: 5
+% section: 7
+% subsection: 3
+% title: Change of Variables for Double Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 5.7, https://openstax.org/books/calculus-volume-3/pages/5-7-change-of-variables-in-multiple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We have already seen that, under the change of variables $T(u,v)=(x,y)$ where $x=g(u,v)$ and $y=h(u,v),$ a small region ${\Delta}A$ in the $xy\text{-plane}$ is related to the area formed by the product ${\Delta}u{\Delta}v$ in the $uv\text{-plane}$ by the approximation
+
+\[
+{\Delta}A\approx J(u,v){\Delta}u,{\Delta}v.
+\]
+
+Now let’s go back to the definition of double integral for a minute:
+
+\[
+\iint _{R}f(x,y)dA=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(x_{ij},y_{ij}){\Delta}A.
+\]
+
+Referring to Figure \ref{fig-5-75}, observe that we divided the region $S$ in the $uv\text{-plane}$ into small subrectangles $S_{ij}$ and we let the subrectangles $R_{ij}$ in the $xy\text{-plane}$ be the images of $S_{ij}$ under the transformation $T(u,v)=(x,y).$
+
+\rasterfigure{fig-5-75}{fig-5-75.jpg}{The subrectangles $S_{ij}$ in the $uv\text{-plane}$ transform into subrectangles $R_{ij}$ in the $xy\text{-plane}.$}{On the left-hand side of this figure, there is a rectangle S with an inscribed red oval and a subrectangle with lower right corner point (u sub ij, v sub ij), height Delta v, and length Delta u given in the Cartesian u v-plane. Then there is an arrow from this graph to the right-hand side of the figure marked with T. On the right-hand side of this figure there is a region R with inscribed (deformed) red oval and a subrectangle R sub ij with corner point (x sub ij, y sub ij) given in the Cartesian x y-plane. The subrectangle is blown up and shown with vectors pointing along the edge from the corner point.}
+
+Then the double integral becomes
+
+\[
+\iint _{R}f(x,y)dA=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(x_{ij},y_{ij}){\Delta}A=\lim _{m,n\to \infty}\sum _{i=1}^{m}\sum _{j=1}^{n}f(g(u_{ij},v_{ij}),h(u_{ij},v_{ij}))|J(u_{ij},v_{ij})|{\Delta}u{\Delta}v.
+\]
+
+Notice this is exactly the double Riemann sum for the integral
+
+\[
+\iint _{S}f(g(u,v),h(u,v))\left| \dfrac{\partial (x,y)}{\partial (u,v)} \right| du\, dv.
+\]
+
+\begin{theorem}[Change of Variables for Double Integrals]
+\boxnumber{5.14}
+\label{thm-5-14}
+Let $T(u,v)=(x,y)$ where $x=g(u,v)$ and $y=h(u,v)$ be a one-to-one $C^{1}$ transformation, with a nonzero Jacobian on the interior of the region $S$ in the $uv\text{-plane;}$ it maps $S$ into the region $R$ in the $xy\text{-plane}.$ If $f$ is continuous on $R,$ then
+
+\[
+\iint _{R}f(x,y)dA=\iint _{S}f(g(u,v),h(u,v))\left| \dfrac{\partial (x,y)}{\partial (u,v)} \right| du\, dv.
+\]
+\end{theorem}
+
+With this theorem for double integrals, we can change the variables from $(x,y)$ to $(u,v)$ in a double integral simply by replacing
+
+\[
+dA=dx\, dy=\left| \dfrac{\partial (x,y)}{\partial (u,v)} \right| du\, dv
+\]
+
+when we use the substitutions $x=g(u,v)$ and $y=h(u,v)$ and then change the limits of integration accordingly. This change of variables often makes any computations much simpler.
+
+\begin{example}[Changing Variables from Rectangular to Polar Coordinates]
+\boxnumber{5.69}
+\label{ex-5-69}
+Consider the integral
+
+\[
+\int _{0}^{2}\, \int _{0}^{\sqrt{2x-x^{2}}}\sqrt{x^{2}+y^{2}}\, dy\, dx.
+\]
+
+Use the change of variables $x=r\, \cos \, \theta$ and $y=r\, \sin \, \theta ,$ and find the resulting integral.
+\begin{solution}
+First we need to find the region of integration. This region is bounded below by $y=0$ and above by $y=\sqrt{2x-x^{2}}$ (see the following figure).
+
+\rasterfigure{fig-5-76}{fig-5-76.jpg}{Changing a region from rectangular to polar coordinates.}{A semicircle in the first quadrant of the xy plane with radius 1 and center (1, 0). The equation for this curve is given as y = the square root of (2x minus x squared)}
+
+Squaring and collecting terms, we find that the region is the upper half of the circle $x^{2}+y^{2}-2x=0,$ that is, $y^{2}+{(x-1)}^{2}=1.$ In polar coordinates, the circle is $r=2\, \cos \, \theta$ so the region of integration in polar coordinates is bounded by $0\le r\le 2\ \cos \, \theta$ and $0\le \theta \le \frac{\pi}{2}.$
+
+The Jacobian is $J(r,\theta )=r,$ as shown in Example \ref{ex-5-67}. Since $r\ge 0,$ we have $|J(r,\theta )|=r.$
+
+The integrand $\sqrt{x^{2}+y^{2}}$ changes to $r$ in polar coordinates, so the double iterated integral is
+
+\[
+\int _{0}^{2}\, \int _{0}^{\sqrt{2x-x^{2}}}\sqrt{x^{2}+y^{2}}dy\, dx=\int _{0}^{\pi /2}\, \int _{0}^{2\, \cos \, \theta}r|J(r,\theta )|dr\, d\theta =\int _{0}^{\pi /2}\, \int _{0}^{2\, \cos \, \theta}r^{2}dr\, d\theta .
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.45}
+\label{cp-5-45}
+Considering the integral $\int _{0}^{1}\, \int _{0}^{\sqrt{1-x^{2}}}(x^{2}+y^{2})dy\, dx,$ use the change of variables $x=r\, \cos \, \theta$ and $y=r\, \sin \, \theta ,$ and find the resulting integral.
+\begin{solution}
+$\int _{0}^{\pi /2}\, \int _{0}^{1}r^{3}dr\, d\theta$
+\end{solution}
+\end{exercise}
+
+Notice in the next example that the region over which we are to integrate may suggest a suitable transformation for the integration. This is a common and important situation.
+
+\begin{example}[Changing Variables]
+\boxnumber{5.70}
+\label{ex-5-70}
+Consider the integral $\iint _{R}(x-y)dy\, dx,$ where $R$ is the parallelogram joining the points $(1,2),$ $(3,4),(4,3),$ and $(6,5)$ (Figure \ref{fig-5-77}). Make appropriate changes of variables, and write the resulting integral.
+
+\rasterfigure{fig-5-77}{fig-5-77.jpg}{The region of integration for the given integral.}{A parallelogram R with corners (1, 2), (3, 4), (6, 5), and (4, 3).}
+\begin{solution}
+First, we need to understand the region over which we are to integrate. The sides of the parallelogram are $x-y+1=0,x-y-1=0,$ $x-3y+5=0,\text{and}\, x-3y+9=0$ (Figure \ref{fig-5-78}). Another way to look at them is $x-y=-1,x-y=1,$ $x-3y=-5,$ and $x-3y=-9.$
+
+Clearly the parallelogram is bounded by the lines $y=x+1,y=x-1,y=\frac{1}{3}(x+5),$ and $y=\frac{1}{3}(x+9).$
+
+Notice that if we were to make $u=x-y$ and $v=x-3y,$ then the limits on the integral would be $-1\le u\le 1$ and $-9\le v\le -5.$
+
+To solve for $x$ and $y,$ we multiply the first equation by $3$ and subtract the second equation, $3u-v=(3x-3y)-(x-3y)=2x.$ Then we have $x=\frac{3u-v}{2}.$ Moreover, if we simply subtract the second equation from the first, we get $u-v=(x-y)-(x-3y)=2y$ and $y=\frac{u-v}{2}.$
+
+\rasterfigure{fig-5-78}{fig-5-78.jpg}{A parallelogram in the $xy\text{-plane}$ that we want to transform by a change in variables.}{A parallelogram R with corners (1, 2), (3, 4), (6, 5), and (4, 3) formed by the lines y = x + 1, y = x minus 1, y = (x + 9)/3, and y = (x + 5)/3.}
+
+Thus, we can choose the transformation
+
+\[
+T(u,v)=\left( \dfrac{3u-v}{2},\dfrac{u-v}{2} \right)
+\]
+
+and compute the Jacobian $J(u,v).$ We have
+
+\[
+J(u,v)=\dfrac{\partial (x,y)}{\partial (u,v)}=\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial x}{\partial v} \\ \dfrac{\partial y}{\partial u} & & \dfrac{\partial y}{\partial v} \end{vmatrix}=\begin{vmatrix} 3/2 & & -1/2 \\ 1/2 & & -1/2 \end{vmatrix}=-\dfrac{3}{4}+\dfrac{1}{4}=-\dfrac{1}{2}.
+\]
+
+Therefore, $|J(u,v)|=\frac{1}{2}.$ Also, the original integrand becomes
+
+\[
+x-y=\dfrac{1}{2}[3u-v-u+v]=\dfrac{1}{2}[3u-u]=\dfrac{1}{2}[2u]=u.
+\]
+
+Therefore, by the use of the transformation $T,$ the integral changes to
+
+\[
+\iint _{R}(x-y)dy\, dx=\int _{-9}^{-5}\, \int _{-1}^{1}J(u,v)u\, du\, dv=\int _{-9}^{-5}\, \int _{-1}^{1}\left( \dfrac{1}{2} \right) u\, du\, dv,
+\]
+
+which is much simpler to compute. In fact, it is easily found to be zero. And this is just one example of why we transform integrals like this.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.46}
+\label{cp-5-46}
+Make appropriate changes of variables in the integral $\iint _{R}\dfrac{4}{{(x-y)}^{2}}dy\, dx,$ where $R$ is the trapezoid bounded by the lines $x-y=2,x-y=4,x=0,\text{and}\, y=0.$ Write the resulting integral.
+\begin{solution}
+$x=\frac{1}{2}(v+u)$ and $y=\frac{1}{2}(v-u)$ and $\int _{2}^{4}\, \int _{\mathrm{-u}}^{u}\dfrac{4}{u^{2}}\left( \dfrac{1}{2} \right) dv\, du.$
+\end{solution}
+\end{exercise}
+
+We are ready to give a problem-solving strategy for change of variables.
+
+Change of Variables
+
+\begin{enumerate}
+\item Sketch the region given by the problem in the $xy\text{-plane}$ and then write the equations of the curves that form the boundary.
+\item Depending on the region or the integrand, choose the transformations $x=g(u,v)$ and $y=h(u,v).$
+\item Determine the new limits of integration in the $uv\text{-plane}.$
+\item Find the Jacobian $J(u,v).$
+\item In the integrand, replace the variables to obtain the new integrand.
+\item Replace $dy\, dx$ or $dx\, dy,$ whichever occurs, by $J(u,v)du\, dv.$
+\end{enumerate}
+
+In the next example, we find a substitution that makes the integrand much simpler to compute.
+
+\begin{example}[Evaluating an Integral]
+\boxnumber{5.71}
+\label{ex-5-71}
+Using the change of variables $u=x-y$ and $v=x+y,$ evaluate the integral
+
+\[
+\iint _{R}(x-y)e^{x^{2}-y^{2}}dA,
+\]
+
+where $R$ is the region bounded by the lines $x+y=1$ and $x+y=3$ and the curves $x^{2}-y^{2}=-1$ and $x^{2}-y^{2}=1$ (see the first region in Figure \ref{fig-5-79}).
+\begin{solution}
+As before, first find the region $R$ and picture the transformation so it becomes easier to obtain the limits of integration after the transformations are made (Figure \ref{fig-5-79}).
+
+\rasterfigure{fig-5-79}{fig-5-79.jpg}{Transforming the region $R$ into the region $S$ to simplify the computation of an integral.}{On the left-hand side of this figure, there is a complex region R in the Cartesian x y-plane bounded by x squared minus y squared = negative 1, x squared minus y squared = 1, x + y = 3, and x + y = 1. Then there is an arrow from this graph to the right-hand side of the figure marked with x = (u + v)/2 and y = (v minus u)/2. On the right-hand side of this figure there is a simpler region S in the Cartesian u v-plane bounded by u v = negative 1, u v = 1, v = 1, and v = 3.}
+
+Given $u=x-y$ and $v=x+y,$ we have $x=\frac{u+v}{2}$ and $y=\frac{v-u}{2}$ and hence the transformation to use is $T(u,v)=\left( \frac{u+v}{2},\frac{v-u}{2} \right) .$ The lines $x+y=1$ and $x+y=3$ become $v=1$ and $v=3,$ respectively. The curves $x^{2}-y^{2}=1$ and $x^{2}-y^{2}=-1$ become $uv=1$ and $uv=-1,$ respectively.
+
+Thus we can describe the region $S$ (see the second region Figure \ref{fig-5-79}) as
+
+\[
+S=\left\{ (u,v)|1\le v\le 3,\dfrac{-1}{v}\le u\le \dfrac{1}{v} \right\} .
+\]
+
+The Jacobian for this transformation is
+
+\[
+J(u,v)=\dfrac{\partial (x,y)}{\partial (u,v)}=\begin{vmatrix} \dfrac{\partial x}{\partial u} & & \dfrac{\partial x}{\partial v} \\ \dfrac{\partial y}{\partial u} & & \dfrac{\partial y}{\partial v} \end{vmatrix}=\begin{vmatrix} 1/2 & & -1/2 \\ 1/2 & & 1/2 \end{vmatrix}=\dfrac{1}{2}.
+\]
+
+Therefore, by using the transformation $T,$ the integral changes to
+
+\[
+\iint _{R}(x-y)e^{x^{2}-y^{2}}dA=\dfrac{1}{2}\int _{1}^{3}\, \int _{-1/v}^{1/v}ue^{uv}du\, dv.
+\]
+
+Doing the evaluation, we have
+
+\[
+\dfrac{1}{2}\int _{1}^{3}\, \int _{-1/v}^{1/v}ue^{uv}du\, dv=\dfrac{2}{3e}\approx 0.245.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.47}
+\label{cp-5-47}
+Using the substitutions $x=v$ and $y=\sqrt{u+v},$ evaluate the integral $\iint _{R}y\, \sin (y^{2}-x)dA$ where $R$ is the region bounded by the lines $y=\sqrt{x},x=2,\text{and}\, y=0.$
+\begin{solution}
+$\frac{1}{2}(\sin \, 2-2)$
+\end{solution}
+\end{exercise}

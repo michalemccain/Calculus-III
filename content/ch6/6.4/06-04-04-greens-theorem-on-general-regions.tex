@@ -1,0 +1,159 @@
+%---
+% chapter: 6
+% section: 4
+% subsection: 4
+% title: Green’s Theorem on General Regions
+%---
+% Source: OpenStax Calculus Volume 3, section 6.4, https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Green’s theorem, as stated, applies only to regions that are simply connected—that is, Green’s theorem as stated so far cannot handle regions with holes. Here, we extend Green’s theorem so that it does work on regions with finitely many holes (Figure \ref{fig-6-43}).
+
+\rasterfigure{fig-6-43}{fig-6-43.jpg}{Green’s theorem, as stated, does not apply to a nonsimply connected region with three holes like this one.}{A nonsimply connected, oval-shaped region with three circular holes.}
+
+Before discussing extensions of Green’s theorem, we need to go over some terminology regarding the boundary of a region. Let \emph{D} be a region and let \emph{C} be a component of the boundary of \emph{D}. We say that \emph{C} is \emph{positively oriented} if, as we walk along \emph{C} in the direction of orientation, region \emph{D} is always on our left. Therefore, the counterclockwise orientation of the boundary of a disk is a positive orientation, for example. Curve \emph{C} is \emph{negatively oriented} if, as we walk along \emph{C} in the direction of orientation, region \emph{D} is always on our right. The clockwise orientation of the boundary of a disk is a negative orientation, for example.
+
+Let \emph{D} be a region with finitely many holes (so that \emph{D} has finitely many boundary curves), and denote the boundary of \emph{D} by $\partial D$ (Figure \ref{fig-6-44}). To extend Green’s theorem so it can handle \emph{D}, we divide region \emph{D} into two regions, $D_{1}$ and $D_{2}$ (with respective boundaries $\partial D_{1}$ and $\partial D_{2}),$ in such a way that $D=D_{1}\cup D_{2}$ and neither $D_{1}$ nor $D_{2}$ has any holes (Figure \ref{fig-6-44}).
+
+\rasterfigure{fig-6-44}{fig-6-44.jpg}{(a) Region \emph{D} with an oriented boundary has three holes. (b) Region \emph{D} split into two simply connected regions has no holes.}{Two regions. The first region D is oval-shaped with three circular holes in it. Its oriented boundary is counterclockwise. The second region is region D split horizontally down the middle into two simply connected regions with no holes. It still has a boundary oriented counterclockwise.}
+
+Assume the boundary of \emph{D} is oriented as in the figure, with the inner holes given a negative orientation and the outer boundary given a positive orientation. The boundary of each simply connected region $D_{1}$ and $D_{2}$ is positively oriented. If \textbf{F} is a vector field defined on \emph{D}, then Green’s theorem says that
+
+\[
+\begin{array}{rl} \int _{\partial D}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{\partial D_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{\partial D_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} \\ & =\iint _{D_{1}}Q_{x}-P_{y}dA+\iint _{D_{2}}Q_{x}-P_{y}dA \\ & =\iint _{D}(Q_{x}-P_{y})dA. \end{array}
+\]
+
+Therefore, Green’s theorem still works on a region with holes.
+
+To see how this works in practice, consider annulus \emph{D} in Figure \ref{fig-6-45} and suppose that $\mathbf{\text{F}}=\langle P,Q\rangle$ is a vector field defined on this annulus. Region \emph{D} has a hole, so it is not simply connected. Orient the outer circle of the annulus counterclockwise and the inner circle clockwise (Figure \ref{fig-6-45}) so that, when we divide the region into $D_{1}$ and $D_{2},$ we are able to keep the region on our left as we walk along a path that traverses the boundary. Let $D_{1}$ be the upper half of the annulus and $D_{2}$ be the lower half. Neither of these regions has holes, so we have divided \emph{D} into two simply connected regions.
+
+We label each piece of these new boundaries as $P_{i}$ for some \emph{i,} as in Figure \ref{fig-6-45}. If we begin at \emph{P} and travel along the oriented boundary, the first segment is $P_{1},$ then $P_{2},P_{3},$ and $P_{4}.$ Now we have traversed $D_{1}$ and returned to \emph{P.} Next, we start at \emph{P} again and traverse $D_{2}.$ Since the first piece of the boundary is the same as $P_{4}$ in $D_{1},$ but oriented in the opposite direction, the first piece of $D_{2}$ is $-P_{4}.$ Next, we have $P_{5},$ then $-P_{2},$ and finally $P_{6}.$
+
+\rasterfigure{fig-6-45}{fig-6-45.jpg}{Breaking the annulus into two separate regions gives us two simply connected regions. The line integrals over the common boundaries cancel out.}{A diagram of an annulus – a circular region with a hole in in like a donut. Its boundary is oriented counterclockwise. One point P on the outer boundary is labeled. It is the right endpoint of the horizontal diameter. The annulus is split horizontally down the middle into two separate regions that are each simply connected. Point P is labeled on both of these regions, D1 and D2. Each region has boundaries oriented counterclockwise. The upper curve of D1 is labeled P1, the left flat side is P2, the lower curve is P3, and the right flat side is P4. The lower curve of D2 is P6, the left flat side is –P2, the upper curve is P5, and the right flat side is –P4.}
+
+Figure \ref{fig-6-45} shows a path that traverses the boundary of \emph{D}. Notice that this path traverses the boundary of region $D_{1},$ returns to the starting point, and then traverses the boundary of region $D_{2}.$ Furthermore, as we walk along the path, the region is always on our left. Notice that this traversal of the $P_{i}$ paths covers the entire boundary of region \emph{D.} If we had only traversed one portion of the boundary of \emph{D}, then we cannot apply Green’s theorem to \emph{D}.
+
+The boundary of the upper half of the annulus, therefore, is $P_{1}\cup P_{2}\cup P_{3}\cup P_{4}$ and the boundary of the lower half of the annulus is $-P_{4}\cup P_{5}\cup -P_{2}\cup P_{6}.$ Then, Green’s theorem implies
+
+\[
+\begin{array}{rl} \int _{\partial D}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{P_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{3}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{4}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{-P_{4}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{5}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}-\int _{P_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{6}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} \\ & =\int _{P_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{3}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{4}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}-\int _{P_{4}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{5}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}-\int _{P_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{6}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} \\ & =\int _{P_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{3}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{5}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{P_{6}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} \\ & =\int _{\partial D_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{\partial D_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} \\ & =\iint _{D_{1}}(Q_{x}-P_{y})dA+\iint _{D_{2}}(Q_{x}-P_{y})dA \\ & =\iint _{D}(Q_{x}-P_{y})dA. \end{array}
+\]
+
+Therefore, we arrive at the equation found in Green’s theorem—namely,
+
+\[
+\int _{\partial D}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\iint _{D}(Q_{x}-P_{y})dA.
+\]
+
+The same logic implies that the flux form of Green’s theorem can also be extended to a region with finitely many holes:
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\iint _{D}(P_{x}+Q_{y})dA.
+\]
+
+\begin{example}[Using Green’s Theorem on a Region with Holes]
+\boxnumber{6.46}
+\label{ex-6-46}
+Calculate integral
+
+\[
+\oint _{\partial D}\left( \sin \, \text{x}-\dfrac{y^{3}}{3} \right) dx+\left( \dfrac{x^{3}}{3}+\sin \, \text{y} \right) dy,
+\]
+
+where \emph{D} is the annulus given by the polar inequalities $1\le \mathbf{\text{r}}\le 2,$ $0\le \theta \le 2\pi .$
+\begin{solution}
+Although \emph{D} is not simply connected, we can use the extended form of Green’s theorem to calculate the integral. Since the integration occurs over an annulus, we convert to polar coordinates:
+
+\[
+\begin{array}{rl} \int _{\partial D}\left( \sin \, x-\dfrac{y^{3}}{3} \right) dx+\left( \dfrac{x^{3}}{3}+\sin \, y \right) dy & =\iint _{D}(Q_{x}-P_{y})dA \\ & =\iint _{D}(x^{2}+y^{2})dA \\ & =\int _{0}^{2\pi}\int _{1}^{2}r^{3}drd\theta =\int _{0}^{2\pi}\dfrac{15}{4}d\theta \\ & =\dfrac{15\pi}{2}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{example}[Using the Extended Form of Green’s Theorem]
+\boxnumber{6.47}
+\label{ex-6-47}
+Let $\mathbf{\text{F}}=\langle P,Q\rangle =\left\langle \frac{y}{x^{2}+y^{2}},-\frac{x}{x^{2}+y^{2}} \right\rangle$ and let \emph{C} be any simple closed curve in a plane oriented counterclockwise. What are the possible values of $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}?$
+\begin{solution}
+We use the extended form of Green’s theorem to show that $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ is either 0 or $-2\pi$—that is, no matter how crazy curve \emph{C} is, the line integral of \textbf{F} along \emph{C} can have only one of two possible values. We consider two cases: the case when \emph{C} encompasses the origin and the case when \emph{C} does not encompass the origin.
+
+\subsection*{Case 1: \emph{C} Does Not Encompass the Origin}
+
+In this case, the region enclosed by \emph{C} is simply connected because the only hole in the domain of \textbf{F} is at the origin. We showed in our discussion of cross-partials that \textbf{F} satisfies the cross-partial condition. If we restrict the domain of \textbf{F} just to \emph{C} and the region it encloses, then \textbf{F} with this restricted domain is now defined on a simply connected domain. Since \textbf{F} satisfies the cross-partial property on its restricted domain, the field \textbf{F} is conservative on this simply connected region and hence the circulation $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ is zero.
+
+\subsection*{Case 2: \emph{C} Does Encompass the Origin}
+
+In this case, the region enclosed by \emph{C} is not simply connected because this region contains a hole at the origin. Let $C_{1}$ be a circle of radius \emph{a} centered at the origin so that $C_{1}$ is entirely inside the region enclosed by \emph{C} (Figure \ref{fig-6-46}). Give $C_{1}$ a clockwise orientation.
+
+\rasterfigure{fig-6-46}{fig-6-46.jpg}{Choose circle $C_{1}$ centered at the origin that is contained entirely inside \emph{C}.}{A diagram in two dimensions. A circle C1 oriented clockwise is centered at the origin completely inside a generic curve C that is in all four quadrants. Curve C is oriented counterclockwise.}
+
+Let \emph{D} be the region between $C_{1}$ and \emph{C}, and \emph{C} is orientated counterclockwise. By the extended version of Green’s theorem,
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\iint _{D}Q_{x}-P_{y}dA \\ & =\iint _{D}-\dfrac{y^{2}-x^{2}}{{(x^{2}+y^{2})}^{2}}+\dfrac{y^{2}-x^{2}}{{(x^{2}+y^{2})}^{2}}dA \\ & =0, \end{array}
+\]
+
+and therefore
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=-\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+
+Since $C_{1}$ is a specific curve, we can evaluate $\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$ Let
+
+\[
+x=a\, \cos \, t,y=\mathrm{-a}\, \sin \, t,0\le t\le 2\pi
+\]
+
+be a parameterization of $C_{1}.$ Then,
+
+\[
+\begin{array}{rl} \int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{0}^{2\pi}\mathbf{\text{F}}(\mathbf{\text{r}}(t))\cdot \mathbf{\text{r}}'(t)dt \\ & =\int _{0}^{2\pi}\left\langle -\dfrac{\sin (t)}{a},-\dfrac{\cos (t)}{a} \right\rangle \cdot \langle -a\, \sin (t),-a\, \cos (t)\rangle dt \\ & =\int _{0}^{2\pi}{\sin }^{2}(t)+{\cos }^{2}(t)dt=\int _{0}^{2\pi}dt=2\pi . \end{array}
+\]
+
+Therefore, $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=-2\pi .$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.39}
+\label{cp-6-39}
+Calculate integral $\int _{\partial D}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where \emph{D} is the annulus given by the polar inequalities $2\le r\le 5,0\le \theta \le 2\pi ,$ and $\mathbf{\text{F}}(x,y)=\langle x^{3},5x+e^{y}\sin \, y\rangle .$
+\begin{solution}
+$105\pi$
+\end{solution}
+\end{exercise}
+
+Measuring Area from a Boundary: The Planimeter
+
+\rasterfigure{fig-6-47}{fig-6-47.jpg}{This magnetic resonance image of a patient’s brain shows a tumor, which is highlighted in red. (credit: modification of work by Christaras A, Wikimedia Commons)}{An MRI image of a patient’s brain with a tumor highlighted in red.}
+
+Imagine you are a doctor who has just received a magnetic resonance image of your patient’s brain. The brain has a tumor (Figure \ref{fig-6-47}). How large is the tumor? To be precise, what is the area of the red region? The red cross-section of the tumor has an irregular shape, and therefore it is unlikely that you would be able to find a set of equations or inequalities for the region and then be able to calculate its area by conventional means. You could approximate the area by chopping the region into tiny squares (a Riemann sum approach), but this method always gives an answer with some error.
+
+Instead of trying to measure the area of the region directly, we can use a device called a \emph{rolling planimeter} to calculate the area of the region exactly, simply by measuring its boundary. In this project you investigate how a planimeter works, and you use Green’s theorem to show the device calculates area correctly.
+
+A rolling planimeter is a device that measures the area of a planar region by tracing out the boundary of that region (Figure \ref{fig-6-48}). To measure the area of a region, we simply run the tracer of the planimeter around the boundary of the region. The planimeter measures the number of turns through which the wheel rotates as we trace the boundary; the area of the shape is proportional to this number of wheel turns. We can derive the precise proportionality equation using Green’s theorem. As the tracer moves around the boundary of the region, the tracer arm rotates and the roller moves back and forth (but does not rotate).
+
+\rasterfigure{fig-6-48}{fig-6-48.jpg}{(a) A rolling planimeter. The pivot allows the tracer arm to rotate. The roller itself does not rotate; it only moves back and forth. (b) An interior view of a rolling planimeter. Notice that the wheel cannot turn if the planimeter is moving back and forth with the tracer arm perpendicular to the roller.}{Two images. The first shows a rolling planimeter. A horizontal bar has a roller attached to it perpendicularly with a pivot. It does not rotate itself; it only moves back and forth. To the right of the roller is the tracer arm with a wheel and a tracer at the very end. The second shows an interior view of a rolling planimeter. The wheel cannot turn if the planimeter is moving back and forth with the tracer arm perpendicular to the roller.}
+
+Let \emph{C} denote the boundary of region \emph{D}, the area to be calculated. As the tracer traverses curve \emph{C}, assume the roller moves along the \emph{y}-axis (since the roller does not rotate, one can assume it moves along a straight line). Use the coordinates $(x,y)$ to represent points on boundary \emph{C}, and coordinates $(0,Y)$ to represent the position of the pivot. As the planimeter traces \emph{C}, the pivot moves along the \emph{y}-axis while the tracer arm rotates on the pivot.
+
+Watch a \href{http://www.openstax.org/l/20_planimeter}{short animation} of a planimeter in action.
+
+Begin the analysis by considering the motion of the tracer as it moves from point $(x,y)$ counterclockwise to point $(x+dx,y+dy)$ that is close to $(x,y)$ (Figure \ref{fig-6-49}). The pivot also moves, from point $(0,Y)$ to nearby point $(0,Y+dY).$ How much does the wheel turn as a result of this motion? To answer this question, break the motion into two parts. First, roll the pivot along the \emph{y}-axis from $(0,Y)$ to $(0,Y+dY)$ without rotating the tracer arm. The tracer arm then ends up at point $(x,y+dY)$ while maintaining a constant angle $\phi$ with the \emph{x}-axis. Second, rotate the tracer arm by an angle $d\theta$ without moving the roller. Now the tracer is at point $(x+dx,y+dy).$ Let $l$ be the distance from the pivot to the wheel and let \emph{L} be the distance from the pivot to the tracer (the length of the tracer arm).
+
+\rasterfigure{fig-6-49}{fig-6-49.jpg}{Mathematical analysis of the motion of the planimeter.}{A diagram in quadrants 1 and 2 showing the motion of the planimeter. Two points are labeled on the y axis: (0, Y) and (0, Y + dY), where Y is less than Y + dY. The first point is the pivot. Three points are labeled further up and to the right in quadrant 1: (x, y), (x, y + dy), and (x + dx, y + dy). Note that the uppercase Y and the lowercase y are not the same; y is much larger. A line segment is drawn between (0,Y) and (x,y). About midway down this line is a mark labeled for the wheel, and the (x,y) endpoint is labeled for the tracer. Let l be the distance from the pivot to the wheel, and let L be the distance from the pivot to the tracer. Line segments are also drawn from (0, Y + dY) to each of the other points in quadrant 1. The angle between the line segment with (0,Y) as an endpoint and the y axis is labeled phi. The angle between the line segments with (0, Y+dY) as an endpoint is “d theta.” A curve is drawn going through the wheel, the tracer, and the three points in quadrant 1, up and across the y axis, down and back across the y axis at a smaller y value lose to the height of the tracer, and down across the line segments and back to the wheel.}
+
+\begin{enumerate}
+\item Explain why the total distance through which the wheel rolls the small motion just described is $\sin \, \phi dY+ld\theta =\frac{x}{L}dY+ld\theta .$
+\item Show that $\int _{C}d\theta =0.$
+\item Use step 2 to show that the total rolling distance of the wheel as the tracer traverses curve \emph{C} is \newline Total wheel roll $=\frac{1}{L}\int _{C}xdY.$ \newline Now that you have an equation for the total rolling distance of the wheel, connect this equation to Green’s theorem to calculate area \emph{D} enclosed by \emph{C}.
+\item Show that $x^{2}+{(y-Y)}^{2}=L^{2}.$
+\item Assume the orientation of the planimeter is as shown in Figure \ref{fig-6-49}. Explain why $Y\le y,$ and use this inequality to show there is a unique value of \emph{Y} for each point $(x,y):$ $Y=y-\sqrt{L^{2}-x^{2}}.$
+\item Use step 5 to show that $dY=dy+\frac{x}{\sqrt{L^{2}-x^{2}}}dx.$
+\item Use Green’s theorem to show that $\int _{C}\dfrac{x}{\sqrt{L^{2}-x^{2}}}dx=0.$
+\item Use step 7 to show that the total wheel roll is \newline Total wheel roll $=\frac{1}{L}\int _{C}xdy.$ \newline It took a bit of work, but this equation says that the variable of integration \emph{Y} in step 3 can be replaced with \emph{y}.
+\item Use Green’s theorem to show that the area of \emph{D} is $\int _{C}xdy.$ The logic is similar to the logic used to show that the area of $D=\frac{1}{2}\int _{C}-ydx+xdy.$
+\item Conclude that the area of \emph{D} equals the length of the tracer arm multiplied by the total rolling distance of the wheel. \newline You now know how a planimeter works and you have used Green’s theorem to justify that it works. To calculate the area of a planar region \emph{D}, use a planimeter to trace the boundary of the region. The area of the region is the length of the tracer arm multiplied by the distance the wheel rolled.
+\end{enumerate}

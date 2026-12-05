@@ -86,10 +86,11 @@ KNOWN_MACROS = {
     "begin", "end", "item",
     "section", "subsection", "subsubsection", "paragraph", "subparagraph",
     "label", "ref", "eqref", "tag", "nonumber", "notag",
-    "interactivefigure", "staticfigure", "rasterfigure", "rasterimage",
+    "interactive", "interactivefigure", "staticfigure", "rasterfigure", "rasterimage",
     "boxnumber", "boxname", "tbmeta", "term", "input", "include",
     "hint", "explanation", "choice",
     "newcommand", "renewcommand", "providecommand",
+    "boxed",
     "textbf", "textit", "emph", "texttt", "textrm", "textsf", "textsc",
     "text", "textup", "textsl", "textnormal", "textbackslash", "textmd",
     "url", "href", "footnote", "caption", "centering",
@@ -897,6 +898,57 @@ def _split_math_rows(body: str) -> list[str]:
 # Pass 2 — convert a page to HTML
 # ---------------------------------------------------------------------------
 
+
+# ---------------------------------------------------------------------------
+# One-line interactive figure components (assets/figures/):
+#   \interactive[optional caption]{surface}{z = x^2 - y^2}{x: -2..2, y: -2..2}
+#   \interactive{slider}{y = a sin(b x)}{x: -2pi..2pi, y: -3..3, a: 0..3 = 1, b: 1..4 = 2}
+# ---------------------------------------------------------------------------
+COMPONENT_RE = re.compile(r"\\interactive(?![A-Za-z])")
+FIGURE_COMPONENTS = {
+    "surface": {"x", "y", "z", "contour", "levels", "alt"},
+    # slider graphs also accept any parameter name (a: 0..3 = 1) and NAME-step
+    "slider": {"x", "y", "alt"},
+}
+FIGURE_COMPONENT_MODULE = "assets/figures/index.js"
+_OPTION_KEY_RE = re.compile(r"^[A-Za-z][A-Za-z0-9]*(?:-step)?$")
+
+
+def parse_figure_options(raw: str, kind: str, path, line: int) -> dict[str, str]:
+    """'x: -2..2, a: 0..3 = 1' -> {'x': '-2..2', 'a': '0..3 = 1'} (commas inside () are kept)."""
+    parts, depth, cur = [], 0, ""
+    for ch in raw:
+        if ch == "(":
+            depth += 1
+        elif ch == ")":
+            depth -= 1
+        if ch == "," and depth == 0:
+            parts.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    parts.append(cur)
+    out: dict[str, str] = {}
+    for part in (p.strip() for p in parts):
+        if not part:
+            continue
+        if ":" not in part:
+            raise LatexError(f"\\interactive option {part!r} must look like name: value.", path, line)
+        key, value = (x.strip() for x in part.split(":", 1))
+        if not _OPTION_KEY_RE.match(key):
+            raise LatexError(f"\\interactive option name {key!r} is not valid.", path, line)
+        allowed = FIGURE_COMPONENTS[kind]
+        if key not in allowed and kind != "slider":
+            raise LatexError(
+                f"\\interactive{{{kind}}} has no option {key!r} (allowed: {', '.join(sorted(allowed))}).",
+                path, line,
+            )
+        if kind == "slider" and key not in allowed and not key.endswith("-step") and ".." not in value:
+            raise LatexError(f"slider parameter {key!r} needs a range like 0..3 = 1.", path, line)
+        out[key] = value
+    return out
+
+
 class TexConverter:
     def __init__(
         self,
@@ -919,6 +971,7 @@ class TexConverter:
         self.tip_i = 0
         self.term_i = 0
         self.terms: list[dict] = []
+        self.component_i = 0
         self.original = strip_tex_comments(page["body"])
 
     def stash_html(self, fragment: str) -> str:
@@ -1174,10 +1227,72 @@ class TexConverter:
                 f'<figure class="tb-figure tb-figure--raster"{anchor}>{img}{figcap}</figure>'
             )
 
+        def component(start: int) -> tuple[str, int]:
+            """\\interactive[caption]{kind}{expression}{options} -> a figure the assets/figures library mounts."""
+            line = line_at(text, start)
+            j = start + len("\\interactive")
+            caption = ""
+            while j < len(text) and text[j] in " \t":
+                j += 1
+            if j < len(text) and text[j] == "[":
+                depth, k = 0, j
+                while k < len(text):
+                    if text[k] == "{":
+                        depth += 1
+                    elif text[k] == "}":
+                        depth -= 1
+                    elif text[k] == "]" and depth == 0:
+                        break
+                    k += 1
+                if k >= len(text):
+                    raise LatexError("\\interactive[caption] is missing its closing ].", self.path, line)
+                caption, j = text[j + 1 : k].strip(), k + 1
+            args: list[str] = []
+            for _ in range(3):
+                while j < len(text) and text[j] in " \t":
+                    j += 1
+                if j >= len(text) or text[j] != "{":
+                    raise LatexError(
+                        "\\interactive needs three arguments: {kind}{expression}{options}.", self.path, line
+                    )
+                arg, j = read_braced(text, j)
+                args.append(arg.strip())
+            kind, expr, raw_opts = args
+            if kind not in FIGURE_COMPONENTS:
+                raise LatexError(
+                    f"Unknown figure component {kind!r} (use one of: {', '.join(sorted(FIGURE_COMPONENTS))}).",
+                    self.path, line,
+                )
+            if not expr:
+                raise LatexError("\\interactive needs an expression, e.g. z = x^2 - y^2.", self.path, line)
+            options = parse_figure_options(raw_opts, kind, self.path, line)
+            self.component_i += 1
+            fig_id = f"ifig-{Path(self.page['href']).stem}-{self.component_i}"
+            module = rel_href(self.page["href"], FIGURE_COMPONENT_MODULE)
+            params = json.dumps({"expr": expr, "options": options}, ensure_ascii=False, separators=(",", ":"))
+            cap_html = self.render_rich_text(caption) if caption else ""
+            html = (
+                f'<figure class="tb-figure tb-figure--interactive tb-figure--component" '
+                f'id="{htmlmod.escape(fig_id, quote=True)}" '
+                f'data-tb-figure="{htmlmod.escape(fig_id, quote=True)}" '
+                f'data-tb-module="{htmlmod.escape(module, quote=True)}" '
+                f'data-tb-component="{htmlmod.escape(kind, quote=True)}" '
+                f'data-tb-params="{htmlmod.escape(params, quote=True)}">'
+                f'<div class="tb-figure__mount"></div>'
+                + (f"<figcaption>{cap_html}</figcaption>" if cap_html else "")
+                + "</figure>"
+            )
+            return self.stash_html(html), j
+
         out: list[str] = []
         i = 0
         while i < len(text):
             positions = []
+            m_comp = COMPONENT_RE.search(text, i)
+            while m_comp and is_escaped(text, m_comp.start()):
+                m_comp = COMPONENT_RE.search(text, m_comp.end())
+            if m_comp:
+                positions.append((m_comp.start(), "\\interactive", 3, "component"))
             for cmd, n_args, kind in (
                 ("\\interactivefigure", 2, "interactive"),
                 ("\\staticfigure", 3, "static"),
@@ -1192,6 +1307,10 @@ class TexConverter:
                 break
             start, cmd, n_args, kind = min(positions, key=lambda t: t[0])
             out.append(text[i:start])
+            if kind == "component":
+                html, i = component(start)
+                out.append(html)
+                continue
             args, after = take_args(start, n_args, cmd)
             if kind == "raster":
                 out.append(raster(args[0], args[1], args[2], args[3], start))

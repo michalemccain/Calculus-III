@@ -1,0 +1,320 @@
+{
+  "figures": [
+    "2.44",
+    "2.45",
+    "2.46",
+    "2.47",
+    "2.48",
+    "2.49",
+    "2.50",
+    "2.51",
+    "2.52"
+  ],
+  "definitions": 4,
+  "rules": [],
+  "theorems": [
+    "2.3",
+    "2.4",
+    "2.5"
+  ],
+  "examples": [
+    {
+      "number": "2.21",
+      "title": "Calculating Dot Products",
+      "has_solution": true
+    },
+    {
+      "number": "2.22",
+      "title": "Using Properties of the Dot Product",
+      "has_solution": true
+    },
+    {
+      "number": "2.23",
+      "title": "Finding the Angle between Two Vectors",
+      "has_solution": true
+    },
+    {
+      "number": "2.24",
+      "title": "Identifying Orthogonal Vectors",
+      "has_solution": true
+    },
+    {
+      "number": "2.25",
+      "title": "Measuring the Angle Formed by Two Vectors",
+      "has_solution": true
+    },
+    {
+      "number": "2.26",
+      "title": "Using Vectors in an Economic Context",
+      "has_solution": true
+    },
+    {
+      "number": "2.27",
+      "title": "Finding Projections",
+      "has_solution": true
+    },
+    {
+      "number": "2.28",
+      "title": "Resolving Vectors into Components",
+      "has_solution": true
+    },
+    {
+      "number": "2.29",
+      "title": "Scalar Projection of Velocity",
+      "has_solution": true
+    },
+    {
+      "number": "2.30",
+      "title": "Calculating Work",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "2.21",
+    "2.22",
+    "2.23",
+    "2.24",
+    "2.25",
+    "2.26",
+    "2.27",
+    "2.28",
+    "2.29"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "123",
+    "124",
+    "125",
+    "126",
+    "127",
+    "128",
+    "129",
+    "130",
+    "131",
+    "132",
+    "133",
+    "134",
+    "135",
+    "136",
+    "137",
+    "138",
+    "139",
+    "140",
+    "141",
+    "142",
+    "143",
+    "144",
+    "145",
+    "146",
+    "147",
+    "148",
+    "149",
+    "150",
+    "151",
+    "152",
+    "153",
+    "154",
+    "155",
+    "156",
+    "157",
+    "158",
+    "159",
+    "160",
+    "161",
+    "162",
+    "163",
+    "164",
+    "165",
+    "166",
+    "167",
+    "168",
+    "169",
+    "170",
+    "171",
+    "172",
+    "173",
+    "174",
+    "175",
+    "176",
+    "177",
+    "178",
+    "179",
+    "180",
+    "181",
+    "182"
+  ],
+  "exercises_with_answer": [
+    "123",
+    "125",
+    "127",
+    "129",
+    "131",
+    "133",
+    "135",
+    "137",
+    "139",
+    "141",
+    "143",
+    "145",
+    "147",
+    "149",
+    "151",
+    "153",
+    "155",
+    "161",
+    "163",
+    "167",
+    "169",
+    "171",
+    "173",
+    "175",
+    "177",
+    "179",
+    "181"
+  ],
+  "exercises_without_answer": [
+    "124",
+    "126",
+    "128",
+    "130",
+    "132",
+    "134",
+    "136",
+    "138",
+    "140",
+    "142",
+    "144",
+    "146",
+    "148",
+    "150",
+    "152",
+    "154",
+    "156",
+    "157",
+    "158",
+    "159",
+    "160",
+    "162",
+    "164",
+    "165",
+    "166",
+    "168",
+    "170",
+    "172",
+    "174",
+    "176",
+    "178",
+    "180",
+    "182"
+  ],
+  "equations": 48,
+  "inline_math": 425,
+  "images_unnumbered": [
+    "image-2-3-1.jpg",
+    "image-2-3-2.jpg",
+    "image-2-3-3.jpg",
+    "image-2-3-4.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "The Dot Product and Its Properties",
+    "Using the Dot Product to Find the Angle between Two Vectors",
+    "Projections",
+    "Work"
+  ],
+  "images": [
+    {
+      "file": "fig-2-44.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8e0b906148bc2457bc6e1a57b13c72023c2e441e",
+      "alt": "This figure is two vectors with the same initial point. The first vector is labeled “u,” and the second vector is labeled “v.” The angle between the two vectors is labeled “theta.”",
+      "openstax_width": "277",
+      "openstax_height": "157"
+    },
+    {
+      "file": "fig-2-45.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/51139607868e5b8365dcddb5e8d9b38b24df66a7",
+      "alt": "This figure is two vectors with the same initial point. The first vector is labeled “u,” and the second vector is labeled “v.” The angle between the two vectors is labeled “theta.” There is also a third vector from the terminal point of vector u to the terminal point of vector v. It is labeled “v – u.”",
+      "openstax_width": "277",
+      "openstax_height": "158"
+    },
+    {
+      "file": "fig-2-46.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b89ba85b6ef8d204376ee8cd15584728563ed3f9",
+      "alt": "This figure has 5 images. The first image has two vectors u and v. The angle between these two vectors is theta. Theta is an acute angle. The second image is has two vectors u and v. The angle between these vectors is theta. Theta is an obtuse angle. The third image is vectors u and v in opposite directions. The angle between u and v is a straight angle. The fourth image is u and v in the same direction. The fifth image is u and v with angle theta between them as a right angle.",
+      "openstax_width": "671",
+      "openstax_height": "524"
+    },
+    {
+      "file": "fig-2-47.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/30c3b07cc08406fdf7a4e2a38a201ab999fe6baf",
+      "alt": "This figure is the 3-dimensional coordinate system. There are two vectors in standard position. The vectors are labeled “p” and “q.” The angle between the vectors is a right angle.",
+      "openstax_width": "500",
+      "openstax_height": "465"
+    },
+    {
+      "file": "fig-2-48.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f7363af39c60d75a56f7fddbefeef6bb4beec8b9",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. It has the standard unit vectors drawn on axes x, y, and z. There is also a vector drawn in the first octant labeled “v.” The angle between the x-axis and v is labeled “alpha.” The angle between the y-axis and vector v is labeled “beta.” The angle between the z-axis and vector v is labeled “gamma.”",
+      "openstax_width": "373",
+      "openstax_height": "340"
+    },
+    {
+      "file": "fig-2-49.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8092616c3a4b93eb40c91405ec9585e3ece4150b",
+      "alt": "This figure is the image of a wagon with a handle. The handle is represented by the vector “F.” The angle between F and the horizontal direction of the wagon is 55 degrees.",
+      "openstax_width": "292",
+      "openstax_height": "202"
+    },
+    {
+      "file": "fig-2-50.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1591089453484029f21e38e83c34398408a8a975",
+      "alt": "This image has a vector labeled “v.” There is also a vector with the same initial point labeled “proj sub u v.” The third vector is from the terminal point of proj sub u v in the same direction labeled “u.” A broken line segment from the initial point of u to the terminal point of v is drawn and is perpendicular to u.",
+      "openstax_width": "320",
+      "openstax_height": "185"
+    },
+    {
+      "file": "image-2-3-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d318306a2fa412393bd9568f75f530a3a9f38b43",
+      "alt": "This figure is an image of a ship. The ship is at the origin of two perpendicular axes. The horizontal axis is labeled “east.” The second axis is vertical and labeled “north.” From the ship there are two vectors. The first is labeled “v” and has an angle of 15 degrees between the East axis and the vector v. The second vector is labeled “w” and has an angle of 45 degrees between the East axis and the vector w.",
+      "openstax_width": "604",
+      "openstax_height": "448"
+    },
+    {
+      "file": "image-2-3-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e4378fee157d4e003bf43223b07874f89b2fa396",
+      "alt": "This figure is an image of a ship. The ship is at the origin of two perpendicular axes. The horizontal axis is labeled “east.” The second axis is vertical and labeled “north.” From the ship there are two vectors. The first is labeled “v” and has an angle of 15 degrees between the East axis and the vector v. The second vector is labeled “w” and has an angle of 45 degrees between the East axis and the vector w. Vector w is below the East axis in the fourth quadrant.",
+      "openstax_width": "604",
+      "openstax_height": "448"
+    },
+    {
+      "file": "fig-2-51.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d46cc4072f48b0b1a67f6206a8743adda3bdd8de",
+      "alt": "This figure is an image of a wagon with a handle. The handle is represented with a vector labeled “8 lb.” There is another vector in the horizontal direction from the wagon labeled “50 ft.” The angle between these vectors is 55 degrees.",
+      "openstax_width": "292",
+      "openstax_height": "184"
+    },
+    {
+      "file": "fig-2-52.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/795c4523c755a55e6e34fde0464fcdd4f82f9aa6",
+      "alt": "This figure is an image of a hand cart with a crate. The vertical handle of the hand cart has two vectors. The first is horizontal to the handle and labeled “s.” The second is from the handle and labeled “F.” The angle between the two vectors is 60 degrees.",
+      "openstax_width": "396",
+      "openstax_height": "413"
+    },
+    {
+      "file": "image-2-3-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/edb80c3da17dcef33915667bc542ec2f4896c18a",
+      "alt": "This figure is the 3-dimensional coordinate system. There are four points plotted. The first point is labeled “P(1, 1, -1),” the second point is labeled “Q(1, -1, 1),” the third point is labeled “R(-1, 1, 1),” and the fourth point is labeled “S(-1, -1, -1).” There are line segments from Q to P, P to R and R to P. There are also two vectors in standard position. The first has terminal point of R and the second has terminal point of S. The angle between them is represented with an arc.",
+      "openstax_width": "323",
+      "openstax_height": "244"
+    },
+    {
+      "file": "image-2-3-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3bd5999ff18fdcc699bea2e64111ba0357b3c207",
+      "alt": "This figure is an image of a person pulling a child on a sled. The rope for pulling the sled is represented by a vector and labeled “25 lb.” There is an angle between the rope vector and the horizontal ground of 20 degrees.",
+      "openstax_width": "456",
+      "openstax_height": "195"
+    }
+  ],
+  "answers_found": 36,
+  "unmapped_mathml": []
+}

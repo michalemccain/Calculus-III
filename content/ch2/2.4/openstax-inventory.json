@@ -1,0 +1,381 @@
+{
+  "figures": [
+    "2.53",
+    "2.54",
+    "2.55",
+    "2.56",
+    "2.57",
+    "2.58",
+    "2.59",
+    "2.60",
+    "2.61",
+    "2.62"
+  ],
+  "definitions": 3,
+  "rules": [
+    "Cross Product Calculated by a Determinant"
+  ],
+  "theorems": [
+    "2.6",
+    "2.7",
+    "2.8",
+    "2.9",
+    "2.10"
+  ],
+  "examples": [
+    {
+      "number": "2.31",
+      "title": "Finding a Cross Product",
+      "has_solution": true
+    },
+    {
+      "number": "2.32",
+      "title": "Anticommutativity of the Cross Product",
+      "has_solution": true
+    },
+    {
+      "number": "2.33",
+      "title": "Cross Product of Standard Unit Vectors",
+      "has_solution": true
+    },
+    {
+      "number": "2.34",
+      "title": "Using the Properties of the Cross Product",
+      "has_solution": true
+    },
+    {
+      "number": "2.35",
+      "title": "Calculating the Cross Product",
+      "has_solution": true
+    },
+    {
+      "number": "2.36",
+      "title": "Using Expansion Along the First Row to Compute a $3\\, \\times \\, 3$ Determinant",
+      "has_solution": true
+    },
+    {
+      "number": "2.37",
+      "title": "Using Determinant Notation to find $\\mathbf{\\text{p}}\\, \\times \\, \\mathbf{\\text{q}}$",
+      "has_solution": true
+    },
+    {
+      "number": "2.38",
+      "title": "Finding a Unit Vector Orthogonal to Two Given Vectors",
+      "has_solution": true
+    },
+    {
+      "number": "2.39",
+      "title": "Finding the Area of a Triangle",
+      "has_solution": true
+    },
+    {
+      "number": "2.40",
+      "title": "Calculating the Triple Scalar Product",
+      "has_solution": true
+    },
+    {
+      "number": "2.41",
+      "title": "Calculating the Volume of a Parallelepiped",
+      "has_solution": true
+    },
+    {
+      "number": "2.42",
+      "title": "Using the Triple Scalar Product",
+      "has_solution": true
+    },
+    {
+      "number": "2.43",
+      "title": "Finding an Orthogonal Vector",
+      "has_solution": true
+    },
+    {
+      "number": "2.44",
+      "title": "Evaluating Torque",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "2.30",
+    "2.31",
+    "2.32",
+    "2.33",
+    "2.34",
+    "2.35",
+    "2.36",
+    "2.37",
+    "2.38",
+    "2.39",
+    "2.40",
+    "2.41",
+    "2.42"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "183",
+    "184",
+    "185",
+    "186",
+    "187",
+    "188",
+    "189",
+    "190",
+    "191",
+    "192",
+    "193",
+    "194",
+    "195",
+    "196",
+    "197",
+    "198",
+    "199",
+    "200",
+    "201",
+    "202",
+    "203",
+    "204",
+    "205",
+    "206",
+    "207",
+    "208",
+    "209",
+    "210",
+    "211",
+    "212",
+    "213",
+    "214",
+    "215",
+    "216",
+    "217",
+    "218",
+    "219",
+    "220",
+    "221",
+    "222",
+    "223",
+    "224",
+    "225",
+    "226",
+    "227",
+    "228",
+    "229",
+    "230",
+    "231",
+    "232",
+    "233",
+    "234",
+    "235",
+    "236",
+    "237",
+    "238",
+    "239",
+    "240",
+    "241",
+    "242"
+  ],
+  "exercises_with_answer": [
+    "183",
+    "185",
+    "187",
+    "189",
+    "191",
+    "193",
+    "197",
+    "199",
+    "201",
+    "203",
+    "209",
+    "211",
+    "213",
+    "215",
+    "217",
+    "219",
+    "225",
+    "227",
+    "229",
+    "233",
+    "235",
+    "237",
+    "239",
+    "241"
+  ],
+  "exercises_without_answer": [
+    "184",
+    "186",
+    "188",
+    "190",
+    "192",
+    "194",
+    "195",
+    "196",
+    "198",
+    "200",
+    "202",
+    "204",
+    "205",
+    "206",
+    "207",
+    "208",
+    "210",
+    "212",
+    "214",
+    "216",
+    "218",
+    "220",
+    "221",
+    "222",
+    "223",
+    "224",
+    "226",
+    "228",
+    "230",
+    "231",
+    "232",
+    "234",
+    "236",
+    "238",
+    "240",
+    "242"
+  ],
+  "equations": 46,
+  "inline_math": 592,
+  "images_unnumbered": [
+    "image-2-4-1.jpg",
+    "image-2-4-2.jpg",
+    "image-2-4-3.jpg",
+    "image-2-4-4.jpg",
+    "image-2-4-5.jpg",
+    "image-2-4-6.jpg",
+    "image-2-4-7.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "The Cross Product and Its Properties",
+    "Determinants and the Cross Product",
+    "Using the Cross Product",
+    "The Triple Scalar Product",
+    "Applications of the Cross Product"
+  ],
+  "images": [
+    {
+      "file": "fig-2-53.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6aa39c72622a6331d2412588ab0ac12b70ee13e0",
+      "alt": "This figure is the 3-dimensional coordinate system. It has two vectors in standard position. The first vector is labeled “p = <-1, 2, 5>.” The second vector is labeled “q = <4, 0, -3>.”",
+      "openstax_width": "501",
+      "openstax_height": "497"
+    },
+    {
+      "file": "fig-2-54.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2e9d2130c6c1361eb58f02ccd41df0fedc6e6157",
+      "alt": "This figure has two images. The first image has three vectors with the same initial point. Two of the vectors are labeled “u” and “v.” The angle between u and v is theta. The third vector is perpendicular to u and v. It is labeled “u cross v.” The second image has three vectors. The vectors are labeled “u, v, and u cross v.” “u cross v” is perpendicular to u and v. Also, on the image of these three vectors is a right hand. The fingers are in the direction of u. As the hand is closing, the direction of the closing fingers is the direction of v. The thumb is up and in the direction of “u cross v.”",
+      "openstax_width": "666",
+      "openstax_height": "416"
+    },
+    {
+      "file": "fig-2-55.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e31034844861c1ae03332b9e9f633c5f3d8e3f6b",
+      "alt": "This figure is the 3-dimensional coordinate system. It has two vectors in standard position. The first vector is labeled “u = <0, 2, 1>.” The second vector is labeled “v = <3, -1, 0>.”",
+      "openstax_width": "524",
+      "openstax_height": "497"
+    },
+    {
+      "file": "fig-2-56.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3e9ddfb309cad836e4897c4125a5700ee6569aec",
+      "alt": "This figure is the 3-dimensional coordinate system. It has two vectors in standard position. The first vector is labeled “u = <0, 2, 1>.” The second vector is labeled “v = <3, -1, 0>.” It also has two vectors that are cross products. The first is “u x v = <1, 3, -6>.” The second is “v x u = <-1, -3, 6>.”",
+      "openstax_width": "501",
+      "openstax_height": "672"
+    },
+    {
+      "file": "fig-2-57.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c14fb4863f0944bfab0187f04e639b5b3d5d2c32",
+      "alt": "This figure is a parallelogram. One side is represented with a vector labeled “v.” The second side, the base, has the same initial point as vector v and is labeled “u.” The angle between u and v is theta. Also, a perpendicular line segment is drawn from the terminal point of v to vector u. It is labeled “|v|sin(theta).”",
+      "openstax_width": "422",
+      "openstax_height": "259"
+    },
+    {
+      "file": "fig-2-58.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/57680bd84a16c2002f5331e702b407638fbed36e",
+      "alt": "This figure is the 3-dimensional coordinate system. It has a triangle drawn in the first octant. The vertices of the triangle are points P(1, 0, 0); Q(0, 1, 0); and R(0, 0, 1).",
+      "openstax_width": "501",
+      "openstax_height": "497"
+    },
+    {
+      "file": "fig-2-59.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0efb4b8c92ed3757c1ebb284e08c1f0ddd9dada9",
+      "alt": "This figure is a parallelepided, a three dimensional parallelogram. Three of the sides are represented with vectors. The base has vectors v and w. The vertical side has vector u. All three vectors have the same initial point. A perpendicular vector is drawn from this common point. It is labeled “proj sub (v x w) u.”",
+      "openstax_width": "415",
+      "openstax_height": "201"
+    },
+    {
+      "file": "fig-2-60.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8b68e9599f1756532d6805ec57133677be5d9407",
+      "alt": "This figure is the 3-dimensional coordinate system. It has three vectors in standard position. The vectors are u = <-1, -2, 1>; v = <4, 3, 2>; and w = <0, -5, -2>.",
+      "openstax_width": "417",
+      "openstax_height": "497"
+    },
+    {
+      "file": "fig-2-61.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/081912e3d7dbb5f219c3c73268a4ced7baf16a09",
+      "alt": "This figure has a vector r from an “axis of rotation”. At the terminal point of r there is a vector labeled “F”. The angle between r and F is theta.",
+      "openstax_width": "469",
+      "openstax_height": "176"
+    },
+    {
+      "file": "fig-2-62.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c6f819f2c969d071c86e89b7541d53ac65d3d950",
+      "alt": "This figure is the image of an open-end wrench. The length of the wrench is labeled “0.15 m.” The angle the wrench makes with a vertical vector is 40 degrees. The vector is labeled with “6 N.”",
+      "openstax_width": "281",
+      "openstax_height": "322"
+    },
+    {
+      "file": "image-2-4-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c22d157dc9b39c33e77b489ccce582713fb136a8",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. On the x-axis there is a vector labeled “u.” In the x y-plane there is a vector labeled “v.” On the z-axis there is the vector labeled “u cross v.”",
+      "openstax_width": "271",
+      "openstax_height": "339"
+    },
+    {
+      "file": "image-2-4-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3067472d1b4086568bdaaa27ab666d88dd37fa1b",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system and shows three vectors. The first vector is labeled u and has components <2, 3, 0>. The second vector is labeled v and has components <0, 1, 2>.” The third vector is labeled u cross v and has components <6, -4, 2>.”",
+      "openstax_width": "509",
+      "openstax_height": "443"
+    },
+    {
+      "file": "image-2-4-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8599928c89dff3bd91f37181d7acbfe336f93bb7",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. There is a parallelepided drawn. From the origin there are three vectors to vertices on the parallelepiped. They are vectors to the points A (2, 1, 0); B (1, 2, 0); and C (0, 1, alpha).",
+      "openstax_width": "308",
+      "openstax_height": "291"
+    },
+    {
+      "file": "image-2-4-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/62dd19d2dd60698892a275ed5000c1c06f553a05",
+      "alt": "This figure is the image of an open-end wrench. The lower portion of the wrench is at point P. The wrench has a length of “12 I n.” The angle the wrench makes with a horizontal line from P is 30 degrees. At the top of the wrench is a downward vertical vector labeled “10 l b.”",
+      "openstax_width": "254",
+      "openstax_height": "173"
+    },
+    {
+      "file": "image-2-4-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f919df6780dec9beb8586b02a02c87c2a5c68c87",
+      "alt": "This figure shows the pedals, cranks, and chain of a bicycle. The distance along the crank to the top pedal is 6 in. The angle of the crank is 40 degrees with the horizontal, measured toward the rear. The top pedal has a downward vector labeled “20 lb”.",
+      "openstax_width": "325",
+      "openstax_height": "196"
+    },
+    {
+      "file": "image-2-4-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/cc86a1bac6f0afb356425f19363bb6533bb325b5",
+      "alt": "This figure is the first octant of the 3-dimensional coordinate system. There is a curve sketched that is increasing. On the curve is a point labeled “P.” At P there is a tangent vector to the curve labeled “v(1).” Also from P there is a vector towards the inside of the curve labeled “a(1).” Finally, there is a vector from P labeled “B(1)” pointing towards the z-axis.",
+      "openstax_width": "324",
+      "openstax_height": "311"
+    },
+    {
+      "file": "image-2-4-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6624bd009a3b7b70820d24e3ff4d7be18a4ec169",
+      "alt": "This figure shows a rectangular set of solar panels on a roof. The corners are labeled “A, B, C, D.” Also there is a vector drawn from A to D. There is another vector along the bottom of the rectangle from A to B.",
+      "openstax_width": "325",
+      "openstax_height": "192"
+    }
+  ],
+  "answers_found": 37,
+  "unmapped_mathml": []
+}

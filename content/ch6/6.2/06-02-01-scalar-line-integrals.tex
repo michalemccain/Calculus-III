@@ -1,0 +1,245 @@
+%---
+% chapter: 6
+% section: 2
+% subsection: 1
+% title: Scalar Line Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 6.2, https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+A \textbf{line integral} gives us the ability to integrate multivariable functions and vector fields over arbitrary curves in a plane or in space. There are two types of line integrals: scalar line integrals and vector line integrals. Scalar line integrals are integrals of a scalar function over a curve in a plane or in space. Vector line integrals are integrals of a vector field over a curve in a plane or in space. Let’s look at scalar line integrals first.
+
+A scalar line integral is defined just as a single-variable integral is defined, except that for a scalar line integral, the integrand is a function of more than one variable and the domain of integration is a curve in a plane or in space, as opposed to a curve on the \emph{x}-axis.
+
+For a scalar line integral, we let \emph{C} be a smooth curve in a plane or in space and let $f$ be a function with a domain that includes \emph{C}. We chop the curve into small pieces. For each piece, we choose point \emph{P} in that piece and evaluate $f$ at \emph{P.} (We can do this because all the points in the curve are in the domain of $f.$) We multiply $f(P)$ by the arc length of the piece ${\Delta}s,$ add the product $f(P){\Delta}s$ over all the pieces, and then let the arc length of the pieces shrink to zero by taking a limit. The result is the scalar line integral of the function over the curve.
+
+For a formal description of a scalar line integral, let $C$ be a smooth curve in space given by the parameterization $\mathbf{\text{r}}(t)=\langle x(t),y(t),z(t)\rangle ,$ $a\le t\le b.$ Let $f(x,y,z)$ be a function with a domain that includes curve $C.$ To define the line integral of the function $f$ over $C,$ we begin as most definitions of an integral begin: we chop the curve into small pieces. Partition the parameter interval $[a,b]$ into \emph{n} subintervals $[t_{i-1},t_{i}]$ of equal width for $\text{l}\le i\le n,$ where $t_{0}=a$ and $t_{n}=b$ (Figure \ref{fig-6-12}). Let $t_{i}^{*}$ be a value in the \emph{i}th interval $[t_{i-\text{l}},t_{i}].$ Denote the endpoints of $\mathbf{\text{r}}(t_{0}),\mathbf{\text{r}}(t_{1})\text{,…},\mathbf{\text{r}}(t_{n})$ by $P_{0}\text{,…},P_{n}.$ Points \emph{P$_{\text{i}}$} divide curve $C$ into $n$ pieces $C_{1},C_{2}\text{,…},C_{n,}$ with lengths ${\Delta}s_{1},{\Delta}s_{2}\text{,…},{\Delta}s_{n},$ respectively. Let $P_{i}^{*}$ denote the endpoint of $\mathbf{\text{r}}(t_{i}^{*})$ for $1\le i\le n.$ Now, we evaluate the function $f$ at point $P_{i}^{*}$ for $1\le i\le n.$ Note that $P_{i}^{*}$ is in piece $C_{i},$ and therefore $P_{i}^{*}$ is in the domain of $f.$ Multiply $f(P_{i}^{*})$ by the length ${\Delta}s_{i}$ of $C_{i},$ which gives the area of the “sheet” with base $C_{i},$ and height $f(P_{i}^{*}).$ This is analogous to using rectangles to approximate area in a single-variable integral. Now, we form the sum $\sum _{i=1}^{n}f(P_{i}^{*}){\Delta}s_{i}.$ Note the similarity of this sum versus a Riemann sum; in fact, this definition is a generalization of a Riemann sum to arbitrary curves in space. Just as with Riemann sums and integrals of form $\int _{a}^{b}g(x)dx,$ we define an integral by letting the width of the pieces of the curve shrink to zero by taking a limit. The result is the scalar line integral of $f$ along $C.$
+
+\rasterfigure{fig-6-12}{fig-6-12.jpg}{Curve \emph{C} has been divided into \emph{n} pieces, and a point inside each piece has been chosen.}{A diagram of a curve in quadrant one. Several points and segments are labeled. Starting at the left, the first points are P\_0 and P\_1. The segment between them is labeled delta S\_1. The next points are P\_i-1, P\_i, and P\_i+1. The segments connecting them are delta S\_i and delta S\_j+1. Point P\_i starred and point P\_i+1 starred are located on each segment, respectively. The last two points are P\_n-1 and P\_n, connected by segment S\_n.}
+
+You may have noticed a difference between this definition of a scalar line integral and a single-variable integral. In this definition, the arc lengths ${\Delta}s_{1},{\Delta}s_{2}\text{,…},{\Delta}s_{n}$ aren’t necessarily the same; in the definition of a single-variable integral, the curve in the \emph{x}-axis is partitioned into pieces of equal length. This difference does not have any effect in the limit. As we shrink the arc lengths to zero, their values become close enough that any small difference becomes irrelevant.
+
+\begin{definition}
+\boxnumber{}
+Let $f$ be a function with a domain that includes the smooth curve $C$ that is parameterized by $\mathbf{\text{r}}(t)=\langle x(t),y(t),z(t)\rangle ,$ $a\le t\le b.$ The \textbf{scalar line integral} of $f$ along $C$ is
+
+\[
+\int _{C}f(x,y,z)ds=\lim _{n\to \infty}\sum _{i=1}^{n}f(P_{i}^{*}){\Delta}s_{i}
+\]
+
+if this limit exists $(t_{i}^{*}$ and ${\Delta}s_{i}$ are defined as in the previous paragraphs). If \emph{C} is a planar curve, then \emph{C} can be represented by the parametric equations $x=x(t),y=y(t),$ and $a\le t\le b.$ If \emph{C} is smooth and $f(x,y)$ is a function of two variables, then the scalar line integral of $f$ along \emph{C} is defined similarly as
+
+\[
+\int _{C}f(x,y)ds=\lim _{n\to \infty}\sum _{i=1}^{n}f(P_{i}^{*}){\Delta}s_{i},
+\]
+
+if this limit exists.
+\end{definition}
+
+If $f$ is a continuous function on a smooth curve \emph{C}, then $\int _{C}fds$ always exists. Since $\int _{C}fds$ is defined as a limit of Riemann sums, the continuity of $f$ is enough to guarantee the existence of the limit, just as the integral $\int _{a}^{b}g(x)dx$ exists if \emph{g} is continuous over $[a,b].$
+
+Before looking at how to compute a line integral, we need to examine the geometry captured by these integrals. Suppose that $f(x,y)\ge 0$ for all points $(x,y)$ on a smooth planar curve $C.$ Imagine taking curve $C$ and projecting it “up” to the surface defined by $f(x,y),$ thereby creating a new curve $C'$ that lies in the graph of $f(x,y)$ (Figure \ref{fig-6-13}). Now we drop a “sheet” from $C'$ down to the xy-plane. The area of this sheet is $\int _{C}f(x,y)ds.$ If $f(x,y)\le 0$ for some points in $C,$ then the value of $\int _{C}f(x,y)ds$ is the area above the xy-plane less the area below the xy-plane. (Note the similarity with integrals of the form $\int _{a}^{b}g(x)dx.)$
+
+\rasterfigure{fig-6-13}{fig-6-13.jpg}{The area of the blue sheet is $\int _{C}f(x,y)ds.$}{A diagram in three dimensions. The original curve C in the (x,y) plane looks like a parabola opening to the left with vertex in quadrant 1. The surface defined by f(x,y) is shown always above the (x,y) plane. A curve on the surface directly above the original curve C is labeled as C’. A blue sheet stretches down from C’ to C.}
+
+From this geometry, we can see that line integral $\int _{C}f(x,y)ds$ does not depend on the parameterization $\mathbf{\text{r}}(t)$ of \emph{C}. As long as the curve is traversed exactly once by the parameterization, the area of the sheet formed by the function and the curve is the same. This same kind of geometric argument can be extended to show that the line integral of a three-variable function over a curve in space does not depend on the parameterization of the curve.
+
+\begin{example}[Finding the Value of a Line Integral]
+\boxnumber{6.14}
+\label{ex-6-14}
+Find the value of integral $\int _{C}2ds,$ where $C$ is the upper half of the unit circle.
+\begin{solution}
+The integrand is $f(x,y)=2.$ Figure \ref{fig-6-14} shows the graph of $f(x,y)=2,$ curve \emph{C}, and the sheet formed by them. Notice that this sheet has the same area as a rectangle with width $\pi$ and length 2. Therefore, $\int _{C}2ds=2\pi .$
+
+\rasterfigure{fig-6-14}{fig-6-14.jpg}{The sheet that is formed by the upper half of the unit circle in a plane and the graph of $f(x,y)=2.$}{A graph in three dimensions. There is a flat plane just above the (x,y) plane. The upper half of the unit circle in quadrants 1 and 2 of the (x,y) plane is raised up to form a semicircle sheet into the z-plane.}
+
+To see that $\int _{C}2ds=2\pi$ using the definition of line integral, we let $\mathbf{\text{r}}(t)$ be a parameterization of \emph{C}. Then, $f(\mathbf{\text{r}}(t_{i}))=2$ for any number $t_{i}$ in the domain of \textbf{r}. Therefore,
+
+\[
+\begin{array}{cc} \int _{C}fds & =\lim _{n\to \infty}\sum _{i=1}^{n}f(\mathbf{r}(t_{i}^{*})){\Delta}s_{i} \\ & =\lim _{n\to \infty}\sum _{i=1}^{n}2{\Delta}s_{i} \\ & =2\lim _{n\to \infty}\sum _{i=1}^{n}{\Delta}s_{i} \\ & =2(\text{length of C}) \\ & =2\pi . \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.13}
+\label{cp-6-13}
+Find the value of $\int _{C}(x+y)ds,$ where $C$ is the curve parameterized by $x=t,$ $y=t,$ $0\le t\le 1.$
+\begin{solution}
+$\sqrt{2}$
+\end{solution}
+\end{exercise}
+
+Note that in a scalar line integral, the integration is done with respect to arc length \emph{s}, which can make a scalar line integral difficult to calculate. To make the calculations easier, we can translate $\int _{C}fds$ to an integral with a variable of integration that is \emph{t}.
+
+Let $\mathbf{\text{r}}(t)=\langle x(t),y(t),z(t)\rangle$ for $a\le t\le b$ be a parameterization of $C.$ Since we are assuming that $C$ is smooth, $\mathbf{r'}(t)=\langle x'(t),y'(t),z'(t)\rangle$ is continuous for all $t$ in $[a,b].$ In particular, $x'(t),y'(t),$ and $z'(t)$ exist for all $t$ in $[a,b].$ According to the arc length formula, we have
+
+\[
+\text{length}(C_{i})={\Delta}s_{i}=\int _{t_{i-1}}^{t_{i}}\| \mathbf{r'}(t)\| dt.
+\]
+
+If width ${\Delta}t_{i}=t_{i}-t_{i-1}$ is small, then function $\int _{t_{i-1}}^{t_{i}}\| \mathbf{r'}(t)\| dt\approx \| r'(t_{i}^{*})\| {\Delta}t_{i},$ $\| \mathbf{r'}(t)\|$ is almost constant over the interval $[t_{i-1},t_{i}].$ Therefore,
+
+\[
+\int _{t_{i-1}}^{t_{i}}\| \mathbf{r'}(t)\| dt\approx \| \mathbf{r'}(t_{i}^{*})\| {\Delta}t_{i},
+\]
+
+and we have
+
+\[
+\sum _{i=1}^{n}f(\mathbf{\text{r}}(t_{i}^{*})){\Delta}s_{i}=\sum _{i=1}^{n}f(\mathbf{\text{r}}(t_{i}^{*}))\| \mathbf{r'}(t_{i}^{*})\| {\Delta}t_{i}.
+\]
+
+See Figure \ref{fig-6-15}.
+
+\rasterfigure{fig-6-15}{fig-6-15.jpg}{If we zoom in on the curve enough by making ${\Delta}t_{i}$ very small, then the corresponding piece of the curve is approximately linear.}{A segment of an increasing concave down curve labeled C. A small segment of the curved is boxed and labeled as delta t\_i. In the zoomed-in insert, this boxed segment of the curve is almost linear.}
+
+Note that
+
+\[
+\lim _{n\to \infty}\sum _{i=1}^{n}f(\mathbf{\text{r}}(t_{i}^{*}))\| \mathbf{r'}(t_{i}^{*})\| {\Delta}t_{i}=\int _{a}^{b}f(\mathbf{\text{r}}(t))\| \mathbf{r'}(t)\| dt.
+\]
+
+In other words, as the widths of intervals $[t_{i-1},t_{i}]$ shrink to zero, the sum $\sum _{i=1}^{n}f(\mathbf{\text{r}}(t_{i}^{*}))\| \mathbf{r'}(t_{i}^{*})\| {\Delta}t_{i}$ converges to the integral $\int _{a}^{b}f(\mathbf{\text{r}}(t))\| \mathbf{r'}(t)\| dt.$ Therefore, we have the following theorem.
+
+\begin{theorem}[Evaluating a Scalar Line Integral]
+\boxnumber{6.3}
+\label{thm-6-3}
+Let $f$ be a continuous function with a domain that includes the smooth curve $C$ with parameterization $\mathbf{\text{r}}(t),a\le t\le b.$ Then
+
+\[
+\int _{C}fds=\int _{a}^{b}f(\mathbf{\text{r}}(t))\| \mathbf{r'}(t)\| dt.
+\]
+\end{theorem}
+
+Although we have labeled \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167794213153}{Equation 6.6} as an equation, it is more accurately considered an approximation because we can show that the left-hand side of \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167794213153}{Equation 6.6} approaches the right-hand side as $n\to \infty .$ In other words, letting the widths of the pieces shrink to zero makes the right-hand sum arbitrarily close to the left-hand sum. Since
+
+\[
+\| \mathbf{r'}(t)\| =\sqrt{{(x'(t))}^{2}+{(y'(t))}^{2}+{(z'(t))}^{2},}
+\]
+
+we obtain the following theorem, which we use to compute scalar line integrals.
+
+\begin{theorem}[Scalar Line Integral Calculation]
+\boxnumber{6.4}
+\label{thm-6-4}
+Let $f$ be a continuous function with a domain that includes the smooth curve \emph{C} with parameterization $\mathbf{\text{r}}(t)=\langle x(t),y(t),z(t)\rangle ,a\le t\le b.$ Then
+
+\[
+\int _{C}f(x,y,z)ds=\int _{a}^{b}f(\mathbf{\text{r}}(t))\sqrt{{(x'(t))}^{2}+{(y'(t))}^{2}+{(z'(t))}^{2}}dt.
+\]
+
+Similarly,
+
+\[
+\int _{C}f(x,y)ds=\int _{a}^{b}f(\mathbf{\text{r}}(t))\sqrt{{(x'(t))}^{2}+{(y'(t))}^{2}}dt
+\]
+
+if \emph{C} is a planar curve and $f$ is a function of two variables.
+\end{theorem}
+
+Note that a consequence of this theorem is the equation $ds=\| \mathbf{r'}(t)\| dt.$ In other words, the change in arc length can be viewed as a change in the \emph{t} domain, scaled by the magnitude of vector $\mathbf{r'}(t).$
+
+\begin{example}[Evaluating a Line Integral]
+\boxnumber{6.15}
+\label{ex-6-15}
+Find the value of integral $\int _{C}(x^{2}+y^{2}+z)ds,$ where $C$ is part of the helix parameterized by $\mathbf{\text{r}}(t)=\langle \cos \, t,\sin \, t,t\rangle ,$ $0\le t\le 2\pi .$
+\begin{solution}
+To compute a scalar line integral, we start by converting the variable of integration from arc length \emph{s} to \emph{t}. Then, we can use \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793952322}{Equation 6.8} to compute the integral with respect to \emph{t}. Note that $f(\mathbf{\text{r}}(t))={\cos }^{2}t+{\sin }^{2}t+t=1+t$ and
+
+\[
+\begin{array}{rl} \sqrt{{(x'(t))}^{2}+{(y'(t))}^{2}+{(z'(t))}^{2}} & =\sqrt{{(-\sin (t))}^{2}+{\cos }^{2}(t)+1} \\ & =\sqrt{2}. \end{array}
+\]
+
+Therefore,
+
+\[
+\int _{C}(x^{2}+y^{2}+z)ds=\int _{0}^{2\pi}(1+t)\sqrt{2}dt.
+\]
+
+Notice that \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793952322}{Equation 6.8} translated the original difficult line integral into a manageable single-variable integral. Since
+
+\[
+\begin{array}{rl} \int _{0}^{2\pi}(1+t)\sqrt{2}dt & ={\left[ \sqrt{2}t+\dfrac{\sqrt{2}t^{2}}{2} \right] }_{0}^{2\pi} \\ & =2\sqrt{2}\pi +2\sqrt{2}\pi ^{2}, \end{array}
+\]
+
+we have
+
+\[
+\int _{C}(x^{2}+y^{2}+z)ds=2\sqrt{2}\pi +2\sqrt{2}\pi ^{2}.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.14}
+\label{cp-6-14}
+Evaluate $\int _{C}(x^{2}+y^{2}+z)ds,$ where \emph{C} is the curve with parameterization $\mathbf{r}(t)=\langle \sin (3t),\cos (3t)\text{,t}\rangle ,0\le t\le 2\pi.$
+\begin{solution}
+$2\sqrt{10}\pi+2\sqrt{10}\pi^{2}$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Independence of Parameterization]
+\boxnumber{6.16}
+\label{ex-6-16}
+Find the value of integral $\int _{C}(x^{2}+y^{2}+z)ds,$ where $C$ is part of the helix parameterized by $\mathbf{\text{r}}(t)=\langle \cos (2t),\sin (2t),2t\rangle ,0\le t\le \pi .$ Notice that this function and curve are the same as in the previous example; the only difference is that the curve has been reparameterized so that time runs twice as fast.
+\begin{solution}
+As with the previous example, we use \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793952322}{Equation 6.8} to compute the integral with respect to \emph{t}. Note that $f(\mathbf{\text{r}}(t))={\cos }^{2}(2t)+{\sin }^{2}(2t)+2t=2t+1$ and
+
+\[
+\begin{array}{cc} \sqrt{{(x'(t))}^{2}+{(y'(t))}^{2}+{(z'(t))}^{2}} & =\sqrt{{({-}\text{2sin}(\text{2}t))}^{2}+{(2\cos (\text{2}t))}^{2}+2^{2}} \\ & \sqrt{4\sin ^{2}(2t)+4\cos ^{2}(2t)+4} \\ & =2\sqrt{2} \end{array}
+\]
+
+so we have
+
+\[
+\begin{array}{rl} \int _{C}(x^{2}+y^{2}+z)ds & =2\sqrt{2}\int _{0}^{\pi}(1+2t)dt \\ & =2\sqrt{2}{[t+t^{2}]}_{0}^{\pi} \\ & =2\sqrt{2}(\pi +\pi ^{2}). \end{array}
+\]
+
+Notice that this agrees with the answer in the previous example. Changing the parameterization did not change the value of the line integral. Scalar line integrals are independent of parameterization, as long as the curve is traversed exactly once by the parameterization.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.15}
+\label{cp-6-15}
+Evaluate line integral $\int _{C}(x^{2}+yz)ds,$ where $C$ is the line with parameterization $\mathbf{\text{r}}(t)=\langle 2t,5t,-t\rangle ,0\le t\le 10.$ Reparameterize \emph{C} with parameterization $\mathbf{\text{s}}(t)=\langle 4t,10t,-2t\rangle ,0\le t\le 5,$ recalculate line integral $\int _{C}(x^{2}+yz)ds,$ and notice that the change of parameterization had no effect on the value of the integral.
+\begin{solution}
+Both line integrals equal $-\frac{1000\sqrt{30}}{3}.$
+\end{solution}
+\end{exercise}
+
+Now that we can evaluate line integrals, we can use them to calculate arc length. If $f(x,y,z)=1,$ then
+
+\[
+\begin{array}{cc} \int _{C}f(x,y,z)ds & =\lim _{n\to \infty}\sum _{i=1}^{n}f(P_{i}^{*}){\Delta}s_{i} \\ & =\lim _{n\to \infty}\sum _{i=1}^{n}{\Delta}s_{i} \\ & =\lim _{n\to \infty}\text{length}(C) \\ & =\text{length}(C). \end{array}
+\]
+
+Therefore, $\int _{C}1ds$ is the arc length of $C.$
+
+\begin{example}[Calculating Arc Length]
+\boxnumber{6.17}
+\label{ex-6-17}
+A wire has a shape that can be modeled with the parameterization $\mathbf{r}(t)=\left\langle \cos \, t,\sin \, t,\frac{2}{3}t^{3/2} \right\rangle ,0\le t\le 4\pi .$ Find the length of the wire.
+\begin{solution}
+The length of the wire is given by $\int _{C}1ds,$ where \emph{C} is the curve with parameterization \textbf{r}. Therefore,
+
+\[
+\begin{array}{rl} \text{The length of the wire} & =\int _{C}1ds \\ & =\int _{0}^{4\pi}\| \mathbf{r'}(t)\| dt \\ & =\int _{0}^{4\pi}\sqrt{{(-\sin \, t)}^{2}+{\cos }^{2}t+t}dt \\ & =\int _{0}^{4\pi}\sqrt{1+t}dt \\ & ={\left[ \dfrac{2{(1+t)}^{3/2}}{3} \right] }_{0}^{4\pi} \\ & =\dfrac{2}{3}({(1+4\pi )}^{3/2}-1). \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.16}
+\label{cp-6-16}
+Find the length of a wire with parameterization $\mathbf{\text{r}}(t)=\langle 3t+1,4-2t,5+2t\rangle ,0\le t\le 4.$
+\begin{solution}
+$4\sqrt{17}$
+\end{solution}
+\end{exercise}

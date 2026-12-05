@@ -1,0 +1,113 @@
+%---
+% chapter: 4
+% section: 1
+% subsection: 4
+% title: Functions of More Than Two Variables
+%---
+% Source: OpenStax Calculus Volume 3, section 4.1, https://openstax.org/books/calculus-volume-3/pages/4-1-functions-of-several-variables
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+So far, we have examined only functions of two variables. However, it is useful to take a brief look at functions of more than two variables. Two such examples are
+
+\[
+f(x,y,z)=x^{2}-2xy+y^{2}+3yz-z^{2}+4x-2y+3x-6\, \text{(a polynomial in three variables)}
+\]
+
+and
+
+\[
+g(x,y,t)=(x^{2}-4xy+y^{2})\sin \, t-(3x+5y)\cos \, t.
+\]
+
+In the first function, $(x,y,z)$ represents a point in space, and the function $f$ maps each point in space to a fourth quantity, such as temperature or wind speed. In the second function, $(x,y)$ can represent a point in the plane, and $t$ can represent time. The function might map a point in the plane to a third quantity (for example, pressure) at a given time $t.$ The method for finding the domain of a function of more than two variables is analogous to the method for functions of one or two variables.
+
+\begin{example}[Domains for Functions of Three Variables]
+\boxnumber{4.6}
+\label{ex-4-6}
+Find the domain of each of the following functions:
+
+\begin{enumerate}[a.]
+\item $f(x,y,z)=\frac{3x-4y+2z}{\sqrt{9-x^{2}-y^{2}-z^{2}}}$
+\item $g(x,y,t)=\frac{\sqrt{2t-4}}{x^{2}-y^{2}}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item For the function $f(x,y,z)=\frac{3x-4y+2z}{\sqrt{9-x^{2}-y^{2}-z^{2}}}$ to be defined (and be a real value), two conditions must hold:
+
+\begin{enumerate}
+\item The denominator cannot be zero.
+\item The radicand cannot be negative.
+\end{enumerate}
+
+Combining these conditions leads to the inequality \newline
+
+\[
+9-x^{2}-y^{2}-z^{2}>0.
+\]
+
+\newline  Moving the variables to the other side and reversing the inequality gives the domain as \newline
+
+\[
+\text{domain}(f)=\{(x,y,z)\in \mathbb{R}^{3}|x^{2}+y^{2}+z^{2}<9\},
+\]
+
+\newline  which describes a ball of radius $3$ centered at the origin. (\emph{Note}: The surface of the ball is not included in this domain.)
+\item For the function $g(x,y,t)=\frac{\sqrt{2t-4}}{x^{2}-y^{2}}$ to be defined (and be a real value), two conditions must hold:
+
+\begin{enumerate}
+\item The radicand cannot be negative.
+\item The denominator cannot be zero.
+\end{enumerate}
+
+Since the radicand cannot be negative, this implies $2t-4\ge 0,$ and therefore that $t\ge 2.$ Since the denominator cannot be zero, $x^{2}-y^{2}\ne 0,$ or $x^{2}\ne y^{2},$ Which can be rewritten as $y\ne {\pm}x$, which are the equations of two lines passing through the origin. Therefore, the domain of $g$ is \newline
+
+\[
+\text{domain}(g)=\{(x,y,t)|y\ne {\pm}x,t\ge 2\}.
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.4}
+\label{cp-4-4}
+Find the domain of the function $h(x,y,t)=(3t-6)\sqrt{y-4x^{2}+4}.$
+\begin{solution}
+$\text{domain}(h)=\{(x,y,t)\in \mathbb{R}^{3}|y\ge 4x^{2}-4\}$
+\end{solution}
+\end{exercise}
+
+Functions of two variables have level curves, which are shown as curves in the $xy\text{-plane.}$ However, when the function has three variables, the curves become surfaces, so we can define level surfaces for functions of three variables.
+
+\begin{definition}
+\boxnumber{}
+Given a function $f(x,y,z)$ and a number $c$ in the range of $f,$ a \textbf{level surface of a function of three variables} is defined to be the set of points satisfying the equation $f(x,y,z)=c.$
+\end{definition}
+
+\begin{example}[Finding a Level Surface]
+\boxnumber{4.7}
+\label{ex-4-7}
+Find the level surface for the function $f(x,y,z)=4x^{2}+9y^{2}-z^{2}$ corresponding to $c=1.$
+\begin{solution}
+The level surface is defined by the equation $4x^{2}+9y^{2}-z^{2}=1.$ This equation describes a hyperboloid of one sheet as shown in the following figure.
+
+\rasterfigure{fig-4-13}{fig-4-13.jpg}{A hyperboloid of one sheet with some of its level surfaces.}{This figure consists of four figures. The first is marked c = 0 and consists of a double cone (that is, two nappes) with their apex at the origin. The second is marked c = 1 and it looks remarkably similar to the first except that there is no apex at which the cones meet: instead, the two nappes are connected. Similarly, the next figure marked c = 2 has the two nappes connect, but this time their connection is larger (that is, the radius of their connection is greater). The final figure marked c = 3 also has the two nappes connect in an even larger fashion.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.5}
+\label{cp-4-5}
+Find an equation of the level surface of the function
+
+\[
+g(x,y,z)=x^{2}+y^{2}+z^{2}-2x+4y-6z
+\]
+
+corresponding to $c=2,$ and describe the surface, if possible.
+\begin{solution}
+${(x-1)}^{2}+{(y+2)}^{2}+{(z-3)}^{2}=16$ describes a sphere of radius $4$ centered at the point $(1,-2,3).$
+\end{solution}
+\end{exercise}

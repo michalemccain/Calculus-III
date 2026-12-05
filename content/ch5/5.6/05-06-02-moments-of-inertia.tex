@@ -1,0 +1,86 @@
+%---
+% chapter: 5
+% section: 6
+% subsection: 2
+% title: Moments of Inertia
+%---
+% Source: OpenStax Calculus Volume 3, section 5.6, https://openstax.org/books/calculus-volume-3/pages/5-6-calculating-centers-of-mass-and-moments-of-inertia
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+For a clear understanding of how to calculate moments of inertia using double integrals, we need to go back to the general definition of moments and centers of mass in Section 6.6 of Volume 1. The moment of inertia of a particle of mass $m$ about an axis is $mr^{2},$ where $r$ is the distance of the particle from the axis. We can see from Figure \ref{fig-5-66} that the moment of inertia of the subrectangle $R_{ij}$ about the $x\text{-axis}$ is ${(y_{ij}^{*})}^{2}\rho (x_{ij}^{*},y_{ij}^{*}){\Delta}A.$ Similarly, the moment of inertia of the subrectangle $R_{ij}$ about the $y\text{-axis}$ is ${(x_{ij}^{*})}^{2}\rho (x_{ij}^{*},y_{ij}^{*}){\Delta}A.$ The moment of inertia is related to the rotation of the mass; specifically, it measures the tendency of the mass to resist a change in rotational motion about an axis.
+
+The moment of inertia $I_{x}$ about the $x\text{-axis}$ for the region $R$ is the limit of the sum of moments of inertia of the regions $R_{ij}$ about the $x\text{-axis}.$ Hence
+
+\[
+I_{x}=\lim _{k,l\to \infty}{\sum _{i=1}^{k}\sum _{j=1}^{l}(y_{ij}^{*})}^{2}m_{ij}=\lim _{k,l\to \infty}{\sum _{i=1}^{k}\sum _{j=1}^{l}(y_{ij}^{*})}^{2}\rho (x_{ij}^{*},y_{ij}^{*}){\Delta}A=\iint _{R}y^{2}\rho (x,y)dA.
+\]
+
+Similarly, the moment of inertia $I_{y}$ about the $y\text{-axis}$ for $R$ is the limit of the sum of moments of inertia of the regions $R_{ij}$ about the $y\text{-axis}.$ Hence
+
+\[
+I_{y}=\lim _{k,l\to \infty}{\sum _{i=1}^{k}\sum _{j=1}^{l}(x_{ij}^{*})}^{2}m_{ij}=\lim _{k,l\to \infty}{\sum _{i=1}^{k}\sum _{j=1}^{l}(x_{ij}^{*})}^{2}\rho (x_{ij}^{*},y_{ij}^{*}){\Delta}A=\iint _{R}x^{2}\rho (x,y)dA.
+\]
+
+Sometimes, we need to find the moment of inertia of an object about the origin, which is known as the polar moment of inertia. We denote this by $I_{0}$ and obtain it by adding the moments of inertia $I_{x}$ and $I_{y}.$ Hence
+
+\[
+I_{0}=I_{x}+I_{y}=\iint _{R}(x^{2}+y^{2})\rho (x,y)dA.
+\]
+
+All these expressions can be written in polar coordinates by substituting $x=r\, \cos \, \theta ,$ $y=r\, \sin \, \theta ,$ and $dA=r\, dr\, d\theta .$ For example, $I_{0}=\iint _{R}r^{2}\rho (r\, \cos \, \theta ,r\, \sin \, \theta )dA.$
+
+\begin{example}[Finding Moments of Inertia for a Triangular Lamina]
+\boxnumber{5.60}
+\label{ex-5-60}
+Use the triangular region $R$ with vertices $(0,0),(2,2),$ and $(2,0)$ and with density $\rho (x,y)=xy$ as in previous examples. Find the moments of inertia.
+\begin{solution}
+Using the expressions established above for the moments of inertia, we have
+
+\[
+\begin{array}{rll} I_{x} & = & \iint _{R}y^{2}\rho (x,y)dA=\int _{x=0}^{x=2}\, \int _{y=0}^{y=x}xy^{3}dy\, dx=\dfrac{8}{3}, \\ I_{y} & = & \iint _{R}x^{2}\rho (x,y)dA=\int _{x=0}^{x=2}\, \int _{y=0}^{y=x}x^{3}y\, dy\, dx=\dfrac{16}{3}, \\ I_{0} & = & \iint _{R}(x^{2}+y^{2})\rho (x,y)dA=\int _{0}^{2}\, \int _{0}^{x}(x^{2}+y^{2})xy\, dy\, dx \\ & = & I_{x}+I_{y}=8. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.38}
+\label{cp-5-38}
+Again use the same region $R$ as above and the density function $\rho (x,y)=\sqrt{xy}.$ Find the moments of inertia.
+\begin{solution}
+$I_{x}=\int _{x=0}^{x=2}\, \int _{y=0}^{y=x}y^{2}\sqrt{xy}\, dy\, dx=\frac{64}{35}$ and $I_{y}=\int _{x=0}^{x=2}\, \int _{y=0}^{y=x}x^{2}\sqrt{xy}\, dy\, dx=\frac{64}{35}.$ Also, $I_{0}=\int _{x=0}^{x=2}\, \int _{y=0}^{y=x}(x^{2}+y^{2})\sqrt{xy}\, dy\, dx=\frac{128}{35}.$
+\end{solution}
+\end{exercise}
+
+As mentioned earlier, the moment of inertia of a particle of mass $m$ about an axis is $mr^{2}$ where $r$ is the distance of the particle from the axis, also known as the \textbf{radius of gyration}.
+
+Hence the radii of gyration with respect to the $x\text{-axis,}$ the $y\text{-axis,}$ and the origin are
+
+\[
+R_{x}=\sqrt{\dfrac{I_{x}}{m}},R_{y}=\sqrt{\dfrac{I_{y}}{m}},\text{and}\, R_{0}=\sqrt{\dfrac{I_{0}}{m}},
+\]
+
+respectively. In each case, the radius of gyration tells us how far (perpendicular distance) from the axis of rotation the entire mass of an object might be concentrated. The moments of an object are useful for finding information on the balance and torque of the object about an axis, but radii of gyration are used to describe the distribution of mass around its centroidal axis. There are many applications in engineering and physics. Sometimes it is necessary to find the radius of gyration, as in the next example.
+
+\begin{example}[Finding the Radius of Gyration for a Triangular Lamina]
+\boxnumber{5.61}
+\label{ex-5-61}
+Consider the same triangular lamina $R$ with vertices $(0,0),(2,2),$ and $(2,0)$ and with density $\rho (x,y)=xy$ as in previous examples. Find the radii of gyration with respect to the $x\text{-axis,}$ the $y\text{-axis,}$ and the origin.
+\begin{solution}
+If we compute the mass of this region we find that $m=2.$ We found the moments of inertia of this lamina in Example \ref{ex-5-58}. From these data, the radii of gyration with respect to the $x\text{-axis,}$ $y\text{-axis,}$ and the origin are, respectively,
+
+\[
+\begin{array}{rll} R_{x} & = & \sqrt{\dfrac{I_{x}}{m}}=\sqrt{\dfrac{8/3}{2}}=\sqrt{\dfrac{8}{6}}=\dfrac{2\sqrt{3}}{3}, \\ R_{y} & = & \sqrt{\dfrac{I_{y}}{m}}=\sqrt{\dfrac{16/3}{2}}=\sqrt{\dfrac{8}{3}}=\dfrac{2\sqrt{6}}{3}, \\ R_{0} & = & \sqrt{\dfrac{I_{0}}{m}}=\sqrt{\dfrac{8}{2}}=\sqrt{4}=2. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.39}
+\label{cp-5-39}
+Use the same region $R$ from Example \ref{ex-5-61} and the density function $\rho (x,y)=\sqrt{xy}.$ Find the radii of gyration with respect to the $x\text{-axis,}$ the $y\text{-axis,}$ and the origin.
+\begin{solution}
+$R_{x}=\frac{6\sqrt{35}}{35},$ $R_{y}=\frac{6\sqrt{35}}{35},$ and $R_{0}=\frac{6\sqrt{70}}{35}.$
+\end{solution}
+\end{exercise}

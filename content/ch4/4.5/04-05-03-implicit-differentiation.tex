@@ -1,0 +1,119 @@
+%---
+% chapter: 4
+% section: 5
+% subsection: 3
+% title: Implicit Differentiation
+%---
+% Source: OpenStax Calculus Volume 3, section 4.5, https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Recall from \href{https://openstax.org/books/calculus-volume-3/pages/../../calculus-volume-1/pages/3-8-implicit-differentiation}{Implicit Differentiation} that implicit differentiation provides a method for finding $dy/dx$ when $y$ is defined implicitly as a function of $x.$ The method involves differentiating both sides of the equation defining the function with respect to $x,$ then solving for $dy/dx.$ Partial derivatives provide an alternative to this method.
+
+Consider the ellipse defined by the equation $x^{2}+3y^{2}+4y-4=0$ as follows.
+
+\rasterfigure{fig-4-37}{fig-4-37.jpg}{Graph of the ellipse defined by $x^{2}+3y^{2}+4y-4=0.$}{An ellipse with center near (0, –0.7), major axis horizontal and of length roughly 4.5, and minor axis of length roughly 3.}
+
+This equation implicitly defines $y$ as a function of $x.$ As such, we can find the derivative $dy/dx$ using the method of implicit differentiation:
+
+\[
+\begin{array}{rll} \dfrac{d}{dx}(x^{2}+3y^{2}+4y-4) & = & \dfrac{d}{dx}(0) \\ 2x+6y\dfrac{dy}{dx}+4\dfrac{dy}{dx} & = & 0 \\ (6y+4)\dfrac{dy}{dx} & = & -2x \\ \dfrac{dy}{dx} & = & -\dfrac{x}{3y+2}. \end{array}
+\]
+
+We can also define a function $z=f(x,y)$ by using the left-hand side of the equation defining the ellipse. Then $f(x,y)=x^{2}+3y^{2}+4y-4.$ The ellipse $x^{2}+3y^{2}+4y-4=0$ can then be described by the equation $f(x,y)=0.$ Using this function and the following theorem gives us an alternative approach to calculating $dy/dx.$
+
+\begin{theorem}[Implicit Differentiation of a Function of Two or More Variables]
+\boxnumber{4.11}
+\label{thm-4-11}
+Suppose the function $z=f(x,y)$ defines $y$ implicitly as a function $y=g(x)$ of $x$ via the equation $f(x,y)=0.$ Then
+
+\[
+\dfrac{dy}{dx}=-\dfrac{\partial f/\partial x}{\partial f/\partial y}
+\]
+
+provided $f_{y}(x,y)\ne 0.$
+
+If the equation $f(x,y,z)=0$ defines $z$ implicitly as a differentiable function of $x\, \text{and}\, y,$ then
+
+\[
+\dfrac{\partial z}{\partial x}=-\dfrac{\partial f/\partial x}{\partial f/\partial z}\quad \text{and}\quad \dfrac{\partial z}{\partial y}=-\dfrac{\partial f/\partial y}{\partial f/\partial z}
+\]
+
+as long as $f_{z}(x,y,z)\ne 0.$
+\end{theorem}
+
+\href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167793547437}{Equation 4.34} is a direct consequence of \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167793501898}{Equation 4.31}. In particular, if we assume that $y$ is defined implicitly as a function of $x$ via the equation $f(x,y)=0,$ we can apply the chain rule to find $dy/dx:$
+
+\[
+\begin{array}{rll} \dfrac{d}{dx}f(x,y) & = & \dfrac{d}{dx}(0) \\ \dfrac{\partial f}{\partial x}\cdot \dfrac{dx}{dx}+\dfrac{\partial f}{\partial y}\cdot \dfrac{dy}{dx} & = & 0 \\ \dfrac{\partial f}{\partial x}+\dfrac{\partial f}{\partial y}\cdot \dfrac{dy}{dx} & = & 0. \end{array}
+\]
+
+Solving this equation for $dy/dx$ gives \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167793547437}{Equation 4.34}. \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167794214311}{Equation 4.35} can be derived in a similar fashion.
+
+Let’s now return to the problem that we started before the previous theorem. Using Implicit Differentiation of a Function of Two or More \ref{thm-4-11} and the function $f(x,y)=x^{2}+3y^{2}+4y-4,$ we obtain
+
+\[
+\begin{array}{l} \dfrac{\partial f}{\partial x}=2x \\ \dfrac{\partial f}{\partial y}=6y+4. \end{array}
+\]
+
+Then \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167793547437}{Equation 4.34} gives
+
+\[
+\dfrac{dy}{dx}=-\dfrac{\partial f/\partial x}{\partial f/\partial y}=-\dfrac{2x}{6y+4}=-\dfrac{x}{3y+2},
+\]
+
+which is the same result obtained by the earlier use of implicit differentiation.
+
+\begin{example}[Implicit Differentiation by Partial Derivatives]
+\boxnumber{4.30}
+\label{ex-4-30}
+\begin{enumerate}[a.]
+\item Calculate $dy/dx$ if $y$ is defined implicitly as a function of $x$ via the equation $3x^{2}-2xy+y^{2}+4x-6y-11=0.$ What is the equation of the tangent line to the graph of this curve at point $(2,1)?$
+\item Calculate $\partial z/\partial x$ and $\partial z/\partial y,$ given $x^{2}e^{y}-yze^{x}=0.$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Set $f(x,y)=3x^{2}-2xy+y^{2}+4x-6y-11=0,$ then calculate $f_{x}$ and $f_{y}:$ $\begin{array}{l} f_{x}=6x-2y+4 \\ f_{y}=-2x+2y-6. \end{array}$ \newline  The derivative is given by \newline
+
+\[
+\dfrac{dy}{dx}=-\dfrac{\partial f/\partial x}{\partial f/\partial y}=-\dfrac{6x-2y+4}{-2x+2y-6}=\dfrac{3x-y+2}{x-y+3}.
+\]
+
+\newline  The slope of the tangent line at point $(2,1)$ is given by \newline
+
+\[
+{\dfrac{dy}{dx}|}_{(x,y)=(2,1)}=\dfrac{3(2)-1+2}{2-1+3}=\dfrac{7}{4}.
+\]
+
+\newline  To find an equation of the tangent line, we use the point-slope form (Figure \ref{fig-4-38}): \newline
+
+\[
+\begin{array}{rll} y-y_{0} & = & m(x-x_{0}) \\ y-1 & = & \dfrac{7}{4}(x-2) \\ y & = & \dfrac{7}{4}x-\dfrac{7}{2}+1 \\ y & = & \dfrac{7}{4}x-\dfrac{5}{2}. \end{array}
+\]
+
+\newline
+
+\rasterfigure{fig-4-38}{fig-4-38.jpg}{Graph of the rotated ellipse defined by $3x^{2}-2xy+y^{2}+4x-6y-11=0.$}{A rotated ellipse with equation 3x2 – 2xy + y2 + 4x – 6y – 11 = 0 and with tangent at (2, 1). The equation for the tangent is given by y = 7/4 x – 5/2. The ellipse’s major axis is parallel to the tangent line.}
+\item We have $f(x,y,z)=x^{2}e^{y}-yze^{x}.$ Therefore, \newline
+
+\[
+\begin{array}{l} \dfrac{\partial f}{\partial x}=2xe^{y}-yze^{x} \\ \dfrac{\partial f}{\partial y}=x^{2}e^{y}-ze^{x} \\ \dfrac{\partial f}{\partial z}=-ye^{x}. \end{array}
+\]
+
+\newline  Using \href{https://openstax.org/books/calculus-volume-3/pages/4-5-the-chain-rule#fs-id1167794214311}{Equation 4.35}, \newline
+
+\[
+\begin{array}{ccccccc} \begin{array}{cc} \dfrac{\partial z}{\partial x} & =-\dfrac{\partial f/\partial x}{\partial f/\partial z} \\ & =-\dfrac{2xe^{y}-yze^{x}}{-ye^{x}} \\ & =\dfrac{2xe^{y}-yze^{x}}{ye^{x}} \end{array} & & & \text{and} & & & \begin{array}{cc} \dfrac{\partial z}{\partial y} & =-\dfrac{\partial f/\partial y}{\partial f/\partial z} \\ & =-\dfrac{x^{2}e^{y}-ze^{x}}{-ye^{x}} \\ & =\dfrac{x^{2}e^{y}-ze^{x}}{ye^{x}}. \end{array} \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.27}
+\label{cp-4-27}
+Find $dy/dx$ if $y$ is defined implicitly as a function of $x$ by the equation $x^{2}+xy-y^{2}+7x-3y-26=0.$ What is the equation of the tangent line to the graph of this curve at point $(3,-2)?$
+\begin{solution}
+$\frac{dy}{dx}={\frac{2x+y+7}{2y-x+3}|}_{(3,-2)}=\frac{2(3)+(-2)+7}{2(-2)-(3)+3}=-\frac{11}{4}$ \newline Equation of the tangent line: $y=-\frac{11}{4}x+\frac{25}{4}$
+\end{solution}
+\end{exercise}

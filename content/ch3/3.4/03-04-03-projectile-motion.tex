@@ -1,0 +1,171 @@
+%---
+% chapter: 3
+% section: 4
+% subsection: 3
+% title: Projectile Motion
+%---
+% Source: OpenStax Calculus Volume 3, section 3.4, https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Now let’s look at an application of vector functions. In particular, let’s consider the effect of gravity on the motion of an object as it travels through the air, and how it determines the resulting trajectory of that object. In the following, we ignore the effect of air resistance. This situation, with an object moving with an initial velocity but with no forces acting on it other than gravity, is known as \textbf{projectile motion}. It describes the motion of objects from golf balls to baseballs, and from arrows to cannonballs.
+
+First we need to choose a coordinate system. If we are standing at the origin of this coordinate system, then we choose the positive \emph{y}-axis to be up, the negative \emph{y-}axis to be down, and the positive \emph{x-}axis to be forward (i.e., away from the thrower of the object). The effect of gravity is in a downward direction, so Newton’s second law tells us that the force on the object resulting from gravity is equal to the mass of the object times the acceleration resulting from to gravity, or $F_{g}=mg,$ where $F_{g}$ represents the force from gravity and \emph{g} represents the acceleration resulting from gravity at Earth’s surface. The value of \emph{g} in the English system of measurement is approximately 32 ft/sec$^{\text{2}}$ and it is approximately 9.8 m/sec$^{\text{2}}$ in the metric system. This is the only force acting on the object. Since gravity acts in a downward direction, we can write the force resulting from gravity in the form $F_{g}=-mg\, \mathbf{\text{j}},$ as shown in the following figure.
+
+\rasterfigure{fig-3-15}{fig-3-15.jpg}{An object is falling under the influence of gravity.}{This figure is a ball falling in a vertical path. The ball is at the top at the initial position. From the ball a vector is drawn vertically downward labeled “acceleration”. The vertical line is labeled “distance”. At the bottom of the line it is labeled “final position”. There is also grass at the bottom of the figure.}
+
+Visit this \href{http://www.openstax.org/l/20_projectile}{website} for a video showing projectile motion.
+
+Newton’s second law also tells us that $F=m\, \mathbf{\text{a}},$ where \textbf{a} represents the acceleration vector of the object. This force must be equal to the force of gravity at all times, so we therefore know that
+
+\[
+\begin{array}{rll} F & = & F_{g} \\ m\, \mathbf{\text{a}} & = & -mg\, \mathbf{\text{j}} \\ \mathbf{\text{a}} & = & -g\, \mathbf{\text{j}}. \end{array}
+\]
+
+Now we use the fact that the acceleration vector is the first derivative of the velocity vector. Therefore, we can rewrite the last equation in the form
+
+\[
+\mathbf{v'}(t)=-g\, \mathbf{\text{j}}.
+\]
+
+By taking the antiderivative of each side of this equation we obtain
+
+\[
+\begin{array}{rl} \mathbf{\text{v}}(t) & =\int -g\, \mathbf{\text{j}}dt \\ & =-gt\, \mathbf{\text{j}}+\mathbf{\text{C}}_{1} \end{array}
+\]
+
+for some constant vector $\mathbf{\text{C}}_{1}.$ To determine the value of this vector, we can use the velocity of the object at a fixed time, say at time $t=0.$ We call this velocity the \emph{initial velocity}: $\mathbf{\text{v}}(0)=\mathbf{\text{v}}_{0}.$ Therefore, $\mathbf{\text{v}}(0)=-g(0)\, \mathbf{\text{j}}+\mathbf{\text{C}}_{1}=\mathbf{\text{v}}_{0}$ and $\mathbf{\text{C}}_{1}=\mathbf{\text{v}}_{0}.$ This gives the velocity vector as $\mathbf{\text{v}}(t)=-gt\, \mathbf{\text{j}}+\mathbf{\text{v}}_{0}.$
+
+Next we use the fact that velocity $\mathbf{\text{v}}(t)$ is the derivative of position $\mathbf{\text{s}}(t).$ This gives the equation
+
+\[
+\mathbf{s'}(t)=-gt\, \mathbf{\text{j}}+\mathbf{\text{v}}_{0}.
+\]
+
+Taking the antiderivative of both sides of this equation leads to
+
+\[
+\begin{array}{rl} \mathbf{\text{s}}(t) & =\int -gt\, \mathbf{\text{j}}+\mathbf{\text{v}}_{0}dt \\ & =-\dfrac{1}{2}gt^{2}\mathbf{\text{j}}+\mathbf{\text{v}}_{0}t+\mathbf{\text{C}}_{2}, \end{array}
+\]
+
+with another unknown constant vector $\mathbf{\text{C}}_{2}.$ To determine the value of $\mathbf{\text{C}}_{2},$ we can use the position of the object at a given time, say at time $t=0.$ We call this position the \emph{initial position}: $\mathbf{\text{s}}(0)=\mathbf{\text{s}}_{0}.$ Therefore, $\mathbf{\text{s}}(0)=-(1/2)g{(0)}^{2}\mathbf{\text{j}}+\mathbf{\text{v}}_{0}(0)+\mathbf{\text{C}}_{2}=\mathbf{\text{s}}_{0}$ and $\mathbf{\text{C}}_{2}=\mathbf{\text{s}}_{0}.$ This gives the position of the object at any time as
+
+\[
+\mathbf{\text{s}}(t)=-\dfrac{1}{2}gt^{2}\mathbf{\text{j}}+\mathbf{\text{v}}_{0}t+\mathbf{\text{s}}_{0}.
+\]
+
+Let’s take a closer look at the initial velocity and initial position. In particular, suppose the object is thrown upward from the origin at an angle $\theta$ to the horizontal, with initial speed $v_{0}.$ How can we modify the previous result to reflect this scenario? First, we can assume it is thrown from the origin. If not, then we can move the origin to the point from where it is thrown. Therefore, $\mathbf{\text{s}}_{0}=\mathbf{0},$ as shown in the following figure.
+
+\rasterfigure{fig-3-16}{fig-3-16.jpg}{Projectile motion when the object is thrown upward at an angle $\theta .$ The horizontal motion is at constant velocity and the vertical motion is at constant acceleration.}{This figure has an upside down parabolic curve representing projectile motion. The figure is labeled “constant horizontal velocity; constant vertical acceleration”. The curve is in the first quadrant beginning and ending on the x-axis. The height of the curve is labeled “H”. The distance on the x-axis is labeled “R”. Angle theta represents the direction of the projectile at the origin. Five points are labeled on the graph with vectors. The vectors are labeled “v” with subscripts representing directions.}
+
+We can rewrite the initial velocity vector in the form $\mathbf{\text{v}}_{0}=v_{0}\cos \, \theta \, \mathbf{\text{i}}+v_{0}\sin \, \theta \, \mathbf{\text{j}}.$ Then the equation for the position function $\mathbf{\text{s}}(t)$ becomes
+
+\[
+\begin{array}{rl} \mathbf{\text{s}}(t) & =-\dfrac{1}{2}gt^{2}\, \mathbf{\text{j}}+v_{0}t\, \cos \, \theta \, \mathbf{\text{i}}+v_{0}t\, \sin \, \theta \, \mathbf{\text{j}} \\ & =v_{0}t\, \cos \, \theta \, \mathbf{\text{i}}+v_{0}t\, \sin \, \theta \, \mathbf{\text{j}}-\dfrac{1}{2}gt^{2}\, \mathbf{\text{j}} \\ & =v_{0}t\, \cos \, \theta \, \mathbf{\text{i}}+\left( v_{0}t\, \sin \, \theta \, -\dfrac{1}{2}gt^{2} \right) \, \mathbf{\text{j}}. \end{array}
+\]
+
+The coefficient of \textbf{i} represents the horizontal component of $\mathbf{\text{s}}(t)$ and is the horizontal distance of the object from the origin at time \emph{t.} The maximum value of the horizontal distance (measured at the same initial and final altitude) is called the range \emph{R}. The coefficient of \textbf{j} represents the vertical component of $\mathbf{\text{s}}(t)$ and is the altitude of the object at time \emph{t.} The maximum value of the vertical distance is the height \emph{H}.
+
+\begin{example}[Motion of a Cannonball]
+\boxnumber{3.16}
+\label{ex-3-16}
+During an Independence Day celebration, a cannonball is fired from a cannon on a cliff toward the water. The cannon is aimed at an angle of 30° above horizontal and the initial speed of the cannonball is $600\, \text{ft/sec}.$ The cliff is 100 ft above the water (Figure \ref{fig-3-17}).
+
+\begin{enumerate}[a.]
+\item Find the maximum height of the cannonball.
+\item How long will it take for the cannonball to splash into the sea?
+\item How far out to sea will the cannonball hit the water? \newline
+
+\rasterfigure{fig-3-17}{fig-3-17.jpg}{The flight of a cannonball (ignoring air resistance) is projectile motion.}{This figure has a cannon at the edge of a cliff aimed upwards. There is a cannonball coming out of the cannon. The path of the cannonball is an upside down parabola represented with a broken line. The maximum height is labeled with “?”. The height of the cliff is 100 feet.}
+\end{enumerate}
+\begin{solution}
+We use the equation
+
+\[
+\mathbf{\text{s}}(t)=v_{0}t\, \cos \, \theta \, \mathbf{\text{i}}+\left( v_{0}t\, \sin \, \theta -\dfrac{1}{2}gt^{2} \right) \, \mathbf{\text{j}}
+\]
+
+with $\theta =30\text{°},$ $g=32{\, \text{ft/sec}}^{2},$ and $v_{0}=600$ ft/sec. Then the position equation becomes
+
+\[
+\begin{array}{rl} \mathbf{\text{s}}(t) & =600t(\cos \, 30)\, \mathbf{\text{i}}+\left( 600t\, \sin \, 30-\dfrac{1}{2}(32)t^{2} \right) \, \mathbf{\text{j}} \\ & =300t\sqrt{3}\mathbf{\text{i}}+(300t-16t^{2})\, \mathbf{\text{j}}. \end{array}
+\]
+
+\begin{enumerate}[a.]
+\item The cannonball reaches its maximum height when the vertical component of its velocity is zero, because the cannonball is neither rising nor falling at that point. The velocity vector is \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{v}}(t) & =\mathbf{s'}(t) \\ & =300\sqrt{3}\mathbf{\text{i}}+(300-32t)\, \mathbf{\text{j}}. \end{array}
+\]
+
+\newline  Therefore, the vertical component of velocity is given by the expression $300-32t.$ Setting this expression equal to zero and solving for \emph{t} gives $t=9.375$ sec. The height of the cannonball at this time is given by the vertical component of the position vector, evaluated at $t=9.375.$ \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{s}}(9.375) & =300(9.375)\sqrt{3}\mathbf{\text{i}}+(300(9.375)-16{(9.375)}^{2})\, \mathbf{\text{j}} \\ & =4871.39\mathbf{\text{i}}+1406.25\mathbf{\text{j}} \end{array}
+\]
+
+\newline  Therefore, the maximum height of the cannonball is 1406.39 ft above the cannon, or 1506.39 ft above sea level.
+\item When the cannonball lands in the water, it is 100 ft below the cannon. Therefore, the vertical component of the position vector is equal to $-100.$ Setting the vertical component of $\mathbf{\text{s}}(t)$ equal to $-100$ and solving, we obtain \newline
+
+\[
+\begin{array}{rll} 300t-16t^{2} & = & -100 \\ 16t^{2}-300t-100 & = & 0 \\ 4t^{2}-75t-25 & = & 0 \\ t & = & \dfrac{75\pm \sqrt{{(-75)}^{2}-4(4)(-25)}}{2(4)} \\ & = & \dfrac{75\pm \sqrt{6025}}{8} \\ & = & \dfrac{75\pm 5\sqrt{241}}{8}. \end{array}
+\]
+
+\newline  The positive value of \emph{t} that solves this equation is approximately 19.08. Therefore, the cannonball hits the water after approximately 19.08 sec.
+\item To find the distance out to sea, we simply substitute the answer from part (b) into $\mathbf{\text{s}}(t):$ \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{s}}(19.08) & =300(19.08)\sqrt{3}\mathbf{\text{i}}+(300(19.08)-16{(19.08)}^{2})\, \mathbf{\text{j}} \\ & =9914.26\, \mathbf{\text{i}}-100.7424\, \mathbf{\text{j}}. \end{array}
+\]
+
+\newline  Therefore, the ball hits the water about 9914.26 ft away from the base of the cliff. Notice that the vertical component of the position vector is very close to $-100,$ which tells us that the ball just hit the water. Note that 9914.26 feet is not the true range of the cannon since the cannonball lands in the ocean at a location below the cannon. The range of the cannon would be determined by finding how far out the cannonball is when its height is 100 ft above the water (the same as the altitude of the cannon).
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.16}
+\label{cp-3-16}
+An archer fires an arrow at an angle of 40° above the horizontal with an initial speed of 98 m/sec. The height of the archer is 171.5 cm. Find the horizontal distance the arrow travels before it hits the ground.
+\begin{solution}
+967.15 m
+\end{solution}
+\end{exercise}
+
+One final question remains: In general, what is the maximum distance a projectile can travel, given its initial speed? To determine this distance, we assume the projectile is fired from ground level and we wish it to return to ground level. In other words, we want to determine an equation for the range. In this case, the equation of projectile motion is
+
+\[
+\mathbf{\text{s}}(t)=v_{0}t\, \cos \, \theta \, \mathbf{\text{i}}+\left( v_{0}t\, \sin \, \theta -\dfrac{1}{2}gt^{2} \right) \, \mathbf{\text{j}}.
+\]
+
+Setting the second component equal to zero and solving for \emph{t} yields
+
+\[
+\begin{array}{rll} v_{0}t\, \sin \, \theta -\dfrac{1}{2}gt^{2} & = & 0 \\ t\left( v_{0}\sin \, \theta -\dfrac{1}{2}gt \right) & = & 0. \end{array}
+\]
+
+Therefore, either $t=0$ or $t=\frac{2v_{0}\sin \, \theta}{g}.$ We are interested in the second value of \emph{t}, so we substitute this into $\mathbf{\text{s}}(t),$ which gives
+
+\[
+\begin{array}{rl} \mathbf{\text{s}}\left( \dfrac{2v_{0}\sin \, \theta}{g} \right) & =v_{0}\left( \dfrac{2v_{0}\sin \, \theta}{g} \right) \cos \, \theta \, \mathbf{\text{i}}+\left( v_{0}\left( \dfrac{2v_{0}\sin \, \theta}{g} \right) \sin \, \theta -\dfrac{1}{2}g{\left( \dfrac{2v_{0}\sin \, \theta}{g} \right) }^{2} \right) \, \mathbf{\text{j}} \\ & =\left( \dfrac{2v_{0}^{2}\sin \, \theta \, \cos \, \theta}{g} \right) \, \mathbf{\text{i}} \\ & =\dfrac{v_{0}^{2}\sin \, 2\theta}{g}\mathbf{\text{i}}. \end{array}
+\]
+
+Thus, the expression for the range of a projectile fired at an angle $\theta$ is
+
+\[
+R=\dfrac{v_{0}^{2}\sin \, 2\theta}{g}\mathbf{\text{i}}.
+\]
+
+The only variable in this expression is $\theta .$ To maximize the distance traveled, take the derivative of the coefficient of \textbf{i} with respect to $\theta$ and set it equal to zero:
+
+\[
+\begin{array}{rll} \dfrac{d}{d\theta}\left( \dfrac{v_{0}^{2}\sin \, 2\theta}{g} \right) & = & 0 \\ \dfrac{2v_{0}^{2}\cos \, 2\theta}{g} & = & 0 \\ \theta & = & 45\text{°}. \end{array}
+\]
+
+This value of $\theta$ is the smallest positive value that makes the derivative equal to zero. Therefore, in the absence of air resistance, the best angle to fire a projectile (to maximize the range) is at a $45\text{°}$ angle. The distance it travels is given by
+
+\[
+\mathbf{\text{s}}\left( \dfrac{2v_{0}\sin \, 45}{g} \right) =\dfrac{v_{0}^{2}\sin \, 90}{g}\mathbf{\text{i}}=\dfrac{v_{0}^{2}}{g}\mathbf{\text{j}}.
+\]
+
+Therefore, the range for an angle of $45\text{°}$ is $v_{0}^{2}/g.$

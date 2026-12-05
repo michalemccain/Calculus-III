@@ -1,0 +1,467 @@
+{
+  "figures": [
+    "5.71",
+    "5.72",
+    "5.73",
+    "5.74",
+    "5.75",
+    "5.76",
+    "5.77",
+    "5.78",
+    "5.79",
+    "5.80",
+    "5.81",
+    "5.82",
+    "5.83"
+  ],
+  "definitions": 3,
+  "rules": [],
+  "theorems": [
+    "5.14",
+    "5.15"
+  ],
+  "examples": [
+    {
+      "number": "5.65",
+      "title": "Determining How the Transformation Works",
+      "has_solution": true
+    },
+    {
+      "number": "5.66",
+      "title": "Finding the Image under $T$",
+      "has_solution": true
+    },
+    {
+      "number": "5.67",
+      "title": "Finding the Jacobian",
+      "has_solution": true
+    },
+    {
+      "number": "5.68",
+      "title": "Finding the Jacobian",
+      "has_solution": true
+    },
+    {
+      "number": "5.69",
+      "title": "Changing Variables from Rectangular to Polar Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.70",
+      "title": "Changing Variables",
+      "has_solution": true
+    },
+    {
+      "number": "5.71",
+      "title": "Evaluating an Integral",
+      "has_solution": true
+    },
+    {
+      "number": "5.72",
+      "title": "Obtaining Formulas in Triple Integrals for Cylindrical and Spherical Coordinates",
+      "has_solution": true
+    },
+    {
+      "number": "5.73",
+      "title": "Evaluating a Triple Integral with a Change of Variables",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "5.43",
+    "5.44",
+    "5.45",
+    "5.46",
+    "5.47",
+    "5.48"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "356",
+    "357",
+    "358",
+    "359",
+    "360",
+    "361",
+    "362",
+    "363",
+    "364",
+    "365",
+    "366",
+    "367",
+    "368",
+    "369",
+    "370",
+    "371",
+    "372",
+    "373",
+    "374",
+    "375",
+    "376",
+    "377",
+    "378",
+    "379",
+    "380",
+    "381",
+    "382",
+    "383",
+    "384",
+    "385",
+    "386",
+    "387",
+    "388",
+    "389",
+    "390",
+    "391",
+    "392",
+    "393",
+    "394",
+    "395",
+    "396",
+    "397",
+    "398",
+    "399",
+    "400",
+    "401",
+    "402",
+    "403",
+    "404",
+    "405",
+    "406",
+    "407",
+    "408",
+    "409",
+    "410",
+    "411",
+    "412",
+    "413",
+    "414",
+    "415"
+  ],
+  "exercises_with_answer": [
+    "357",
+    "359",
+    "361",
+    "363",
+    "365",
+    "367",
+    "369",
+    "371",
+    "373",
+    "375",
+    "377",
+    "379",
+    "381",
+    "383",
+    "385",
+    "387",
+    "389",
+    "391",
+    "393",
+    "395",
+    "397",
+    "399",
+    "403",
+    "405",
+    "409",
+    "411",
+    "413",
+    "415"
+  ],
+  "exercises_without_answer": [
+    "356",
+    "358",
+    "360",
+    "362",
+    "364",
+    "366",
+    "368",
+    "370",
+    "372",
+    "374",
+    "376",
+    "378",
+    "380",
+    "382",
+    "384",
+    "386",
+    "388",
+    "390",
+    "392",
+    "394",
+    "396",
+    "398",
+    "400",
+    "401",
+    "402",
+    "404",
+    "406",
+    "407",
+    "408",
+    "410",
+    "412",
+    "414"
+  ],
+  "equations": 46,
+  "inline_math": 758,
+  "images_unnumbered": [
+    "image-5-7-1.jpg",
+    "image-5-7-2.jpg",
+    "image-5-7-3.jpg",
+    "image-5-7-4.jpg",
+    "image-5-7-5.jpg",
+    "image-5-7-6.jpg",
+    "image-5-7-7.jpg",
+    "image-5-7-8.jpg",
+    "image-5-7-9.jpg",
+    "image-5-7-10.jpg",
+    "image-5-7-11.jpg",
+    "image-5-7-12.jpg",
+    "image-5-7-13.jpg",
+    "image-5-7-14.jpg",
+    "image-5-7-15.jpg"
+  ],
+  "warnings": [
+    "unhandled note 'Problem-Solving Strategy'",
+    "unhandled block <h4 title ['os-subtitle']>",
+    "unhandled block <table None ['unnumbered']>",
+    "unhandled block <thead None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <th None []>",
+    "unhandled block <th None []>",
+    "unhandled block <th None []>",
+    "unhandled block <tbody None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <tr None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>",
+    "unhandled block <td None []>"
+  ],
+  "subsections": [
+    "Planar Transformations",
+    "Jacobians",
+    "Change of Variables for Double Integrals",
+    "Change of Variables for Triple Integrals"
+  ],
+  "images": [
+    {
+      "file": "fig-5-71.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/25a62194fa21ca8182693b16eb13898b51593505",
+      "alt": "On the left-hand side of this figure, there is a region G with point (u, v) given in the Cartesian u v-plane. Then there is an arrow from this graph to the right-hand side of the figure marked with x = g(u, v) and y = h(u, v). On the right-hand side of this figure there is a region R with point (x, y) given in the Cartesian xy- plane.",
+      "openstax_width": "715",
+      "openstax_height": "273"
+    },
+    {
+      "file": "fig-5-72.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3db9f09e03729282816dc0697a1efa555fbb05fc",
+      "alt": "On the left-hand side of this figure, there is a rectangle G with a marked subrectangle given in the first quadrant of the Cartesian r theta-plane. Then there is an arrow from this graph to the right-hand side of the figure marked with x = r cos theta and y = r sin theta. On the right-hand side of this figure there is a quarter circle R with a marked subannulus (analogous to the rectangle in the other graph) given in the Cartesian x y-plane.",
+      "openstax_width": "715",
+      "openstax_height": "276"
+    },
+    {
+      "file": "fig-5-73.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bec5cdd0c48137c8bfad331ed1d3406489541602",
+      "alt": "On the left-hand side of this figure, there is a triangular region given in the Cartesian uv-plane with boundaries A, B, and C represented by the v axis, the line u = v, and the line v = 1, respectively. Then there is an arrow from this graph to the right-hand side of the figure marked with x = u squared minus v squared and y = u v. On the right-hand side of this figure there is a complex region given in the Cartesian x y-plane with boundaries A’, B’, and C’ given by the x axis, y axis, and a line curving from (negative 1, 0) through (0, 1), namely x = y squared minus 1, respectively.",
+      "openstax_width": "899",
+      "openstax_height": "348"
+    },
+    {
+      "file": "fig-5-74.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/93bfa86f97f162751eed80863df1c5fd053c02bb",
+      "alt": "On the left-hand side of this figure, there is a region S with lower right corner point (u sub 0, v sub 0), height Delta v, and length Delta u given in the Cartesian u v-plane. Then there is an arrow from this graph to the right-hand side of the figure marked with T. On the right-hand side of this figure there is a region R with point (x sub 0, y sub 0) given in the Cartesian x y-plane with sides r(u, v sub 0) along the bottom and r(u sub 0, v) along the left.",
+      "openstax_width": "765",
+      "openstax_height": "251"
+    },
+    {
+      "file": "fig-5-75.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3275e34919eb7d5bfa209e53f125c04513241dec",
+      "alt": "On the left-hand side of this figure, there is a rectangle S with an inscribed red oval and a subrectangle with lower right corner point (u sub ij, v sub ij), height Delta v, and length Delta u given in the Cartesian u v-plane. Then there is an arrow from this graph to the right-hand side of the figure marked with T. On the right-hand side of this figure there is a region R with inscribed (deformed) red oval and a subrectangle R sub ij with corner point (x sub ij, y sub ij) given in the Cartesian x y-plane. The subrectangle is blown up and shown with vectors pointing along the edge from the corner point.",
+      "openstax_width": "765",
+      "openstax_height": "321"
+    },
+    {
+      "file": "fig-5-76.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d88eec980225c694866c508eb091cbf3bddcc48a",
+      "alt": "A semicircle in the first quadrant of the xy plane with radius 1 and center (1, 0). The equation for this curve is given as y = the square root of (2x minus x squared)",
+      "openstax_width": "290",
+      "openstax_height": "234"
+    },
+    {
+      "file": "fig-5-77.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/27f0cb0de337d0dcf7c42245492ad8cc40486684",
+      "alt": "A parallelogram R with corners (1, 2), (3, 4), (6, 5), and (4, 3).",
+      "openstax_width": "328",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-5-78.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ce185b42befbd37657f7b71b6c834ed98d95fedf",
+      "alt": "A parallelogram R with corners (1, 2), (3, 4), (6, 5), and (4, 3) formed by the lines y = x + 1, y = x minus 1, y = (x + 9)/3, and y = (x + 5)/3.",
+      "openstax_width": "652",
+      "openstax_height": "384"
+    },
+    {
+      "file": "fig-5-79.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7b45362a7dcbe91f0bfdad9c556ee86ae9f0830e",
+      "alt": "On the left-hand side of this figure, there is a complex region R in the Cartesian x y-plane bounded by x squared minus y squared = negative 1, x squared minus y squared = 1, x + y = 3, and x + y = 1. Then there is an arrow from this graph to the right-hand side of the figure marked with x = (u + v)/2 and y = (v minus u)/2. On the right-hand side of this figure there is a simpler region S in the Cartesian u v-plane bounded by u v = negative 1, u v = 1, v = 1, and v = 3.",
+      "openstax_width": "796",
+      "openstax_height": "255"
+    },
+    {
+      "file": "fig-5-80.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/948f3138839bfe88a4e327500ec2437484133750",
+      "alt": "On the left-hand side of this figure, there is a region G in u v w space. Then there is an arrow from this graph to the right-hand side of the figure marked with x = g(u, v, w), y = h(u, v, w), and z = k(u, v, w). On the right-hand side of this figure there is a region D in xyz space.",
+      "openstax_width": "930",
+      "openstax_height": "350"
+    },
+    {
+      "file": "fig-5-81.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/01e3707a10c65e9e6195175ba31b72aeac04d5ae",
+      "alt": "On the left-hand side of this figure, there is a cube G with sides parallel to the coordinate axes in cylindrical coordinate space. Then there is an arrow from this graph to the right-hand side of the figure marked with x = r cos theta, y = r sin theta, and z = z. On the right-hand side of this figure there is a region D in x y z space that is a thick annulus. The top is labeled z = constant, the flat vertical side is labeled theta = constant, and the outermost side is labeled r = constant.",
+      "openstax_width": "898",
+      "openstax_height": "391"
+    },
+    {
+      "file": "fig-5-82.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1b30b5e0c4da4a7f543abb54f9f8ea922a2c9538",
+      "alt": "On the left-hand side of this figure, there is a cube G with sides parallel to the coordinate axes in rho phi theta space. Then there is an arrow from this graph to the right-hand side of the figure marked with x = rho sin phi cos theta, y = rho sin phi sin theta, and z = rho cos phi. On the right-hand side of this figure there is a region D in xyz space that is a thick annulus and has the point (x, y, z) shown as being equal to (rho, phi, theta). The top is labeled phi = constant, the flat vertical side is labeled theta = constant, and the outermost side is labeled rho = constant.",
+      "openstax_width": "895",
+      "openstax_height": "391"
+    },
+    {
+      "file": "fig-5-83.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9ac91afe22764bb4840cdcc0310bae65f7605c69",
+      "alt": "On the left-hand side of this figure, there is a box G with sides 1, 2, and 1 along the u, v, and w axes, respectively. Then there is an arrow from this graph to the right-hand side of the figure marked with x = u + v, y = 2v, and z = 3w. On the right-hand side of this figure there is a region D in xyz space that is a rotated box with sides 1, 4, and 3 along the x, y, and z axes. The rear plane is marked x = y/2 or y = 2x. The front plane is marked x = y/2 + 1 or y = 2x minus 2.",
+      "openstax_width": "894",
+      "openstax_height": "435"
+    },
+    {
+      "file": "image-5-7-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f1f6aa161f28871a0eb8782b5abfc968be1caf44",
+      "alt": "A rectangle with one corner at the origin, horizontal length 0.5, and vertical height 0.34.",
+      "openstax_width": "432",
+      "openstax_height": "353"
+    },
+    {
+      "file": "image-5-7-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/94f4ec70d716a3bfc3c24e1efdb3b09b6c6ba616",
+      "alt": "A square of side length square root of 5 with one corner at the origin and another at (2, 1).",
+      "openstax_width": "342",
+      "openstax_height": "278"
+    },
+    {
+      "file": "image-5-7-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8c14eb03643fc0c72afe2d583b28ab0eaddc3112",
+      "alt": "A Cartesian coordinate graph with axes ranging from 0 to 1 on both x (horizontal) and y (vertical) axes, displaying an empty plot area with no data or functions presented.",
+      "openstax_width": "427",
+      "openstax_height": "428"
+    },
+    {
+      "file": "image-5-7-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a8b08503eab4b54739a100dd751e6f61cdf105f2",
+      "alt": "A triangle with corners at the origin, (1, 1), and (1, 2).",
+      "openstax_width": "427",
+      "openstax_height": "353"
+    },
+    {
+      "file": "image-5-7-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5746682c6b5e22216cecd5b79cf1fdb5b47590a4",
+      "alt": "A triangle with corners at the origin, (2, 0), and (1, 3).",
+      "openstax_width": "188",
+      "openstax_height": "278"
+    },
+    {
+      "file": "image-5-7-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d8676cd68801b0ec6d4f6aafa4affa9ace052250",
+      "alt": "A rhombus with corners at the origin, (1, 0), (1, 1), and (2, 1).",
+      "openstax_width": "353",
+      "openstax_height": "428"
+    },
+    {
+      "file": "image-5-7-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/961b62ba59e5245c3e3bc9c2c07c145e02c4af92",
+      "alt": "A square with side lengths square root of 2 rotated 45 degrees with one corner at the origin and another at (1, 1).",
+      "openstax_width": "342",
+      "openstax_height": "353"
+    },
+    {
+      "file": "image-5-7-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/a4ec55091f5c4e1fae609783efdd90201b1a9b41",
+      "alt": "An ellipse with center at the origin, major axis 2, and minor 0.4.",
+      "openstax_width": "417",
+      "openstax_height": "197"
+    },
+    {
+      "file": "image-5-7-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/872c3345d7e58a2dc9135a5c4ae676acac27d3d3",
+      "alt": "A trapezoid with corners at (1, 0), (0, 1), (0, 2), and (2, 0).",
+      "openstax_width": "352",
+      "openstax_height": "353"
+    },
+    {
+      "file": "image-5-7-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bce6f152df66c7de4eea7928b6bf8b0334f8e699",
+      "alt": "In the first quadrant, a section of an annulus described by an inner radius of 0.5, outer radius slightly more than 2.5, and center the origin. There is a line dividing this annulus that comes from approximately a 30 degree angle. The portion corresponding to 60 degrees is shaded.",
+      "openstax_width": "277",
+      "openstax_height": "278"
+    },
+    {
+      "file": "image-5-7-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6476610c6408d5e572b4fc8dae1b6ccbf6d10da6",
+      "alt": "A quarter of a cylinder with height 1 and radius 3. The center axis is the z axis.",
+      "openstax_width": "423",
+      "openstax_height": "425"
+    },
+    {
+      "file": "image-5-7-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ae0fa7892228c1310ffe2113c08d7d168f80221d",
+      "alt": "Four lines are drawn, namely, y = 3, y = 2, y = 3/(x squared), and y = 2/(x squared). The lines y = 3 and y = 2 are parallel to each other. The lines y = 3/(x squared) and y = 2/(x squared) are curves that run somewhat parallel to each other.",
+      "openstax_width": "344",
+      "openstax_height": "278"
+    },
+    {
+      "file": "image-5-7-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/39004cb539299cda6eca865f79f129928f49e904",
+      "alt": "A circle with radius 2 and center (2, 1).",
+      "openstax_width": "366",
+      "openstax_height": "347"
+    },
+    {
+      "file": "image-5-7-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/089ce5edd467b8085d0202f902c4433059e3a9d2",
+      "alt": "A four-sided figure with points the origin, (2, 4), (4, 9), and (3, 7).",
+      "openstax_width": "340",
+      "openstax_height": "391"
+    },
+    {
+      "file": "image-5-7-15.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/fc5397df0a9763fabbefed20bf496bf1762c1b1f",
+      "alt": "A square of side length 2 with rounded corners.",
+      "openstax_width": "342",
+      "openstax_height": "348"
+    }
+  ],
+  "answers_found": 34,
+  "unmapped_mathml": [
+    "≃"
+  ]
+}

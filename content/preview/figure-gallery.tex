@@ -1,0 +1,27 @@
+%---
+% chapter: 0
+% section: 0
+% subsection: 0
+% title: Figure gallery
+%---
+% Preview-only page (book.yaml preview_pages). Never in the contents or on the live site.
+
+This page shows the one-line interactive figure components. Each figure below is a single line in the
+source file. Colors, line widths and fonts come from \texttt{assets/tokens.css}, so a change there restyles
+every figure in the book.
+
+\subsection*{3D surface plotter}
+
+Source line: \texttt{\textbackslash interactive[...]\{surface\}\{z = x\^{}2 - y\^{}2\}\{x: -2..2, y: -2..2\}}
+
+\interactive[The saddle $z = x^2 - y^2$. Drag to rotate; the level curves sit on the surface.]{surface}{z = x^2 - y^2}{x: -2..2, y: -2..2, z: -4..4}
+
+\subsection*{3D surface with level curves}
+
+\interactive[The surface $z = \sin x \cos y$ beside its level curves. Move the level slider $c$.]{surface}{z = sin(x) cos(y)}{x: -pi..pi, y: -pi..pi, contour: true}
+
+\subsection*{2D slider graph}
+
+Source line: \texttt{\textbackslash interactive[...]\{slider\}\{y = a sin(b x)\}\{x: -2pi..2pi, y: -3..3, a: 0..3 = 1, b: 0.5..4 = 1\}}
+
+\interactive[The graph of $y = a\sin(bx)$. Drag the sliders for $a$ and $b$.]{slider}{y = sin(x); y = a sin(b x)}{x: -2pi..2pi, y: -3..3, a: 0..3 = 1, b: 0.5..4 = 1}

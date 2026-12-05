@@ -1,0 +1,201 @@
+%---
+% chapter: 6
+% section: 3
+% subsection: 3
+% title: Conservative Vector Fields and Potential Functions
+%---
+% Source: OpenStax Calculus Volume 3, section 6.3, https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+As we have learned, the Fundamental Theorem for Line Integrals says that if \textbf{F} is conservative, then calculating $\int _{C}\mathbf{\text{F}}\cdot dr$ has two steps: first, find a potential function $f$ for \textbf{F} and, second, calculate $f(P_{1})-f(P_{0}),$ where $P_{1}$ is the endpoint of \emph{C} and $P_{0}$ is the starting point. To use this theorem for a conservative field \textbf{F}, we must be able to find a potential function $f$ for \textbf{F}. Therefore, we must answer the following question: Given a conservative vector field \textbf{F}, how do we find a function $f$ such that ${\nabla}f=\mathbf{\text{F}}?$ Before giving a general method for finding a potential function, let’s motivate the method with an example.
+
+\begin{example}[Finding a Potential Function]
+\boxnumber{6.31}
+\label{ex-6-31}
+Find a potential function for $\mathbf{\text{F}}(x,y)=\langle 2xy^{3},3x^{2}y^{2}+\cos (y)\rangle ,$ thereby showing that \textbf{F} is conservative.
+\begin{solution}
+Suppose that $f(x,y)$ is a potential function for \textbf{F}. Then, ${\nabla}f=\mathbf{\text{F}},$ and therefore
+
+\[
+f_{x}=2xy^{3}\, \text{and}\, f_{y}=3x^{2}y^{2}+\cos \, y.
+\]
+
+Integrating the equation $f_{x}=2xy^{3}$ with respect to \emph{x} yields the equation
+
+\[
+f(x,y)=x^{2}y^{3}+h(y).
+\]
+
+Notice that since we are integrating a two-variable function with respect to \emph{x}, we must add a constant of integration that is a constant with respect to \emph{x}, but may still be a function of \emph{y}. The equation $f(x,y)=x^{2}y^{3}+h(y)$ can be confirmed by taking the partial derivative with respect to \emph{x}:
+
+\[
+\dfrac{\partial f}{\partial x}=\dfrac{\partial}{\partial x}(x^{2}y^{3})+\dfrac{\partial}{\partial x}(h(y))=2xy^{3}+0=2xy^{3}.
+\]
+
+Since $f$ is a potential function for \textbf{F},
+
+\[
+f_{y}=3x^{2}y^{2}+\cos (y),
+\]
+
+and therefore
+
+\[
+3x^{2}y^{2}+h'(y)=3x^{2}y^{2}+\cos (y).
+\]
+
+This implies that $h'(y)=\cos \, y,$ so $h(y)=\sin \, y+C.$ Therefore, \emph{any} function of the form $f(x,y)=x^{2}y^{3}+\sin (y)+C$ is a potential function. Taking, in particular, $C=0$ gives the potential function $f(x,y)=x^{2}y^{3}+\sin (y).$
+
+To verify that $f$ is a potential function, note that ${\nabla}f=\langle 2xy^{3},3x^{2}y^{2}+\cos \, y\rangle =\mathbf{\text{F}}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.28}
+\label{cp-6-28}
+Find a potential function for $\mathbf{\text{F}}(x,y)=\langle e^{x}y^{3}+y,3e^{x}y^{2}+x\rangle .$
+\begin{solution}
+$f(x,y)=e^{x}y^{3}+xy$
+\end{solution}
+\end{exercise}
+
+The logic of the previous example extends to finding the potential function for any conservative vector field in $\mathbb{R}^{2}.$ Thus, we have the following problem-solving strategy for finding potential functions:
+
+Problem-Solving Strategy: Finding a Potential Function for a Conservative Vector Field $\mathbf{\text{F}}(x,y)=\langle P(x,y),Q(x,y)\rangle$
+
+\begin{enumerate}
+\item Integrate \emph{P} with respect to \emph{x}. This results in a function of the form $g(x,y)+h(y),$ where $h(y)$ is unknown.
+\item Take the partial derivative of $g(x,y)+h(y)$ with respect to \emph{y}, which results in the function $g_{y}(x,y)+h'(y).$
+\item Use the equation $g_{y}(x,y)+h'(y)=Q(x,y)$ to find $h'(y).$
+\item Integrate $h'(y)$ to find $h(y).$
+\item Any function of the form $f(x,y)=g(x,y)+h(y)+C,$ where \emph{C} is a constant, is a potential function for \textbf{F}.
+\end{enumerate}
+
+We can adapt this strategy to find potential functions for vector fields in $\mathbb{R}^{3},$ as shown in the next example.
+
+\begin{example}[Finding a Potential Function in $\mathbb{R}^{3}$]
+\boxnumber{6.32}
+\label{ex-6-32}
+Find a potential function for $\mathbf{\text{F}}(x,y,z)=\langle 2xy,x^{2}+2yz^{3},3y^{2}z^{2}+2z\rangle ,$ thereby showing that $\mathbf{\text{F}}$ is conservative.
+\begin{solution}
+Suppose that $f$ is a potential function. Then, ${\nabla}f=\mathbf{\text{F}}$ and therefore $f_{x}=2xy.$ Integrating this equation with respect to \emph{x} yields the equation $f(x,y,z)=x^{2}y+g(y,z)$ for some function \emph{g}. Notice that, in this case, the constant of integration with respect to \emph{x} is a function of \emph{y} and \emph{z}.
+
+Since $f$ is a potential function,
+
+\[
+x^{2}+2yz^{3}=f_{y}=x^{2}+g_{y}.
+\]
+
+Therefore,
+
+\[
+g_{y}=2yz^{3}.
+\]
+
+Integrating this function with respect to \emph{y} yields
+
+\[
+g(y,z)=y^{2}z^{3}+h(z)
+\]
+
+for some function $h(z)$ of \emph{z} alone. (Notice that, because we know that \emph{g} is a function of only \emph{y} and \emph{z}, we do not need to write $g(y,z)=y^{2}z^{3}+h(x,z).)$ Therefore,
+
+\[
+f(x,y,z)=x^{2}y+g(y,z)=x^{2}y+y^{2}z^{3}+h(z).
+\]
+
+To find $f$, we now must only find \emph{h}. Since $f$ is a potential function,
+
+\[
+3y^{2}z^{2}+2z=g_{z}=3y^{2}z^{2}+h'(z).
+\]
+
+This implies that $h'(z)=2z,$ so $h(z)=z^{2}+C.$ Letting $C=0$ gives the potential function
+
+\[
+f(x,y,z)=x^{2}y+y^{2}z^{3}+z^{2}.
+\]
+
+To verify that $f$ is a potential function, note that ${\nabla}f=\langle 2xy,x^{2}+2yz^{3},3y^{2}z^{2}+2z\rangle =\mathbf{\text{F}}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.29}
+\label{cp-6-29}
+Find a potential function for $\mathbf{\text{F}}(x,y,z)=\langle 12x^{2},\cos \, y\, \cos \, z,1-\sin \, y\, \sin \, z\rangle .$
+\begin{solution}
+$f(x,y,z)=4x^{3}+\sin \, y\, \cos \, z+z$
+\end{solution}
+\end{exercise}
+
+We can apply the process of finding a potential function to a gravitational force. Recall that, if an object has unit mass and is located at the origin, then the gravitational force in $\mathbb{R}^{2}$ that the object exerts on another object of unit mass at the point $(x,y)$ is given by vector field
+
+\[
+\mathbf{\text{F}}(x,y)=-G\left\langle \dfrac{x}{{(x^{2}+y^{2})}^{3/2}},\dfrac{y}{{(x^{2}+y^{2})}^{3/2}} \right\rangle ,
+\]
+
+where \emph{G} is the universal gravitational constant. In the next example, we build a potential function for \textbf{F}, thus confirming what we already know: that gravity is conservative.
+
+\begin{example}[Finding a Potential Function]
+\boxnumber{6.33}
+\label{ex-6-33}
+Find a potential function $f$ for $\mathbf{\text{F}}(x,y)=-G\left\langle \frac{x}{{(x^{2}+y^{2})}^{3/2}},\frac{y}{{(x^{2}+y^{2})}^{3/2}} \right\rangle .$
+\begin{solution}
+Suppose that $f$ is a potential function. Then, ${\nabla}f=\mathbf{\text{F}}$ and therefore
+
+\[
+f_{x}=\dfrac{-Gx}{{(x^{2}+y^{2})}^{3/2}}.
+\]
+
+To integrate this function with respect to \emph{x,} we can use \emph{u}-substitution. If $u=x^{2}+y^{2},$ then $\frac{du}{2}=xdx,$ so
+
+\[
+\begin{array}{rl} \int \dfrac{-Gx}{{(x^{2}+y^{2})}^{3/2}}dx & =\int \dfrac{-G}{2u^{3/2}}du \\ & =\dfrac{G}{\sqrt{u}}+h(y) \\ & =\dfrac{G}{\sqrt{x^{2}+y^{2}}}+h(y) \end{array}
+\]
+
+for some function $h(y).$ Therefore,
+
+\[
+f(x,y)=\dfrac{G}{\sqrt{x^{2}+y^{2}}}+h(y).
+\]
+
+Since $f$ is a potential function for \textbf{F},
+
+\[
+f_{y}=\dfrac{-Gy}{{(x^{2}+y^{2})}^{3/2}}.
+\]
+
+Since $f(x,y)=\frac{G}{\sqrt{x^{2}+y^{2}}}+h(y),$ $f_{y}$ also equals $\frac{-Gy}{{(x^{2}+y^{2})}^{3/2}}+h'(y).$
+
+Therefore,
+
+\[
+\dfrac{-Gy}{{(x^{2}+y^{2})}^{3/2}}+h'(y)=\dfrac{-Gy}{{(x^{2}+y^{2})}^{3/2}},
+\]
+
+which implies that $h'(y)=0.$ Thus, we can take $h(y)$ to be any constant; in particular, we can let $h(y)=0.$ The function
+
+\[
+f(x,y)=\dfrac{G}{\sqrt{x^{2}+y^{2}}}
+\]
+
+is a potential function for the gravitational field \textbf{F}. To confirm that $f$ is a potential function, note that
+
+\[
+\begin{array}{rl} {\nabla}f & =\left\langle -\dfrac{1}{2}\, \dfrac{G}{{(x^{2}+y^{2})}^{3/2}}(2x),-\dfrac{1}{2}\, \dfrac{G}{{(x^{2}+y^{2})}^{3/2}}(2y) \right\rangle \\ & =\left\langle \dfrac{-Gx}{{(x^{2}+y^{2})}^{3/2}},\dfrac{-Gy}{{(x^{2}+y^{2})}^{3/2}} \right\rangle \\ & =\mathbf{\text{F}}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.30}
+\label{cp-6-30}
+Find a potential function $f$ for the three-dimensional gravitational force $\mathbf{\text{F}}(x,y,z)=\left\langle \frac{-Gx}{{(x^{2}+y^{2}+z^{2})}^{3/2}},\frac{-Gy}{{(x^{2}+y^{2}+z^{2})}^{3/2}},\frac{-Gz}{{(x^{2}+y^{2}+z^{2})}^{3/2}} \right\rangle .$
+\begin{solution}
+$f(x,y,z)=\frac{G}{\sqrt{x^{2}+y^{2}+z^{2}}}$
+\end{solution}
+\end{exercise}

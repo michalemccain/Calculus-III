@@ -1,0 +1,51 @@
+%---
+% chapter: 1
+% section: 2
+% subsection: 2
+% title: Second-Order Derivatives
+%---
+% Source: OpenStax Calculus Volume 3, section 1.2, https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Our next goal is to see how to take the second derivative of a function defined parametrically. The second derivative of a function $y=f(x)$ is defined to be the derivative of the first derivative; that is,
+
+\[
+\dfrac{d^{2}y}{dx^{2}}=\dfrac{d}{dx}\left[ \dfrac{dy}{dx} \right] .
+\]
+
+Since $\frac{dy}{dx}=\frac{dy/dt}{dx/dt},$ we can replace the $y$ on both sides of this equation with $\frac{dy}{dx}.$ This gives us
+
+\[
+\dfrac{d^{2}y}{dx^{2}}=\dfrac{d}{dx}\left( \dfrac{dy}{dx} \right) =\dfrac{(d/dt)(dy/dx)}{dx/dt}.
+\]
+
+If we know $dy/dx$ as a function of \emph{t,} then this formula is straightforward to apply.
+
+\begin{example}[Finding a Second Derivative]
+\boxnumber{1.6}
+\label{ex-1-6}
+Calculate the second derivative $d^{2}y/dx^{2}$ for the plane curve defined by the parametric equations $x(t)=t^{2}-3,y(t)=2t-1,-3\le t\le 4.$
+\begin{solution}
+From Example \ref{ex-1-4} we know that $\frac{dy}{dx}=\frac{2}{2t}=\frac{1}{t}.$ Using \href{https://openstax.org/books/calculus-volume-3/pages/1-2-calculus-of-parametric-curves#fs-id1167794072159}{Equation 1.2}, we obtain
+
+\[
+\dfrac{d^{2}y}{dx^{2}}=\dfrac{(d/dt)(dy/dx)}{dx/dt}=\dfrac{(d/dt)(1/t)}{2t}=\dfrac{-t^{-2}}{2t}=-\dfrac{1}{2t^{3}}.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.6}
+\label{cp-1-6}
+Calculate the second derivative $d^{2}y/dx^{2}$ for the plane curve defined by the equations
+
+\[
+x(t)=t^{2}-4t,\quad y(t)=2t^{3}-6t,\quad -2\le t\le 3
+\]
+
+and locate any critical points on its graph.
+\begin{solution}
+$\frac{d^{2}y}{dx^{2}}=\frac{3t^{2}-12t+3}{2{(t-2)}^{3}}.$ Critical points $(5,4),(-3,-4),\text{and}\, (-4,4).$
+\end{solution}
+\end{exercise}

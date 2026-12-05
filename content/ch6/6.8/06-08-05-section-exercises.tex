@@ -1,0 +1,403 @@
+%---
+% chapter: 6
+% section: 8
+% subsection: 5
+% title: Section 6.8 Exercises
+%---
+% Source: OpenStax Calculus Volume 3, section 6.8, https://openstax.org/books/calculus-volume-3/pages/6-8-the-divergence-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+For the following exercises, use a computer algebraic system (CAS) and the divergence theorem to evaluate surface integral $\iint _{S}^{}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds$ for the given choice of \textbf{F} and the boundary surface \emph{S.} For each closed surface, assume \textbf{N} is the outward unit normal vector.
+
+\begin{exercise}
+\boxnumber{376}
+\label{exr-6-8-376}
+\textbf{[T]} $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+y\mathbf{\text{j}}+z\mathbf{\text{k}};$ \emph{S} is the surface of cube $0\le x\le 1,0\le y\le 1,0<z\le 1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{377}
+\label{exr-6-8-377}
+\textbf{[T]} $\mathbf{\text{F}}(x,y,z)=(\cos \, yz)\mathbf{\text{i}}+e^{xz}\mathbf{\text{j}}+3z^{2}\mathbf{\text{k}};$ \emph{S} is the surface of hemisphere $z=\sqrt{4-x^{2}-y^{2}}$ together with disk $x^{2}+y^{2}\le 4$ in the \emph{xy}-plane.
+\begin{solution}
+$\int _{S}^{}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=24\pi \ \approx 75.3982$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{378}
+\label{exr-6-8-378}
+\textbf{[T]} $\mathbf{\text{F}}(x,y,z)=(x^{2}+y^{2}-x^{2})\mathbf{\text{i}}+x^{2}y\mathbf{\text{j}}+3z\mathbf{\text{k}};S$ is the surface of the unit cube $0\le x\le 1,0\le y\le 1,0\le z\le 1$ excluding the face $z=0$.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{379}
+\label{exr-6-8-379}
+\textbf{[T]} $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+y\mathbf{\text{j}}+z\mathbf{\text{k}};$ \emph{S} is the surface of the solid bounded by the parabola $z=x^{2}+y^{2}\,$ and the plane $z=9$.
+\begin{solution}
+$\int _{S}^{}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\frac{243\pi}{2}\approx 381.704$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{380}
+\label{exr-6-8-380}
+\textbf{[T]} $\mathbf{\text{F}}(x,y,z)=x^{2}\mathbf{\text{i}}+y^{2}\mathbf{\text{j}}+z^{2}\mathbf{\text{k}};$ \emph{S} is the surface of sphere $x^{2}+y^{2}+z^{2}=4.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{381}
+\label{exr-6-8-381}
+\textbf{[T]} $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+y\mathbf{\text{j}}+(z^{2}-1)\mathbf{\text{k}};$ \emph{S} is the surface of the solid bounded by cylinder $x^{2}+y^{2}=4$ and planes $z=0\, \text{and}\, z=1.$
+\begin{solution}
+$\int _{S}^{}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=12\pi \ \approx 37.6991$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{382}
+\label{exr-6-8-382}
+\textbf{[T]} $\mathbf{\text{F}}(x,y,z)=xy^{2}\mathbf{\text{i}}+yz^{2}\mathbf{\text{j}}+x^{2}z\mathbf{\text{k}};$ \emph{S} is the surface of the solid bounded above by sphere $\rho =2$ and below by cone $\varphi =\frac{\pi}{4}$ in spherical coordinates. (Think of \emph{S} as the surface of an “ice cream cone.”)
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{383}
+\label{exr-6-8-383}
+\textbf{[T]} $\mathbf{\text{F}}(x,y,z)=x^{3}\mathbf{\text{i}}+y^{3}\mathbf{\text{j}}+3a^{2}z\mathbf{\text{k}}\, \text{(constant}\, a>0);$ \emph{S} is the surface of the solid bounded by cylinder $x^{2}+y^{2}=a^{2}$ and planes $z=0\, \text{and}\, z=1.$
+\begin{solution}
+$\int _{S}^{}\mathbf{\text{F}}\cdot \mathbf{\text{N}}ds=\frac{9\pi a^{4}}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{384}
+\label{exr-6-8-384}
+\textbf{[T]} Surface integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where \emph{S} is the surface of the solid bounded by paraboloid $z=x^{2}+y^{2}$ and plane $z=4,$ and $\mathbf{\text{F}}(x,y,z)=(x+y^{2}z^{2})\mathbf{\text{i}}+(y+z^{2}x^{2})\mathbf{\text{j}}+(z+x^{2}y^{2})\mathbf{\text{k}}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{385}
+\label{exr-6-8-385}
+Use the divergence theorem to calculate surface integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=(e^{y^{2}})\mathbf{\text{i}}+(y+\sin (z^{2}))\mathbf{\text{j}}+(z-1)\mathbf{\text{k}}$ and \emph{S} is the surface of the solid bounded by the sphere $x^{2}+y^{2}+z^{2}=1,$ and below by the plane $z=0$.
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\frac{4\pi}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{386}
+\label{exr-6-8-386}
+Use the divergence theorem to calculate surface integral $\iint _{S}\mathbf{\text{F}}\cdot ds,$ where $\mathbf{\text{F}}(x,y,z)=x^{4}\mathbf{\text{i}}-x^{3}z^{2}\mathbf{\text{j}}+4xy^{2}z\mathbf{\text{k}}$ and $S$ is the surface bounded by cylinder $x^{2}+y^{2}=1$ and planes $z=x+2$ and $z=0.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{387}
+\label{exr-6-8-387}
+Use the divergence theorem to calculate surface integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ when $\mathbf{\text{F}}(x,y,z)=x^{2}z^{3}\mathbf{\text{i}}+2xyz^{3}\mathbf{\text{j}}+xz^{4}\mathbf{\text{k}}$ and \emph{S} is the surface of the box with vertices $({\pm}1,{\pm}2,{\pm}3).$
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=0$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{388}
+\label{exr-6-8-388}
+Use the divergence theorem to calculate surface integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ when $\mathbf{\text{F}}(x,y,z)=z\, {\tan }^{-1}(y^{2})\mathbf{\text{i}}+z^{3}\ln (x^{2}+1)\mathbf{\text{j}}+z\mathbf{\text{k}}$ and \emph{S} is the surface of the solid bounded by the paraboloid $x^{2}+y^{2}+z=2$ and the plane $z=1$.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{389}
+\label{exr-6-8-389}
+\textbf{[T]} Use a CAS and the divergence theorem to calculate flux $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=(x^{3}+y^{3})\mathbf{\text{i}}+(y^{3}+z^{3})\mathbf{\text{j}}+(z^{3}+x^{3})\mathbf{\text{k}}$ and \emph{S} is a sphere with center (0, 0, 0) and radius 2.
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\frac{384\pi}{5}\approx 241.2743$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{390}
+\label{exr-6-8-390}
+Use the divergence theorem to compute the value of flux integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=(y^{3}+3x)\mathbf{\text{i}}+(xz+y)\mathbf{\text{j}}+[z+x^{4}\cos (x^{2}y)]\mathbf{\text{k}}$ and \emph{S} is the surface of the solid bounded by $x^{2}+y^{2}=1,x\ge 0,y\ge 0,\, \text{and}\, 0\le z\le 1.$
+
+\rasterimage{image-6-8-4.jpg}{A vector field in three dimensions, with focus on the area with x > 0, y>0, and z>0. A quarter of a cylinder is drawn with center on the z axis. The arrows have positive x, y, and z components; they point away from the origin.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{391}
+\label{exr-6-8-391}
+Use the divergence theorem to compute flux integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=y\mathbf{\text{j}}-z\mathbf{\text{k}}$ and \emph{S} consists of the union of paraboloid $y=x^{2}+z^{2},0\le y\le 1,$ and disk $x^{2}+z^{2}\le 1,y=1,$ oriented outward. What is the flux through just the paraboloid?
+\begin{solution}
+$\iint _{D}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=$ Net flux $=0$; flux through the paraboloid $=-\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{392}
+\label{exr-6-8-392}
+Use the divergence theorem to compute flux integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=x+y\mathbf{\text{j}}+z^{4}\mathbf{\text{k}}$ and \emph{S} is a part of cone $z=\sqrt{x^{2}+y^{2}}$ beneath top plane $z=1,$ oriented downward.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{393}
+\label{exr-6-8-393}
+Use the divergence theorem to calculate surface integral $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ for $\mathbf{\text{F}}(x,y,z)=x^{4}\mathbf{\text{i}}-x^{3}z^{2}\mathbf{\text{j}}+4xy^{2}z\mathbf{\text{k}},$ where \emph{S} is the surface inside the cylinder $x^{2}+y^{2}=1$ between the planes $z=x+2\, \text{and}\, z=0.$
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\frac{2\pi}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{394}
+\label{exr-6-8-394}
+Consider $\mathbf{\text{F}}(x,y,z)=x^{2}\mathbf{\text{i}}+xy\mathbf{\text{j}}+(z+1)\mathbf{\text{k}}.$ Let \emph{E} be the solid enclosed by paraboloid $z=4-x^{2}-y^{2}$ and plane $z=0$ with normal vectors pointing outside \emph{E}. Compute flux \textbf{\emph{F}} across the boundary of \emph{E} using the divergence theorem.
+\end{exercise}
+
+For the following exercises, use a CAS along with the divergence theorem to compute the net outward flux for the fields across the given surfaces \emph{S}.
+
+\begin{exercise}
+\boxnumber{395}
+\label{exr-6-8-395}
+\textbf{[T]} $\mathbf{\text{F}}=\langle x,-2y,3z\rangle ;$ \emph{S} is sphere $\{(x,y,z):x^{2}+y^{2}+z^{2}=6\}.$
+\begin{solution}
+$16\sqrt{6}\pi$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{396}
+\label{exr-6-8-396}
+\textbf{[T]} $\mathbf{\text{F}}=\langle x,2y,z\rangle ;$ \emph{S} is the boundary of the tetrahedron in the first octant formed by plane $x+y+z=1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{397}
+\label{exr-6-8-397}
+\textbf{[T]} $\mathbf{\text{F}}=\langle y-2x,x^{3}-y,y^{2}-z\rangle ;$ \emph{S} is sphere $\{(x,y,z):x^{2}+y^{2}+z^{2}=4\}.$
+\begin{solution}
+$-\frac{128\pi}{3}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{398}
+\label{exr-6-8-398}
+\textbf{[T]} $\mathbf{\text{F}}=\langle x,y,z\rangle ;$ \emph{S} is the surface of paraboloid $z=4-x^{2}-y^{2},$ for $z\ge 0,$ plus its base in the \emph{xy}-plane.
+\end{exercise}
+
+For the following exercises, use a CAS and the divergence theorem to compute the net outward flux for the vector fields across the boundary of the given regions \emph{D}.
+
+\begin{exercise}
+\boxnumber{399}
+\label{exr-6-8-399}
+\textbf{[T]} $\mathbf{\text{F}}=\langle z-x,x-y,2y-z\rangle ;$ \emph{D} is the region between spheres of radius 2 and 4 centered at the origin.
+\begin{solution}
+$-224\pi\ \approx -703.7168$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{400}
+\label{exr-6-8-400}
+\textbf{[T]} $\mathbf{\text{F}}=\frac{\mathbf{\text{r}}}{||\mathbf{\text{r}}||}=\frac{\langle x,y,z\rangle}{\sqrt{x^{2}+y^{2}+z^{2}}};$ \emph{D} is the region between spheres of radius 1 and 2 centered at the origin.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{401}
+\label{exr-6-8-401}
+\textbf{[T]} $\mathbf{\text{F}}=\langle x^{2},-y^{2},z^{2}\rangle ;$ \emph{D} is the region in the first octant between planes $z=4-x-y$ and $z=2-x-y.$
+\begin{solution}
+20
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{402}
+\label{exr-6-8-402}
+Let $\mathbf{\text{F}}(x,y,z)=2x\mathbf{\text{i}}-3xy\mathbf{\text{j}}+xz^{2}\mathbf{\text{k}}.$ Use the divergence theorem to calculate $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where \emph{S} is the surface of the cube with corners at $(0,0,0),(1,0,0),(0,1,0),$ $(1,1,0),(0,0,1),(1,0,1),(0,1,1),\, \text{and}\, (1,1,1),$ oriented outward.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{403}
+\label{exr-6-8-403}
+Use the divergence theorem to find the outward flux of field $\mathbf{\text{F}}(x,y,z)=(x^{3}-3y)\mathbf{\text{i}}+(2yz+1)\mathbf{\text{j}}+xyz\mathbf{\text{k}}$ through the cube bounded by planes $x={\pm}1,y={\pm}1,\, \text{and}\, z={\pm}1.$
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=8$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{404}
+\label{exr-6-8-404}
+Let $\mathbf{\text{F}}(x,y,z)=2x\mathbf{\text{i}}-3y\mathbf{\text{j}}+5z\mathbf{\text{k}}$ and let \emph{S} be hemisphere $z=\sqrt{9-x^{2}-y^{2}}$ together with disk $x^{2}+y^{2}\le 9$ in the \emph{xy}-plane. Use the divergence theorem to calculate $\iint _{S}\ \mathbf{F}\ \cdot d\mathbf{S}$.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{405}
+\label{exr-6-8-405}
+Evaluate $\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS,$ where $\mathbf{\text{F}}(x,y,z)=x^{2}\mathbf{\text{i}}+xy\mathbf{\text{j}}+x^{3}y^{3}\mathbf{\text{k}}$ and \emph{S} is the surface consisting of all faces of the tetrahedron bounded by plane $x+y+z=1$ and the coordinate planes, with outward unit normal vector \textbf{N}.
+
+\rasterimage{image-6-8-5.jpg}{A vector field in three dimensions, with arrows becoming larger the further away from the origin they are, especially in their x components. S is the surface consisting of all faces of the tetrahedron bounded by the plane x + y + z = 1. As such, a portion of the given plane, the (x, y) plane, the (x, z) plane, and the (y, z) plane are shown. The arrows point towards the origin for negative x components, away from the origin for positive x components, down for positive x and negative y components, as well as positive y and negative x components, and for positive x and y components, as well as negative x and negative y components.}
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS=\frac{1}{8}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{406}
+\label{exr-6-8-406}
+Find the net outward flux of field $\mathbf{\text{F}}=\langle bz-cy,cx-az,ay-bx\rangle$ across any smooth closed surface in $\mathbf{\text{R}}^{3},$ where \emph{a}, \emph{b}, and \emph{c} are constants.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{407}
+\label{exr-6-8-407}
+Use the divergence theorem to evaluate $\iint _{S}\| \mathbf{R}\| \mathbf{R}\cdot \mathbf{n}dS,$ where $\mathbf{\text{R}}(x,y,z)=x\mathbf{\text{i}}+y\mathbf{\text{j}}+z\mathbf{\text{k}}$ and \emph{S} is sphere $x^{2}+y^{2}+z^{2}=a^{2},$ with constant $a>0.$
+\begin{solution}
+$\iint _{S}\| \mathbf{R}\| \mathbf{R}\cdot \mathbf{n}dS=4\pi a^{4}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{408}
+\label{exr-6-8-408}
+Use the divergence theorem to evaluate $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=y^{2}z\mathbf{\text{i}}+y^{3}\mathbf{\text{j}}+xz\mathbf{\text{k}}$ and \emph{S} is the boundary of the cube defined by $-1\le x\le 1,-1\le y\le 1,\, \text{and}\, 0\le z\le 2.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{409}
+\label{exr-6-8-409}
+Let \emph{R} be the region defined by $x^{2}+y^{2}+z^{2}\le 1.$ Use the divergence theorem to find $\iiint _{R}z^{2}dV.$
+\begin{solution}
+$\iiint _{R}z^{2}dV=\frac{4\pi}{15}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{410}
+\label{exr-6-8-410}
+Let \emph{E} be the solid bounded by the \emph{xy}-plane and paraboloid $z=4-x^{2}-y^{2}$ so that \emph{S} is the surface of the paraboloid piece together with the disk in the \emph{xy}-plane that forms its bottom. If $\mathbf{\text{F}}(x,y,z)=(xz\, \sin (yz)+x^{3})\mathbf{\text{i}}+\cos (yz)\mathbf{\text{j}}+(3zy^{2}-e^{x^{2}+y^{2}})\mathbf{\text{k}},$ find $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ using the divergence theorem.
+
+\rasterimage{image-6-8-6.jpg}{A vector field in three dimensions with all of the arrows pointing down. They seem to follow the path of the paraboloid drawn opening down with vertex at the origin. S is the surface of this paraboloid and the disk in the (x, y) plane that forms its bottom.}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{411}
+\label{exr-6-8-411}
+Let \emph{E} be the solid unit cube with diagonally opposite corners at the origin and (1, 1, 1), and faces parallel to the coordinate planes. Let \emph{S} be the surface of \emph{E}, oriented with the outward-pointing normal. Use a CAS to find $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}$ using the divergence theorem if $\mathbf{\text{F}}(x,y,z)=2xy\mathbf{\text{i}}+3ye^{z}\mathbf{\text{j}}+x\, \sin \, z\mathbf{\text{k}}.$
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=3e-2+\frac{1}{2}\sin 1\approx 6.5759$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{412}
+\label{exr-6-8-412}
+Use the divergence theorem to calculate the flux of $\mathbf{\text{F}}(x,y,z)=x^{3}\mathbf{\text{i}}+y^{3}\mathbf{\text{j}}+z^{3}\mathbf{\text{k}}$ through sphere $x^{2}+y^{2}+z^{2}=1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{413}
+\label{exr-6-8-413}
+Find $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+y\mathbf{\text{j}}+z\mathbf{\text{k}}$ and \emph{S} is the outwardly oriented surface obtained by removing cube $[1,2]\, \times \, [1,2]\, \times \, [1,2]$ from cube $[0,2]\, \times \, [0,2]\, \times \, [0,2].$
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=21$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{414}
+\label{exr-6-8-414}
+Consider radial vector field $\mathbf{\text{F}}=\frac{\mathbf{\text{r}}}{|\mathbf{\text{r}}|}=\frac{\langle x,y,z\rangle}{{(x^{2}+y^{2}+z^{2})}^{1/2}}.$ Compute the surface integral, where \emph{S} is the surface of a sphere of radius \emph{a} centered at the origin.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{415}
+\label{exr-6-8-415}
+Compute the flux of water through parabolic cylinder $S:y=x^{2},$ from $0\le x\le 2,0\le z\le 3,$ if the velocity vector is $\mathbf{\text{F}}(x,y,z)=3z^{2}\mathbf{\text{i}}+6\mathbf{\text{j}}+6xz\mathbf{\text{k}}.$
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=72$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{416}
+\label{exr-6-8-416}
+\textbf{[T]} Use a CAS to find the flux of vector field $\mathbf{\text{F}}(x,y,z)=z\mathbf{\text{i}}+z\mathbf{\text{j}}+\sqrt{x^{2}+y^{2}}\mathbf{\text{k}}$ across the portion of hyperboloid $x^{2}+y^{2}=z^{2}+1$ between planes $z=0$ and $z=\frac{\sqrt{3}}{3},$ oriented so the unit normal vector points away from the \emph{z}-axis.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{417}
+\label{exr-6-8-417}
+\textbf{[T]} Use a CAS to find the flux of vector field $\mathbf{\text{F}}(x,y,z)=(e^{y}+x)\mathbf{\text{i}}+(3\, \cos (xz)-y)\mathbf{\text{j}}+z\mathbf{\text{k}}$ through surface \emph{S}, where \emph{S} is given by $z^{2}=4x^{2}+4y^{2}$ from $0\le z\le 4,$ oriented so the unit normal vector points downward.
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=-\frac{32\pi}{3}\approx -33.5103$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{418}
+\label{exr-6-8-418}
+\textbf{[T]} Use a CAS to compute $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+y\mathbf{\text{j}}+2z\mathbf{\text{k}}$ and \emph{S} is the boundary of a part of solid sphere $x^{2}+y^{2}+z^{2}\le 2$ with $0\le z\le 1.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{419}
+\label{exr-6-8-419}
+Evaluate $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=bxy^{2}\mathbf{\text{i}}+bx^{2}y\mathbf{\text{j}}+(x^{2}+y^{2})z^{2}\mathbf{\text{k}}$ and \emph{S} is the boundary of the solid cylinder $x^{2}+y^{2}\le a^{2}$ and $0\le z\le b.$
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\pi a^{4}b^{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{420}
+\label{exr-6-8-420}
+\textbf{[T]} Use a CAS to calculate the flux of $\mathbf{\text{F}}(x,y,z)=(x^{3}+y\, \sin \, z)\mathbf{\text{i}}+(y^{3}+z\, \sin \, x)\mathbf{\text{j}}+3z\mathbf{\text{k}}$ across surface \emph{S}, where \emph{S} is the boundary of the solid bounded by hemispheres $z=\sqrt{4-x^{2}-y^{2}}$ and $z=\sqrt{1-x^{2}-y^{2}},$ and plane $z=0.$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{421}
+\label{exr-6-8-421}
+Use the divergence theorem to evaluate $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=xy\mathbf{\text{i}}-\frac{1}{2}y^{2}\mathbf{\text{j}}+z\mathbf{\text{k}}$ and \emph{S} is the surface consisting of three pieces: $z=4-3x^{2}-3y^{2},1\le z\le 4$ on the top; $x^{2}+y^{2}=1,0\le z\le 1$ on the sides; and $z=0$ on the bottom.
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\frac{5\pi}{2}$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{422}
+\label{exr-6-8-422}
+\textbf{[T]} Use a CAS and the divergence theorem to evaluate $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=(2x+y\, \cos \, z)\mathbf{\text{i}}+(x^{2}-y)\mathbf{\text{j}}+y^{2}z\mathbf{\text{k}}$ and \emph{S} is sphere $x^{2}+y^{2}+z^{2}=4$ orientated outward.
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{423}
+\label{exr-6-8-423}
+Use the divergence theorem to evaluate $\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}},$ where $\mathbf{\text{F}}(x,y,z)=x\mathbf{\text{i}}+y\mathbf{\text{j}}+z\mathbf{\text{k}}$ and \emph{S} is the boundary of the solid enclosed by paraboloid $y=x^{2}+z^{2}-2,$ cylinder $x^{2}+z^{2}=1,$ and plane $x+y=2,$ and \emph{S} is oriented outward.
+\begin{solution}
+$\iint _{S}\mathbf{\text{F}}\cdot d\mathbf{\text{S}}=\frac{21\pi}{2}$
+\end{solution}
+\end{exercise}
+
+For the following exercises, Fourier’s law of heat transfer states that the heat flow vector \textbf{F} at a point is proportional to the negative gradient of the temperature; that is, $\mathbf{\text{F}}=-k\nabla T,$ which means that heat energy flows hot regions to cold regions. The constant $k>0$ is called the \emph{conductivity}, which has metric units of joules per meter per second-kelvin or watts per meter-kelvin. A temperature function for region \emph{D} is given. Use the divergence theorem to find net outward heat flux $\iint _{S}\mathbf{\text{F}}\cdot \mathbf{\text{N}}dS=-k\iint _{S}\nabla T\cdot \mathbf{\text{N}}dS$ across the boundary \emph{S} of \emph{D}, where $k=1.$
+
+\begin{exercise}
+\boxnumber{424}
+\label{exr-6-8-424}
+$T(x,y,z)=100+x+2y+z;$ $D=\{(x,y,z):0\le x\le 1,0\le y\le 1,0\le z\le 1\}$
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{425}
+\label{exr-6-8-425}
+$T(x,y,z)=100+e^{-z};$ $D=\{(x,y,z):0\le x\le 1,0\le y\le 1,0\le z\le 1\}$
+\begin{solution}
+$e^{-1}-1$
+\end{solution}
+\end{exercise}
+
+\begin{exercise}
+\boxnumber{426}
+\label{exr-6-8-426}
+$T(x,y,z)=100e^{-x^{2}-y^{2}-z^{2}};$ \emph{D} is the sphere of radius \emph{a} centered at the origin.
+\end{exercise}

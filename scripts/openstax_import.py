@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
-"""OpenStax importer: Calculus Volume 3, one section -> content/ch<C>/<C.S>/*.tex.
+"""OpenStax importer: Calculus Volume 3, any section (1.1-6.8) -> content/ch<C>/<C.S>/*.tex.
 
 Run with a Python that has beautifulsoup4 + lxml (system python3 on the box):
 
-    python3 scripts/openstax_import.py --section 2.2 --src <dir with 2-2.html and chapter-2.html>
+    # Dry run: fetch from openstax.org into a cache, write into a temp folder, touch nothing in the repo
+    python3 scripts/openstax_import.py --section 2.3 --fetch --dry-run
 
-Sections are listed in SECTIONS below. 2.1 was the first import; its output is
-unchanged by the --section option (default 2.1).
+    # Real import into the repo (only when Michael has asked for that section), then print the book.yaml entry
+    python3 scripts/openstax_import.py --section 2.3 --fetch --print-toc
+
+    # Reproduce a published section from cached HTML (for a diff check)
+    python3 scripts/openstax_import.py --section 2.2 --src <dir with 2-2.html and chapter-2.html> --out /tmp/x
+
+Subsection pages, file names and the exercises page are derived from the
+OpenStax page itself. SECTIONS below pins 2.1 and 2.2 so they keep the exact
+file names already published; any other section is automatic.
 
 It copies the main text word for word, converts MathML to LaTeX (the same
 converter the OpenStax Canvas toolkit uses, scripts/openstax_mml2tex.py),
@@ -61,6 +69,48 @@ SECTIONS = {
     },
 }
 
+# Every Calculus Volume 3 section slug (from the book's table of contents).
+SLUGS = {
+    "1.1": "1-1-parametric-equations", "1.2": "1-2-calculus-of-parametric-curves",
+    "1.3": "1-3-polar-coordinates", "1.4": "1-4-area-and-arc-length-in-polar-coordinates",
+    "1.5": "1-5-conic-sections",
+    "2.1": "2-1-vectors-in-the-plane", "2.2": "2-2-vectors-in-three-dimensions",
+    "2.3": "2-3-the-dot-product", "2.4": "2-4-the-cross-product",
+    "2.5": "2-5-equations-of-lines-and-planes-in-space", "2.6": "2-6-quadric-surfaces",
+    "2.7": "2-7-cylindrical-and-spherical-coordinates",
+    "3.1": "3-1-vector-valued-functions-and-space-curves", "3.2": "3-2-calculus-of-vector-valued-functions",
+    "3.3": "3-3-arc-length-and-curvature", "3.4": "3-4-motion-in-space",
+    "4.1": "4-1-functions-of-several-variables", "4.2": "4-2-limits-and-continuity",
+    "4.3": "4-3-partial-derivatives", "4.4": "4-4-tangent-planes-and-linear-approximations",
+    "4.5": "4-5-the-chain-rule", "4.6": "4-6-directional-derivatives-and-the-gradient",
+    "4.7": "4-7-maxima-minima-problems", "4.8": "4-8-lagrange-multipliers",
+    "5.1": "5-1-double-integrals-over-rectangular-regions", "5.2": "5-2-double-integrals-over-general-regions",
+    "5.3": "5-3-double-integrals-in-polar-coordinates", "5.4": "5-4-triple-integrals",
+    "5.5": "5-5-triple-integrals-in-cylindrical-and-spherical-coordinates",
+    "5.6": "5-6-calculating-centers-of-mass-and-moments-of-inertia",
+    "5.7": "5-7-change-of-variables-in-multiple-integrals",
+    "6.1": "6-1-vector-fields", "6.2": "6-2-line-integrals", "6.3": "6-3-conservative-vector-fields",
+    "6.4": "6-4-greens-theorem", "6.5": "6-5-divergence-and-curl", "6.6": "6-6-surface-integrals",
+    "6.7": "6-7-stokes-theorem", "6.8": "6-8-the-divergence-theorem",
+}
+SUPERSCRIPTS = {"2": "²", "3": "³"}
+
+
+def normalize_title(t: str) -> str:
+    """OpenStax headings with math come out as 'Writing Equations in ℝ 3'; show 'ℝ³'."""
+    return re.sub(r"ℝ\s*([23])\b", lambda m: "ℝ" + SUPERSCRIPTS[m.group(1)], t)
+
+
+def slugify(title: str) -> str:
+    t = title.replace("ℝ", "r").replace("²", "2").replace("³", "3")
+    t = re.sub(r"[’']", "", t.lower())
+    return re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+
+
+def auto_subsections(ch: int, sec: int, titles: list[str]) -> list[tuple[int, str, str]]:
+    return [(n, t, f"{ch:02d}-{sec:02d}-{n:02d}-{slugify(t)}.tex") for n, t in enumerate(titles, 1)]
+
+
 # Set by configure() from --section.
 CH = SEC = 0
 SECTION = ""
@@ -70,23 +120,102 @@ SUBSECTIONS: list = []
 INTRO_FILE = EXERCISES_FILE = ""
 
 
-def configure(section: str) -> None:
+def configure(section: str, out_root: Path = ROOT) -> None:
     global CH, SEC, SECTION, OUT_DIR, FIG_DIR, SECTION_URL, SUBSECTIONS, INTRO_FILE, EXERCISES_FILE
-    cfg = SECTIONS[section]
+    if section not in SLUGS:
+        raise SystemExit(f"Unknown section {section!r}. Calculus Volume 3 sections are 1.1-6.8.")
+    cfg = SECTIONS.get(section, {})
     SECTION = section
     CH, SEC = (int(x) for x in section.split("."))
-    OUT_DIR = ROOT / "content" / f"ch{CH}" / section
-    FIG_DIR = ROOT / "figures" / "openstax" / f"ch{CH}"
-    SECTION_URL = f"{BASE}/books/calculus-volume-3/pages/{cfg['slug']}"
-    SUBSECTIONS = cfg["subsections"]
+    OUT_DIR = out_root / "content" / f"ch{CH}" / section
+    FIG_DIR = out_root / "figures" / "openstax" / f"ch{CH}"
+    SECTION_URL = f"{BASE}/books/calculus-volume-3/pages/{SLUGS[section]}"
+    SUBSECTIONS = cfg.get("subsections") or []   # filled from the page when not pinned
     INTRO_FILE = f"{CH:02d}-{SEC:02d}-00-introduction.tex"
-    EXERCISES_FILE = f"{CH:02d}-{SEC:02d}-{len(SUBSECTIONS) + 1:02d}-section-exercises.tex"
+    EXERCISES_FILE = ""  # set once the subsection count is known
+
+
+def fetch_sources(src: Path) -> None:
+    """Download the section page and the chapter answer key from openstax.org (cached)."""
+    src.mkdir(parents=True, exist_ok=True)
+    for name, url in ((f"{CH}-{SEC}.html", SECTION_URL),
+                      (f"chapter-{CH}.html", f"{BASE}/books/calculus-volume-3/pages/chapter-{CH}")):
+        dest = src / name
+        if dest.exists() and dest.stat().st_size > 10000:
+            print(f"  cached {dest}")
+            continue
+        print(f"  fetching {url}")
+        subprocess.run(["curl", "-sSLf", "--retry", "3", "-A", UA, "-o", str(dest), url], check=True)
+
+
+def toc_snippet(titles: list[str]) -> str:
+    """The book.yaml entry for this section (paste under its chapter when Michael approves it)."""
+    rel = f"ch{CH}/{SECTION}"
+    title = SECTION_TITLE or SLUGS[SECTION].split("-", 2)[2].replace("-", " ").title()
+    lines = [
+        f"      - section: {SEC}", f"        title: {title}",
+        "        # OpenStax: content from Calculus Volume 3 (OpenStax), CC BY-NC-SA 4.0.",
+        "        source:", "          book: Calculus Volume 3",
+        "          authors: Gilbert Strang and Edwin “Jed” Herman", "          publisher: OpenStax",
+        f"          url: {SECTION_URL}", "          license: CC BY-NC-SA 4.0",
+        "          license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "        subsections:", f"          - file: {rel}/{INTRO_FILE}", "            subsection: 0",
+        "            title: Introduction", "            intro: true",
+    ]
+    for n, t, fname in SUBSECTIONS:
+        lines += [f"          - file: {rel}/{fname}", f"            subsection: {n}", f"            title: {t}"]
+    n = len(SUBSECTIONS) + 1
+    lines += [f"          - file: {rel}/{EXERCISES_FILE}", f"            subsection: {n}",
+              f"            title: Section {SECTION} Exercises"]
+    return "\n".join(lines)
+
+
+SECTION_TITLE = ""
 
 
 TEX_SPECIAL = {
     "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#",
     "_": r"\_", "{": r"\{", "}": r"\}", "~": r"\~{}", "^": r"\^{}",
 }
+
+
+# Unicode that OpenStax MathML leaves inside math; KaTeX (strict) rejects it, so map it to TeX.
+UNICODE_MATH = {
+    "Δ": r"\Delta", "Ω": r"\Omega", "π": r"\pi", "∇": r"\nabla", "±": r"\pm", "−": "-",
+    "⋯": r"\cdots", "″": "''", "∠": r"\angle", "×": r"\times", "‖": r"\|", "•": r"\bullet",
+    "\u200b": "",
+}
+_TEXT_ARG = re.compile(r"\\text\{([^{}]*)\}")
+
+
+def fix_unicode_math(tex: str) -> str:
+    """\\text{v×w} -> \\text{v}\\times\\text{w}; bare characters -> macros. A no-op for clean math."""
+    if not any(ch in tex for ch in UNICODE_MATH):
+        return tex
+
+    def split_text(m: re.Match) -> str:
+        inner = m.group(1)
+        if not any(ch in inner for ch in UNICODE_MATH):
+            return m.group(0)
+        out, buf = [], ""
+        for ch in inner:
+            if ch in UNICODE_MATH:
+                if buf:
+                    out.append("\\text{" + buf + "}")
+                    buf = ""
+                if UNICODE_MATH[ch]:
+                    out.append("{" + UNICODE_MATH[ch] + "}")
+            else:
+                buf += ch
+        if buf:
+            out.append("\\text{" + buf + "}")
+        return "".join(out) or "{}"
+
+    tex = _TEXT_ARG.sub(split_text, tex)
+    for ch, rep in UNICODE_MATH.items():
+        if ch in tex:
+            tex = tex.replace(ch, ("{" + rep + "}") if rep.startswith("\\") else rep)
+    return tex
 
 
 def esc(text: str) -> str:
@@ -146,7 +275,7 @@ class Importer:
     # ------------------------------------------------------------ inline
     def math(self, m: Tag) -> str:
         display = m.get("display") == "block"
-        tex = mml.mathml_to_latex(m, display=display)
+        tex = fix_unicode_math(mml.mathml_to_latex(m, display=display))
         if display:
             self.inventory["equations"] += 1
             return "\n\\[\n" + tex + "\n\\]\n"
@@ -244,7 +373,7 @@ class Importer:
 
     def equation(self, div: Tag) -> str:
         m = div.find("math")
-        tex = mml.mathml_to_latex(m, display=True)
+        tex = fix_unicode_math(mml.mathml_to_latex(m, display=True))
         self.inventory["equations"] += 1
         return "\\[\n" + tex + "\n\\]"
 
@@ -407,14 +536,25 @@ def header(sub: int, title: str) -> str:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--src", required=True)
-    ap.add_argument("--no-download", action="store_true")
-    ap.add_argument("--section", default="2.1", choices=sorted(SECTIONS))
+    global EXERCISES_FILE, SUBSECTIONS, SECTION_TITLE
+    ap = argparse.ArgumentParser(description="Import one OpenStax Calculus Volume 3 section.")
+    ap.add_argument("--section", required=True, help="e.g. 2.3 (any of 1.1-6.8)")
+    ap.add_argument("--src", default="/tmp/openstax-cache", help="folder with <C>-<S>.html and chapter-<C>.html (default: /tmp/openstax-cache)")
+    ap.add_argument("--fetch", action="store_true", help="download missing source pages from openstax.org into --src")
+    ap.add_argument("--out", default=None, help="write content/ and figures/ under this folder instead of the repo")
+    ap.add_argument("--dry-run", action="store_true", help="write into a new temp folder (implies --out); the repo is not touched")
+    ap.add_argument("--print-toc", action="store_true", help="print the book.yaml entry for this section")
+    ap.add_argument("--no-download", action="store_true", help="do not download figure images")
     args = ap.parse_args()
-    configure(args.section)
-    slug = SECTIONS[SECTION]["slug"]
+    if args.dry_run and not args.out:
+        import tempfile
+        args.out = tempfile.mkdtemp(prefix=f"openstax-{args.section}-dryrun-")
+    out_root = Path(args.out).resolve() if args.out else ROOT
+    configure(args.section, out_root)
+    slug = SLUGS[SECTION]
     src = Path(args.src)
+    if args.fetch:
+        fetch_sources(src)
     soup = BeautifulSoup((src / f"{CH}-{SEC}.html").read_text(encoding="utf-8"), "lxml")
     page = soup.find(attrs={"data-type": "page"})
     ak = BeautifulSoup((src / f"chapter-{CH}.html").read_text(encoding="utf-8"), "lxml")
@@ -448,11 +588,22 @@ def main() -> int:
 
     sections = page.find_all("section", recursive=False)
     titles = [s.find("h3", attrs={"data-type": "title"}, recursive=False).get_text(" ", strip=True) for s in sections]
-    titles = [SECTIONS[SECTION]["titles"].get(t, t) for t in titles]
-    expected = [t for _, t, _ in SUBSECTIONS]
-    if titles != expected:
-        print("Subsection titles differ from the expected list:", titles, file=sys.stderr)
-        return 2
+    pins = SECTIONS.get(SECTION, {}).get("titles", {})
+    titles = [pins.get(t, normalize_title(t)) for t in titles]
+    auto = auto_subsections(CH, SEC, titles)
+    if SUBSECTIONS:
+        expected = [t for _, t, _ in SUBSECTIONS]
+        if titles != expected:
+            print("Subsection titles differ from the pinned list:", titles, file=sys.stderr)
+            return 2
+        if auto != SUBSECTIONS:
+            print("  note: pinned file names differ from the automatic ones; keeping the pinned names")
+    else:
+        SUBSECTIONS = auto
+    EXERCISES_FILE = f"{CH:02d}-{SEC:02d}-{len(SUBSECTIONS) + 1:02d}-section-exercises.tex"
+    doc_title = page.find(attrs={"data-type": "document-title"})
+    if doc_title is not None:
+        SECTION_TITLE = re.sub(r"^\s*\d+\.\d+\s*", "", doc_title.get_text(" ", strip=True))
     for (n, title, fname), sec in zip(SUBSECTIONS, sections):
         title_el = sec.find("h3", attrs={"data-type": "title"}, recursive=False)
         nodes = [c for c in sec.children if c is not title_el]
@@ -475,6 +626,13 @@ def main() -> int:
     inv["unmapped_mathml"] = sorted(mml.UNMAPPED)
     (OUT_DIR / "openstax-inventory.json").write_text(json.dumps(inv, indent=2, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in inv.items()}, indent=1))
+    print(f"Wrote {SECTION} ({len(SUBSECTIONS)} subsections + intro + exercises) to {OUT_DIR}")
+    print(f"Figures: {FIG_DIR}")
+    if args.dry_run:
+        print("DRY RUN: nothing in the repository was changed.")
+    if args.print_toc or args.dry_run:
+        print("\nbook.yaml entry (add under its chapter only when Michael asks for this section):\n")
+        print(toc_snippet(titles))
     return 0
 
 

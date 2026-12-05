@@ -1,0 +1,467 @@
+{
+  "figures": [
+    "2.75",
+    "2.76",
+    "2.77",
+    "2.78",
+    "2.79",
+    "2.80",
+    "2.81",
+    "2.82",
+    "2.83",
+    "2.84",
+    "2.85",
+    "2.86",
+    "2.87",
+    "2.88"
+  ],
+  "definitions": 3,
+  "rules": [],
+  "theorems": [],
+  "examples": [
+    {
+      "number": "2.55",
+      "title": "Graphing Cylindrical Surfaces",
+      "has_solution": true
+    },
+    {
+      "number": "2.56",
+      "title": "Sketching an Ellipsoid",
+      "has_solution": true
+    },
+    {
+      "number": "2.57",
+      "title": "Identifying Traces of Quadric Surfaces",
+      "has_solution": true
+    },
+    {
+      "number": "2.58",
+      "title": "Chapter Opener: Finding the Focus of a Parabolic Reflector",
+      "has_solution": true
+    },
+    {
+      "number": "2.59",
+      "title": "Identifying Equations of Quadric Surfaces",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "2.52",
+    "2.53",
+    "2.54"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "303",
+    "304",
+    "305",
+    "306",
+    "307",
+    "308",
+    "309",
+    "310",
+    "311",
+    "312",
+    "313",
+    "314",
+    "315",
+    "316",
+    "317",
+    "318",
+    "319",
+    "320",
+    "321",
+    "322",
+    "323",
+    "324",
+    "325",
+    "326",
+    "327",
+    "328",
+    "329",
+    "330",
+    "331",
+    "332",
+    "333",
+    "334",
+    "335",
+    "336",
+    "337",
+    "338",
+    "339",
+    "340",
+    "341",
+    "342",
+    "343",
+    "344",
+    "345",
+    "346",
+    "347",
+    "348",
+    "349",
+    "350",
+    "351",
+    "352",
+    "353",
+    "354",
+    "355",
+    "356",
+    "357",
+    "358",
+    "359",
+    "360",
+    "361",
+    "362"
+  ],
+  "exercises_with_answer": [
+    "303",
+    "305",
+    "307",
+    "309",
+    "311",
+    "313",
+    "315",
+    "317",
+    "319",
+    "321",
+    "323",
+    "325",
+    "327",
+    "329",
+    "331",
+    "333",
+    "335",
+    "337",
+    "339",
+    "341",
+    "343",
+    "345",
+    "347",
+    "349",
+    "351",
+    "355",
+    "357",
+    "359",
+    "361"
+  ],
+  "exercises_without_answer": [
+    "304",
+    "306",
+    "308",
+    "310",
+    "312",
+    "314",
+    "316",
+    "318",
+    "320",
+    "322",
+    "324",
+    "326",
+    "328",
+    "330",
+    "332",
+    "334",
+    "336",
+    "338",
+    "340",
+    "342",
+    "344",
+    "346",
+    "348",
+    "350",
+    "352",
+    "353",
+    "354",
+    "356",
+    "358",
+    "360",
+    "362"
+  ],
+  "equations": 5,
+  "inline_math": 196,
+  "images_unnumbered": [
+    "image-2-6-1.jpg",
+    "image-2-6-2.jpg",
+    "image-2-6-3.jpg",
+    "image-2-6-4.jpg",
+    "image-2-6-5.jpg",
+    "image-2-6-6.jpg",
+    "image-2-6-7.jpg",
+    "image-2-6-8.jpg",
+    "image-2-6-9.jpg",
+    "image-2-6-10.jpg",
+    "image-2-6-11.jpg",
+    "image-2-6-12.jpg",
+    "image-2-6-13.jpg",
+    "image-2-6-14.jpg",
+    "image-2-6-15.jpg",
+    "image-2-6-16.jpg",
+    "image-2-6-17.jpg",
+    "image-2-6-18.jpg",
+    "image-2-6-19.jpg",
+    "image-2-6-20.jpg",
+    "image-2-6-21.jpg",
+    "image-2-6-22.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Identifying Cylinders",
+    "Quadric Surfaces"
+  ],
+  "images": [
+    {
+      "file": "fig-2-75.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/16b5420680be711b0e3499b96133fe9823c234ef",
+      "alt": "This figure a 3-dimensional coordinate system. It has a right circular center with the z-axis through the center. The cylinder also has points labeled on the x and y axis at (3, 0, 0) and (0, 3, 0).",
+      "openstax_width": "350",
+      "openstax_height": "400"
+    },
+    {
+      "file": "fig-2-76.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bf04227da4c24a0646d42547ec0fbf60fb2fdf4d",
+      "alt": "This figure has a 3-dimensional surface that begins on the y-axis and curves upward. There is also the x and z axes labeled.",
+      "openstax_width": "434",
+      "openstax_height": "441"
+    },
+    {
+      "file": "fig-2-77.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b3bbc7c670c1b9ca5146379c0723e5ee4fad6dc7",
+      "alt": "This figure is the 3-dimensional coordinate system. It has a right circular cylinder on its side with the y-axis in the center. The cylinder intersects the x-axis at (5, 0, 0). It also has two points of intersection labeled on the z-axis at (0, 0, 5) and (0, 0, -5).",
+      "openstax_width": "422",
+      "openstax_height": "357"
+    },
+    {
+      "file": "fig-2-78.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b8a0bf4971c63ffaaeec88cc7fa20319ffbe63b5",
+      "alt": "This figure has a surface in the first octant. The cross section of the solid is a parabola.",
+      "openstax_width": "425",
+      "openstax_height": "429"
+    },
+    {
+      "file": "fig-2-79.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d81b4106b19b492ed42936e2e51866d8e0f93fbb",
+      "alt": "This figure is a three dimensional surface. A cross section of the surface parallel to the x y plane would be the sine curve.",
+      "openstax_width": "556",
+      "openstax_height": "584"
+    },
+    {
+      "file": "image-2-6-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/eef3d9dd602c781ef39a6bb5b097529a2122ce94",
+      "alt": "This figure is a surface above the x y plane. A cross section of this surface parallel to the y z plane would be a parabola. The surface sits on top of the x y plane.",
+      "openstax_width": "288",
+      "openstax_height": "324"
+    },
+    {
+      "file": "fig-2-80.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ec5e93b281f1b16320a5bb17ba17fc465f80d496",
+      "alt": "This figure has two images. The first image is a surface. A cross section of the surface parallel to the x z plane would be a sine curve. The second image is the sine curve in the x y plane.",
+      "openstax_width": "889",
+      "openstax_height": "499"
+    },
+    {
+      "file": "fig-2-81.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f7869332a8ae0b14e8e3277c816b674727a10874",
+      "alt": "This figure has three images. The first image is an oval centered around the origin of the rectangular coordinate system. It intersects the x axis at -2 and 2. It intersects the y-axis at -3 and 3. The second image is an oval centered around the origin of the rectangular coordinate system. It intersects the x-axis at -2 and 2 and the y-axis at -5 and 5. The third image is an oval centered around the origin of the rectangular coordinate system. It intersects the x-axis at -3 and 3 and the y-axis at -5 and 5.",
+      "openstax_width": "826",
+      "openstax_height": "461"
+    },
+    {
+      "file": "fig-2-82.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f494f7e15db60467d999b17681d95c013abccdda",
+      "alt": "This figure has two images. The first image is a vertical ellipse. There two curves drawn with dashed lines around the center horizontally and vertically to give the image a 3-dimensional shape. The second image is a solid elliptical shape with the center at the origin of the 3-dimensional coordinate system.",
+      "openstax_width": "422",
+      "openstax_height": "443"
+    },
+    {
+      "file": "fig-2-83.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/03c961b0df76185017d72fb447e7a75f1070f95d",
+      "alt": "This figure is the image of a surface. It is in the 3-dimensional coordinate system on top of the origin. A cross section of this surface parallel to the x y plane would be an ellipse.",
+      "openstax_width": "292",
+      "openstax_height": "369"
+    },
+    {
+      "file": "fig-2-84.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c1521825a7b99968d998e6c46c6c3aeeeb8db13d",
+      "alt": "This figure has four images. The first image is the image of a surface. It is in the 3-dimensional coordinate system on top of the origin. A cross section of this surface parallel to the x y plane would be an ellipse. A cross section parallel to the x z plane would be a parabola. A cross section of the surface parallel to the y z plane would be a parabola. The second image is the cross section parallel to the x y plane and is an ellipse. The third image is the cross section parallel to the x z plane and is a parabola. The fourth image is the cross section parallel to the y z plane and is a parabola.",
+      "openstax_width": "732",
+      "openstax_height": "813"
+    },
+    {
+      "file": "image-2-6-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c1a27124ab42d8acdb08d3e8f8685208fa08593c",
+      "alt": "This figure has four images. The first image is an ellipse centered at the origin of a rectangular coordinate system. It intersects the x axis at -3 and 3. It intersects the y axis at -2 and 2. The second image is the graph of a hyperbola. It is two curves one opening in the negative x direction and a symmetric one in the positive x direction. The third image is the graph of a hyperbola in the y z plane. It is opening in the negative y direction and a symmetric curve opening in the positive y direction. The fourth image is a 3-dimensional surface. It top and bottom cross sections would be circular. A vertical intersection would be a hyperbola.",
+      "openstax_width": "876",
+      "openstax_height": "914"
+    },
+    {
+      "file": "fig-2-85.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/28ae218c6e42a85ce57ec04b39477efc9dbea70e",
+      "alt": "This figure has two images. The first image is a sculpture made of parallel sticks, curved together in a circle with a hyperbolic cross section. The second image is a nuclear power plant. The towers are hyperbolic shaped.",
+      "openstax_width": "731",
+      "openstax_height": "329"
+    },
+    {
+      "file": "fig-2-86.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/bcd8d98459addaa06ca56407ae6705e0b39f5f36",
+      "alt": "This figure has two images. The first image is a picture of satellite dishes with parabolic reflectors. The second image is a parabolic curve on a line segment. The bottom of the curve is at point V. There is a line segment perpendicular to the other line segment through V. There is a point on this line segment labeled F. There are 3 lines from F to the parabola, intersecting at P sub 1, P sub 2, and P sub 3. There are also three vertical lines from P sub 1 to Q sub 1, from P sub 2 to Q sub 2, and from P sub 3 to Q sub 3.",
+      "openstax_width": "900",
+      "openstax_height": "272"
+    },
+    {
+      "file": "fig-2-87.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/38c22099d9664ac11cf9d60cb7fc1adfec4b8600",
+      "alt": "This figure is of a table with two columns and three rows. The three rows represent the first 6 quadric surfaces: ellipsoid, hyperboloid of one sheet, and hyperboloid of two sheets. The equations and traces are in the first column. The second column has the graphs of the surfaces. The ellipsoid graph is a vertical oblong round shape. The hyperboloid of one sheet is circular on the top and the bottom and narrow in the middle. The hyperboloid in two sheets has two parabolic domes opposite of each other.",
+      "openstax_width": "952",
+      "openstax_height": "1197"
+    },
+    {
+      "file": "fig-2-88.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/45bca013197ca330454406cc327a08c0eb7de8f4",
+      "alt": "This figure is of a table with two columns and three rows. The three rows represent the second 6 quadric surfaces: elliptic cone, elliptic paraboloid, and hyperbolic paraboloid. The equations and traces are in the first column. The second column has the graphs of the surfaces. The elliptic cone has two cones touching at the points. The elliptic paraboloid is similar to a cone but oblong. The hyperbolic paraboloid has a bend in the middle similar to a saddle.",
+      "openstax_width": "952",
+      "openstax_height": "1163"
+    },
+    {
+      "file": "image-2-6-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ae7c4bce2e31669be91c3f9e21c6095e7fdbf62f",
+      "alt": "This figure is a circular cylinder inside of a box. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "326",
+      "openstax_height": "291"
+    },
+    {
+      "file": "image-2-6-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4d34afc974cc9e55dba3fc08339b34aa31035e71",
+      "alt": "This figure is a surface inside of a box. Its cross section parallel to the x z plane would be a cosine curve. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "442",
+      "openstax_height": "263"
+    },
+    {
+      "file": "image-2-6-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f73d09306d3a3579ec9bfd4e9d044f68503aea96",
+      "alt": "This figure is a surface inside of a box. Its cross section parallel to the y z plane would be an upside down parabola. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "418",
+      "openstax_height": "403"
+    },
+    {
+      "file": "image-2-6-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1eacf5482f8c02eff3267395ccca41c549b49417",
+      "alt": "This figure is a surface inside of a box. Its cross section parallel to the y z plane would be an upside down parabola. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "457",
+      "openstax_height": "250"
+    },
+    {
+      "file": "image-2-6-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5c8dd9e874454c09d400b242be49d22f044133c2",
+      "alt": "This figure is a surface inside of a box. It is an elliptical cone. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "460",
+      "openstax_height": "507"
+    },
+    {
+      "file": "image-2-6-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ba28dbfe52e0d59532f7ecbfd60739ad1903654c",
+      "alt": "This figure is a surface in the 3-dimensional coordinate system. There are two conical shapes facing away from each other. They have the x axis through the center.",
+      "openstax_width": "322",
+      "openstax_height": "291"
+    },
+    {
+      "file": "image-2-6-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b99e17f78d71a7cd455991b4a2e8d9ce2c1c3b7f",
+      "alt": "This figure is a surface in the 3-dimensional coordinate system. It is a parabolic surface with the x axis through the center.",
+      "openstax_width": "322",
+      "openstax_height": "264"
+    },
+    {
+      "file": "image-2-6-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d7a404ad9d2955d1132f740e76922428b9dec1d9",
+      "alt": "This figure is the graph of an upside down parabola with its highest point at the origin of a rectangular coordinate system.",
+      "openstax_width": "267",
+      "openstax_height": "310"
+    },
+    {
+      "file": "image-2-6-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/194cdcfee034a08a5942f9b6caba50c644fd9f83",
+      "alt": "This figure is the graph of an ellipse centered at the origin of a rectangular coordinate system.",
+      "openstax_width": "267",
+      "openstax_height": "273"
+    },
+    {
+      "file": "image-2-6-12.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/852d2fc972dacb5f4d617fd5b0f5b2d0ba0751e5",
+      "alt": "This figure is the graph of an ellipse centered at the origin of a rectangular coordinate system.",
+      "openstax_width": "267",
+      "openstax_height": "273"
+    },
+    {
+      "file": "image-2-6-13.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/43cf6169440443739808d947a39fb0ac15791f52",
+      "alt": "This figure is a surface inside of a box. It is an oval solid on its side. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "324",
+      "openstax_height": "261"
+    },
+    {
+      "file": "image-2-6-14.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7907ee853bbdd5e061dbe54f818843070adbf4e1",
+      "alt": "This figure is a surface inside of a box. It is a parabolic solid opening up vertically. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "325",
+      "openstax_height": "325"
+    },
+    {
+      "file": "image-2-6-15.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/4bb3bb7ae0f82b97bbe6859aeb14bdd502069412",
+      "alt": "This figure is a surface inside of a box. It is a sphere with a right circular cylinder through the sphere vertically. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "325",
+      "openstax_height": "378"
+    },
+    {
+      "file": "image-2-6-16.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/546584f17329b5157e332005164d98506f4505dc",
+      "alt": "This figure is a surface inside of a box. It is a sphere with a figure eight curve on the side of the sphere. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "313",
+      "openstax_height": "335"
+    },
+    {
+      "file": "image-2-6-17.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/dc8f0f1bcdb7c65833f2316dc9787e2d4c92431a",
+      "alt": "This figure is a surface inside of a box. It is a hyperbolic paraboloid with a hyperbola of two sheets intersecting. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "326",
+      "openstax_height": "310"
+    },
+    {
+      "file": "image-2-6-18.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c60d03932f7d74c7a31fd7f6c8e4721e3c3d8cc8",
+      "alt": "This figure is a surface inside of a box. It is a solid oval with an elliptical cylinder vertically intersecting. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "318",
+      "openstax_height": "421"
+    },
+    {
+      "file": "image-2-6-19.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/662222b309ecd48945a083b415737a67a51101bc",
+      "alt": "This figure is a surface inside of a box. It is a sphere. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "325",
+      "openstax_height": "299"
+    },
+    {
+      "file": "image-2-6-20.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9a8b4767f7c9e661583e21ffb193d0b7e672dc31",
+      "alt": "This figure is a surface inside of a box. It is a heart. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "325",
+      "openstax_height": "307"
+    },
+    {
+      "file": "image-2-6-21.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e1ab20591fb530e6ecafade63296cb56085137a9",
+      "alt": "This figure is a curve on a rectangular coordinate system. It is the shape of a heart centered about the y-axis.",
+      "openstax_width": "272",
+      "openstax_height": "272"
+    },
+    {
+      "file": "image-2-6-22.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/6dae4bc00b726b0b4ff2de817d6a94aa5c6e5ff2",
+      "alt": "This figure is a surface inside of a box. It is a torus, a doughnut shape. The outside edges of the 3-dimensional box are scaled to represent the 3-dimensional coordinate system.",
+      "openstax_width": "322",
+      "openstax_height": "297"
+    }
+  ],
+  "answers_found": 32,
+  "unmapped_mathml": []
+}

@@ -1,0 +1,112 @@
+%---
+% chapter: 4
+% section: 4
+% subsection: 1
+% title: Tangent Planes
+%---
+% Source: OpenStax Calculus Volume 3, section 4.4, https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Intuitively, it seems clear that, in a plane, only one line can be tangent to a curve at a point. However, in three-dimensional space, many lines can be tangent to a given point. If these lines lie in the same plane, they determine the tangent plane at that point. A tangent plane at a regular point contains all of the lines tangent to that point. A more intuitive way to think of a tangent plane is to assume the surface is smooth at that point (no corners). Then, a tangent line to the surface at that point in any direction does not have any abrupt changes in slope because the direction changes smoothly.
+
+\begin{definition}
+\boxnumber{}
+Let $P_{0}=(x_{0},y_{0},z_{0})$ be a point on a surface $S,$ and let $C$ be any curve passing through $P_{0}$ and lying entirely in $S.$ If the tangent lines to all such curves $C$ at $P_{0}$ lie in the same plane, then this plane is called the \textbf{tangent plane} to $S$ at $P_{0}$ (Figure \ref{fig-4-27}).
+\end{definition}
+
+\rasterfigure{fig-4-27}{fig-4-27.jpg}{The tangent plane to a surface $S$ at a point $P_{0}$ contains all the tangent lines to curves in $S$ that pass through $P_{0}.$}{A surface S is shown with a point P0 = (x0, y0, z0). There are two intersecting curves shown on S that pass through P0. There are tangents drawn for each of these curves at P0, and these tangent lines create a plane, namely, the tangent plane at P0.}
+
+For a tangent plane to a surface to exist at a point on that surface, it is sufficient for the function that defines the surface to be differentiable at that point, defined later in this section. We define the term tangent plane here and then explore the idea intuitively.
+
+\begin{definition}
+\boxnumber{}
+Let $S$ be a surface defined by a differentiable function $z=f(x,y),$ and let $P_{0}=(x_{0},y_{0})$ be a point in the domain of $f.$ Then, the equation of the tangent plane to $S$ at $P_{0}$ is given by
+
+\[
+z=f(x_{0},y_{0})+f_{x}(x_{0},y_{0})(x-x_{0})+f_{y}(x_{0},y_{0})(y-y_{0}).
+\]
+\end{definition}
+
+To see why this formula is correct, let’s first find two tangent lines to the surface $S.$ The equation of the tangent line to the curve that is represented by the intersection of $S$ with the vertical trace given by $x=x_{0}$ is $z=f(x_{0},y_{0})+f_{y}(x_{0},y_{0})(y-y_{0}).$ Similarly, the equation of the tangent line to the curve that is represented by the intersection of $S$ with the vertical trace given by $y=y_{0}$ is $z=f(x_{0},y_{0})+f_{x}(x_{0},y_{0})(x-x_{0}).$ A parallel vector to the first tangent line is $\mathbf{a}=\mathbf{j}+f_{y}(x_{0},y_{0})\mathbf{\mathrm{k;}}$ a parallel vector to the second tangent line is $\mathbf{b}=\mathbf{i}+f_{x}(x_{0},y_{0})\mathbf{k}.$ We can take the cross product of these two vectors:
+
+\[
+\begin{array}{rl} \mathbf{a}\, \times \, \mathbf{b} & =(\mathbf{j}+f_{y}(x_{0},y_{0})\mathbf{k})\, \times \, (\mathbf{i}+f_{x}(x_{0},y_{0})\mathbf{k}) \\ & =\begin{vmatrix} \mathbf{i} & \mathbf{j} & \mathbf{k} \\ 0 & 1 & f_{y}(x_{0},y_{0}) \\ 1 & 0 & f_{x}(x_{0},y_{0}) \end{vmatrix} \\ & =f_{x}(x_{0},y_{0})\mathbf{i}+f_{y}(x_{0},y_{0})\mathbf{j}-\mathbf{k}. \end{array}
+\]
+
+This vector is perpendicular to both lines and is therefore perpendicular to the tangent plane. We can use this vector as a normal vector to the tangent plane, along with the point $P_{0}=(x_{0},y_{0},f(x_{0},y_{0}))$ in the equation for a plane:
+
+\[
+\begin{array}{rll} \mathbf{n}\cdot ((x-x_{0})\mathbf{i}+(y-y_{0})\mathbf{j}+(z-f(x_{0},y_{0}))\mathbf{k}) & = & 0 \\ (f_{x}(x_{0},y_{0})\mathbf{i}+f_{y}(x_{0},y_{0})\mathbf{j}-\mathbf{k})\cdot ((x-x_{0})\mathbf{i}+(y-y_{0})\mathbf{j}+(z-f(x_{0},y_{0}))\mathbf{k}) & = & 0 \\ f_{x}(x_{0},y_{0})(x-x_{0})+f_{y}(x_{0},y_{0})(y-y_{0})-(z-f(x_{0},y_{0})) & = & 0. \end{array}
+\]
+
+Solving this equation for $z$ gives \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167794069619}{Equation 4.24}.
+
+\begin{example}[Finding a Tangent Plane]
+\boxnumber{4.21}
+\label{ex-4-21}
+Find an equation of the tangent plane to the surface defined by the function $f(x,y)=2x^{2}-3xy+8y^{2}+2x-4y+4$ at point $(2,-1).$
+\begin{solution}
+First, we must calculate $f_{x}(x,y)$ and $f_{y}(x,y),$ then use \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167794069619}{Equation 4.24} with $x_{0}=2$ and $y_{0}=-1:$
+
+\[
+\begin{array}{rll} f_{x}(x,y) & = & 4x-3y+2 \\ f_{y}(x,y) & = & -3x+16y-4 \\ f(2,-1) & = & 2{(2)}^{2}-3(2)(-1)+8{(-1)}^{2}+2(2)-4(-1)+4=34. \\ f_{x}(2,-1) & = & 4(2)-3(-1)+2=13 \\ f_{y}(2,-1) & = & -3(2)+16(-1)-4=-26. \end{array}
+\]
+
+Then \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167794069619}{Equation 4.24} becomes
+
+\[
+\begin{array}{l} z=f(x_{0},y_{0})+f_{x}(x_{0},y_{0})(x-x_{0})+f_{y}(x_{0},y_{0})(y-y_{0}) \\ z=34+13(x-2)-26(y-(-1)) \\ z=34+13x-26-26y-26 \\ z=13x-26y-18. \end{array}
+\]
+
+(See the following figure).
+
+\rasterfigure{fig-4-28}{fig-4-28.jpg}{Calculating the equation of a tangent plane to a given surface at a given point.}{A curved surface f(x, y) = 2x2 – 3xy + 8y2 + 2x + 4y + 4 with tangent plane z = 13x – 26y – 18 at point (2, –1, 34).}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.19}
+\label{cp-4-19}
+Find an equation of the tangent plane to the surface defined by the function $f(x,y)=x^{3}-x^{2}y+y^{2}-2x+3y-2$ at point $(-1,3).$
+\begin{solution}
+$z=7x+8y-3$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Finding Another Tangent Plane]
+\boxnumber{4.22}
+\label{ex-4-22}
+Find an equation of the tangent plane to the surface defined by the function $f(x,y)=\sin (2x)\cos (3y)$ at the point $(\pi /3,\pi /4).$
+\begin{solution}
+First, calculate $f_{x}(x,y)$ and $f_{y}(x,y),$ then use \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167794069619}{Equation 4.24} with $x_{0}=\pi /3$ and $y_{0}=\pi /4:$
+
+\[
+\begin{array}{rll} f_{x}(x,y) & = & 2\, \cos (2x)\cos (3y) \\ f_{y}(x,y) & = & -3\, \sin (2x)\sin (3y) \\ f\left( \dfrac{\pi}{3},\dfrac{\pi}{4} \right) & = & \sin \left( 2\left( \dfrac{\pi}{3} \right) \right) \cos \left( 3\left( \dfrac{\pi}{4} \right) \right) =\left( \dfrac{\sqrt{3}}{2} \right) \left( -\dfrac{\sqrt{2}}{2} \right) =-\dfrac{\sqrt{6}}{4} \\ f_{x}\left( \dfrac{\pi}{3},\dfrac{\pi}{4} \right) & = & 2\, \cos \left( 2\left( \dfrac{\pi}{3} \right) \right) \cos \left( 3\left( \dfrac{\pi}{4} \right) \right) =2\left( -\dfrac{1}{2} \right) \left( -\dfrac{\sqrt{2}}{2} \right) =\dfrac{\sqrt{2}}{2} \\ f_{y}\left( \dfrac{\pi}{3},\dfrac{\pi}{4} \right) & = & -3\, \sin \left( 2\left( \dfrac{\pi}{3} \right) \right) \sin \left( 3\left( \dfrac{\pi}{4} \right) \right) =-3\left( \dfrac{\sqrt{3}}{2} \right) \left( \dfrac{\sqrt{2}}{2} \right) =-\dfrac{3\sqrt{6}}{4}. \end{array}
+\]
+
+Then \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167794069619}{Equation 4.24} becomes
+
+\[
+\begin{array}{l} z=f(x_{0},y_{0})+f_{x}(x_{0},y_{0})(x-x_{0})+f_{y}(x_{0},y_{0})(y-y_{0}) \\ z=-\dfrac{\sqrt{6}}{4}+\dfrac{\sqrt{2}}{2}\left( x-\dfrac{\pi}{3} \right) -\dfrac{3\sqrt{6}}{4}\left( y-\dfrac{\pi}{4} \right) \\ z=\dfrac{\sqrt{2}}{2}x-\dfrac{3\sqrt{6}}{4}y-\dfrac{\sqrt{6}}{4}-\dfrac{\pi \sqrt{2}}{6}+\dfrac{3\pi \sqrt{6}}{16}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+A tangent plane to a surface does not always exist at every point on the surface. Consider the function
+
+\[
+f(x,y)=\{\begin{array}{ll} \dfrac{xy}{\sqrt{x^{2}+y^{2}}} & (x,y)\ne (0,0) \\ 0 & (x,y)=(0,0). \end{array}
+\]
+
+The graph of this function follows.
+
+\rasterfigure{fig-4-29}{fig-4-29.jpg}{Graph of a function that does not have a tangent plane at the origin.}{A curved surface that passes through (0, 0, 0) and that folds up on either side of the z axis.}
+
+If either $x=0$ or $y=0,$ then $f(x,y)=0,$ so the value of the function does not change on either the \emph{x}- or \emph{y}-axis. Therefore, $f_{x}(x,0)=f_{y}(0,y)=0,$ so as either $x\, or\, y$ approach zero, these partial derivatives stay equal to zero. Substituting them into \href{https://openstax.org/books/calculus-volume-3/pages/4-4-tangent-planes-and-linear-approximations#fs-id1167794069619}{Equation 4.24} gives $z=0$ as the equation of the tangent line. However, if we approach the origin from a different direction, we get a different story. For example, suppose we approach the origin along the line $y=x.$ If we put $y=x$ into the original function, it becomes
+
+\[
+f(x,x)=\dfrac{x(x)}{\sqrt{x^{2}+{(x)}^{2}}}=\dfrac{x^{2}}{\sqrt{2x^{2}}}=\dfrac{|x|}{\sqrt{2}}.
+\]
+
+When $x>0,$ the slope of this curve is equal to $\sqrt{2}/2;$ when $x<0,$ the slope of this curve is equal to $-\left( \sqrt{2}/2 \right) .$ This presents a problem. In the definition of \emph{tangent plane}, we presumed that all tangent lines through point $P$ (in this case, the origin) lay in the same plane. This is clearly not the case here. When we study differentiable functions, we will see that this function is not differentiable at the origin.

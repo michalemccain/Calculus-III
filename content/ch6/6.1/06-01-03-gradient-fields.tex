@@ -1,0 +1,194 @@
+%---
+% chapter: 6
+% section: 1
+% subsection: 3
+% title: Gradient Fields
+%---
+% Source: OpenStax Calculus Volume 3, section 6.1, https://openstax.org/books/calculus-volume-3/pages/6-1-vector-fields
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In this section, we study a special kind of vector field called a gradient field or a \textbf{conservative field}. These vector fields are extremely important in physics because they can be used to model physical systems in which energy is conserved. Gravitational fields and electric fields associated with a static charge are examples of gradient fields.
+
+Recall that if $f$ is a (scalar) function of \emph{x} and \emph{y}, then the gradient of $f$ is
+
+\[
+\text{grad}\, f={\nabla}f=f_{x}(x,y)\mathbf{\text{i}}+f_{y}(x,y)\mathbf{\text{j}}.
+\]
+
+We can see from the form in which the gradient is written that ${\nabla}f$ is a vector field in $\mathbb{R}^{2}.$ Similarly, if $f$ is a function of \emph{x}, \emph{y}, and \emph{z}, then the gradient of $f$ is
+
+\[
+\text{grad}\, f={\nabla}f=f_{x}(x,y,z)\mathbf{\text{i}}+f_{y}(x,y,z)\mathbf{\text{j}}+f_{z}(x,y,z)\mathbf{\text{k}}.
+\]
+
+The gradient of a three-variable function is a vector field in $\mathbb{R}^{3}.$
+
+A gradient field is a vector field that can be written as the gradient of a function, and we have the following definition.
+
+\begin{definition}
+\boxnumber{}
+A vector field $\mathbf{\text{F}}$ in $\mathbb{R}^{2}$ or in $\mathbb{R}^{3}$ is a \textbf{gradient field} if there exists a scalar function $f$ such that ${\nabla}f=\mathbf{\text{F}}.$
+\end{definition}
+
+\begin{example}[Sketching a Gradient Vector Field]
+\boxnumber{6.9}
+\label{ex-6-9}
+Use technology to plot the gradient vector field of $f(x,y)=x^{2}y^{2}.$
+\begin{solution}
+The gradient of $f$ is ${\nabla}f=\langle 2xy^{2},2x^{2}y\rangle .$ To sketch the vector field, use a computer algebra system such as Mathematica. Figure \ref{fig-6-9} shows ${\nabla}f.$
+
+\rasterfigure{fig-6-9}{fig-6-9.jpg}{The gradient vector field is ${\nabla}f,$ where $f(x,y)=x^{2}y^{2}.$}{A visual representation of the given gradient vector field in two dimensions. The arrows point up above the x axis and down below the x axis, and they point left on the left side of the y axis and to the right on the right side of the y axis. The further the arrows are from zero, the more vertical they are, and the closer the arrows are to zero, the more horizontal they are.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.8}
+\label{cp-6-8}
+Use technology to plot the gradient vector field of $f(x,y)=\sin \, x\, \cos \, y.$
+\begin{solution}
+\rasterimage{image-6-1-4.jpg}{A visual representation of the given given vector in two dimensions. The arrows seem to be forming several ovals. The first is around the origin, where the arrows curve to the right above and below the x axis. The closer the arrows are to the x axis, the flatter they are. There appear to be six other ovals, three on either side of the central one. The vectors get longer as they get farther from the origin, and then they start to get shorter again.}
+\end{solution}
+\end{exercise}
+
+Consider the function $f(x,y)=x^{2}y^{2}$ from Example \ref{ex-6-9}. Figure \ref{fig-6-11} shows the level curves of this function overlaid on the function’s gradient vector field. The gradient vectors are perpendicular to the level curves, and the magnitudes of the vectors get larger as the level curves get closer together, because closely grouped level curves indicate the graph is steep, and the magnitude of the gradient vector is the largest value of the directional derivative. Therefore, you can see the local steepness of a graph by investigating the corresponding function’s gradient field.
+
+\rasterfigure{fig-6-10}{fig-6-10.jpg}{The gradient field of $f(x,y)=x^{2}y^{2}$ and several level curves of $f.$ Notice that as the level curves get closer together, the magnitude of the gradient vectors increases.}{A visual representation of the given gradient field. The arrows are flatter the closer they are to the x axis and more vertical the further they are from the x axis. The arrows point left to the left of the y axis, and they point to the right to the right of the y axis. They point up above the x axis and down below the x axis. Several level curves are drawn, each asymptotically approaching the axes. As the level curves get closer together, the magnitude of the gradient vectors increases.}
+
+As we learned earlier, a vector field $\mathbf{\text{F}}$ is a conservative vector field, or a gradient field if there exists a scalar function $f$ such that ${\nabla}f=\mathbf{\text{F}}.$ In this situation, $f$ is called a \textbf{potential function} for $\mathbf{\text{F}}.$ Conservative vector fields arise in many applications, particularly in physics. The reason such fields are called \emph{conservative} is that they model forces of physical systems in which energy is conserved. We study conservative vector fields in more detail later in this chapter.
+
+You might notice that, in some applications, a potential function $f$ for \textbf{F} is defined instead as a function such that $-{\nabla}f=\mathbf{\text{F}}.$ This is the case for certain contexts in physics, for example.
+
+\begin{example}[Verifying a Potential Function]
+\boxnumber{6.10}
+\label{ex-6-10}
+Is $f(x,y,z)=x^{2}yz-\sin (xy)$ a potential function for vector field
+
+\[
+\mathbf{\text{F}}(x,y,z)=\langle 2xyz-y\, \cos (xy),x^{2}z-x\, \cos (xy),x^{2}y\rangle ?
+\]
+\begin{solution}
+We need to confirm whether ${\nabla}f=\mathbf{\text{F}}.$ We have
+
+\[
+f_{x}=2xyz-y\, \cos (xy),f_{y}=x^{2}z-x\, \cos (xy),\, \text{and}\, f_{z}=x^{2}y.
+\]
+
+Therefore, ${\nabla}f=\mathbf{\text{F}}$ and $f$ is a potential function for $\mathbf{\text{F}}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.9}
+\label{cp-6-9}
+Is $f(x,y,z)=x^{2}\cos (yz)+y^{2}z^{2}$ a potential function for $\mathbf{\text{F}}(x,y,z)=\langle 2x\, \cos (yz),-x^{2}z\, \sin (yz)+2yz^{2},y^{2}\rangle ?$
+\begin{solution}
+No
+\end{solution}
+\end{exercise}
+
+\begin{example}[Verifying a Potential Function]
+\boxnumber{6.11}
+\label{ex-6-11}
+The velocity of a fluid is modeled by field $\mathbf{\text{v}}(x,y)=\left\langle xy,\frac{x^{2}}{2}-y \right\rangle .$ Verify that $f(x,y)=\frac{x^{2}y}{2}-\frac{y^{2}}{2}$ is a potential function for \textbf{v}.
+\begin{solution}
+To show that $f$ is a potential function, we must show that ${\nabla}f=\mathbf{\text{v}}.$ Note that $f_{x}=xy$ and $f_{y}=\frac{x^{2}}{2}-y.$ Therefore, ${\nabla}f=\left\langle xy,\frac{x^{2}}{2}-y \right\rangle$ and $f$ is a potential function for v (Figure \ref{fig-6-11}).
+
+\rasterfigure{fig-6-11}{fig-6-11.jpg}{Velocity field $\mathbf{\text{v}}(x,y)$ has a potential function and is a conservative field.}{A visual representation of the given directional field in two dimensions. The arrows in quadrant 1point to the right. Closer to the y axis, they point down, but they quickly cuve and soon point up at at roughly 90-degree angle. The closer the arrows are to the x axis, the more vertical they are. Quadrant 2 is a reflection of quadrant 1. In quadrant 3, the arrows are more vertical the closer they are to the x and y axes. They point up and to the right. The further they are from the axes, the closer the arrows are to a 90-degree angle. Quadrant 4 is a reflection of quadrant 3.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.10}
+\label{cp-6-10}
+Verify that $f(x,y)=x^{3}y^{2}+1$ is a potential function for velocity field $\mathbf{v}(x,y)=\langle 3x^{2}y^{2},2x^{3}y\rangle .$
+\begin{solution}
+${\nabla}f=\mathbf{\text{v}}$
+\end{solution}
+\end{exercise}
+
+If \textbf{F} is a conservative vector field, then there is at least one potential function $f$ such that ${\nabla}f=\mathbf{\text{F}}.$ But, could there be more than one potential function? If so, is there any relationship between two potential functions for the same vector field? Before answering these questions, let’s recall some facts from single-variable calculus to guide our intuition. Recall that if $k(x)$ is an integrable function, then \emph{k} has infinitely many antiderivatives. Furthermore, if \emph{F} and \emph{G} are both antiderivatives of \emph{k}, then \emph{F} and \emph{G} differ only by a constant. That is, there is some number \emph{C} such that $F(x)=G(x)+C.$
+
+Now let $\mathbf{F}$ be a conservative vector field and let $f$ and \emph{g} be potential functions for $\mathbf{F}$. Since the gradient is like a derivative, $\mathbf{F}$ being conservative means that $\mathbf{F}$ is “integrable” with “antiderivatives” $f$ and \emph{g}. Therefore, if the analogy with single-variable calculus is valid, we expect there is some constant \emph{C} such that $f(x)=g(x)+C.$ The next theorem says that this is indeed the case.
+
+To state the next theorem with precision, we need to assume the domain of the vector field is connected and open. To be connected means if $P_{1}$ and $P_{2}$ are any two points in the domain, then you can walk from $P_{1}$ to $P_{2}$ along a path that stays entirely inside the domain.
+
+\begin{theorem}[Uniqueness of Potential Functions]
+\boxnumber{6.1}
+\label{thm-6-1}
+Let \textbf{F} be a conservative vector field on an open and connected domain and let $f$ and \emph{g} be functions such that ${\nabla}f=\mathbf{\text{F}}$ and ${\nabla}g=\mathbf{\text{F}}.$ Then, there is a constant \emph{C} such that $f=g+C.$
+\end{theorem}
+
+\subsection*{Proof}
+
+Since $f$ and \emph{g} are both potential functions for \textbf{F}, then ${\nabla}(f-g)={\nabla}f-{\nabla}g=\mathbf{\text{F}}-\mathbf{\text{F}}=0.$ Let $h=f-g,$ then we have ${\nabla}h=0.$ We would like to show that \emph{h} is a constant function.
+
+Assume \emph{h} is a function of \emph{x} and \emph{y} (the logic of this proof extends to any number of independent variables). Since ${\nabla}h=0,$ we have $h_{x}=0$ and $h_{y}=0.$ The expression $h_{x}=0$ implies that \emph{h} is a constant function with respect to \emph{x—}that is, $h(x,y)=k_{1}(y)$ for some function \emph{k$_{\text{1}}$}. Similarly, $h_{y}=0$ implies $h(x,y)=k_{2}(x)$ for some function \emph{k$_{\text{2}}$}. Therefore, function \emph{h} depends only on \emph{y} and also depends only on \emph{x}. Thus, $h(x,y)=C$ for some constant \emph{C} on the connected domain of \textbf{F}. Note that we really do need connectedness at this point; if the domain of \textbf{F} came in two separate pieces, then \emph{k} could be a constant \emph{C$_{\text{1}}$} on one piece but could be a different constant \emph{C$_{\text{2}}$} on the other piece. Since $f-g=h=C,$ we have that $f=g+C,$ as desired.
+
+□
+
+Conservative vector fields also have a special property called the \emph{cross-partial property}. This property helps test whether a given vector field is conservative.
+
+\begin{theorem}[The Cross-Partial Property of Conservative Vector Fields]
+\boxnumber{6.2}
+\label{thm-6-2}
+Let \textbf{F} be a vector field in two or three dimensions such that the component functions of \textbf{F} have continuous first-order partial derivatives on the domain of \textbf{F}.
+
+If $\mathbf{\text{F}}(x,y)=\langle P(x,y),Q(x,y)\rangle$ is a conservative vector field in $\mathbb{R}^{2},$ then $\frac{\partial P}{\partial y}=\frac{\partial Q}{\partial x}.$ If $\mathbf{\text{F}}(x,y,z)=\langle P(x,y,z),Q(x,y,z),R(x,y,z)\rangle$ is a conservative vector field in $\mathbb{R}^{3},$ then
+
+\[
+\dfrac{\partial P}{\partial y}=\dfrac{\partial Q}{\partial x},\dfrac{\partial Q}{\partial z}=\dfrac{\partial R}{\partial y},\, \text{and}\, \dfrac{\partial R}{\partial x}=\dfrac{\partial P}{\partial z}.
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+Since \textbf{F} is conservative, there is a function $f(x,y)$ such that ${\nabla}f=\mathbf{\text{F}}.$ Therefore, by the definition of the gradient, $f_{x}=P$ and $f_{y}=Q.$ By Clairaut’s theorem, $f_{xy}=f_{yx},$ But, $f_{xy}=P_{y}$ and $f_{yx}=Q_{x},$ and thus $P_{y}=Q_{x}.$
+
+□
+
+Clairaut’s theorem gives a fast proof of the cross-partial property of conservative vector fields in $\mathbb{R}^{3},$ just as it did for vector fields in $\mathbb{R}^{2}.$
+
+The Cross-Partial Property of Conservative Vector \ref{thm-6-2} shows that most vector fields are not conservative. The cross-partial property is difficult to satisfy in general, so most vector fields won’t have equal cross-partials.
+
+\begin{example}[Showing a Vector Field Is Not Conservative]
+\boxnumber{6.12}
+\label{ex-6-12}
+Show that rotational vector field $\mathbf{\text{F}}(x,y)=\langle y,-x\rangle$ is not conservative.
+\begin{solution}
+Let $P(x,y)=y\, \text{and}\, Q(x,y)=-x.$ If \textbf{F} is conservative, then the cross-partials would be equal—that is, $P_{y}$ would equal $Q_{x.}$ Therefore, to show that \textbf{F} is not conservative, check that $P_{y}\ne Q_{x}.$ Since $P_{y}=1$ and $Q_{x}=-1,$ the vector field is not conservative.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.11}
+\label{cp-6-11}
+Show that the vector field $\mathbf{\text{F}}(x,y)=y\mathbf{\text{i}}-x^{2}xy\mathbf{\text{j}}$ is not conservative.
+\begin{solution}
+$P_{y}=x\ne Q_{x}=-2xy$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Showing a Vector Field Is Not Conservative]
+\boxnumber{6.13}
+\label{ex-6-13}
+Is vector field $\mathbf{\text{F}}(x,y,z)=\langle 7,-2,x^{3}\rangle$ conservative?
+\begin{solution}
+Let $P(x,y,z)=7,$ $Q(x,y,z)=-2,$ and $R(x,y,z)=x^{3}.$ If \textbf{F} is conservative, then all three cross-partial equations will be satisfied—that is, if \textbf{F} is conservative, then $P_{y}$ would equal $Q_{x},Q_{z}$ would equal $R_{y},$ and $R_{x}$ would equal $P_{z}.$ Note that $P_{y}=Q_{x}=R_{y}=Q_{z}=0,$ so the first two necessary equalities hold. However, $R_{x}=3x^{2}$ and $P_{z}=0$ so $R_{x}\ne P_{z}.$ Therefore, $\mathbf{\text{F}}$ is not conservative.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.12}
+\label{cp-6-12}
+Is vector field $G(x,y,z)=\langle y,x,xyz\rangle$ conservative?
+\begin{solution}
+No
+\end{solution}
+\end{exercise}
+
+We conclude this section with a word of warning: The Cross-Partial Property of Conservative Vector \ref{thm-6-2} says that if \textbf{F} is conservative, then \textbf{F} has the cross-partial property. The theorem does \emph{not} say that, if \textbf{F} has the cross-partial property, then \textbf{F} is conservative (the converse of an implication is not logically equivalent to the original implication). In other words, The Cross-Partial Property of Conservative Vector \ref{thm-6-2} can only help determine that a field is not conservative; it does not let you conclude that a vector field is conservative. For example, consider vector field $\mathbf{\text{F}}(x,y)=\left\langle x^{2}y,\frac{x^{3}}{3} \right\rangle .$ This field has the cross-partial property, so it is natural to try to use The Cross-Partial Property of Conservative Vector \ref{thm-6-2} to conclude this vector field is conservative. However, this is a misapplication of the theorem. We learn later how to conclude that \textbf{F} is conservative.

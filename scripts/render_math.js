@@ -74,6 +74,7 @@ process.stdin.on("end", () => {
 
   process.stdout.write(JSON.stringify(out));
   if (out.some((item) => !item.ok)) {
-    process.exit(1);
+    // exitCode, not process.exit(): exit() can cut off a large stdout write to a pipe (~64 KB).
+    process.exitCode = 1;
   }
 });

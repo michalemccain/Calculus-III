@@ -1,0 +1,241 @@
+{
+  "figures": [
+    "4.21",
+    "4.22",
+    "4.23",
+    "4.24",
+    "4.25",
+    "4.26"
+  ],
+  "definitions": 2,
+  "rules": [],
+  "theorems": [
+    "4.5"
+  ],
+  "examples": [
+    {
+      "number": "4.14",
+      "title": "Calculating Partial Derivatives from the Definition",
+      "has_solution": true
+    },
+    {
+      "number": "4.15",
+      "title": "Calculating Partial Derivatives",
+      "has_solution": true
+    },
+    {
+      "number": "4.16",
+      "title": "Partial Derivatives from a Contour Map",
+      "has_solution": true
+    },
+    {
+      "number": "4.17",
+      "title": "Calculating Partial Derivatives for a Function of Three Variables",
+      "has_solution": true
+    },
+    {
+      "number": "4.18",
+      "title": "Calculating Partial Derivatives for a Function of Three Variables",
+      "has_solution": true
+    },
+    {
+      "number": "4.19",
+      "title": "Calculating Second Partial Derivatives",
+      "has_solution": true
+    },
+    {
+      "number": "4.20",
+      "title": "A Solution to the Wave Equation",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "4.12",
+    "4.13",
+    "4.14",
+    "4.15",
+    "4.16",
+    "4.17",
+    "4.18"
+  ],
+  "checkpoints_without_answer": [
+    "4.18"
+  ],
+  "exercises": [
+    "112",
+    "113",
+    "114",
+    "115",
+    "116",
+    "117",
+    "118",
+    "119",
+    "120",
+    "121",
+    "122",
+    "123",
+    "124",
+    "125",
+    "126",
+    "127",
+    "128",
+    "129",
+    "130",
+    "131",
+    "132",
+    "133",
+    "134",
+    "135",
+    "136",
+    "137",
+    "138",
+    "139",
+    "140",
+    "141",
+    "142",
+    "143",
+    "144",
+    "145",
+    "146",
+    "147",
+    "148",
+    "149",
+    "150",
+    "151",
+    "152",
+    "153",
+    "154",
+    "155",
+    "156",
+    "157",
+    "158",
+    "159",
+    "160",
+    "161",
+    "162"
+  ],
+  "exercises_with_answer": [
+    "113",
+    "115",
+    "117",
+    "119",
+    "121",
+    "123",
+    "125",
+    "127",
+    "129",
+    "131",
+    "133",
+    "135",
+    "137",
+    "139",
+    "141",
+    "143",
+    "145",
+    "147",
+    "149",
+    "151",
+    "153",
+    "155",
+    "159",
+    "161"
+  ],
+  "exercises_without_answer": [
+    "112",
+    "114",
+    "116",
+    "118",
+    "120",
+    "122",
+    "124",
+    "126",
+    "128",
+    "130",
+    "132",
+    "134",
+    "136",
+    "138",
+    "140",
+    "142",
+    "144",
+    "146",
+    "148",
+    "150",
+    "152",
+    "154",
+    "156",
+    "157",
+    "158",
+    "160",
+    "162"
+  ],
+  "equations": 56,
+  "inline_math": 445,
+  "images_unnumbered": [
+    "image-4-3-1.jpg"
+  ],
+  "warnings": [
+    "unhandled note 'Student Project'",
+    "unhandled block <h4 title ['os-subtitle']>",
+    "unhandled note 'Media'"
+  ],
+  "subsections": [
+    "Derivatives of a Function of Two Variables",
+    "Functions of More Than Two Variables",
+    "Higher-Order Partial Derivatives",
+    "Partial Differential Equations"
+  ],
+  "images": [
+    {
+      "file": "fig-4-21.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/c2506d9a14102261e26a409d9ed7bd02297ca23c",
+      "alt": "A complicated curve in xyz space with a secant line through the points (x, y, f(x, y)) and (x + h, y, f(x + h, y)).",
+      "openstax_width": "468",
+      "openstax_height": "395"
+    },
+    {
+      "file": "fig-4-22.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/aca896a70b3537eeec44cf48970f71d265f56f17",
+      "alt": "A series of concentric circles with the center the origin. The first is marked c = 0 and has radius 3; the second is marked c = 1 and has radius slightly less than 3; and the third is marked c = 2 and has radius slightly more than 2. The graph is marked with the equation g(x, y) = the square root of the quantity (9 – x2 – y2).",
+      "openstax_width": "344",
+      "openstax_height": "347"
+    },
+    {
+      "file": "fig-4-23.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/e19f6ff955955521c0fbc8e181cdf037b75dae08",
+      "alt": "A complicated curve in xyz space with many sinusoidally alternating local maxima and minima.",
+      "openstax_width": "456",
+      "openstax_height": "379"
+    },
+    {
+      "file": "fig-4-24.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/af0105c44d119c870056af9e8aeebd005042657e",
+      "alt": "A curve in xtu space with a local maximum at (0.5, 0, 12). From this maximum, the values decrease with increasing t and for any value of x.",
+      "openstax_width": "707",
+      "openstax_height": "648"
+    },
+    {
+      "file": "fig-4-25.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b0438d91bf7ad489ebe67c401e2b3a35f134b0cd",
+      "alt": "This figure consists of two figures marked a and b. Figure a show Lord Kelvin, dressed well and with a beard. Figure b shows an image of the planet Earth taken from space.",
+      "openstax_width": "731",
+      "openstax_height": "429"
+    },
+    {
+      "file": "fig-4-26.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f065081977b11d63fe519c709c0cf87204ad3aa1",
+      "alt": "This figure consists of two figures labeled a and b. Figure a shows three curves labeled 20, 50, and 200 million years on a chart showing fraction of the earth’s radius vs. temperature (K). The highest curve is the 20 million one, then the 50 million one, and then the 200 million one, with all of them starting with a mildly decreasing slope until the slope decreases more steeply around x = 0.2 and then they all intersect at roughly (1, 315). Figure b shows a close up near (1, 315) with the x axis marked 4.0 miles below Earth’s surface; the curves all appear linear in this close up, with the slopes increasing as the value of the curve does.",
+      "openstax_width": "899",
+      "openstax_height": "535"
+    },
+    {
+      "file": "image-4-3-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/33dd2f2308d09aa6422b056cdf466692a1351722",
+      "alt": "A partial paraboloid with vertex at the origin and pointing up.",
+      "openstax_width": "457",
+      "openstax_height": "251"
+    }
+  ],
+  "answers_found": 30,
+  "unmapped_mathml": []
+}

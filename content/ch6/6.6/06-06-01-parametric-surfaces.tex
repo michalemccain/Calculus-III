@@ -1,0 +1,219 @@
+%---
+% chapter: 6
+% section: 6
+% subsection: 1
+% title: Parametric Surfaces
+%---
+% Source: OpenStax Calculus Volume 3, section 6.6, https://openstax.org/books/calculus-volume-3/pages/6-6-surface-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+A surface integral is similar to a line integral, except the integration is done over a surface rather than a path. In this sense, surface integrals expand on our study of line integrals. Just as with line integrals, there are two kinds of surface integrals: a surface integral of a scalar-valued function and a surface integral of a vector field.
+
+However, before we can integrate over a surface, we need to consider the surface itself. Recall that to calculate a scalar or vector line integral over curve \emph{C}, we first need to parameterize \emph{C}. In a similar way, to calculate a surface integral over surface \emph{S}, we need to parameterize \emph{S}. That is, we need a working concept of a \textbf{parameterized surface} (or a \textbf{parametric surface}), in the same way that we already have a concept of a parameterized curve.
+
+A parameterized surface is given by a description of the form
+
+\[
+\mathbf{\text{r}}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle .
+\]
+
+Notice that this parameterization involves two parameters, \emph{u} and \emph{v}, because a surface is two-dimensional, and therefore two variables are needed to trace out the surface. The parameters \emph{u} and \emph{v} vary over a region called the parameter domain, or \textbf{parameter space}—the set of points in the \emph{uv}-plane that can be substituted into \textbf{r}. Each choice of \emph{u} and \emph{v} in the parameter domain gives a point on the surface, just as each choice of a parameter \emph{t} gives a point on a parameterized curve. The entire surface is created by making all possible choices of \emph{u} and \emph{v} over the parameter domain.
+
+\begin{definition}
+\boxnumber{}
+Given a parameterization of surface $\mathbf{\text{r}}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle ,$ the \textbf{parameter domain} of the parameterization is the set of points in the \emph{uv}-plane that can be substituted into \textbf{r}.
+\end{definition}
+
+\begin{example}[Parameterizing a Cylinder]
+\boxnumber{6.58}
+\label{ex-6-58}
+Describe surface \emph{S} parameterized by
+
+\[
+\mathbf{\text{r}}(u,v)=\langle \cos \, u,\sin \, u,v\rangle ,-\infty <u<\infty ,-\infty <v<\infty .
+\]
+\begin{solution}
+To get an idea of the shape of the surface, we first plot some points. Since the parameter domain is all of $\mathbb{R}^{2},$ we can choose any value for \emph{u} and \emph{v} and plot the corresponding point. If $u=v=0,$ then $\mathbf{\text{r}}(0,0)=\langle 1,0,0\rangle ,$ so point (1, 0, 0) is on \emph{S}. Similarly, points $\mathbf{\text{r}}(\pi ,2)=(-1,0,2)$ and $\mathbf{\text{r}}\left( \frac{\pi}{2},4 \right) =(0,1,4)$ are on \emph{S}.
+
+Although plotting points may give us an idea of the shape of the surface, we usually need quite a few points to see the shape. Since it is time-consuming to plot dozens or hundreds of points, we use another strategy. To visualize \emph{S}, we visualize two families of curves that lie on \emph{S.} In the first family of curves we hold \emph{u} constant; in the second family of curves we hold \emph{v} constant. This allows us to build a “skeleton” of the surface, thereby getting an idea of its shape.
+
+First, suppose that \emph{u} is a constant \emph{K}. Then the curve traced out by the parameterization is $\langle \cos \, K,\sin \, K,v\rangle ,$ which gives a vertical line that goes through point $(\cos \, K,\sin \, K,v)$ in the \emph{xy}-plane.
+
+Now suppose that \emph{v} is a constant \emph{K.} Then the curve traced out by the parameterization is $\langle \cos \, u,\sin \, u,K\rangle ,$ which gives a circle in plane $z=K$ with radius 1 and center (0, 0, \emph{K}).
+
+If \emph{u} is held constant, then we get vertical lines; if \emph{v} is held constant, then we get circles of radius 1 centered around the vertical line that goes through the origin. Therefore the surface traced out by the parameterization is cylinder $x^{2}+y^{2}=1$ (Figure \ref{fig-6-57}).
+
+\rasterfigure{fig-6-57}{fig-6-57.jpg}{(a) Lines $\langle \cos \, K,\sin \, K,v\rangle$ for $K=0,\frac{\pi}{2},\pi ,\, \text{and}\, \frac{3\pi}{2}.$ (b) Circles $\langle \cos \, u,\sin \, u,K\rangle$ for $K=-2,-1,1,\, \text{and}\, 2.$ (c) The lines and circles together. As \emph{u} and \emph{v} vary, they describe a cylinder.}{Three diagrams in three dimensions. The first shows vertical lines around the origin. The second shows parallel circles all with center at the origin and radius of 1. The third shows the lines and circle. Together, they form the skeleton of a cylinder.}
+
+Notice that if $x=\cos \, u$ and $y=\sin \, u,$ then $x^{2}+y^{2}=1,$ so points from \emph{S} do indeed lie on the cylinder. Conversely, each point on the cylinder is contained in some circle $\langle \cos \, u,\sin \, u,k\rangle$ for some \emph{k}, and therefore each point on the cylinder is contained in the parameterized surface (Figure \ref{fig-6-58}).
+
+\rasterfigure{fig-6-58}{fig-6-58.jpg}{Cylinder $x^{2}+y^{2}=r^{2}$ has parameterization $\mathbf{\text{r}}(u,v)=\langle r\, \cos \, u,r\, \sin \, u,v\rangle ,$ $0\le u\le 2\pi ,-\infty <v<\infty .$}{An image of a vertical cylinder in three dimensions with the center of its circular base located on the z axis.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.47}
+\label{cp-6-47}
+Describe the surface with parameterization $\mathbf{\text{r}}(u,v)=\langle 2\, \cos \, u,2\, \sin \, u,v\rangle ,0\le u<2\pi ,-\infty <v<\infty .$
+\begin{solution}
+Cylinder $x^{2}+y^{2}=4$
+\end{solution}
+\end{exercise}
+
+It follows from Example \ref{ex-6-58} that we can parameterize all cylinders of the form $x^{2}+y^{2}=R^{2}.$ If \emph{S} is a cylinder given by equation $x^{2}+y^{2}=R^{2},$ then a parameterization of \emph{S} is
+
+\[
+\mathbf{\text{r}}(u,v)=\langle R\, \cos \, u,R\, \sin \, u,v\rangle ,0\le u<2\pi ,-\infty <v<\infty .
+\]
+
+We can also find different types of surfaces given their parameterization, or we can find a parameterization when we are given a surface.
+
+\begin{example}[Describing a Surface]
+\boxnumber{6.59}
+\label{ex-6-59}
+Describe surface \emph{S} parameterized by
+
+\[
+\mathbf{\text{r}}(u,v)=\langle u\, \cos \, v,u\, \sin \, v,u^{2}\rangle ,0\le u<\infty ,0\le v<2\pi .
+\]
+\begin{solution}
+Notice that if \emph{u} is held constant, then the resulting curve is a circle of radius \emph{u} in plane $z=u^{2}.$ Therefore, as \emph{u} increases, the radius of the resulting circle increases. If \emph{v} is held constant, then the resulting curve is a vertical parabola. Therefore, we expect the surface to be an elliptic paraboloid. To confirm this, notice that
+
+\[
+\begin{array}{rl} x^{2}+y^{2} & ={(u\, \cos \, v)}^{2}+{(u\, \sin \, v)}^{2} \\ & =u^{2}\cos ^{2}v+u^{2}\sin ^{2}v \\ & =u^{2} \\ & =z. \end{array}
+\]
+
+Therefore, the surface is elliptic paraboloid $x^{2}+y^{2}=z$ (Figure \ref{fig-6-59}).
+
+\rasterfigure{fig-6-59}{fig-6-59.jpg}{(a) Circles arise from holding \emph{u} constant; the vertical parabolas arise from holding \emph{v} constant. (b) An elliptic paraboloid results from all choices of \emph{u} and \emph{v} in the parameter domain.}{Two images in three dimensions. The first shows parallel circles on the z axis with radii increasing as z increases. Vertical parabolas opening up frame the circles, forming the skeleton of a paraboloid. The second shows the elliptic paraboloid, which is made of all the possible circles and vertical parabolas in the parameter domain.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.48}
+\label{cp-6-48}
+Describe the surface parameterized by $\mathbf{\text{r}}(u,v)=\langle u\, \cos \, v,u\, \sin \, v,u\rangle ,-\infty <u<\infty ,0\le v<2\pi .$
+\begin{solution}
+Cone $x^{2}+y^{2}=z^{2}$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Finding a Parameterization]
+\boxnumber{6.60}
+\label{ex-6-60}
+Give a parameterization of the cone $x^{2}+y^{2}=z^{2}$ lying on or above the plane $z=-2.$
+\begin{solution}
+The horizontal cross-section of the cone at height $z=u$ is circle $x^{2}+y^{2}=u^{2}.$ Therefore, a point on the cone at height \emph{u} has coordinates $(u\, \cos \, v,u\, \sin \, v,u)$ for angle \emph{v}. Hence, a parameterization of the cone is $\mathbf{\text{r}}(u,v)=\langle u\, \cos \, v,u\, \sin \, v,u\rangle .$ Since we are not interested in the entire cone, only the portion on or above plane $z=-2,$ the parameter domain is given by $-2\le u<\infty ,0\le v<2\pi$ (Figure \ref{fig-6-60}).
+
+\rasterfigure{fig-6-60}{fig-6-60.jpg}{Cone $x^{2}+y^{2}=z^{2}$ has parameterization $r(u,v)=\langle u\, \cos \, v,u\, \sin \, v,u\rangle ,-\infty <u<\infty ,0\le v\le 2\pi .$}{A three-dimensional diagram of the cone x\^{}2 + y\^{}2 = z\^{}2, which opens up along the z axis for positive z values and opens down along the z axis for negative z values. The center is at the origin.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.49}
+\label{cp-6-49}
+Give a parameterization for the portion of cone $x^{2}+y^{2}=z^{2}$ lying in the first octant.
+\begin{solution}
+$\mathbf{\text{r}}(u,v)=\langle u\, \cos \, v,u\, \sin \, v,u\rangle ,$ $0<u<\infty ,0\le v<\frac{\pi}{2}$
+\end{solution}
+\end{exercise}
+
+We have discussed parameterizations of various surfaces, but two important types of surfaces need a separate discussion: spheres and graphs of two-variable functions. To parameterize a sphere, it is easiest to use spherical coordinates. The sphere of radius $\rho$ centered at the origin is given by the parameterization
+
+\[
+\mathbf{\text{r}}(\phi ,\theta )=\langle \rho \, \cos \, \theta \, \sin \, \phi ,\rho \, \sin \, \theta \, \sin \, \phi ,\rho \, \cos \, \phi \rangle ,0\le \theta \le 2\pi ,0\le \phi \le \pi .
+\]
+
+The idea of this parameterization is that as $\phi$ sweeps downward from the positive \emph{z}-axis, a circle of radius $\rho \, \sin \, \phi$ is traced out by letting $\theta$ run from 0 to $2\pi .$ To see this, let $\phi$ be fixed. Then
+
+\[
+\begin{array}{rl} x^{2}+y^{2} & ={(\rho \, \cos \, \theta \, \sin \, \phi )}^{2}+{(\rho \, \sin \, \theta \, \sin \, \phi )}^{2} \\ & =\rho ^{2}\sin ^{2}\phi ({\cos }^{2}\theta +{\sin }^{2}\theta ) \\ & =\rho ^{2}\sin ^{2}\phi \\ & ={(\rho \, \sin \, \phi )}^{2}. \end{array}
+\]
+
+This results in the desired circle (Figure \ref{fig-6-61}).
+
+\rasterfigure{fig-6-61}{fig-6-61.jpg}{The sphere of radius $\rho$ has parameterization $\mathbf{\text{r}}(\phi ,\theta )=\langle \rho \, \cos \, \theta \, \sin \, \phi ,\rho \, \sin \, \theta \, \sin \, \phi ,\rho \, \cos \, \phi \rangle ,$ $0\le \theta \le 2\pi ,0\le \phi \le \pi .$}{A three-dimensional diagram of the sphere of radius rho.}
+
+Finally, to parameterize the graph of a two-variable function, we first let $z=f(x,y)$ be a function of two variables. The simplest parameterization of the graph of $f$ is $\mathbf{\text{r}}(x,y)=\langle x,y,f(x,y)\rangle ,$ where \emph{x} and \emph{y} vary over the domain of $f$ (Figure \ref{fig-6-62}). For example, the graph of $f(x,y)=x^{2}y$ can be parameterized by $\mathbf{\text{r}}(x,y)=\langle x,y,x^{2}y\rangle ,$ where the parameters \emph{x} and \emph{y} vary over the domain of $f.$ If we only care about a piece of the graph of $f$—say, the piece of the graph over rectangle $[1,3]\, \times \, [2,5]$—then we can restrict the parameter domain to give this piece of the surface:
+
+\[
+\mathbf{\text{r}}(x,y)=\langle x,y,x^{2}y\rangle ,1\le x\le 3,2\le y\le 5.
+\]
+
+Similarly, if \emph{S} is a surface given by equation $x=g(y,z)$ or equation $y=h(x,z),$ then a parameterization of \emph{S} is
+
+$\mathbf{\text{r}}(y,z)=\langle g(y,z),y,z\rangle$ or $\mathbf{\text{r}}(x,z)=\langle x,h(x,z),z\rangle ,$ respectively. For example, the graph of paraboloid $2y=x^{2}+z^{2}$ can be parameterized by $\mathbf{\text{r}}(x,z)=\left\langle x,\frac{x^{2}+z^{2}}{2},z \right\rangle ,0\le x<\infty ,0\le z<\infty .$ Notice that we do not need to vary over the entire domain of \emph{y} because \emph{x} and \emph{z} are squared.
+
+\rasterfigure{fig-6-62}{fig-6-62.jpg}{The simplest parameterization of the graph of a function is $\mathbf{\text{r}}(x,y)=\langle x,y,f(x,y)\rangle .$}{A three-dimensional diagram of a surface z = f(x,y) above its mapping in the two-dimensional x,y plane. The point (x,y) in the plane corresponds to the point z = f(x,y) on the surface.}
+
+Let’s now generalize the notions of smoothness and regularity to a parametric surface. Recall that curve parameterization $\mathbf{\text{r}}(t),a\le t\le b$ is regular if $\mathbf{\text{r}}'(t)\ne 0$ for all \emph{t} in $[a,b].$ For a curve, this condition ensures that the image of \textbf{r} really is a curve, and not just a point. For example, consider curve parameterization $\mathbf{\text{r}}(t)=\langle 1,2\rangle ,0\le t\le 5.$ The image of this parameterization is simply point $(1,2),$ which is not a curve. Notice also that $\mathbf{\text{r}}'(t)=0.$ The fact that the derivative is the zero vector indicates we are not actually looking at a curve.
+
+Analogously, we would like a notion of regularity for surfaces so that a surface parameterization really does trace out a surface. To motivate the definition of regularity of a surface parameterization, consider parameterization
+
+\[
+\mathbf{\text{r}}(u,v)=\langle 0,\cos \, v,1\rangle ,0\le u\le 1,0\le v\le \pi .
+\]
+
+Although this parameterization appears to be the parameterization of a surface, notice that the image is actually a line (Figure \ref{fig-6-63}). How could we avoid parameterizations such as this? Parameterizations that do not give an actual surface? Notice that $\mathbf{\text{r}}_{u}=\langle 0,0,0\rangle$ and $\mathbf{\text{r}}_{v}=\langle 0,-\sin \, v,0\rangle ,$ and the corresponding cross product is zero. The analog of the condition $\mathbf{\text{r}}'(t)=0$ is that $\mathbf{\text{r}}_{u}\, \times \, \mathbf{\text{r}}_{v}$ is not zero for any point $(u,v)$ in the parameter domain, which is a regular parameterization.
+
+\rasterfigure{fig-6-63}{fig-6-63.jpg}{The image of parameterization $\mathbf{\text{r}}(u,v)=\langle 0,\cos \, v,1\rangle ,0\le u\le 1,0\le v\le \pi$ is a line.}{A three-dimensional diagram of a line on the x,z plane where the z component is 1, the x component is 1, and the y component exists between -1 and 1.}
+
+\begin{definition}
+\boxnumber{}
+Parameterization $\mathbf{\text{r}}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle$ is a \textbf{regular parameterization} if $\mathbf{\text{r}}_{u}\, \times \, \mathbf{\text{r}}_{v}$ is not zero for any point $(u,v)$ in the parameter domain.
+\end{definition}
+
+If parameterization \textbf{r} is regular, then the image of \textbf{r} is a two-dimensional object, as a surface should be. Throughout this chapter, parameterizations $\mathbf{\text{r}}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle$ are assumed to be regular.
+
+Recall that curve parameterization $\mathbf{\text{r}}(t),a\le t\le b$ is smooth if $\mathbf{\text{r}}'(t)$ is continuous and $\mathbf{\text{r}}'(t)\ne 0$ for all \emph{t} in $[a,b].$ Informally, a curve parameterization is smooth if the resulting curve has no sharp corners. The definition of a smooth surface parameterization is similar. Informally, a surface parameterization is \emph{smooth} if the resulting surface has no sharp corners.
+
+\begin{definition}
+\boxnumber{}
+A surface parameterization $\mathbf{\text{r}}(u,v)=\langle x(u,v),y(u,v),z(u,v)\rangle$ is \emph{smooth} if vector $\mathbf{\text{r}}_{u}\, \times \, \mathbf{\text{r}}_{v}$ is not zero for any choice of \emph{u} and \emph{v} in the parameter domain.
+\end{definition}
+
+A surface may also be \emph{piecewise smooth} if it has smooth faces but also has locations where the directional derivatives do not exist.
+
+\begin{example}[Identifying Smooth and Nonsmooth Surfaces]
+\boxnumber{6.61}
+\label{ex-6-61}
+Which of the figures in Figure \ref{fig-6-64} is smooth?
+
+\rasterfigure{fig-6-64}{fig-6-64.jpg}{(a) This surface is smooth. (b) This surface is piecewise smooth.}{Two three-dimensional figures. The first surface is smooth. It looks like a tire with a large hole in the middle. The second is piecewise smooth. It is a pyramid with a rectangular base and four sides.}
+\begin{solution}
+The surface in Figure \ref{fig-6-64}(a) can be parameterized by
+
+\[
+\mathbf{\text{r}}(u,v)=\langle (2+\cos \, v)\cos \, u,(2+\cos \, v)\sin \, u,\sin \, v\rangle ,0\le u<2\pi ,0\le v<2\pi
+\]
+
+(we can use technology to verify). Notice that vectors
+
+\[
+\mathbf{\text{r}}_{u}=\langle -(2+\cos \, v)\sin \, u,(2+\cos \, v)\cos \, u,0\rangle \, \text{and}\, \mathbf{\text{r}}_{v}=\langle -\sin \, v\, \cos \, u,-\sin \, v\, \sin \, u,\cos \, v\rangle
+\]
+
+exist for any choice of \emph{u} and \emph{v} in the parameter domain, and
+
+\[
+\begin{array}{rl} \mathbf{\text{r}}_{u}\, \times \, \mathbf{\text{r}}_{v} & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ -(2+\cos \, v)\sin \, u & (2+\cos \, v)\cos \, u & 0 \\ -\sin \, v\, \cos \, u & -\sin \, v\, \sin \, u & \cos \, v \end{vmatrix} \\ & =[(2+\cos \, v)\cos \, u\, \cos \, v]\mathbf{\text{i}}+[(2+\cos \, v)\sin \, u\, \cos \, v]\mathbf{\text{j}} \\ & \ +[(2+\cos \, v)\sin \, v\, {\sin }^{2}u+(2+\cos \, v)\sin \, v\, {\cos }^{2}u]\mathbf{\text{k}} \\ & =[(2+\cos \, v)\cos \, u\, \cos \, v]\mathbf{\text{i}}+[(2+\cos \, v)\sin \, u\, \cos \, v]\mathbf{\text{j}}+[(2+\cos \, v)\sin \, v]\mathbf{\text{k}}. \end{array}
+\]
+
+The \textbf{k} component of this vector is zero only if $v=0$ or $v=\pi .$ If $v=0$ or $v=\pi ,$ then the only choices for \emph{u} that make the \textbf{j} component zero are $u=0$ or $u=\pi .$ But, these choices of \emph{u} do not make the \textbf{i} component zero. Therefore, $\mathbf{\text{r}}_{u}\, \times \, \mathbf{\text{r}}_{v}$ is not zero for any choice of \emph{u} and \emph{v} in the parameter domain, and the parameterization is smooth. Notice that the corresponding surface has no sharp corners.
+
+In the pyramid in Figure \ref{fig-6-64}(b), the sharpness of the corners ensures that directional derivatives do not exist at those locations. Therefore, the pyramid has no smooth parameterization. However, the pyramid consists of five smooth faces, and thus this surface is piecewise smooth.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.50}
+\label{cp-6-50}
+Is the surface parameterization $\mathbf{\text{r}}(u,v)=\langle u^{2v},v+1,\sin \, u\rangle ,0\le u\le 2,0\le v\le 3$ smooth?
+\begin{solution}
+Yes
+\end{solution}
+\end{exercise}

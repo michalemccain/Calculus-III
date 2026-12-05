@@ -1,0 +1,183 @@
+%---
+% chapter: 2
+% section: 5
+% subsection: 5
+% title: Parallel and Intersecting Planes
+%---
+% Source: OpenStax Calculus Volume 3, section 2.5, https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We have discussed the various possible relationships between two lines in two dimensions and three dimensions. When we describe the relationship between two planes in space, we have only two possibilities: the two distinct planes are parallel or they intersect. When two planes are parallel, their normal vectors are parallel. When two planes intersect, the intersection is a line (Figure \ref{fig-2-71}).
+
+\rasterfigure{fig-2-71}{fig-2-71.jpg}{The intersection of two nonparallel planes is always a line.}{This figure is two planes that are intersecting. The intersection forms a line segment.}
+
+We can use the equations of the two planes to find parametric equations for the line of intersection.
+
+\begin{example}[Finding the Line of Intersection for Two Planes]
+\boxnumber{2.52}
+\label{ex-2-52}
+Find parametric and symmetric equations for the line formed by the intersection of the planes given by $x+y+z=0$ and $2x-y+z=0$ (see the following figure).
+
+\rasterimage{image-2-5-6.jpg}{This figure is two planes intersecting in the 3-dimensional coordinate system.}
+\begin{solution}
+Note that the two planes have nonparallel normals, so the planes intersect. Further, the origin satisfies each equation, so we know the line of intersection passes through the origin. Add the plane equations so we can eliminate the one of the variables, in this case, $y:$
+
+\[
+\begin{array}{c} \underset{\text{____________________}}{\begin{array}{rcccccc} x & + & y & + & z & = & 0 \\ 2x & - & y & + & z & = & 0 \end{array}} \\ \ 3x\qquad +2z\; =\; 0. \end{array}
+\]
+
+This gives us $x=-\frac{2}{3}z.$ We substitute this value into the first equation to express $y$ in terms of $z:$
+
+\[
+\begin{array}{rll} x+y+z & = & 0 \\ -\dfrac{2}{3}z+y+z & = & 0 \\ y+\dfrac{1}{3}z & = & 0 \\ y & = & -\dfrac{1}{3}z. \end{array}
+\]
+
+We now have the first two variables, $x$ and $y,$ in terms of the third variable, $z.$ Now we define $z$ in terms of $t.$ To eliminate the need for fractions, we choose to define the parameter $t$ as $t=-\frac{1}{3}z.$ Then, $z=-3t.$ Substituting the parametric representation of $z$ back into the other two equations, we see that the parametric equations for the line of intersection are $x=2t,y=t,z=-3t.$ The symmetric equations for the line are $\frac{x}{2}=y=\frac{z}{-3}.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.49}
+\label{cp-2-49}
+Find parametric equations for the line formed by the intersection of planes $x+y-z=3$ and $3x-y+3z=5.$
+\begin{solution}
+$x=t,y=7-3t,z=4-2t$
+\end{solution}
+\end{exercise}
+
+In addition to finding the equation of the line of intersection between two planes, we may need to find the angle formed by the intersection of two planes. For example, builders constructing a house need to know the angle where different sections of the roof meet to know whether the roof will look good and drain properly. We can use normal vectors to calculate the angle between the two planes. We can do this because the angle between the normal vectors is the same as the angle between the planes. Figure \ref{fig-2-72} shows why this is true.
+
+\rasterfigure{fig-2-72}{fig-2-72.jpg}{The angle between two planes has the same measure as the angle between the normal vectors for the planes.}{This figure is two parallelograms representing planes. The planes intersect forming angle theta between them. The first plane as vector “n sub 1” normal to the plane. The second vector has vector “n sub 2” normal to the plane. The normal vectors intersect and form the angle theta.}
+
+We can find the measure of the angle \emph{θ} between two intersecting planes by first finding the cosine of the angle, using the following equation:
+
+\[
+\cos \, \theta =\dfrac{|\mathbf{\text{n}}_{1}\cdot \mathbf{\text{n}}_{2}|}{\| \mathbf{\text{n}}_{1}\| \| \mathbf{\text{n}}_{2}\|}.
+\]
+
+We can then use the angle to determine whether two planes are parallel or orthogonal or if they intersect at some other angle.
+
+\begin{example}[Finding the Angle between Two Planes]
+\boxnumber{2.53}
+\label{ex-2-53}
+Determine whether each pair of planes is parallel, orthogonal, or neither. If the planes are intersecting, but not orthogonal, find the measure of the angle between them. Give the answer in radians and round to two decimal places.
+
+\begin{enumerate}[a.]
+\item $x+2y-z=8\, \text{and}\, 2x+4y-2z=10$
+\item $2x-3y+2z=3\, \text{and}\, 6x+2y-3z=1$
+\item $x+y+z=4\, \text{and}\, x-3y+5z=1$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item The normal vectors for these planes are $\mathbf{\text{n}}_{1}=\langle 1,2,-1\rangle$ and $\mathbf{\text{n}}_{2}=\langle 2,4,-2\rangle .$ These two vectors are scalar multiples of each other. The normal vectors are parallel, so the planes are parallel.
+\item The normal vectors for these planes are $\mathbf{\text{n}}_{1}=\langle 2,-3,2\rangle$ and $\mathbf{\text{n}}_{2}=\langle 6,2,-3\rangle .$ Taking the dot product of these vectors, we have \newline
+
+\[
+\mathbf{\text{n}}_{1}\cdot \mathbf{\text{n}}_{2}=\langle 2,-3,2\rangle \cdot \langle 6,2,-3\rangle =2(6)-3(2)+2(-3)=0.
+\]
+
+\newline  The normal vectors are orthogonal, so the corresponding planes are orthogonal as well.
+\item The normal vectors for these planes are $\mathbf{\text{n}}_{1}=\langle 1,1,1\rangle$ and $\mathbf{\text{n}}_{2}=\langle 1,-3,5\rangle :$ \newline
+
+\[
+\begin{array}{rl} \cos \, \theta & =\dfrac{|\mathbf{\text{n}}_{1}\cdot \mathbf{\text{n}}_{2}|}{\| \mathbf{\text{n}}_{1}\| \| \mathbf{\text{n}}_{2}\|} \\ & =\dfrac{|\langle 1,1,1\rangle \cdot \langle 1,-3,5\rangle |}{\sqrt{1^{2}+1^{2}+1^{2}}\, \sqrt{1^{2}+{(-3)}^{2}+5^{2}}} \\ & =\dfrac{3}{\sqrt{105}}. \end{array}
+\]
+
+\newline  The angle between the two planes is $1.27$ rad, or approximately $73\text{°}.$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.50}
+\label{cp-2-50}
+Find the measure of the angle between planes $x+y-z=3$ and $3x-y+3z=5.$ Give the answer in radians and round to two decimal places.
+\begin{solution}
+$1.44$ rad
+\end{solution}
+\end{exercise}
+
+When we find that two planes are parallel, we may need to find the distance between them. To find this distance, we simply select a point in one of the planes. The distance from this point to the other plane is the distance between the planes.
+
+Previously, we introduced the formula for calculating this distance in \href{https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space#fs-id1163724183136}{Equation 2.19}:
+
+\[
+d=\dfrac{\overrightarrow{QP}\cdot \mathbf{\text{n}}}{\| \mathbf{\text{n}}\|},
+\]
+
+where $Q$ is a point on the plane, $P$ is a point not on the plane, and $\mathbf{\text{n}}$ is the normal vector that passes through point $Q.$ Consider the distance from point $(x_{0},y_{0},z_{0})$ to plane $ax+by+cz+k=0.$ Let $(x_{1},y_{1},z_{1})$ be any point in the plane. Substituting into the formula yields
+
+\[
+\begin{array}{rl} d & =\dfrac{|a(x_{0}-x_{1})+b(y_{0}-y_{1})+c(z_{0}-z_{1})|}{\sqrt{a^{2}+b^{2}+c^{2}}} \\ & =\dfrac{|ax_{0}+by_{0}+cz_{0}+k|}{\sqrt{a^{2}+b^{2}+c^{2}}}. \end{array}
+\]
+
+We state this result formally in the following theorem.
+
+\begin{theorem}[Distance from a Point to a Plane]
+\boxnumber{2.14}
+\label{thm-2-14}
+Let $P(x_{0},y_{0},z_{0})$ be a point. The distance from $P$ to plane $ax+by+cz+k=0$ is given by
+
+\[
+d=\dfrac{|ax_{0}+by_{0}+cz_{0}+k|}{\sqrt{a^{2}+b^{2}+c^{2}}}.
+\]
+\end{theorem}
+
+\begin{example}[Finding the Distance between Parallel Planes]
+\boxnumber{2.54}
+\label{ex-2-54}
+Find the distance between the two parallel planes given by $2x+y-z=2$ and $2x+y-z=8.$
+\begin{solution}
+Point $(1,0,0)$ lies in the first plane. The desired distance, then, is
+
+\[
+\begin{array}{rl} d & =\dfrac{|ax_{0}+by_{0}+cz_{0}+k|}{\sqrt{a^{2}+b^{2}+c^{2}}} \\ & =\dfrac{|2(1)+1(0)+(-1)(0)+(-8)|}{\sqrt{2^{2}+1^{2}+{(-1)}^{2}}} \\ & =\dfrac{6}{\sqrt{6}}=\sqrt{6}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.51}
+\label{cp-2-51}
+Find the distance between parallel planes $5x-2y+z=6$ and $5x-2y+z=-3.$
+\begin{solution}
+$\frac{9}{\sqrt{30}}$
+\end{solution}
+\end{exercise}
+
+Distance between Two Skew Lines
+
+\rasterfigure{fig-2-73}{fig-2-73.jpg}{Industrial pipe installations often feature pipes running in different directions. How can we find the distance between two skew pipes?}{This figure shows a system of pipes running in different directions in an industrial plant. Two skew pipes are highlighted in red.}
+
+Finding the distance from a point to a line or from a line to a plane seems like a pretty abstract procedure. But, if the lines represent pipes in a chemical plant or tubes in an oil refinery or roads at an intersection of highways, confirming that the distance between them meets specifications can be both important and awkward to measure. One way is to model the two pipes as lines, using the techniques in this chapter, and then calculate the distance between them. The calculation involves forming vectors along the directions of the lines and using both the cross product and the dot product.
+
+The symmetric forms of two lines, $L_{1}$ and $L_{2},$ are
+
+\[
+\begin{array}{l} L_{1}:\dfrac{x-x_{1}}{a_{1}}=\dfrac{y-y_{1}}{b_{1}}=\dfrac{z-z_{1}}{c_{1}} \\ L_{2}:\dfrac{x-x_{2}}{a_{2}}=\dfrac{y-y_{2}}{b_{2}}=\dfrac{z-z_{2}}{c_{2}}. \end{array}
+\]
+
+You are to develop a formula for the distance $d$ between these two lines, in terms of the values $a_{1},b_{1},c_{1};a_{2},b_{2},c_{2};x_{1},y_{1},z_{1};\, \text{and}\, x_{2},y_{2},z_{2}.$ The distance between two lines is usually taken to mean the minimum distance, so this is the length of a line segment or the length of a vector that is perpendicular to both lines and intersects both lines.
+
+\begin{enumerate}
+\item First, write down two vectors, $\mathbf{\text{v}}_{1}$ and $\mathbf{\text{v}}_{2},$ that lie along $L_{1}$ and $L_{2},$ respectively.
+\item Find the cross product of these two vectors and call it $\mathbf{\text{N}}.$ This vector is perpendicular to $\mathbf{\text{v}}_{1}\, \text{and}\, \mathbf{\text{v}}_{2},$ and hence is perpendicular to both lines.
+\item From vector $\mathbf{\text{N}},$ form a unit vector $\mathbf{\text{n}}$ in the same direction.
+\item Use symmetric equations to find a convenient vector $\mathbf{\text{v}}_{12}$ that lies between any two points, one on each line. Again, this can be done directly from the symmetric equations.
+\item The dot product of two vectors is the magnitude of the projection of one vector onto the other times the magnitude of the other vector—that is, $\mathbf{\text{A}}\cdot \mathbf{\text{B}}=\| \mathbf{\text{A}}\| \| \mathbf{\text{B}}\| \cos \, \theta ,$ where $\theta$ is the angle between the vectors. Using the dot product, find the projection of vector $\mathbf{\text{v}}_{12}$ found in step $4$ onto unit vector $\mathbf{\text{n}}$ found in step 3. This projection is perpendicular to both lines, and hence its length must be the perpendicular distance $d$ between them. Note that the value of $d$ may be negative, depending on your choice of vector $\mathbf{\text{v}}_{12}$ or the order of the cross product, so use absolute value signs around the numerator.
+\item Check that your formula gives the correct distance of $|-25|/\sqrt{198}\approx 1.78$ between the following two lines: \newline
+
+\[
+\begin{array}{l} L_{1}:\dfrac{x-5}{2}=\dfrac{y-3}{4}=\dfrac{z-1}{3} \\ L_{2}:\dfrac{x-6}{3}=\dfrac{y-1}{5}=\dfrac{z}{7}. \end{array}
+\]
+\item Is your general expression valid when the lines are parallel? If not, why not? (\emph{Hint:} What do you know about the value of the cross product of two parallel vectors? Where would that result show up in your expression for $d?)$
+\item Demonstrate that your expression for the distance is zero when the lines intersect. Recall that two lines intersect if they are not parallel and they are in the same plane. Hence, consider the direction of $\mathbf{\text{n}}$ and $\mathbf{\text{v}}_{12}.$ What is the result of their dot product?
+\item Consider the following application. Engineers at a refinery have determined they need to install support struts between many of the gas pipes to reduce damaging vibrations. To minimize cost, they plan to install these struts at the closest points between adjacent skewed pipes. Because they have detailed schematics of the structure, they are able to determine the correct lengths of the struts needed, and hence manufacture and distribute them to the installation crews without spending valuable time making measurements. \newline  The rectangular frame structure has the dimensions $4.0\, \times \, 15.0\, \times \, 10.0\, \text{m}$ (height, width, and depth). One sector has a pipe entering the lower corner of the standard frame unit and exiting at the diametrically opposed corner (the one farthest away at the top); call this $L_{1}.$ A second pipe enters and exits at the two different opposite lower corners; call this $L_{2}$ (Figure \ref{fig-2-74}). \newline
+
+\rasterfigure{fig-2-74}{fig-2-74.jpg}{Two pipes cross through a standard frame unit.}{This figure is a three-dimensional box in an x y z coordinate system. The box has dimensions x = 10 m, y = 15 m, and z = 4 m. Line L1 passes through a main diagonal of the box from the origin to the far corner. Line L2 passes through a diagonal in the base of the box with x-intercept 10 and y-intercept 15.}
+
+\newline  Write down the vectors along the lines representing those pipes, find the cross product between them from which to create the unit vector $\mathbf{\text{n}},$ define a vector that spans two points on each line, and finally determine the minimum distance between the lines. (Take the origin to be at the lower corner of the first pipe.) Similarly, you may also develop the symmetric equations for each line and substitute directly into your formula.
+\end{enumerate}

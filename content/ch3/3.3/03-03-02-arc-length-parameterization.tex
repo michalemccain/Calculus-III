@@ -1,0 +1,105 @@
+%---
+% chapter: 3
+% section: 3
+% subsection: 2
+% title: Arc-Length Parameterization
+%---
+% Source: OpenStax Calculus Volume 3, section 3.3, https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We now have a formula for the arc length of a curve defined by a vector-valued function. Let’s take this one step further and examine what an \textbf{arc-length function} is.
+
+If a vector-valued function represents the position of a particle in space as a function of time, then the arc-length function measures how far that particle travels as a function of time. The formula for the arc-length function follows directly from the formula for arc length:
+
+\[
+s(t)=\int _{a}^{t}\sqrt{{(f'(u))}^{2}+{(g'(u))}^{2}+{(h'(u))}^{2}}du.
+\]
+
+If the curve is in two dimensions, then only two terms appear under the square root inside the integral. The reason for using the independent variable \emph{u} is to distinguish between time and the variable of integration. Since $s(t)$ measures distance traveled as a function of time, $s'(t)$ measures the speed of the particle at any given time. Since we have a formula for $s(t)$ in \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169737914271}{Equation 3.13}, we can differentiate both sides of the equation:
+
+\[
+\begin{array}{rl} s'(t) & =\dfrac{d}{dt}\left[ \int _{a}^{t}\sqrt{{(f'(u))}^{2}+{(g'(u))}^{2}+{(h'(u))}^{2}}du \right] \\ & =\dfrac{d}{dt}[\int _{a}^{t}\| \mathbf{r'}(u)\| \, du] \\ & =\| \mathbf{r'}(t)\| . \end{array}
+\]
+
+If we assume that $\mathbf{\text{r}}(t)$ defines a smooth curve, then the arc length is always increasing, so $s'(t)>0$ for $t>a.$ Last, if $\mathbf{\text{r}}(t)$ is a curve on which $\| \mathbf{r'}(t)\| =1$ for all \emph{t}, then
+
+\[
+s(t)=\int _{a}^{t}\| \mathbf{r'}(u)\| \, du=\int _{a}^{t}1\, du=t-a,
+\]
+
+which means that \emph{t} represents the arc length as long as $a=0.$
+
+\begin{theorem}[Arc-Length Function]
+\boxnumber{3.5}
+\label{thm-3-5}
+Let $\mathbf{\text{r}}(t)$ describe a smooth curve for $t\ge a.$ Then the arc-length function is given by
+
+\[
+s(t)=\int _{a}^{t}\| \mathbf{r'}(u)\| \, du.
+\]
+
+Furthermore, $\frac{ds}{dt}=\| \mathbf{r'}(t)\| >0.$ If $\| \mathbf{r'}(t)\| =1$ for all $t\ge a,$ then the parameter \emph{t} represents the arc length from the starting point at $t=a.$
+\end{theorem}
+
+A useful application of this theorem is to find an alternative parameterization of a given curve, called an \textbf{arc-length parameterization}. Recall that any vector-valued function can be reparameterized via a change of variables. For example, if we have a function $\mathbf{\text{r}}(t)=\langle 3\, \cos \, t,3\, \sin \, t\rangle ,0\le t\le 2\pi$ that parameterizes a circle of radius 3, we can change the parameter from \emph{t} to $4t,$ obtaining a new parameterization $\mathbf{\text{r}}(t)=\langle 3\, \cos \, 4t,3\, \sin \, 4t\rangle .$ The new parameterization still defines a circle of radius 3, but now we need only use the values $0\le t\le \pi /2$ to traverse the circle once.
+
+Suppose that we find the arc-length function $s(t)$ and are able to solve this function for \emph{t} as a function of \emph{s.} We can then reparameterize the original function $\mathbf{\text{r}}(t)$ by substituting the expression for \emph{t} back into $\mathbf{\text{r}}(t).$ The vector-valued function is now written in terms of the parameter \emph{s.} Since the variable \emph{s} represents the arc length, we call this an \emph{arc-length parameterization} of the original function $\mathbf{\text{r}}(t).$ One advantage of finding the arc-length parameterization is that the distance traveled along the curve starting from $s=0$ is now equal to the parameter \emph{s.} The arc-length parameterization also appears in the context of curvature (which we examine later in this section) and line integrals, which we study in the \href{https://openstax.org/books/calculus-volume-3/pages/6-introduction}{Introduction to Vector Calculus}.
+
+\begin{example}[Finding an Arc-Length Parameterization]
+\boxnumber{3.10}
+\label{ex-3-10}
+Find the arc-length parameterization for each of the following curves:
+
+\begin{enumerate}[a.]
+\item $\mathbf{\text{r}}(t)=4\, \cos \, t\, \mathbf{\text{i}}+4\, \sin \, t\, \mathbf{\text{j}},t\ge 0$
+\item $\mathbf{\text{r}}(t)=\langle t+3,\, 2t-4,2t\rangle ,t\ge 3$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item First we find the arc-length function using \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169737151922}{Equation 3.14}: \newline
+
+\[
+\begin{array}{rl} s(t) & =\int _{a}^{t}\| \mathbf{r'}(u)\| \, du \\ & =\int _{0}^{t}\| \langle -4\, \sin \, u,4\, \cos \, u\rangle \| \, du \\ & =\int _{0}^{t}\sqrt{{(-4\, \sin \, u)}^{2}+{(4\, \cos \, u)}^{2}}\, du \\ & =\int _{0}^{t}\sqrt{16\, {\sin }^{2}u+16\, {\cos }^{2}u}\, du \\ & =\int _{0}^{t}4\, du=4t, \end{array}
+\]
+
+\newline  which gives the relationship between the arc length \emph{s} and the parameter \emph{t} as $s=4t;$ so, $t=s/4.$ Next we replace the variable \emph{t} in the original function $\mathbf{\text{r}}(t)=4\, \cos \, t\, \mathbf{\text{i}}+4\, \sin \, t\, \mathbf{\text{j}}$ with the expression $s/4$ to obtain \newline
+
+\[
+\mathbf{\text{r}}(t)=4\, \cos \left( \dfrac{s}{4} \right) \, \mathbf{\text{i}}+4\, \sin \left( \dfrac{s}{4} \right) \, \mathbf{\text{j}}.
+\]
+
+\newline  This is the arc-length parameterization of $\mathbf{\text{r}}(t).$ Since the original restriction on \emph{t} was given by $t\ge 0,$ the restriction on \emph{s} becomes $s/4\ge 0,$ or $s\ge 0.$
+\item The arc-length function is given by \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169737151922}{Equation 3.14}: \newline
+
+\[
+\begin{array}{rl} s(t) & =\int _{a}^{t}\| \mathbf{r'}(u)\| \, du \\ & =\int _{3}^{t}\| \langle 1,2,2\rangle \| \, du \\ & =\int _{3}^{t}\sqrt{1^{2}+2^{2}+2^{2}}\, du \\ & =\int _{3}^{t}3\, du \\ & =3t-9. \end{array}
+\]
+
+\newline  Therefore, the relationship between the arc length \emph{s} and the parameter \emph{t} is $s=3t-9,$ so $t=\frac{s}{3}+3.$ Substituting this into the original function $\mathbf{\text{r}}(t)=\langle t+3,\, 2t-4,2t\rangle$ yields \newline
+
+\[
+\mathbf{\text{r}}(s)=\left\langle \left( \dfrac{s}{3}+3 \right) +3,\, 2\left( \dfrac{s}{3}+3 \right) -4,2\left( \dfrac{s}{3}+3 \right) \right\rangle =\left\langle \dfrac{s}{3}+6,\, \dfrac{2s}{3}+2,\dfrac{2s}{3}+6 \right\rangle .
+\]
+
+\newline  This is an arc-length parameterization of $\mathbf{\text{r}}(t).$ The original restriction on the parameter $t$ was $t\ge 3,$ so the restriction on \emph{s} is $(s/3)+3\ge 3,$ or $s\ge 0.$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.10}
+\label{cp-3-10}
+Find the arc-length function for the helix
+
+\[
+\mathbf{\text{r}}(t)=\langle 3\, \cos \, t,3\, \sin \, t,4t\rangle ,t\ge 0.
+\]
+
+Then, use the relationship between the arc length and the parameter \emph{t} to find an arc-length parameterization of $\mathbf{\text{r}}(t).$
+\begin{solution}
+$s=5t,$ or $t=s/5.$ Substituting this into $\mathbf{\text{r}}(t)=\langle 3\, \cos \, t,3\, \sin \, t,4t\rangle$ gives
+
+$\mathbf{\text{r}}(s)=\left\langle 3\, \cos \left( \frac{s}{5} \right) ,\, 3\, \sin \left( \frac{s}{5} \right) ,\frac{4s}{5} \right\rangle ,s\ge 0.$
+\end{solution}
+\end{exercise}

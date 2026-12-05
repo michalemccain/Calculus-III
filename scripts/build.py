@@ -231,7 +231,7 @@ def markdown_to_html(body: str) -> str:
     )
 
 
-def load_pages(book: dict, dev: bool = False) -> tuple[list[dict], list[dict], list[str]]:
+def load_pages(book: dict, dev: bool = False, drafts: bool = False) -> tuple[list[dict], list[dict], list[str]]:
     """Load subsection pages in book.yaml toc order.
 
     The toc is the single source for the sidebar, breadcrumbs, and
@@ -240,6 +240,10 @@ def load_pages(book: dict, dev: bool = False) -> tuple[list[dict], list[dict], l
 
     Chapter 0 (pipeline tests and placeholders) is included only in a
     --dev / TB_DEV build so it is not visible to students.
+
+    Sections marked draft: true (imported but not approved) are included
+    only when drafts=True (the --preview build). The live build skips them,
+    and a chapter with no published sections is left out of the contents.
     """
     toc_data = book.get("toc")
     if not toc_data:
@@ -266,8 +270,17 @@ def load_pages(book: dict, dev: bool = False) -> tuple[list[dict], list[dict], l
             "href": None,
             "sections": [],
         }
-        toc.append(chapter_entry)
         for sec in ch.get("sections") or []:
+            if sec.get("draft") and not drafts:
+                for sub in sec.get("subsections") or []:
+                    if sub.get("file"):
+                        seen_files.add(sub["file"])
+                continue
+        # (drafts filtered above; the loop below sees only sections to build)
+        visible = [sec for sec in ch.get("sections") or [] if drafts or not sec.get("draft")]
+        if visible:
+            toc.append(chapter_entry)
+        for sec in visible:
             section_num = int(sec["section"])
             section_title = str(sec["title"])
             section_entry = {
@@ -276,6 +289,7 @@ def load_pages(book: dict, dev: bool = False) -> tuple[list[dict], list[dict], l
                 "number_label": section_label(chapter_num, section_num),
                 "href": None,
                 "subsections": [],
+                "draft": bool(sec.get("draft", False)),
             }
             chapter_entry["sections"].append(section_entry)
             for sub in sec.get("subsections") or []:
@@ -354,6 +368,7 @@ def load_pages(book: dict, dev: bool = False) -> tuple[list[dict], list[dict], l
                     "intro": bool(sub.get("intro", False)),
                     # OpenStax trial: attribution for imported sections.
                     "attribution": sec.get("source"),
+                    "draft": bool(sec.get("draft", False)),
                 }
                 pages.append(page)
                 section_entry["subsections"].append(page)
@@ -371,6 +386,8 @@ def load_pages(book: dict, dev: bool = False) -> tuple[list[dict], list[dict], l
         if path.suffix not in {".md", ".tex"}:
             continue
         rel = path.relative_to(CONTENT_DIR).as_posix()
+        if rel.startswith("preview/"):
+            continue  # preview-only pages (book.yaml preview_pages), built with --preview
         if rel not in seen_files:
             extras.append(rel)
     warnings: list[str] = []
@@ -425,6 +442,7 @@ def copy_tree(src: Path, dest: Path) -> None:
 def copy_assets() -> None:
     dest = OUTPUT_DIR / "assets"
     dest.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ASSET_DIR / "tokens.css", dest / "tokens.css")  # site settings, @imported by theme.css
     shutil.copy2(ASSET_DIR / "theme.css", dest / "theme.css")
     shutil.copy2(ASSET_DIR / "textbook.css", dest / "textbook.css")
     shutil.copy2(ASSET_DIR / "textbook.js", dest / "textbook.js")
@@ -480,6 +498,11 @@ def copy_assets() -> None:
     questions_css = ASSET_DIR / "questions.css"
     if questions_css.is_file():
         shutil.copy2(questions_css, dest / "questions.css")
+
+    # One-line interactive figure components (\\interactive{...}); see assets/figures/index.js.
+    figures_lib = ASSET_DIR / "figures"
+    if figures_lib.is_dir():
+        copy_tree(figures_lib, dest / "figures")
 
     # Real copies, not symlinks: GitHub Pages artifacts cannot rely on them.
     if (ROOT / "figures").exists():
@@ -637,11 +660,13 @@ def make_rel(from_page: str):
     return rel
 
 
-def render_pages(book: dict, pages: list[dict], toc: list[dict]) -> dict[str, str]:
+def render_pages(book: dict, pages: list[dict], toc: list[dict], preview: dict | None = None) -> dict[str, str]:
     env = Environment(
         loader=FileSystemLoader(str(TEMPLATE_DIR)),
         autoescape=select_autoescape(["html"]),
     )
+    # Preview builds only: banner, noindex, and the preview_pages (figure gallery).
+    env.globals["preview"] = preview
     template = env.get_template("page.html")
     class_map: dict[str, str] = {}
     macros = load_macros()
@@ -663,11 +688,14 @@ def render_pages(book: dict, pages: list[dict], toc: list[dict]) -> dict[str, st
     warnings: list[str] = []
     index = LabelIndex()
     all_terms: list[dict] = []
-    try:
-        for page in pages:
+    draft_problems: list[dict] = []   # preview builds: a broken draft page is reported, not fatal
+    for page in pages:
+        try:
             collect_page_labels(page, index)
-    except LatexError as exc:
-        raise BuildError(str(exc)) from exc
+        except LatexError as exc:
+            if not page.get("draft"):
+                raise BuildError(str(exc)) from exc
+            draft_problems.append({"page": page["href"], "stage": "labels", "error": str(exc)})
 
     for page in pages:
         try:
@@ -680,8 +708,17 @@ def render_pages(book: dict, pages: list[dict], toc: list[dict]) -> dict[str, st
                 html_body = markdown_to_html(slotted)
                 html_body = restore_math(html_body, rendered, page["source"])
                 n_math = str(len(items))
-        except LatexError as exc:
-            raise BuildError(str(exc)) from exc
+        except (LatexError, BuildError) as exc:
+            if not page.get("draft"):
+                raise BuildError(str(exc)) from exc
+            draft_problems.append({"page": page["href"], "stage": "convert", "error": str(exc)})
+            import html as _h
+            html_body = (
+                '<p class="placeholder-banner" role="note">This draft page could not be built yet. '
+                "It is listed in draft-problems.json on the preview site.</p>"
+                f"<pre>{_h.escape(str(exc))}</pre>"
+            )
+            n_math = "error"
         chapter_first = next(p for p in pages if p["chapter"] == page["chapter"])
         section_first = next(
             p
@@ -707,6 +744,10 @@ def render_pages(book: dict, pages: list[dict], toc: list[dict]) -> dict[str, st
         all_terms.extend(page.get("terms") or [])
     for note in warnings:
         print(f"  warning: {note}", file=sys.stderr)
+    if draft_problems:
+        (OUTPUT_DIR / "draft-problems.json").write_text(
+            json.dumps(draft_problems, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(f"  DRAFT PROBLEMS: {len(draft_problems)} draft page(s) failed; see draft-problems.json", file=sys.stderr)
 
     not_found = template.render(
         book=book,
@@ -722,7 +763,60 @@ def render_pages(book: dict, pages: list[dict], toc: list[dict]) -> dict[str, st
     print("  wrote site-output/404.html")
 
     write_glossary(book, toc, glossary, macros, all_terms, template, class_map, tex_macros_json)
+    if preview:
+        write_preview_pages(book, toc, template, class_map, macros, index, glossary, tex_macros_json)
     return class_map
+
+
+def write_preview_pages(book, toc, template, class_map, macros, index, glossary, tex_macros_json) -> None:
+    """Pages listed under preview_pages: in book.yaml (e.g. the figure gallery). Not in the
+    contents, not in the student build; only a --preview build writes them."""
+    for entry in book.get("preview_pages") or []:
+        path = CONTENT_DIR / entry["file"]
+        if not path.is_file():
+            raise BuildError(f"preview_pages refers to missing file: {entry['file']}")
+        slug = path.stem
+        page = {
+            "source": path, "body": path.read_text(encoding="utf-8"),
+            "chapter": 0, "chapter_title": "Preview only", "section": 0,
+            "section_title": "Preview only", "subsection": 0,
+            "subsection_title": str(entry["title"]), "placeholder": False,
+            "slug": slug, "href": href_for(slug), "number_label": "",
+            "section_label": "", "intro": True, "attribution": None,
+            "prev": None, "next": None, "prev_section": None, "next_section": None,
+        }
+        page["chapter_href"] = page["section_href"] = page["href"]
+        try:
+            collect_page_labels(page, index)
+            body = convert_tex_page(page, index, macros, [], glossary=glossary)
+        except LatexError as exc:
+            raise BuildError(str(exc)) from exc
+        out = template.render(book=book, page=page, toc=toc, content=body, rel=make_rel(page["href"]),
+                              not_found=False, tex_macros_json=tex_macros_json)
+        out = hoist_inline_styles(out, class_map)
+        (OUTPUT_DIR / page["href"]).write_text(out, encoding="utf-8")
+        print(f"  wrote site-output/{page['href']}  (preview only)")
+    (OUTPUT_DIR / "robots.txt").write_text("User-agent: *\nDisallow: /\n", encoding="utf-8")
+
+
+def preview_info(args: argparse.Namespace, book: dict) -> dict | None:
+    if not (args.preview or os.environ.get("TB_PREVIEW", "").strip().lower() in {"1", "true", "yes", "on"}):
+        return None
+    def git(*cmd: str) -> str:
+        try:
+            return subprocess.run(["git", *cmd], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+        except Exception:
+            return ""
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    gallery = next((e for e in book.get("preview_pages") or []), None)
+    return {
+        "branch": os.environ.get("TB_PREVIEW_BRANCH") or git("rev-parse", "--abbrev-ref", "HEAD") or "local",
+        "sha": (os.environ.get("TB_PREVIEW_SHA") or git("rev-parse", "HEAD"))[:7],
+        "built": datetime.now(ZoneInfo("America/Los_Angeles")).strftime("%b %-d, %Y %-I:%M %p PT"),
+        "gallery": href_for(Path(gallery["file"]).stem) if gallery else None,
+        "live_url": "https://michalemccain.github.io/Calculus-III/",
+    }
 
 
 def reset_output() -> None:
@@ -758,6 +852,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         help="Destination directory (default: site-output/). Built in a "
         "staging folder and swapped in atomically.",
     )
+    parser.add_argument(
+        "--preview",
+        action="store_true",
+        help="Preview build: PREVIEW banner, noindex, robots.txt, and the "
+        "preview_pages from book.yaml (figure gallery). Also TB_PREVIEW=1. "
+        "Never deploy a preview build to the live site.",
+    )
     return parser.parse_args(argv)
 
 
@@ -773,13 +874,15 @@ def main(argv: list[str] | None = None) -> int:
         staging = Path(tempfile.mkdtemp(prefix=".site-output-tmp-", dir=str(dest.parent)))
         OUTPUT_DIR = staging
         book = load_book()
-        pages, toc, load_warnings = load_pages(book, dev=dev)
+        include_drafts = bool(args.preview or os.environ.get("TB_PREVIEW"))
+        pages, toc, load_warnings = load_pages(book, dev=dev, drafts=include_drafts)
         for note in load_warnings:
             print(f"  warning: {note}", file=sys.stderr)
         attach_navigation(pages)
         reset_output()
         copy_assets()
-        class_map = render_pages(book, pages, toc)
+        preview = preview_info(args, book)
+        class_map = render_pages(book, pages, toc, preview)
         write_generated_layout_css(class_map)
         publish_staging(staging, dest)
         staging = None
@@ -792,7 +895,7 @@ def main(argv: list[str] | None = None) -> int:
             shutil.rmtree(staging, ignore_errors=True)
         OUTPUT_DIR = dest if dest.exists() else ROOT / "site-output"
         release_lock(lock_fh)
-    kind = "dev" if dev else "default"
+    kind = ("dev" if dev else "default") + (" + PREVIEW" if (args.preview or os.environ.get("TB_PREVIEW")) else "")
     print(
         f"Built {len(pages)} subsection page(s) plus index.html "
         f"({kind} build) → {dest}"

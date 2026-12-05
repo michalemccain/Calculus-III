@@ -1,0 +1,96 @@
+%---
+% chapter: 4
+% section: 2
+% subsection: 2
+% title: Interior Points and Boundary Points
+%---
+% Source: OpenStax Calculus Volume 3, section 4.2, https://openstax.org/books/calculus-volume-3/pages/4-2-limits-and-continuity
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+To study continuity and differentiability of a function of two or more variables, we first need to learn some new terminology.
+
+\begin{definition}
+\boxnumber{}
+Let \emph{S} be a subset of $\mathbb{R}^{2}$ (Figure \ref{fig-4-17}).
+
+\begin{enumerate}
+\item A point $P_{0}$ is called an \textbf{interior point} of $S$ if there is a $\delta$ disk centered around $P_{0}$ contained completely in $S.$
+\item A point $P_{0}$ is called a \textbf{boundary point} of $S$ if every $\delta$ disk centered around $P_{0}$ contains points both inside and outside $S.$
+\end{enumerate}
+\end{definition}
+
+\rasterfigure{fig-4-17}{fig-4-17.jpg}{In the set $S$ shown, $(-1,1)$ is an interior point and $(2,3)$ is a boundary point.}{On the xy plane, a closed shape is drawn. There is a point (–1, 1) drawn on the inside of the shape, and there is a point (2, 3) drawn on the boundary. Both of these points are the centers of small circles.}
+
+\begin{definition}
+\boxnumber{}
+Let \emph{S} be a subset of $\mathbb{R}^{2}$ (Figure \ref{fig-4-17}).
+
+\begin{enumerate}
+\item $S$ is called an \textbf{open set} if every point of $S$ is an interior point.
+\item $S$ is called a \textbf{closed set} if it contains all its boundary points.
+\end{enumerate}
+\end{definition}
+
+An example of an open set is a $\delta$ disk. If we include the boundary of the disk, then it becomes a closed set. A set that contains some, but not all, of its boundary points is neither open nor closed. For example if we include half the boundary of a $\delta$ disk but not the other half, then the set is neither open nor closed.
+
+\begin{definition}
+\boxnumber{}
+Let \emph{S} be a subset of $\mathbb{R}^{2}$ (Figure \ref{fig-4-17}).
+
+\begin{enumerate}
+\item An open set $S$ is a \textbf{connected set} if it cannot be represented as the union of two or more disjoint, nonempty open subsets.
+\item A set $S$ is a \textbf{region} if it is open, connected, and nonempty.
+\end{enumerate}
+\end{definition}
+
+The definition of a limit of a function of two variables requires the $\delta$ disk to be contained inside the domain of the function. However, if we wish to find the limit of a function at a boundary point of the domain, the $\delta \, \text{disk}$ is not contained inside the domain. By definition, some of the points of the $\delta \, \text{disk}$ are inside the domain and some are outside. Therefore, we need only consider points that are inside both the $\delta$ disk and the domain of the function. This leads to the definition of the limit of a function at a boundary point.
+
+\begin{definition}
+\boxnumber{}
+Let $f$ be a function of two variables, $x$ and $y,$ and suppose $(a,b)$ is on the boundary of the domain of $f.$ Then, the limit of $f(x,y)$ as $(x,y)$ approaches $(a,b)$ is $L,$ written
+
+\[
+\lim _{(x,y)\to (a,b)}f(x,y)=L,
+\]
+
+if for any $\varepsilon >0,$ there exists a number $\delta >0$ such that for any point $(x,y)$ inside the domain of $f$ and within a suitably small distance positive $\delta$ of $(a,b),$ the value of $f(x,y)$ is no more than $\varepsilon$ away from $L$ (Figure \ref{fig-4-15}). Using symbols, we can write: For any $\varepsilon >0,$ there exists a number $\delta >0$ such that
+
+\[
+|f(x,y)-L|<\varepsilon \, \text{whenever}\, 0<\sqrt{{(x-a)}^{2}+{(y-b)}^{2}}<\delta .
+\]
+\end{definition}
+
+\begin{example}[Limit of a Function at a Boundary Point]
+\boxnumber{4.10}
+\label{ex-4-10}
+Prove $\lim _{(x,y)\to (4,3)}\sqrt{25-x^{2}-y^{2}}=0.$
+\begin{solution}
+The domain of the function $f(x,y)=\sqrt{25-x^{2}-y^{2}}$ is $\{(x,y)\in \mathbb{R}^{2}|x^{2}+y^{2}\le 25\},$ which is a circle of radius $5$ centered at the origin, along with its interior as shown in the following graph.
+
+\rasterfigure{fig-4-18}{fig-4-18.jpg}{Domain of the function $f(x,y)=\sqrt{25-x^{2}-y^{2}}.$}{A circle with radius 5 centered at the origin with its interior filled in.}
+
+We can use the limit laws, which apply to limits at the boundary of domains as well as interior points:
+
+\[
+\begin{array}{rl} \lim _{(x,y)\to (4,3)}\sqrt{25-x^{2}-y^{2}} & =\sqrt{\lim _{(x,y)\to (4,3)}(25-x^{2}-y^{2})} \\ & =\sqrt{\lim _{(x,y)\to (4,3)}25-\lim _{(x,y)\to (4,3)}x^{2}-\lim _{(x,y)\to (4,3)}y^{2}} \\ & =\sqrt{25-4^{2}-3^{2}} \\ & =0. \end{array}
+\]
+
+See the following graph.
+
+\rasterfigure{fig-4-19}{fig-4-19.jpg}{Graph of the function $f(x,y)=\sqrt{25-x^{2}-y^{2}}.$}{The upper hemisphere in xyz space with radius 5 and center the origin.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.8}
+\label{cp-4-8}
+Evaluate the following limit:
+
+\[
+\lim _{(x,y)\to (5,-2)}\sqrt{29-x^{2}-y^{2}}.
+\]
+\begin{solution}
+$\lim _{(x,y)\to (5,-2)}\sqrt{29-x^{2}-y^{2}}=0$
+\end{solution}
+\end{exercise}

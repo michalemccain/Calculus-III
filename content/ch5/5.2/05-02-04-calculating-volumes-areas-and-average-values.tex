@@ -1,0 +1,125 @@
+%---
+% chapter: 5
+% section: 2
+% subsection: 4
+% title: Calculating Volumes, Areas, and Average Values
+%---
+% Source: OpenStax Calculus Volume 3, section 5.2, https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We can use double integrals over general regions to compute volumes, areas, and average values. The methods are the same as those in \href{https://openstax.org/books/calculus-volume-3/pages/5-1-double-integrals-over-rectangular-regions}{Double Integrals over Rectangular Regions}, but without the restriction to a rectangular region, we can now solve a wider variety of problems.
+
+\begin{example}[Finding the Volume of a Tetrahedron]
+\boxnumber{5.17}
+\label{ex-5-17}
+Find the volume of the solid bounded by the planes $x=0,y=0,z=0,$ and $2x+3y+z=6.$
+\begin{solution}
+The solid is a tetrahedron with the base on the $xy$-plane and a height $z=6-2x-3y.$ The base is the region $D$ bounded by the lines, $x=0,y=0$ and $2x+3y=6$ where $z=0$ (Figure \ref{fig-5-23}). Note that we can consider the region $D$ as Type I or as Type II, and we can integrate in both ways.
+
+\rasterfigure{fig-5-23}{fig-5-23.jpg}{A tetrahedron consisting of the three coordinate planes and the plane $z=6-2x-3y,$ with the base bound by $x=0,y=0,$ and $2x+3y=6.$}{This figure shows a tetrahedron bounded by x = 0, y = 0, z = 0, and 2x + 3y = 6 (or z = 6 minus 2x minus 3y).}
+
+First, consider $D$ as a Type I region, and hence $D=\left\{ (x,y)|0\le x\le 3,0\le y\le 2-\frac{2}{3}x \right\} .$
+
+Therefore, the volume is
+
+\[
+\begin{array}{rl} V & =\int _{x=0}^{x=3}\, \int _{y=0}^{y=2-(2x/3)}(6-2x-3y)dy\, dx=\int _{x=0}^{x=3}\left[ {\left( 6y-2xy-\dfrac{3}{2}y^{2} \right) |}_{y=0}^{y=2-(2x/3)} \right] dx \\ & =\int _{x=0}^{x=3}\left[ \dfrac{2}{3}{(x-3)}^{2} \right] dx=6. \end{array}
+\]
+
+Now consider $D$ as a Type II region, so $D=\left\{ (x,y)|0\le y\le 2,0\le x\le 3-\frac{3}{2}y \right\} .$ In this calculation, the volume is
+
+\[
+\begin{array}{rl} V & =\int _{y=0}^{y=2}\, \int _{x=0}^{x=3-(3y/2)}(6-2x-3y)dx\, dy=\int _{y=0}^{y=2}[{(6x-x^{2}-3xy)|}_{x=0}^{x=3-(3y/2)}]dy \\ & =\int _{y=0}^{y=2}\left[ \dfrac{9}{4}{(y-2)}^{2} \right] dy=6. \end{array}
+\]
+
+Therefore, the volume is $6$ cubic units.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.12}
+\label{cp-5-12}
+Find the volume of the solid bounded above by $f(x,y)=10-2x+y$ over the region enclosed by the curves $y=0$ and $y=e^{x},$ where $x$ is in the interval $[0,1].$
+\begin{solution}
+$\frac{e^{2}}{4}+10e-\frac{49}{4}$ cubic units
+\end{solution}
+\end{exercise}
+
+Finding the area of a rectangular region is easy, but finding the area of a nonrectangular region is not so easy. As we have seen, we can use double integrals to find a rectangular area. As a matter of fact, this comes in very handy for finding the area of a general nonrectangular region, as stated in the next definition.
+
+\begin{definition}
+\boxnumber{}
+The area of a plane-bounded region $D$ is defined as the double integral $\iint _{D}1dA.$
+\end{definition}
+
+We have already seen how to find areas in terms of single integration. Here we are seeing another way of finding areas by using double integrals, which can be very useful, as we will see in the later sections of this chapter.
+
+\begin{example}[Finding the Area of a Region]
+\boxnumber{5.18}
+\label{ex-5-18}
+Find the area of the region bounded below by the curve $y=x^{2}$ and above by the line $y=2x$ in the first quadrant (Figure \ref{fig-5-24}).
+
+\rasterfigure{fig-5-24}{fig-5-24.jpg}{The region bounded by $y=x^{2}$ and $y=2x.$}{The line y = 2 x (also marked x = y/2) is shown, as is y = x squared (also marked x = the square root of y). There are vertical and horizontal shadings giving for small stretch of this region, denoting that it can be treated as a Type I or Type II area.}
+\begin{solution}
+We just have to integrate the constant function $f(x,y)=1$ over the region. Thus, the area $A$ of the bounded region is $\int _{x=0}^{x=2}\, \int _{y=x^{2}}^{y=2x}dy\, dx$ or $\int _{y=0}^{x=4}\, \int _{x=y/2}^{x=\sqrt{y}}dx\, dy:$
+
+\[
+A=\iint _{D}1dx\, dy=\int _{x=0}^{x=2}\, \int _{y=x^{2}}^{y=2x}1dy\, dx=\int _{x=0}^{x=2}[{y|}_{y=x^{2}}^{y=2x}]dx=\int _{x=0}^{x=2}(2x-x^{2})dx={x^{2}-\dfrac{x^{3}}{3}|}_{0}^{2}=\dfrac{4}{3}.
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.13}
+\label{cp-5-13}
+Find the area of a region bounded above by the curve $y=x^{3}$ and below by $y=0$ over the interval $[0,3].$
+\begin{solution}
+$\frac{81}{4}$ square units
+\end{solution}
+\end{exercise}
+
+We can also use a double integral to find the average value of a function over a general region. The definition is a direct extension of the earlier formula.
+
+\begin{definition}
+\boxnumber{}
+If $f(x,y)$ is integrable over a plane-bounded region $D$ with positive area $A(D),$ then the average value of the function is
+
+\[
+f_{ave}=\dfrac{1}{A(D)}\iint _{D}f(x,y)dA.
+\]
+
+Note that the area is $A(D)=\iint _{D}1dA.$
+\end{definition}
+
+\begin{example}[Finding an Average Value]
+\boxnumber{5.19}
+\label{ex-5-19}
+Find the average value of the function $f(x,y)=7xy^{2}$ on the region bounded by the line $x=y$ and the curve $x=\sqrt{y}$ (Figure \ref{fig-5-25}).
+
+\rasterfigure{fig-5-25}{fig-5-25.jpg}{The region bounded by $x=y$ and $x=\sqrt{y}.$}{The lines x = y and x = the square root of y bound a shaded region. There are horizontal dashed lines marked throughout the region.}
+\begin{solution}
+First find the area $A(D)$ where the region $D$ is given by the figure. We have
+
+\[
+A(D)=\iint _{D}1dA=\int _{y=0}^{y=1}\, \int _{x=y}^{x=\sqrt{y}}1dx\, dy=\int _{y=0}^{y=1}\left[ {x|}_{x=y}^{x=\sqrt{y}} \right] dy=\int _{y=0}^{y=1}\left( \sqrt{y}-y \right) dy=\dfrac{2}{3}y^{3/2}-{\dfrac{y^{2}}{2}|}_{0}^{1}=\dfrac{1}{6}.
+\]
+
+Then the average value of the given function over this region is
+
+\[
+\begin{array}{rl} f_{ave} & =\dfrac{1}{A(D)}\iint _{D}f(x,y)dA=\dfrac{1}{A(D)}\int _{y=0}^{y=1}\, \int _{x=y}^{x=\sqrt{y}}7xy^{2}dx\, dy=\dfrac{1}{1/6}\int _{y=0}^{y=1}\left[ {\dfrac{7}{2}x^{2}y^{2}|}_{x=y}^{x=\sqrt{y}} \right] dy \\ & =6\int _{y=0}^{y=1}\left[ \dfrac{7}{2}y^{2}(y-y^{2}) \right] dy=6\int _{y=0}^{y=1}\left[ \dfrac{7}{2}(y^{3}-y^{4}) \right] dy=\dfrac{42}{2}{\left( \dfrac{y^{4}}{4}-\dfrac{y^{5}}{5} \right) |}_{0}^{1}=\dfrac{42}{40}=\dfrac{21}{20}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.14}
+\label{cp-5-14}
+Find the average value of the function $f(x,y)=xy$ over the triangle with vertices $(0,0),(1,0)\, \text{and}\, (1,3).$
+\begin{solution}
+$\frac{3}{4}$
+\end{solution}
+\end{exercise}

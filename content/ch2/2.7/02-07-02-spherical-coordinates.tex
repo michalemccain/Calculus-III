@@ -1,0 +1,242 @@
+%---
+% chapter: 2
+% section: 7
+% subsection: 2
+% title: Spherical Coordinates
+%---
+% Source: OpenStax Calculus Volume 3, section 2.7, https://openstax.org/books/calculus-volume-3/pages/2-7-cylindrical-and-spherical-coordinates
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+In the Cartesian coordinate system, the location of a point in space is described using an ordered triple in which each coordinate represents a distance. In the cylindrical coordinate system, location of a point in space is described using two distances $(r\, \text{and}\, z)$ and an angle measure $(\theta ).$ In the spherical coordinate system, we again use an ordered triple to describe the location of a point in space. In this case, the triple describes one distance and two angles. Spherical coordinates make it simple to describe a sphere, just as cylindrical coordinates make it easy to describe a cylinder. Grid lines for spherical coordinates are based on angle measures, like those for polar coordinates.
+
+\begin{definition}
+\boxnumber{}
+In the \textbf{spherical coordinate system}, a point $P$ in space (Figure \ref{fig-2-97}) is represented by the ordered triple $(\rho ,\theta ,\varphi )$ where
+
+\begin{itemize}
+\item $\rho$ (the Greek letter rho) is the distance between $P$ and the origin $(\rho \ne 0);$
+\item $\theta$ is the same angle used to describe the location in cylindrical coordinates;
+\item $\varphi$ (the Greek letter phi) is the angle formed by the positive \emph{z}-axis and line segment $\overline{OP},$ where $O$ is the origin and $0\le \varphi \le \pi .$
+\end{itemize}
+\end{definition}
+
+\rasterfigure{fig-2-97}{fig-2-97.jpg}{The relationship among spherical, rectangular, and cylindrical coordinates.}{This figure is the first quadrant of the 3-dimensional coordinate system. It has a point labeled “(x, y, z) = (rho, theta, phi).” There is a line segment from the origin to the point. It is labeled “rho.” The angle between this line segment and the z-axis is phi. There is a line segment in the x y-plane from the origin to the shadow of the point. This segment is labeled “r.” The angle between the x-axis and r is theta.}
+
+By convention, the origin is represented as $(0,0,0)$ in spherical coordinates.
+
+\begin{theorem}[Converting among Spherical, Cylindrical, and Rectangular Coordinates]
+\boxnumber{2.16}
+\label{thm-2-16}
+Rectangular coordinates $(x,y,z)$ and spherical coordinates $(\rho ,\theta ,\varphi )$ of a point are related as follows:
+
+\[
+\begin{array}{rclccl} x & = & \rho \, \sin \, \varphi \, \cos \, \theta & & & \text{These equations are used to convert from} \\ y & = & \rho \, \sin \, \varphi \, \sin \, \theta & & & \text{spherical coordinates to rectangular} \\ z & = & \rho \, \cos \, \varphi & & & \text{coordinates.} \\ & \text{and} & & & & \\ \rho ^{2} & = & x^{2}+y^{2}+z^{2} & & & \text{These equations are used to convert from} \\ \tan \, \theta & = & \dfrac{y}{x} & & & \text{rectangular coordinates to spherical} \\ \varphi & = & \arccos \left( \dfrac{z}{\sqrt{x^{2}+y^{2}+z^{2}}} \right) . & & & \text{coordinates.} \end{array}
+\]
+
+If a point has cylindrical coordinates $(r,\theta ,z),$ then these equations define the relationship between cylindrical and spherical coordinates.
+
+\[
+\begin{array}{rclccl} r & = & \rho \, \sin \, \varphi & & & \text{These equations are used to convert from} \\ \theta & = & \theta & & & \text{spherical coordinates to cylindrical} \\ z & = & \rho \, \cos \, \varphi & & & \text{coordinates.} \\ & \text{and} & & & & \\ \rho & = & \sqrt{r^{2}+z^{2}} & & & \text{These equations are used to convert from} \\ \theta & = & \theta & & & \text{cylindrical coordinates to spherical} \\ \varphi & = & \arccos \left( \dfrac{z}{\sqrt{r^{2}+z^{2}}} \right) & & & \text{coordinates.} \end{array}
+\]
+\end{theorem}
+
+The formulas to convert from spherical coordinates to rectangular coordinates may seem complex, but they are straightforward applications of trigonometry. Looking at Figure \ref{fig-2-98}, it is easy to see that $r=\rho \, \sin \, \varphi .$ Then, looking at the triangle in the \emph{xy}-plane with $r$ as its hypotenuse, we have $x=r\, \cos \, \theta =\rho \, \sin \, \varphi \, \cos \, \theta .$ The derivation of the formula for $y$ is similar. Figure \ref{fig-2-96} also shows that $\rho ^{2}=r^{2}+z^{2}=x^{2}+y^{2}+z^{2}$ and $z=\rho \, \cos \, \varphi .$ Solving this last equation for $\varphi$ and then substituting $\rho =\sqrt{r^{2}+z^{2}}$ (from the first equation) yields $\varphi =\arccos \left( \frac{z}{\sqrt{r^{2}+z^{2}}} \right) .$ Also, note that, as before, we must be careful when using the formula $\tan \, \theta =\frac{y}{x}$ to choose the correct value of $\theta .$
+
+\rasterfigure{fig-2-98}{fig-2-98.jpg}{The equations that convert from one system to another are derived from right-triangle relationships.}{This figure is the first quadrant of the 3-dimensional coordinate system. It has a point labeled “(x, y, z) = (r, theta, z) = (rho, theta, phi).” There is a line segment from the origin to the point. It is labeled “rho.” The angle between this line segment and the z-axis is phi. There is a line segment in the x y-plane from the origin to the shadow of the point. This segment is labeled “r.” The angle between the x-axis and r is theta.The distance from r to the point is labeled “z.”}
+
+As we did with cylindrical coordinates, let’s consider the surfaces that are generated when each of the coordinates is held constant. Let $c$ be a constant, and consider surfaces of the form $\rho =c.$ Points on these surfaces are at a fixed distance from the origin and form a sphere. The coordinate $\theta$ in the spherical coordinate system is the same as in the cylindrical coordinate system, so surfaces of the form $\theta =c$ are half-planes, as before. Last, consider surfaces of the form $\varphi =c.$ The points on these surfaces are at a fixed angle from the \emph{z}-axis and form a half-cone (Figure \ref{fig-2-99}).
+
+\rasterfigure{fig-2-99}{fig-2-99.jpg}{In spherical coordinates, surfaces of the form $\rho =c$ are spheres of radius $\rho$ (a), surfaces of the form $\theta =c$ are half-planes at an angle $\theta$ from the \emph{x}-axis (b), and surfaces of the form $\phi =c$ are half-cones at an angle $\phi$ from the \emph{z}-axis (c).}{This figure has three images. The first image is a sphere centered in the 3-dimensional coordinate system. The second figure is a vertical plane with an edge on the z-axis in the 3-dimensional coordinate system. The third image is an elliptical cone with the center at the origin of the 3-dimensional coordinate system.}
+
+\begin{example}[Converting from Spherical Coordinates]
+\boxnumber{2.63}
+\label{ex-2-63}
+Plot the point with spherical coordinates $\left( 8,\frac{\pi}{3},\frac{\pi}{6} \right)$ and express its location in both rectangular and cylindrical coordinates.
+\begin{solution}
+Use the equations in Converting among Spherical, Cylindrical, and Rectangular \ref{thm-2-16} to translate between spherical and cylindrical coordinates (Figure \ref{fig-2-100}):
+
+\[
+\begin{array}{l} x=\rho \, \sin \, \varphi \, \cos \, \theta =8\, \sin \left( \dfrac{\pi}{6} \right) \cos \left( \dfrac{\pi}{3} \right) =8\left( \dfrac{1}{2} \right) \dfrac{1}{2}=2 \\ y=\rho \, \sin \, \varphi \, \sin \, \theta =8\, \sin \left( \dfrac{\pi}{6} \right) \sin \left( \dfrac{\pi}{3} \right) =8\left( \dfrac{1}{2} \right) \dfrac{\sqrt{3}}{2}=2\sqrt{3} \\ z=\rho \, \cos \, \varphi =8\, \cos \left( \dfrac{\pi}{6} \right) =8\left( \dfrac{\sqrt{3}}{2} \right) =4\sqrt{3}. \end{array}
+\]
+
+\rasterfigure{fig-2-100}{fig-2-100.jpg}{The projection of the point in the \emph{xy}-plane is $4$ units from the origin. The line from the origin to the point’s projection forms an angle of $\pi /3$ with the positive \emph{x}-axis. The point lies $4\sqrt{3}$ units above the \emph{xy}-plane.}{This figure is the first quadrant of the 3-dimensional coordinate system. It has a point labeled “(8, pi/3, pi/6).” There is a line segment from the origin to the point. It is labeled “rho = 8.” The angle between this line segment and the z-axis is labeled “phi = pi/6.” There is a line segment in the x y-plane from the origin to the shadow of the point. The angle between the x-axis and r is labeled “theta = pi/3.”}
+
+The point with spherical coordinates $\left( 8,\frac{\pi}{3},\frac{\pi}{6} \right)$ has rectangular coordinates $\left( 2,2\sqrt{3},4\sqrt{3} \right) .$
+
+Finding the values in cylindrical coordinates is equally straightforward:
+
+\[
+\begin{array}{rll} r & = & \rho \, \sin \, \varphi =8\, \sin \, \dfrac{\pi}{6}=4 \\ \theta & = & \theta \\ z & = & \rho \, \cos \, \varphi =8\, \cos \, \dfrac{\pi}{6}=4\sqrt{3}. \end{array}
+\]
+
+Thus, cylindrical coordinates for the point are $\left( 4,\frac{\pi}{3},4\sqrt{3} \right) .$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.58}
+\label{cp-2-58}
+Plot the point with spherical coordinates $\left( 2,-\frac{5\pi}{6},\frac{\pi}{6} \right)$ and describe its location in both rectangular and cylindrical coordinates.
+\begin{solution}
+\rasterimage{image-2-7-3.jpg}{This figure is of the 3-dimensional coordinate system. It has a point. There is a line segment from the origin to the point. The angle between this line segment and the z-axis is phi. There is a line segment in the x y-plane from the origin to the shadow of the point.The angle between the x-axis and rho is theta.}
+
+Cartesian: $\left( -\frac{\sqrt{3}}{2},-\frac{1}{2},\sqrt{3} \right) ,$ cylindrical: $\left( 1,-\frac{5\pi}{6},\sqrt{3} \right)$
+\end{solution}
+\end{exercise}
+
+\begin{example}[Converting from Rectangular Coordinates]
+\boxnumber{2.64}
+\label{ex-2-64}
+Convert the rectangular coordinates $\left( -1,1,\sqrt{6} \right)$ to both spherical and cylindrical coordinates.
+\begin{solution}
+Start by converting from rectangular to spherical coordinates:
+
+\[
+\begin{array}{lccl} \begin{array}{rll} \rho ^{2} & = & x^{2}+y^{2}+z^{2}={(-1)}^{2}+1^{2}+{\left( \sqrt{6} \right) }^{2}=8 \\ \rho & = & 2\sqrt{2} \end{array} & & & \begin{array}{rll} \tan \, \theta & = & \dfrac{1}{-1} \\ \theta & = & \arctan (-1)=\dfrac{3\pi}{4}. \end{array} \end{array}
+\]
+
+Because $(x,y)=(-1,1),$ then the correct choice for $\theta$ is $\frac{3\pi}{4}.$
+
+There are actually two ways to identify $\varphi .$ We can use the equation $\varphi =\arccos \left( \frac{z}{\sqrt{x^{2}+y^{2}+z^{2}}} \right) .$ A more simple approach, however, is to use equation $z=\rho \, \cos \, \varphi .$ We know that $z=\sqrt{6}$ and $\rho =2\sqrt{2},$ so
+
+\[
+\sqrt{6}=2\sqrt{2}\, \cos \, \varphi ,\, \text{so}\, \cos \, \varphi =\dfrac{\sqrt{6}}{2\sqrt{2}}=\dfrac{\sqrt{3}}{2}
+\]
+
+and therefore $\varphi =\frac{\pi}{6}.$ The spherical coordinates of the point are $\left( 2\sqrt{2},\frac{3\pi}{4},\frac{\pi}{6} \right) .$
+
+To find the cylindrical coordinates for the point, we need only find $r:$
+
+\[
+r=\rho \, \sin \, \varphi =2\sqrt{2}\, \sin \left( \dfrac{\pi}{6} \right) =\sqrt{2}.
+\]
+
+The cylindrical coordinates for the point are $\left( \sqrt{2},\frac{3\pi}{4},\sqrt{6} \right) .$
+\end{solution}
+\end{example}
+
+\begin{example}[Identifying Surfaces in the Spherical Coordinate System]
+\boxnumber{2.65}
+\label{ex-2-65}
+Describe the surfaces with the given spherical equations.
+
+\begin{enumerate}[a.]
+\item $\theta =\frac{\pi}{3}$
+\item $\varphi =\frac{5\pi}{6}$
+\item $\rho =6$
+\item $\rho =\sin \, \theta \, \sin \, \varphi$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item The variable $\theta$ represents the measure of the same angle in both the cylindrical and spherical coordinate systems. Points with coordinates $\left( \rho ,\frac{\pi}{3},\varphi \right)$ lie on the plane that forms angle $\theta =\frac{\pi}{3}$ with the positive \emph{x}-axis. Because $\rho >0,$ the surface described by equation $\theta =\frac{\pi}{3}$ is the half-plane shown in Figure \ref{fig-2-101}. \newline
+
+\rasterfigure{fig-2-101}{fig-2-101.jpg}{The surface described by equation $\theta =\frac{\pi}{3}$ is a half-plane.}{This figure is the first quadrant of the 3-dimensional coordinate system. There is a plane attached to the z-axis, dividing the x y-plane with a diagonal line. The angle between the x-axis and this plane is theta = pi/3.}
+\item Equation $\varphi =\frac{5\pi}{6}$ describes all points in the spherical coordinate system that lie on a line from the origin forming an angle measuring $\frac{5\pi}{6}$ rad with the positive \emph{z}-axis. These points form a half-cone (Figure \ref{fig-2-102}). Because there is only one value for $\varphi$ that is measured from the positive \emph{z}-axis, we do not get the full cone (with two pieces). \newline
+
+\rasterfigure{fig-2-102}{fig-2-102.jpg}{The equation $\varphi =\frac{5\pi}{6}$ describes a cone.}{This figure is the upper part of an elliptical cone. The bottom point of the cone is at the origin of the 3-dimensional coordinate system.}
+
+\newline  To find the equation in rectangular coordinates, use equation $\varphi =\arccos \left( \frac{z}{\sqrt{x^{2}+y^{2}+z^{2}}} \right) .$ \newline
+
+\[
+\begin{array}{rll} \dfrac{5\pi}{6} & = & \arccos \left( \dfrac{z}{\sqrt{x^{2}+y^{2}+z^{2}}} \right) \\ \cos \, \dfrac{5\pi}{6} & = & \dfrac{z}{\sqrt{x^{2}+y^{2}+z^{2}}} \\ -\dfrac{\sqrt{3}}{2} & = & \dfrac{z}{\sqrt{x^{2}+y^{2}+z^{2}}} \\ \dfrac{3}{4} & = & \dfrac{z^{2}}{x^{2}+y^{2}+z^{2}} \\ \dfrac{3x^{2}}{4}+\dfrac{3y^{2}}{4}+\dfrac{3z^{2}}{4} & = & z^{2} \\ \dfrac{3x^{2}}{4}+\dfrac{3y^{2}}{4}-\dfrac{z^{2}}{4} & = & 0. \end{array}
+\]
+
+\newline  This is the equation of a cone centered on the \emph{z}-axis.
+\item Equation $\rho =6$ describes the set of all points $6$ units away from the origin—a sphere with radius $6$ (Figure \ref{fig-2-103}). \newline
+
+\rasterfigure{fig-2-103}{fig-2-103.jpg}{Equation $\rho =6$ describes a sphere with radius $6.$}{This figure is a sphere. The z-axis is vertically through the center and intersects the sphere at (0, 0, 6). The y-axis is horizontally through the center and intersects the sphere at (0, 6, 0).}
+\item To identify this surface, convert the equation from spherical to rectangular coordinates, using equations $y=\rho \, \sin \, \varphi \, \sin \, \theta$ and $\rho ^{2}=x^{2}+y^{2}+z^{2}:$ \newline
+
+\[
+\begin{array}{rllccc} \rho & = & \sin \, \theta \, \sin \, \varphi & & & \\ \rho ^{2} & = & \rho \, \sin \, \theta \, \sin \, \varphi & & & \text{Multiply both sides of the equation by}\, \rho . \\ x^{2}+y^{2}+z^{2} & = & y & & & \text{Substitute rectangular variables using the equations above.} \\ x^{2}+y^{2}-y+z^{2} & = & 0 & & & \text{Subtract}\, y\, \text{from both sides of the equation.} \\ x^{2}+y^{2}-y+\dfrac{1}{4}+z^{2} & = & \dfrac{1}{4} & & & \text{Complete the square.} \\ x^{2}+{\left( y-\dfrac{1}{2} \right) }^{2}+z^{2} & = & \dfrac{1}{4}. & & & \text{Rewrite the middle terms as a perfect square.} \end{array}
+\]
+
+\newline  The equation describes a sphere centered at point $\left( 0,\frac{1}{2},0 \right)$ with radius $\frac{1}{2}.$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.59}
+\label{cp-2-59}
+Describe the surfaces defined by the following equations.
+
+\begin{enumerate}[a.]
+\item $\rho =13$
+\item $\theta =\frac{2\pi}{3}$
+\item $\varphi =\frac{\pi}{4}$
+\end{enumerate}
+\begin{solution}
+a. This is the set of all points $13$ units from the origin. This set forms a sphere with radius $13.$ b. This set of points forms a half plane. The angle between the half plane and the positive \emph{x}-axis is $\theta =\frac{2\pi}{3}.$ c. Let $P$ be a point on this surface. The position vector of this point forms an angle of $\varphi =\frac{\pi}{4}$ with the positive \emph{z}-axis, which means that points closer to the origin are closer to the axis. These points form a half-cone.
+\end{solution}
+\end{exercise}
+
+Spherical coordinates are useful in analyzing systems that have some degree of symmetry about a point, such as the volume of the space inside a domed stadium or wind speeds in a planet’s atmosphere. A sphere that has Cartesian equation $x^{2}+y^{2}+z^{2}=c^{2}$ has the simple equation $\rho =c$ in spherical coordinates.
+
+In geography, latitude and longitude are used to describe locations on Earth’s surface, as shown in Figure \ref{fig-2-104}. Although the shape of Earth is not a perfect sphere, we use spherical coordinates to communicate the locations of points on Earth. Let’s assume Earth has the shape of a sphere with radius $4000$ mi. We express angle measures in degrees rather than radians because latitude and longitude are measured in degrees.
+
+\rasterfigure{fig-2-104}{fig-2-104.jpg}{In the latitude–longitude system, angles describe the location of a point on Earth relative to the equator and the prime meridian.}{This figure is an image of the Earth. It has the prime meridian labeled, which is a circle on the surface circumnavigating the Earth vertically through the poles. The equator is also labeled which is a horizontal circle circumnavigating the Earth. Three vectors extend out from the center of Earth. Two of them extend to the equator and indicate a measurement of longitude. Two of them extend to a vertical polar circle and indicate a measurement of latitude.}
+
+Let the center of Earth be the center of the sphere, with the ray from the center through the North Pole representing the positive \emph{z}-axis. The prime meridian represents the trace of the surface as it intersects the \emph{xz}-plane. The equator is the trace of the sphere intersecting the \emph{xy}-plane.
+
+\begin{example}[Converting Latitude and Longitude to Spherical Coordinates]
+\boxnumber{2.66}
+\label{ex-2-66}
+The latitude of Columbus, Ohio, is $40\text{°}$ N and the longitude is $83\text{°}$ W, which means that Columbus is $40\text{°}$ north of the equator. Imagine a ray from the center of Earth through Columbus and a ray from the center of Earth through the equator directly south of Columbus. The measure of the angle formed by the rays is $40\text{°}.$ In the same way, measuring from the prime meridian, Columbus lies $83\text{°}$ to the west. Express the location of Columbus in spherical coordinates.
+\begin{solution}
+The radius of Earth is $4000$ mi, so $\rho =4000.$ The intersection of the prime meridian and the equator lies on the positive \emph{x}-axis. Movement to the west is then described with negative angle measures, which shows that $\theta =-83\text{°},$ Because Columbus lies $40\text{°}$ north of the equator, it lies $50\text{°}$ south of the North Pole, so $\varphi =50\text{°}.$ In spherical coordinates, Columbus lies at point $(4000,-83\text{°},50\text{°}).$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.60}
+\label{cp-2-60}
+Sydney, Australia is at $34\text{°}\text{S}$ and $151\text{°}\text{E}.$ Express Sydney’s location in spherical coordinates.
+\begin{solution}
+$(4000,151\text{°},124\text{°})$
+\end{solution}
+\end{exercise}
+
+Cylindrical and spherical coordinates give us the flexibility to select a coordinate system appropriate to the problem at hand. A thoughtful choice of coordinate system can make a problem much easier to solve, whereas a poor choice can lead to unnecessarily complex calculations. In the following example, we examine several different problems and discuss how to select the best coordinate system for each one.
+
+\begin{example}[Choosing the Best Coordinate System]
+\boxnumber{2.67}
+\label{ex-2-67}
+In each of the following situations, we determine which coordinate system is most appropriate and describe how we would orient the coordinate axes. There could be more than one right answer for how the axes should be oriented, but we select an orientation that makes sense in the context of the problem. \emph{Note}: There is not enough information to set up or solve these problems; we simply select the coordinate system (Figure \ref{fig-2-105}).
+
+\begin{enumerate}[a.]
+\item Find the center of gravity of a bowling ball.
+\item Determine the velocity of a submarine subjected to an ocean current.
+\item Calculate the pressure in a conical water tank.
+\item Find the volume of oil flowing through a pipeline.
+\item Determine the amount of leather required to make a football. \newline
+
+\rasterfigure{fig-2-105}{fig-2-105.jpg}{(credit: (a) modification of work by scl hua, Wikimedia, (b) modification of work by DVIDSHUB, Flickr, (c) modification of work by Michael Malak, Wikimedia, (d) modification of work by Sean Mack, Wikimedia, (e) modification of work by Elvert Barnes, Flickr)}{This figure has 5 images. The first image shows bowling balls. The second image is a submarine traveling on an ocean surface. The third image is a traffic cone. The fourth image is a pipeline across some barren land. The fifth image is a football.}
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Clearly, a bowling ball is a sphere, so spherical coordinates would probably work best here. The origin should be located at the physical center of the ball. There is no obvious choice for how the \emph{x}-, \emph{y}- and \emph{z}-axes should be oriented. Bowling balls normally have a weight block in the center. One possible choice is to align the \emph{z}-axis with the axis of symmetry of the weight block.
+\item A submarine generally moves in a straight line. There is no rotational or spherical symmetry that applies in this situation, so rectangular coordinates are a good choice. The \emph{z}-axis should probably point upward. The \emph{x}- and \emph{y}-axes could be aligned to point east and north, respectively. The origin should be some convenient physical location, such as the starting position of the submarine or the location of a particular port.
+\item A cone has several kinds of symmetry. In cylindrical coordinates, a cone can be represented by equation $z=kr,$ where $k$ is a constant. In spherical coordinates, we have seen that surfaces of the form $\varphi =c$ are half-cones. Last, in rectangular coordinates, elliptic cones are quadric surfaces and can be represented by equations of the form $z^{2}=\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}.$ In this case, we could choose any of the three. However, the equation for the surface is more complicated in rectangular coordinates than in the other two systems, so we might want to avoid that choice. In addition, we are talking about a water tank, and the depth of the water might come into play at some point in our calculations, so it might be nice to have a component that represents height and depth directly. Based on this reasoning, cylindrical coordinates might be the best choice. Choose the \emph{z}-axis to align with the axis of the cone. The orientation of the other two axes is arbitrary. The origin should be the bottom point of the cone.
+\item A pipeline is a cylinder, so cylindrical coordinates would be best the best choice. In this case, however, we would likely choose to orient our \emph{z}-axis with the center axis of the pipeline. The \emph{x}-axis could be chosen to point straight downward or to some other logical direction. The origin should be chosen based on the problem statement. Note that this puts the \emph{z}-axis in a horizontal orientation, which is a little different from what we usually do. It may make sense to choose an unusual orientation for the axes if it makes sense for the problem.
+\item A football has rotational symmetry about a central axis, so cylindrical coordinates would work best. The \emph{z}-axis should align with the axis of the ball. The origin could be the center of the ball or perhaps one of the ends. The position of the \emph{x}-axis is arbitrary.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.61}
+\label{cp-2-61}
+Which coordinate system is most appropriate for creating a star map, as viewed from Earth (see the following figure)?
+
+\rasterimage{image-2-7-4.jpg}{This figure is a circle with a star chart in the middle.}
+
+How should we orient the coordinate axes?
+\begin{solution}
+Spherical coordinates with the origin located at the center of the earth, the \emph{z}-axis aligned with the North Pole, and the \emph{x}-axis aligned with the prime meridian
+\end{solution}
+\end{exercise}

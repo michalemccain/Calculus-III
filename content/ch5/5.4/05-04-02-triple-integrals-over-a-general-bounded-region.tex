@@ -1,0 +1,168 @@
+%---
+% chapter: 5
+% section: 4
+% subsection: 2
+% title: Triple Integrals over a General Bounded Region
+%---
+% Source: OpenStax Calculus Volume 3, section 5.4, https://openstax.org/books/calculus-volume-3/pages/5-4-triple-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We now expand the definition of the triple integral to compute a triple integral over a more general bounded region $E$ in $\mathbb{R}^{3}.$ The general bounded regions we will consider are of three types. First, let $D$ be the bounded region that is a projection of $E$ onto the $xy$-plane. Suppose the region $E$ in $\mathbb{R}^{3}$ has the form
+
+\[
+E=\{(x,y,z)|(x,y)\in D,u_{1}(x,y)\le z\le u_{2}(x,y)\}
+\]
+
+for two functions $z=u_{1}(x,y)$ and $z=u_{2}(x,y),$ such that $u_{1}(x,y)\le u_{2}(x,y)$ for all $(x,y)$ in $D$ as shown in the following figure.
+
+\rasterfigure{fig-5-42}{fig-5-42.jpg}{We can describe region $E$ as the space between $u_{1}(x,y)$ and $u_{2}(x,y)$ above the projection $D$ of $E$ onto the $xy$-plane.}{In x y z space, there is a shape E with top surface z = u2(x, y) and bottom surface z = u1(x, y). The bottom projects onto the x y plane as region D.}
+
+\begin{theorem}[Triple Integral over a General Region]
+\boxnumber{5.10}
+\label{thm-5-10}
+The triple integral of a continuous function $f(x,y,z)$ over a general three-dimensional region
+
+\[
+E=\{(x,y,z)|(x,y)\in D,u_{1}(x,y)\le z\le u_{2}(x,y)\}
+\]
+
+in $\mathbb{R}^{3},$ where $D$ is the projection of $E$ onto the $xz$-plane, is
+
+\[
+\iiint _{E}f(x,y,z)dV=\iint _{D}\left[ \int _{u_{1}(x,y)}^{u_{2}(x,y)}f(x,y,z)dz \right] dA.
+\]
+\end{theorem}
+
+Similarly, we can consider a general bounded region $D$ in the $xy$-plane and two functions $y=u_{1}(x,z)$ and $y=u_{2}(x,z)$ such that $u_{1}(x,z)\le u_{2}(x,z)$ for all $(x,z)$ in $D.$ Then we can describe the solid region $E$ in $\mathbb{R}^{3}$ as
+
+\[
+E=\{(x,y,z)|(x,z)\in D,u_{1}(x,z)\le y\le u_{2}(x,z)\}
+\]
+
+where $D$ is the projection of $E$ onto the $xz$-plane and the triple integral is
+
+\[
+\iiint _{E}f(x,y,z)dV=\iint _{D}\left[ \int _{u_{1}(x,z)}^{u_{2}(x,z)}f(x,y,z)dy \right] dA.
+\]
+
+Finally, if $D$ is a general bounded region in the $yz$-plane and we have two functions $x=u_{1}(y,z)$ and $x=u_{2}(y,z)$ such that $u_{1}(y,z)\le u_{2}(y,z)$ for all $(y,z)$ in $D,$ then the solid region $E$ in $\mathbb{R}^{3}$ can be described as
+
+\[
+E=\{(x,y,z)|(y,z)\in D,u_{1}(y,z)\le x\le u_{2}(y,z)\}
+\]
+
+where $D$ is the projection of $E$ onto the $yz$-plane and the triple integral is
+
+\[
+\iiint _{E}f(x,y,z)dV=\iint _{D}\left[ \int _{u_{1}(y,z)}^{u_{2}(y,z)}f(x,y,z)dx \right] dA.
+\]
+
+Note that the region $D$ in any of the planes may be of Type I or Type II as described in \href{https://openstax.org/books/calculus-volume-3/pages/5-2-double-integrals-over-general-regions}{Double Integrals over General Regions}. If $D$ in the $xy$-plane is of Type I (Figure \ref{fig-5-43}), then
+
+\[
+E=\{(x,y,z)|a\le x\le b,g_{1}(x)\le y\le g_{2}(x),u_{1}(x,y)\le z\le u_{2}(x,y)\}.
+\]
+
+\rasterfigure{fig-5-43}{fig-5-43.jpg}{A box $E$ where the projection $D$ in the $xy$-plane is of Type I.}{In x y z space, there is a complex shape E with top surface z = u2(x, y) and bottom surface z = u1(x, y). The bottom projects onto the xy plane as region D with boundaries x = a, x = b, y = g1(x), and y = g2(x).}
+
+Then the triple integral becomes
+
+\[
+\iiint _{E}f(x,y,z)dV=\int _{a}^{b}\, \int _{g_{1}(x)}^{g_{2}(x)}\, \int _{u_{1}(x,y)}^{u_{2}(x,y)}f(x,y,z)dz\, dy\, dx.
+\]
+
+If $D$ in the $xy$-plane is of Type II (Figure \ref{fig-5-44}), then
+
+\[
+E=\{(x,y,z)|c\le y\le d,h_{1}(y)\le x\le h_{2}(y),u_{1}(x,y)\le z\le u_{2}(x,y)\}.
+\]
+
+\rasterfigure{fig-5-44}{fig-5-44.jpg}{A box $E$ where the projection $D$ in the $xy$-plane is of Type II.}{In x y z space, there is a complex shape E with top surface z = u2(x, y) and bottom surface z = u1(x, y). The bottom projects onto the xy plane as region D with boundaries y = c, y = d, x = h1(y), and x = h2(y).}
+
+Then the triple integral becomes
+
+\[
+\iiint _{E}f(x,y,z)dV=\int _{y=c}^{y=d}\int _{x=h_{1}(y)}^{x=h_{2}(y)}\int _{z=u_{1}(x,y)}^{z=u_{2}(x,y)}f(x,y,z)dz\, dx\, dy.
+\]
+
+\begin{example}[Evaluating a Triple Integral over a General Bounded Region]
+\boxnumber{5.38}
+\label{ex-5-38}
+Evaluate the triple integral of the function $f(x,y,z)=5x-3y$ over the solid tetrahedron bounded by the planes $x=0,y=0,z=0,$ and $x+y+z=1.$
+\begin{solution}
+Figure \ref{fig-5-45} shows the solid tetrahedron $E$ and its projection $D$ on the $xy$-plane.
+
+\rasterfigure{fig-5-45}{fig-5-45.jpg}{The solid $E$ has a projection $D$ on the $xy$-plane of Type I.}{In x y z space, there is a solid E with boundaries being the x y, z y, and x z planes and z = 1 minus x minus y. The points are the origin, (1, 0, 0), (0, 0, 1), and (0, 1, 0). Its surface on the x y plane is shown as being a rectangle marked D with line y = 1 minus x. Additionally, there is a vertical line shown on D.}
+
+We can describe the solid region tetrahedron as
+
+\[
+E=\{(x,y,z)|0\le x\le 1,0\le y\le 1-x,0\le z\le 1-x-y\}.
+\]
+
+Hence, the triple integral is
+
+\[
+\iiint _{E}f(x,y,z)dV=\int _{x=0}^{x=1}\int _{y=0}^{y=1-x}\int _{z=0}^{z=1-x-y}(5x-3y)dz\, dy\, dx.
+\]
+
+To simplify the calculation, first evaluate the integral $\int _{z=0}^{z=1-x-y}(5x-3y)dz.$ We have
+
+\[
+\int _{z=0}^{z=1-x-y}(5x-3y)dz=(5x-3y)(1-x-y).
+\]
+
+Now evaluate the integral $\int _{y=0}^{y=1-x}(5x-3y)(1-x-y)dy,$ obtaining
+
+\[
+\int _{y=0}^{y=1-x}(5x-3y)(1-x-y)dy=\frac{1}{2}{(x-1)}^{2}(6x-1).
+\]
+
+Finally, evaluate
+
+\[
+\int _{x=0}^{x=1}\frac{1}{2}{(x-1)}^{2}(6x-1)dx=\frac{1}{12}.
+\]
+
+Putting it all together, we have
+
+\[
+\iiint _{E}f(x,y,z)dV=\int _{x=0}^{x=1}\int _{y=0}^{y=1-x}\int _{z=0}^{z=1-x-y}(5x-3y)dz\, dy\, dx=\frac{1}{12}.
+\]
+\end{solution}
+\end{example}
+
+Just as we used the double integral $\iint _{D}1dA$ to find the area of a general bounded region $D,$ we can use $\iiint _{E}1dV$ to find the volume of a general solid bounded region $E.$ The next example illustrates the method.
+
+\begin{example}[Finding a Volume by Evaluating a Triple Integral]
+\boxnumber{5.39}
+\label{ex-5-39}
+Find the volume of a right pyramid that has the square base in the $xy$-plane $[-1,1]\, \times \, [-1,1]$ and vertex at the point $(0,0,1)$ as shown in the following figure.
+
+\rasterfigure{fig-5-46}{fig-5-46.jpg}{Finding the volume of a pyramid with a square base.}{In x y z space, there is a pyramid with a square base centered at the origin. The apex of the pyramid is (0, 0, 1).}
+\begin{solution}
+In this pyramid the value of $z$ changes from $0\, \text{to}\, 1,$ and at each height $z,$ the cross section of the pyramid for any value of $z$ is the square $[-1+z,1-z]\, \times \, [-1+z,1-z].$ Hence, the volume of the pyramid is $\iiint _{E}1dV$ where
+
+\[
+E=\{(x,y,z)|0\le z\le 1,-1+z\le y\le 1-z,-1+z\le x\le 1-z\}.
+\]
+
+Thus, we have
+
+\[
+\iiint _{E}1dV=\int _{z=0}^{z=1}\int _{y=-1+z}^{y=1-z}\int _{x=-1+z}^{x=1-z}1dx\, dy\, dz=\int _{z=0}^{z=1}\int _{y=-1+z}^{y=1-z}(2-2z)dy\, dz=\int _{z=0}^{z=1}{(2-2z)}^{2}dz=\dfrac{4}{3}.
+\]
+
+Hence, the volume of the pyramid is $\frac{4}{3}$ cubic units.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{5.24}
+\label{cp-5-24}
+Consider the solid sphere $E=\{(x,y,z)|x^{2}+y^{2}+z^{2}\le 9\}.$ Write the triple integral $\iiint _{E}f(x,y,z)dV$ for an arbitrary function $f$ as an iterated integral. Then evaluate this triple integral with $f(x,y,z)=1.$ Notice that this gives the volume of a sphere using a triple integral.
+\begin{solution}
+$\iiint _{E}1dV=\int _{x=-3}^{x=3}\int _{y=-\sqrt{9-x^{2}}}^{y=\sqrt{9-x^{2}}}\int _{z=-\sqrt{9-x^{2}-y^{2}}}^{z=\sqrt{9-x^{2}-y^{2}}}1dz\, dy\, dx=36\pi .$
+\end{solution}
+\end{exercise}

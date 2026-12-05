@@ -1,0 +1,90 @@
+%---
+% chapter: 2
+% section: 4
+% subsection: 2
+% title: Determinants and the Cross Product
+%---
+% Source: OpenStax Calculus Volume 3, section 2.4, https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Using \href{https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product#fs-id1163723754200}{Equation 2.9} to find the cross product of two vectors is straightforward, and it presents the cross product in the useful component form. The formula, however, is complicated and difficult to remember. Fortunately, we have an alternative. We can calculate the cross product of two vectors using \textbf{determinant} notation.
+
+A $2\, \times \, 2$ determinant is defined by
+
+\[
+\begin{vmatrix} a_{1} & a_{2} \\ b_{1} & b_{2} \end{vmatrix}=a_{1}b_{2}-b_{1}a_{2}.
+\]
+
+For example,
+
+\[
+\begin{vmatrix} 3 & -2 \\ 5 & 1 \end{vmatrix}=3(1)-5(-2)=3+10=13.
+\]
+
+A $3\, \times \, 3$ determinant is defined in terms of $2\, \times \, 2$ determinants as follows:
+
+\[
+\begin{vmatrix} a_{1} & a_{2} & a_{3} \\ b_{1} & b_{2} & b_{3} \\ c_{1} & c_{2} & c_{3} \end{vmatrix}=a_{1}\begin{vmatrix} b_{2} & b_{3} \\ c_{2} & c_{3} \end{vmatrix}-a_{2}\begin{vmatrix} b_{1} & b_{3} \\ c_{1} & c_{3} \end{vmatrix}+a_{3}\begin{vmatrix} b_{1} & b_{2} \\ c_{1} & c_{2} \end{vmatrix}.
+\]
+
+\href{https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product#fs-id1163724066100}{Equation 2.10} is referred to as the \emph{expansion of the determinant along the first row}. Notice that the multipliers of each of the $2\, \times \, 2$ determinants on the right side of this expression are the entries in the first row of the $3\, \times \, 3$ determinant. Furthermore, each of the $2\, \times \, 2$ determinants contains the entries from the $3\, \times \, 3$ determinant that would remain if you crossed out the row and column containing the multiplier. Thus, for the first term on the right, $a_{1}$ is the multiplier, and the $2\, \times \, 2$ determinant contains the entries that remain if you cross out the first row and first column of the $3\, \times \, 3$ determinant. Similarly, for the second term, the multiplier is $a_{2},$ and the $2\, \times \, 2$ determinant contains the entries that remain if you cross out the first row and second column of the $3\, \times \, 3$ determinant. Notice, however, that the coefficient of the second term is negative. The third term can be calculated in similar fashion.
+
+\begin{example}[Using Expansion Along the First Row to Compute a $3\, \times \, 3$ Determinant]
+\boxnumber{2.36}
+\label{ex-2-36}
+Evaluate the determinant $\begin{vmatrix} 2 & 5 & -1 \\ -1 & 1 & 3 \\ -2 & 3 & 4 \end{vmatrix}.$
+\begin{solution}
+We have
+
+\[
+\begin{array}{rl} \begin{vmatrix} 2 & 5 & -1 \\ -1 & 1 & 3 \\ -2 & 3 & 4 \end{vmatrix} & =2\begin{vmatrix} 1 & 3 \\ 3 & 4 \end{vmatrix}-5\begin{vmatrix} -1 & 3 \\ -2 & 4 \end{vmatrix}-1\begin{vmatrix} -1 & 1 \\ -2 & 3 \end{vmatrix} \\ & =2(4-9)-5(-4+6)-1(-3+2) \\ & =2(-5)-5(2)-1(-1)=-10-10+1 \\ & =-19. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.35}
+\label{cp-2-35}
+Evaluate the determinant $\begin{vmatrix} 1 & -2 & -1 \\ 3 & 2 & -3 \\ 1 & 5 & 4 \end{vmatrix}.$
+\begin{solution}
+$40$
+\end{solution}
+\end{exercise}
+
+Technically, determinants are defined only in terms of arrays of real numbers. However, the determinant notation provides a useful mnemonic device for the cross product formula.
+
+\begin{theorem}[Cross Product Calculated by a Determinant]
+\boxname{Rule:}
+\boxnumber{}
+Let $\mathbf{\text{u}}=\langle u_{1},u_{2},u_{3}\rangle$ and $\mathbf{\text{v}}=\langle v_{1},v_{2},v_{3}\rangle$ be vectors. Then the cross product $\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}$ is given by
+
+\[
+\mathbf{\text{u}}\, \times \, \mathbf{\text{v}}=\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ u_{1} & u_{2} & u_{3} \\ v_{1} & v_{2} & v_{3} \end{vmatrix}=\begin{vmatrix} u_{2} & u_{3} \\ v_{2} & v_{3} \end{vmatrix}\mathbf{\text{i}}-\begin{vmatrix} u_{1} & u_{3} \\ v_{1} & v_{3} \end{vmatrix}\mathbf{\text{j}}+\begin{vmatrix} u_{1} & u_{2} \\ v_{1} & v_{2} \end{vmatrix}\mathbf{\text{k}}.
+\]
+\end{theorem}
+
+\begin{example}[Using Determinant Notation to find $\mathbf{\text{p}}\, \times \, \mathbf{\text{q}}$]
+\boxnumber{2.37}
+\label{ex-2-37}
+Let $\mathbf{\text{p}}=\langle -1,2,5\rangle$ and $\mathbf{\text{q}}=\langle 4,0,-3\rangle .$ Find $\mathbf{\text{p}}\, \times \, \mathbf{\text{q}}.$
+\begin{solution}
+We set up our determinant by putting the standard unit vectors across the first row, the components of $\mathbf{\text{u}}$ in the second row, and the components of $\mathbf{\text{v}}$ in the third row. Then, we have
+
+\[
+\begin{array}{rl} \mathbf{\text{p}}\, \times \, \mathbf{\text{q}} & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ -1 & 2 & 5 \\ 4 & 0 & -3 \end{vmatrix}=\begin{vmatrix} 2 & 5 \\ 0 & -3 \end{vmatrix}\mathbf{\text{i}}-\begin{vmatrix} -1 & 5 \\ 4 & -3 \end{vmatrix}\mathbf{\text{j}}+\begin{vmatrix} -1 & 2 \\ 4 & 0 \end{vmatrix}\mathbf{\text{k}} \\ & =(-6-0)\mathbf{\text{i}}-(3-20)\mathbf{\text{j}}+(0-8)\mathbf{\text{k}} \\ & =-6\mathbf{\text{i}}+17\mathbf{\text{j}}-8\mathbf{\text{k}}. \end{array}
+\]
+
+Notice that this answer confirms the calculation of the cross product in Example \ref{ex-2-31}.
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.36}
+\label{cp-2-36}
+Use determinant notation to find $\mathbf{\text{a}}\, \times \, \mathbf{\text{b}},$ where $\mathbf{\text{a}}=\langle 8,2,3\rangle$ and $\mathbf{\text{b}}=\langle -1,0,4\rangle .$
+\begin{solution}
+$8\mathbf{\text{i}}-35\mathbf{\text{j}}+2\mathbf{\text{k}}$
+\end{solution}
+\end{exercise}

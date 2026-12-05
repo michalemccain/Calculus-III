@@ -1,0 +1,501 @@
+{
+  "figures": [
+    "6.57",
+    "6.58",
+    "6.59",
+    "6.60",
+    "6.61",
+    "6.62",
+    "6.63",
+    "6.64",
+    "6.65",
+    "6.66",
+    "6.67",
+    "6.68",
+    "6.69",
+    "6.70",
+    "6.71",
+    "6.72",
+    "6.73",
+    "6.74",
+    "6.75",
+    "6.76",
+    "6.77",
+    "6.78"
+  ],
+  "definitions": 6,
+  "rules": [],
+  "theorems": [],
+  "examples": [
+    {
+      "number": "6.58",
+      "title": "Parameterizing a Cylinder",
+      "has_solution": true
+    },
+    {
+      "number": "6.59",
+      "title": "Describing a Surface",
+      "has_solution": true
+    },
+    {
+      "number": "6.60",
+      "title": "Finding a Parameterization",
+      "has_solution": true
+    },
+    {
+      "number": "6.61",
+      "title": "Identifying Smooth and Nonsmooth Surfaces",
+      "has_solution": true
+    },
+    {
+      "number": "6.62",
+      "title": "Calculating Surface Area",
+      "has_solution": true
+    },
+    {
+      "number": "6.63",
+      "title": "Calculating Surface Area",
+      "has_solution": true
+    },
+    {
+      "number": "6.64",
+      "title": "Calculating Surface Area",
+      "has_solution": true
+    },
+    {
+      "number": "6.65",
+      "title": "Calculating a Surface Integral",
+      "has_solution": true
+    },
+    {
+      "number": "6.66",
+      "title": "Calculating the Surface Integral of a Cylinder",
+      "has_solution": true
+    },
+    {
+      "number": "6.67",
+      "title": "Calculating the Surface Integral of a Piece of a Sphere",
+      "has_solution": true
+    },
+    {
+      "number": "6.68",
+      "title": "Calculating the Mass of a Sheet",
+      "has_solution": true
+    },
+    {
+      "number": "6.69",
+      "title": "Choosing an Orientation",
+      "has_solution": true
+    },
+    {
+      "number": "6.70",
+      "title": "Calculating a Surface Integral",
+      "has_solution": true
+    },
+    {
+      "number": "6.71",
+      "title": "Calculating Mass Flow Rate",
+      "has_solution": true
+    },
+    {
+      "number": "6.72",
+      "title": "Calculating Heat Flow",
+      "has_solution": true
+    }
+  ],
+  "checkpoints": [
+    "6.47",
+    "6.48",
+    "6.49",
+    "6.50",
+    "6.51",
+    "6.52",
+    "6.53",
+    "6.54",
+    "6.55",
+    "6.56",
+    "6.57",
+    "6.58",
+    "6.59",
+    "6.60"
+  ],
+  "checkpoints_without_answer": [],
+  "exercises": [
+    "269",
+    "270",
+    "271",
+    "272",
+    "273",
+    "274",
+    "275",
+    "276",
+    "277",
+    "278",
+    "279",
+    "280",
+    "281",
+    "282",
+    "283",
+    "284",
+    "285",
+    "286",
+    "287",
+    "288",
+    "289",
+    "290",
+    "291",
+    "292",
+    "293",
+    "294",
+    "295",
+    "296",
+    "297",
+    "298",
+    "299",
+    "300",
+    "301",
+    "302",
+    "303",
+    "304",
+    "305",
+    "306",
+    "307",
+    "308",
+    "309",
+    "310",
+    "311",
+    "312",
+    "313",
+    "314",
+    "315",
+    "316",
+    "317",
+    "318",
+    "319",
+    "320",
+    "321",
+    "322",
+    "323",
+    "324",
+    "325"
+  ],
+  "exercises_with_answer": [
+    "269",
+    "271",
+    "273",
+    "275",
+    "277",
+    "279",
+    "281",
+    "283",
+    "285",
+    "287",
+    "289",
+    "291",
+    "293",
+    "295",
+    "297",
+    "299",
+    "301",
+    "303",
+    "305",
+    "307",
+    "309",
+    "311",
+    "313",
+    "315",
+    "317",
+    "319",
+    "321",
+    "323",
+    "325"
+  ],
+  "exercises_without_answer": [
+    "270",
+    "272",
+    "274",
+    "276",
+    "278",
+    "280",
+    "282",
+    "284",
+    "286",
+    "288",
+    "290",
+    "292",
+    "294",
+    "296",
+    "298",
+    "300",
+    "302",
+    "304",
+    "306",
+    "308",
+    "310",
+    "312",
+    "314",
+    "316",
+    "318",
+    "320",
+    "322",
+    "324"
+  ],
+  "equations": 78,
+  "inline_math": 555,
+  "images_unnumbered": [
+    "image-6-6-1.jpg",
+    "image-6-6-2.jpg",
+    "image-6-6-3.jpg",
+    "image-6-6-4.jpg",
+    "image-6-6-5.jpg",
+    "image-6-6-6.jpg",
+    "image-6-6-7.jpg",
+    "image-6-6-8.jpg",
+    "image-6-6-9.jpg",
+    "image-6-6-10.jpg",
+    "image-6-6-11.jpg"
+  ],
+  "warnings": [],
+  "subsections": [
+    "Parametric Surfaces",
+    "Surface Area of a Parametric Surface",
+    "Surface Integral of a Scalar-Valued Function",
+    "Orientation of a Surface",
+    "Surface Integral of a Vector Field"
+  ],
+  "images": [
+    {
+      "file": "fig-6-57.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8222eebba73b30b683ca0265ea289ae54c5f3dd1",
+      "alt": "Three diagrams in three dimensions. The first shows vertical lines around the origin. The second shows parallel circles all with center at the origin and radius of 1. The third shows the lines and circle. Together, they form the skeleton of a cylinder.",
+      "openstax_width": "900",
+      "openstax_height": "328"
+    },
+    {
+      "file": "fig-6-58.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7f7bfc8f9889a6e8ebdf1cef0b21bbc3d9f0d8d6",
+      "alt": "An image of a vertical cylinder in three dimensions with the center of its circular base located on the z axis.",
+      "openstax_width": "376",
+      "openstax_height": "467"
+    },
+    {
+      "file": "fig-6-59.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/486dd2670ab6d6da4a12308eb513af5b5e439be2",
+      "alt": "Two images in three dimensions. The first shows parallel circles on the z axis with radii increasing as z increases. Vertical parabolas opening up frame the circles, forming the skeleton of a paraboloid. The second shows the elliptic paraboloid, which is made of all the possible circles and vertical parabolas in the parameter domain.",
+      "openstax_width": "622",
+      "openstax_height": "437"
+    },
+    {
+      "file": "fig-6-60.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/80b41e00683076a5a361597b58344c406e2d8067",
+      "alt": "A three-dimensional diagram of the cone x^2 + y^2 = z^2, which opens up along the z axis for positive z values and opens down along the z axis for negative z values. The center is at the origin.",
+      "openstax_width": "343",
+      "openstax_height": "403"
+    },
+    {
+      "file": "fig-6-61.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7b37adfac687f3ede4c12b1624213f7c408c0a68",
+      "alt": "A three-dimensional diagram of the sphere of radius rho.",
+      "openstax_width": "343",
+      "openstax_height": "371"
+    },
+    {
+      "file": "fig-6-62.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0dc3336b5ac8a3f543f7960e6dffd31b165532bd",
+      "alt": "A three-dimensional diagram of a surface z = f(x,y) above its mapping in the two-dimensional x,y plane. The point (x,y) in the plane corresponds to the point z = f(x,y) on the surface.",
+      "openstax_width": "423",
+      "openstax_height": "499"
+    },
+    {
+      "file": "fig-6-63.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/745227e56c04a5df74ee49af2b05fce09d079046",
+      "alt": "A three-dimensional diagram of a line on the x,z plane where the z component is 1, the x component is 1, and the y component exists between -1 and 1.",
+      "openstax_width": "311",
+      "openstax_height": "358"
+    },
+    {
+      "file": "fig-6-64.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/0c3ca1bca3bc9aceb9cd677eaa0899d9c3a8afa3",
+      "alt": "Two three-dimensional figures. The first surface is smooth. It looks like a tire with a large hole in the middle. The second is piecewise smooth. It is a pyramid with a rectangular base and four sides.",
+      "openstax_width": "882",
+      "openstax_height": "410"
+    },
+    {
+      "file": "fig-6-65.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/554bdb200e243c7a7fe7695f959bcc99d6c61c86",
+      "alt": "Two diagrams, showing that grid lines on a parameter domain correspond to grid curves on a surface. The first shows a two-dimensional rectangle in the u,v plane. The horizontal rectangle is in quadrant 1 and broken into 9x5 rectangles in a grid format. One rectangle Dij has side lengths delta u and delta v. The coordinates of the lower left corner are (u_i *, v_j *). In three dimensions, the surface curves above the x,y plane. The D_ij portion has become S_ij on the surface with lower left corner P_ij.",
+      "openstax_width": "727",
+      "openstax_height": "262"
+    },
+    {
+      "file": "fig-6-66.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7a8f20e54fbe300cbc4ec7c1c79f355a7c0f670a",
+      "alt": "Two diagrams. The one on the left is two dimensional and in the first quadrant of the u,v coordinate plane. A point u_0 is marked on the horizontal u axis, and a point v_0 is marked on the vertical v axis. The point (u_0, v_0) is shown in the plane. The diagram on the right shows the grid curve version. Now, the u_0 is marked as r(u_0, v) and the v_0 is marked as r(u, v_0). The (u_0, v_0) point is labeled P. Coming out of P are three arrows: one is a vertical N arrow, and the other two are t_u and t_v for the tangent plane.",
+      "openstax_width": "636",
+      "openstax_height": "281"
+    },
+    {
+      "file": "fig-6-67.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5446eff034279beb6c8d1c545bd42983566a72fb",
+      "alt": "A surface S_ij that looks like a curved parallelogram. Point P_ij is at the bottom left corner, and two blue arrows stretch from this point to the upper left and lower right corners of the surface. Two red arrows also stretch out from this point, and they are labeled t_v delta v and t_u delta u. These form two sides of a parallelogram that approximates the piece of surface of S_ij. The other two sides are drawn as dotted lines.",
+      "openstax_width": "255",
+      "openstax_height": "207"
+    },
+    {
+      "file": "fig-6-68.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/b15442ba83e41b09bb6363dbd68df733254ba936",
+      "alt": "A right circular cone in three dimensions, opening upwards on the z axis. It has radius r = kh and height h with the given parameterization. Alpha is the angle that is swept out by starting at the positive z-axis and ending at the cone. It is noted that k is equal to the tangent of alpha.",
+      "openstax_width": "262",
+      "openstax_height": "490"
+    },
+    {
+      "file": "fig-6-69.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/62e003469f226d24fb2fc7ce6d152985d58f6522",
+      "alt": "Two diagrams, a and b, showing the surface of revolution. The first shows three dimensions. In the (x,y) plane, a curve labeled y = f(x) is drawn in quadrant 1. A line is drawn from the endpoint of the curve down to the x axis, and it is labeled f(x). The second shows the same three dimensional view. However, the curve from the first diagram has been rotated to form a three dimensional shape about the x axis. The boundary is still labeled y = f(x), as the curve in the first plane was. The opening of the three dimensional shape is circular with the radius f(x), just as the line from the curve to the x axis in the plane of the first diagram was labeled. A point on the opening’s boundary is labeled (x,y,z), the distance from the x axis to this point is drawn and labeled f(x), and the height is drawn and labeled z. The height is perpendicular to the x,y plane and, as such, the original f(x) line drawn from the first diagram. The angle between this line and the line from the x axis to (x,y,z) is labeled theta.",
+      "openstax_width": "651",
+      "openstax_height": "355"
+    },
+    {
+      "file": "fig-6-70.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7d61bcda55b02e38101709cea6667b3baa333904",
+      "alt": "A solid of revolution drawn in two dimensions. The solid is formed by rotating the function y = x^2 about the x axis. A point C is marked on the x axis between 0 and x’, which marks the opening of the solid.",
+      "openstax_width": "459",
+      "openstax_height": "360"
+    },
+    {
+      "file": "fig-6-71.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/2de01bbf14da890ca1a4c3a6c3b1a93dca62f7da",
+      "alt": "A graph in three dimensions of a cylinder. The base of the cylinder is on the (x,z) plane, with center on the y axis. It stretches along the y axis.",
+      "openstax_width": "264",
+      "openstax_height": "361"
+    },
+    {
+      "file": "fig-6-72.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/8060a589ddea4ad92316c95589f1b486dffea464",
+      "alt": "A diagram in three dimensions of the upper half of a sphere. The center is at the origin, and the radius is 2. The top part above the plane z=1 is cut off and shaded; the rest is simply an outline of the hemisphere. The top section has center at (0,0,1) and radius of radical three.",
+      "openstax_width": "407",
+      "openstax_height": "378"
+    },
+    {
+      "file": "fig-6-73.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/476497f01653538dbc08bef585c08834b0c1278f",
+      "alt": "A diagram of a plane within the three-dimensional coordinate system. Two points are marked on the z axis: (0,0,2) and (0,0,1). The distance from the origin to (0,0,1) is marked as 1, the horizontal distance between the point (0,0,1) and a point of the sphere is labeled radical three, and the angle between the origin and the point on the sphere is theta. There is a line drawn from the origin to the point on the sphere, and this forms a triangle.",
+      "openstax_width": "422",
+      "openstax_height": "285"
+    },
+    {
+      "file": "fig-6-74.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/77e1b19b355301d02587740e1996aafb385abb68",
+      "alt": "A three-dimensional image of an oriented sphere with positive orientation. A normal vector N stretches out from the top of the sphere, as does one from the upper left portion of the sphere.",
+      "openstax_width": "419",
+      "openstax_height": "519"
+    },
+    {
+      "file": "fig-6-75.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/01a213b83bee3bd61a266c988ef6073ff33e236b",
+      "alt": "A diagram of a vertical cylinder cut in half by a plane. An outward-pointing normal stretches out from the side of the cylinder.",
+      "openstax_width": "324",
+      "openstax_height": "130"
+    },
+    {
+      "file": "fig-6-76.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/ece3f82fa6299fa46743148895ebb42685d65bdd",
+      "alt": "An image showing the construction of a Mobius strip. The first step shows a rectangle with corners A, B, C, and D, labeled from bottom left to bottom right in a clockwise manner. In the second step, the rectangle is flipped along the middle; now, corner D is in the upper right position, and corner C is in the lower right position. We can see the “back” side of the rectangle. In the final step, the rectangle is looped. Corner B connects to corner D, and corner A connects to corner C. The flip from step two remains. But, the “front” and “back” are now the same because of the flip!",
+      "openstax_width": "967",
+      "openstax_height": "131"
+    },
+    {
+      "file": "fig-6-77.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/1ee14b545b69f20997b3aa99dc76fb0b46615f93",
+      "alt": "A diagram showing fluid flowing across a completely permeable surface S. The surface S is a rectangle curving to the right. Arrows point out of the surface to the right.",
+      "openstax_width": "231",
+      "openstax_height": "455"
+    },
+    {
+      "file": "fig-6-78.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/18353ae229ff85d6a5625706dba65ee46acfa73c",
+      "alt": "A diagram in three dimensions of a surface S. A small section S_ij is labeled. Coming out of this section are two vectors, labeled N and F = v. The latter points in the same direction as several other arrows with positive z and y components but negative x components.",
+      "openstax_width": "497",
+      "openstax_height": "418"
+    },
+    {
+      "file": "image-6-6-1.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/3ba5a0cfe0325ff71e27c37c02e8eee4fe839c7e",
+      "alt": "A diagram in three dimensions of a section of a cylinder with radius 3. The center of its circular top is (0,0,3). The section exists for x, y, and z between 0 and 3.",
+      "openstax_width": "463",
+      "openstax_height": "329"
+    },
+    {
+      "file": "image-6-6-2.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/9e198d000dcba4e9253e9f7402d47f7412b10be8",
+      "alt": "A cylinder and an intersecting plane shown in three-dimensions. S is the portion of the plane z = y + 1 inside the cylinder x^2 + y ^2 = 1.",
+      "openstax_width": "406",
+      "openstax_height": "417"
+    },
+    {
+      "file": "image-6-6-3.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/212166c0f225ec460f457a598936223ea2988e8c",
+      "alt": "A three-dimensional diagram of the given surface, which appears to be a steeply sloped plane stretching through the (x,y) plane.",
+      "openstax_width": "419",
+      "openstax_height": "435"
+    },
+    {
+      "file": "image-6-6-4.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/dfc471418f8e046900f583b53dff0987f4e58c42",
+      "alt": "A three-dimensional diagram of the given surface, which appears to be a curve with edges parallel to the y-axis. It increases in x components and decreases in z components the further it is from the y axis.",
+      "openstax_width": "449",
+      "openstax_height": "436"
+    },
+    {
+      "file": "image-6-6-5.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/08199d5ccc74a2b32c748f7ffa5f2c64c36c5b7e",
+      "alt": "A diagram of the given upward opening cone in three dimensions. The cone is cut by planes z=1 and z=4.",
+      "openstax_width": "400",
+      "openstax_height": "403"
+    },
+    {
+      "file": "image-6-6-6.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/50af04b49b3ddbf05c10f47b1dc502b8dce47ee4",
+      "alt": "A diagram of the given cylinder in three-dimensions. It is cut by the planes z=0, z=5, y=1, and y=4.",
+      "openstax_width": "395",
+      "openstax_height": "419"
+    },
+    {
+      "file": "image-6-6-7.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/5d44bec27ef2c10f5165c97c120d8a9b18454e47",
+      "alt": "A diagram of the given surface in three dimensions in the first octant between the xz-plane and plane y=3. The given graph of z= the square root of (1-x^2) stretches down in a concave down curve from along (0,y,1) to along (1,y,0). It looks like a portion of a horizontal cylinder with base along the xz-plane and height along the y axis.",
+      "openstax_width": "409",
+      "openstax_height": "438"
+    },
+    {
+      "file": "image-6-6-8.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/d996589dc31d82b52e4947ed4cf0601927e7b639",
+      "alt": "A diagram in three dimensions. It shows the square formed by the components x=0, 0 <= y <= 1, and 0 <= z <= 1. It also shows the square formed by the components z=1, 0 <= x <= 1, and 0 <= y <= 1.",
+      "openstax_width": "399",
+      "openstax_height": "439"
+    },
+    {
+      "file": "image-6-6-9.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/f4b7e3c129a2945834c1aef39d20ff01f0eb8050",
+      "alt": "A diagram in three dimensions. A cone opens upward with point at the origin and an asic of symmetry that coincides with the z-axis. The upper half of a hemisphere with center at the origin opens downward and is cut off by the xy-plane.",
+      "openstax_width": "382",
+      "openstax_height": "370"
+    },
+    {
+      "file": "image-6-6-10.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/dd92a8369749e5d4df04e30eb49ca51d5a6018f7",
+      "alt": "A diagram in three dimensions. A cone opens upward with point at the origin and an asic of symmetry that coincides with the z-axis. The upper half of a hemisphere with center at the origin opens downward and is cut off by the xy-plane.",
+      "openstax_width": "382",
+      "openstax_height": "370"
+    },
+    {
+      "file": "image-6-6-11.jpg",
+      "url": "https://openstax.org/apps/archive/20260604.144757/resources/7e4d582eba8eef11c7051388c37b884d5b43fe0f",
+      "alt": "A diagram in three dimensions of two spheres, one contained completely inside the other. Their centers are both at the origin. Arrows point in toward the origin from outside both spheres.",
+      "openstax_width": "371",
+      "openstax_height": "409"
+    }
+  ],
+  "answers_found": 43,
+  "unmapped_mathml": []
+}

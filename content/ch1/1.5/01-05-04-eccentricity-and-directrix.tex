@@ -1,0 +1,62 @@
+%---
+% chapter: 1
+% section: 5
+% subsection: 4
+% title: Eccentricity and Directrix
+%---
+% Source: OpenStax Calculus Volume 3, section 1.5, https://openstax.org/books/calculus-volume-3/pages/1-5-conic-sections
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+An alternative way to describe a conic section involves the directrices, the foci, and a new property called eccentricity. We will see that the value of the eccentricity of a conic section can uniquely define that conic.
+
+\begin{definition}
+\boxnumber{}
+The \textbf{eccentricity} \emph{e} of a conic section is defined to be the distance from any point on the conic section to its focus, divided by the perpendicular distance from that point to the nearest directrix. This value is constant for any conic section, and can define the conic section as well:
+
+\begin{enumerate}
+\item If $e=1,$ the conic is a parabola.
+\item If $e<1,$ it is an ellipse.
+\item If $e>1,$ it is a hyperbola.
+\end{enumerate}
+
+The eccentricity of a circle is zero. The directrix of a conic section is the line that, together with the point known as the focus, serves to define a conic section. Hyperbolas and noncircular ellipses have two foci and two associated directrices. Parabolas have one focus and one directrix.
+\end{definition}
+
+The three conic sections with their directrices appear in the following figure.
+
+\rasterfigure{fig-1-54}{fig-1-54.jpg}{The three conic sections with their foci and directrices.}{This figure has three figures. In the first is an ellipse, with center at the origin, foci at (c, 0) and (−c, 0), half of its vertical height being b, half of its horizontal length being a, and directrix x = ±a2/c. The second figure is a parabola with vertex at the origin, focus (c, 0), and directrix x = −a. The third figure is a hyperbola with center at the origin, foci at (c, 0) and (−c, 0), vertices at (a, 0) and (−a, 0), and directices at x = ±a2/c.}
+
+Recall from the definition of a parabola that the distance from any point on the parabola to the focus is equal to the distance from that same point to the directrix. Therefore, by definition, the eccentricity of a parabola must be 1. The equations of the directrices of a horizontal ellipse are $x={\pm}\frac{a^{2}}{c}.$ The right vertex of the ellipse is located at $(a,0)$ and the right focus is $(c,0).$ Therefore the distance from the vertex to the focus is $a-c$ and the distance from the vertex to the right directrix is $\frac{a^{2}}{c}-a.$ This gives the eccentricity as
+
+\[
+e=\dfrac{a-c}{\dfrac{a^{2}}{c}-a}=\dfrac{c(a-c)}{a^{2}-ac}=\dfrac{c(a-c)}{a(a-c)}=\dfrac{c}{a}.
+\]
+
+Since $c<a,$ this step proves that the eccentricity of an ellipse is less than 1. The directrices of a horizontal hyperbola are also located at $x={\pm}\frac{a^{2}}{c},$ and a similar calculation shows that the eccentricity of a hyperbola is also $e=\frac{c}{a}.$ However in this case we have $c>a,$ so the eccentricity of a hyperbola is greater than 1.
+
+\begin{example}[Determining Eccentricity of a Conic Section]
+\boxnumber{1.22}
+\label{ex-1-22}
+Determine the eccentricity of the ellipse described by the equation
+
+\[
+\dfrac{{(x-3)}^{2}}{16}+\dfrac{{(y+2)}^{2}}{25}=1.
+\]
+\begin{solution}
+From the equation we see that $a=5$ and $b=4.$ The value of \emph{c} can be calculated using the equation $a^{2}=b^{2}+c^{2}$ for an ellipse. Substituting the values of \emph{a} and \emph{b} and solving for \emph{c} gives $c=3.$ Therefore the eccentricity of the ellipse is $e=\frac{c}{a}=\frac{3}{5}=0.6.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{1.21}
+\label{cp-1-21}
+Determine the eccentricity of the hyperbola described by the equation
+
+\[
+\dfrac{{(y-3)}^{2}}{49}-\dfrac{{(x+2)}^{2}}{25}=1.
+\]
+\begin{solution}
+$e=\frac{c}{a}=\frac{\sqrt{74}}{7}\approx 1.229$
+\end{solution}
+\end{exercise}

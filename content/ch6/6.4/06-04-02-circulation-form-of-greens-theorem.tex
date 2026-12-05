@@ -1,0 +1,215 @@
+%---
+% chapter: 6
+% section: 4
+% subsection: 2
+% title: Circulation Form of Green’s Theorem
+%---
+% Source: OpenStax Calculus Volume 3, section 6.4, https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The first form of Green’s theorem that we examine is the circulation form. This form of the theorem relates the vector line integral over a simple, closed plane curve \emph{C} to a double integral over the region enclosed by \emph{C}. Therefore, the circulation of a vector field along a simple closed curve can be transformed into a double integral and vice versa.
+
+\begin{theorem}[Green’s Theorem, Circulation Form]
+\boxnumber{6.12}
+\label{thm-6-12}
+Let \emph{D} be an open, simply connected region with a boundary curve \emph{C} that is a piecewise smooth, simple closed curve oriented counterclockwise (Figure \ref{fig-6-33}). Let $\mathbf{\text{F}}=\langle P,Q\rangle$ be a vector field with component functions that have continuous partial derivatives on \emph{D}. Then,
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\int _{C}Pdx+Qdy=\iint _{D}(Q_{x}-P_{y})dA.
+\]
+\end{theorem}
+
+\rasterfigure{fig-6-33}{fig-6-33.jpg}{The circulation form of Green’s theorem relates a line integral over curve \emph{C} to a double integral over region \emph{D}.}{A vector field in two dimensions with all of the arrows pointing up and to the right. A curve C oriented counterclockwise sections off a region D around the origin. It is a simple, closed region.}
+
+Notice that Green’s theorem can be used only for a two-dimensional vector field \textbf{F}. If \textbf{F} is a three-dimensional field, then Green’s theorem does not apply. Since
+
+\[
+\int _{C}Pdx+Qdy=\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds,
+\]
+
+this version of Green’s theorem is sometimes referred to as the \emph{tangential form} of Green’s theorem.
+
+The proof of Green’s theorem is rather technical, and beyond the scope of this text. Here we examine a proof of the theorem in the special case that \emph{D} is a rectangle. For now, notice that we can quickly confirm that the theorem is true for the special case in which $\mathbf{\text{F}}=\langle P,Q\rangle$ is conservative. In this case,
+
+\[
+\int _{C}Pdx+Qdy=0
+\]
+
+because the circulation is zero in conservative vector fields. By \href{https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields}{Cross-Partial Property of Conservative Fields}, \textbf{F} satisfies the cross-partial condition, so $P_{y}=Q_{x}.$ Therefore,
+
+\[
+\iint _{D}(Q_{x}-P_{y})dA=\iint _{D}0dA=0=\int _{C}Pdx+Qdy,
+\]
+
+which confirms Green’s theorem in the case of conservative vector fields.
+
+\subsection*{Proof}
+
+Let’s now prove that the circulation form of Green’s theorem is true when the region \emph{D} is a rectangle. Let \emph{D} be the rectangle $[a,b]\, \times \, [c,d]$ oriented counterclockwise. Then, the boundary \emph{C} of \emph{D} consists of four piecewise smooth pieces $C_{1},$ $C_{2},$ $C_{3},$ and $C_{4}$ (Figure \ref{fig-6-34}). We parameterize each side of \emph{D} as follows:
+
+\[
+\begin{array}{rll} C_{1}:\, \mathbf{\text{r}}_{1}(t) & = & \langle t,c\rangle ,a\le t\le b \\ C_{2}:\, \mathbf{\text{r}}_{2}(t) & = & \langle b,t\rangle ,c\le t\le d \\ -C_{3}:\, \mathbf{\text{r}}_{3}(t) & = & \langle t,d\rangle ,a\le t\le b \\ -C_{4}:\, \mathbf{\text{r}}_{4}(t) & = & \langle a,t\rangle ,c\le t\le d. \end{array}
+\]
+
+\rasterfigure{fig-6-34}{fig-6-34.jpg}{Rectangle \emph{D} is oriented counterclockwise.}{A diagram in quadrant 1. Rectangle D is oriented counterclockwise. Points a and b are on the x axis, and points c and d are on the y axis with b > a and d > c. The sides of the rectangle are side c1 with endpoints at (a,c) and (b,c), side c2 with endpoints at (b,c) and (b,d), side c3 with endpoints at (b,d) and (a,d), and side c4 with endpoints at (a,d) and (a,c).}
+
+Then,
+
+\[
+\begin{array}{cc} \int _{C}\mathbf{F}\cdot d\mathbf{r} & =\int _{C_{1}}\mathbf{F}\cdot d\mathbf{r}+\int _{C_{2}}\mathbf{F}\cdot d\mathbf{r}+\int _{C_{3}}\mathbf{F}\cdot d\mathbf{r}+\int _{C_{4}}\mathbf{F}\cdot d\mathbf{r} \\ & =\int _{C_{1}}\mathbf{F}\cdot d\mathbf{r}+\int _{C_{2}}\mathbf{F}\cdot d\mathbf{r}-\int _{-C_{3}}\mathbf{F}\cdot d\mathbf{r}-\int _{-C_{4}}\mathbf{F}\cdot d\mathbf{r} \\ & =\int _{a}^{b}\mathbf{F}(\mathbf{r}_{1}(t))\cdot \mathbf{r}_{1'}(t)dt+\int _{c}^{d}\mathbf{F}(\mathbf{r}_{2}(t))\cdot \mathbf{r}_{2'}(t)dt \\ & \ -\int _{a}^{b}\mathbf{F}(\mathbf{r}_{3}(t))\cdot \mathbf{r}_{3'}(t)dt-\int _{c}^{d}\mathbf{F}(\mathbf{r}_{4}(t))\cdot \mathbf{r}_{4'}(t)dt \\ & =\int _{a}^{b}P(t,c)dt+\int _{c}^{d}Q(b,t)dt-\int _{a}^{b}P(t,d)dt-\int _{c}^{d}Q(a,t)dt \\ & =\int _{a}^{b}(P(t,c)-P(t,d))dt+\int _{c}^{d}(Q(b,t)-Q(a,t))dt \\ & =-\int _{a}^{b}(P(t,d)-P(t,c))dt+\int _{c}^{d}(Q(b,t)-Q(a,t))dt. \end{array}
+\]
+
+By the Fundamental Theorem of Calculus,
+
+\[
+P(t,d)-P(t,c)=\int _{c}^{d}\dfrac{\partial}{\partial y}P(t,y)dy\, \text{and}\, Q(b,t)-Q(a,t)=\int _{a}^{b}\dfrac{\partial}{\partial x}Q(x,t)dx.
+\]
+
+Therefore,
+
+\[
+\begin{array}{l} \ -\int _{a}^{b}(P(t,d)-P(t,c))dt+\int _{c}^{d}(Q(b,t)-Q(a,t))dt \\ =-\int _{a}^{b}\int _{c}^{d}\dfrac{\partial}{\partial y}P(t,y)dydt+\int _{c}^{d}\int _{a}^{b}\dfrac{\partial}{\partial x}Q(x,t)dxdt. \end{array}
+\]
+
+But,
+
+\[
+\begin{array}{rl} -\int _{a}^{b}\int _{c}^{d}\dfrac{\partial}{\partial y}P(t,y)dydt+\int _{c}^{d}\int _{a}^{b}\dfrac{\partial}{\partial x}Q(x,t)dxdt & =-\int _{a}^{b}\int _{c}^{d}\dfrac{\partial}{\partial y}P(x,y)dydx+\int _{c}^{d}\int _{a}^{b}\dfrac{\partial}{\partial x}Q(x,y)dxdy \\ & =\int _{a}^{b}\int _{c}^{d}(Q_{x}-P_{y})dydx \\ & =\int \int _{D}(Q_{x}-P_{y})dA. \end{array}
+\]
+
+Therefore, $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\int \int _{D}(Q_{x}-P_{y})dA$ and we have proved Green’s theorem in the case of a rectangle.
+
+To prove Green’s theorem over a general region \emph{D}, we can decompose \emph{D} into many tiny rectangles and use the proof that the theorem works over rectangles. The details are technical, however, and beyond the scope of this text.
+
+□
+
+\begin{example}[Applying Green’s Theorem over a Rectangle]
+\boxnumber{6.38}
+\label{ex-6-38}
+Calculate the line integral
+
+\[
+\int _{C}x^{2}ydx+(y-3)dy,
+\]
+
+where \emph{C} is a rectangle with vertices $(1,1),$ $(4,1),$ $(4,5),$ and $(1,5)$ oriented counterclockwise.
+\begin{solution}
+Let $\mathbf{\text{F}}(x,y)=\langle P(x,y),Q(x,y)\rangle =\langle x^{2}y,y-3\rangle .$ Then, $Q_{x}=0$ and $P_{y}=x^{2}.$ Therefore, $Q_{x}-P_{y}=-x^{2}.$
+
+Let \emph{D} be the rectangular region enclosed by \emph{C} (Figure \ref{fig-6-35}). By Green’s theorem,
+
+\[
+\begin{array}{rl} \int _{C}x^{2}ydx+(y-3)dy & =\iint _{D}(Q_{x}-P_{y})dA \\ & =\int \int _{D}-x^{2}dA=\int _{1}^{5}\int _{1}^{4}-x^{2}dxdy \\ & =\int _{1}^{5}-21dy=-84. \end{array}
+\]
+
+\rasterfigure{fig-6-35}{fig-6-35.jpg}{The line integral over the boundary of the rectangle can be transformed into a double integral over the rectangle.}{A vector field in two dimensions with focus on quadrant 1. The arrows near the origin are short, and the arrows further away from the origin are longer. A rectangle has endpoints at (1,1), (4,1), (4,5), and (1,5). The arrows in quadrant 3 are pointing to the right. At the y axis, they split at y = 3. Arrows above that line curve up at the y axis and shift until they are horizontally pointing to the right in quadrant 1. Arrows below that line and above the x axis curve down at the y axis and shift until they are horizontally pointing to the right. Arrows below the x axis point to the left and down, pointing back to the y axis.}
+\end{solution}
+\end{example}
+
+\begin{example}[Applying Green’s Theorem to Calculate Work]
+\boxnumber{6.39}
+\label{ex-6-39}
+Calculate the work done on a particle by force field
+
+\[
+\mathbf{\text{F}}(x,y)=\langle y+\sin \, x,e^{y}-x\rangle
+\]
+
+as the particle traverses circle $x^{2}+y^{2}=4$ exactly once in the counterclockwise direction, starting and ending at point $(2,0).$
+\begin{solution}
+Let \emph{C} denote the circle and let \emph{D} be the disk enclosed by \emph{C}. The work done on the particle is
+
+\[
+W=\int _{C}(y+\sin \, x)dx+(e^{y}-x)dy.
+\]
+
+As with Example \ref{ex-6-38}, this integral can be calculated using tools we have learned, but it is easier to use the double integral given by Green’s theorem (Figure \ref{fig-6-36}).
+
+Let $\mathbf{\text{F}}(x,y)=\langle P(x,y),Q(x,y)\rangle =\langle y+\sin \, x,e^{y}-x\rangle .$ Then, $Q_{x}=-1$ and $P_{y}=1.$ Therefore, $Q_{x}-P_{y}=-2.$
+
+By Green’s theorem,
+
+\[
+\begin{array}{rl} W & =\int _{C}(y+\sin (x))dx+(e^{y}-x)dy \\ & =\iint _{D}(Q_{x}-P_{y})dA=\iint _{D}-2dA \\ & =-2(\text{area}(D))=-2\pi (2^{2})=-8\pi . \end{array}
+\]
+
+\rasterfigure{fig-6-36}{fig-6-36.jpg}{The line integral over the boundary circle can be transformed into a double integral over the disk enclosed by the circle.}{A vector field in two dimensions. The arrows further away from the origin are much longer than those near the origin. The arrows curve out from about (.5,.5) in a clockwise spiral pattern.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.34}
+\label{cp-6-34}
+Use Green’s theorem to calculate line integral
+
+\[
+\int _{C}\sin (x^{2})dx+(3x-y)dy,
+\]
+
+where \emph{C} is a right triangle with vertices $(-1,2),$ $(4,2),$ and $(4,5)$ oriented counterclockwise.
+\begin{solution}
+$\frac{45}{2}$
+\end{solution}
+\end{exercise}
+
+In the preceding two examples, the double integral in Green’s theorem was easier to calculate than the line integral, so we used the theorem to calculate the line integral. In the next example, the double integral is more difficult to calculate than the line integral, so we use Green’s theorem to translate a double integral into a line integral.
+
+\begin{example}[Applying Green’s Theorem over an Ellipse]
+\boxnumber{6.40}
+\label{ex-6-40}
+Calculate the area enclosed by ellipse $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1$ (Figure \ref{fig-6-37}).
+
+\rasterfigure{fig-6-37}{fig-6-37.jpg}{Ellipse $\frac{x^{2}}{a^{2}}+\frac{y^{2}}{b^{2}}=1$ is denoted by \emph{C}.}{A horizontal ellipse graphed in two dimensions. It has vertices at (-a, 0), (0, -b), (a, 0), and (0, b), where the absolute value of a is between 2.5 and 5 and the absolute value of b is between 0 and 2.5.}
+\begin{solution}
+Let \emph{C} denote the ellipse and let \emph{D} be the region enclosed by \emph{C}. Recall that ellipse \emph{C} can be parameterized by
+
+\[
+x=a\, \cos \, t,y=b\, \sin \, t,0\le t\le 2\pi .
+\]
+
+Calculating the area of \emph{D} is equivalent to computing double integral $\iint _{D}dA.$ To calculate this integral without Green’s theorem, we would need to divide \emph{D} into two regions: the region above the \emph{x}-axis and the region below. The area of the ellipse is
+
+\[
+\int _{-a}^{a}\int _{0}^{\sqrt{b^{2}-{(bx/a)}^{2}}}dydx+\int _{-a}^{a}\int _{-\sqrt{b^{2}-{(bx/a)}^{2}}}^{0}\, dydx.
+\]
+
+These two integrals are not straightforward to calculate (although when we know the value of the first integral, we know the value of the second by symmetry). Instead of trying to calculate them, we use Green’s theorem to transform $\iint _{D}dA$ into a line integral around the boundary \emph{C}.
+
+Consider vector field
+
+\[
+\mathbf{\text{F}}(x,y)=\langle P,Q\rangle =\left\langle -\dfrac{y}{2},\dfrac{x}{2} \right\rangle .
+\]
+
+Then, $Q_{x}=\frac{1}{2}$ and $P_{y}=-\frac{1}{2},$ and therefore $Q_{x}-P_{y}=1.$ Notice that \textbf{F} was chosen to have the property that $Q_{x}-P_{y}=1.$ Since this is the case, Green’s theorem transforms the line integral of \textbf{F} over \emph{C} into the double integral of 1 over \emph{D}.
+
+By Green’s theorem,
+
+\[
+\begin{array}{rl} \iint _{D}dA & =\iint _{D}(Q_{x}-P_{y})dA \\ & =\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\dfrac{1}{2}\int _{C}-ydx+xdy \\ & =\dfrac{1}{2}\int _{0}^{2\pi}-b\, \sin \, t(-a\, \sin \, t)+a(\cos \, t)b\, \cos \, tdt \\ & =\dfrac{1}{2}\int _{0}^{2\pi}ab\, {\cos }^{2}t+ab\, {\sin }^{2}tdt=\dfrac{1}{2}\int _{0}^{2\pi}abdt=\pi ab. \end{array}
+\]
+
+Therefore, the area of the ellipse is $\pi ab.$
+\end{solution}
+\end{example}
+
+In Example \ref{ex-6-40}, we used vector field $\mathbf{\text{F}}(x,y)=\langle P,Q\rangle =\left\langle -\frac{y}{2},\frac{x}{2} \right\rangle$ to find the area of any ellipse. The logic of the previous example can be extended to derive a formula for the area of any region \emph{D}. Let \emph{D} be any region with a boundary that is a simple closed curve \emph{C} oriented counterclockwise. If $\mathbf{\text{F}}(x,y)=\langle P,Q\rangle =\left\langle -\frac{y}{2},\frac{x}{2} \right\rangle ,$ then $Q_{x}-P_{y}=1.$ Therefore, by the same logic as in Example \ref{ex-6-40},
+
+\[
+\text{area of}\, D=\iint _{D}dA=\dfrac{1}{2}\int _{C}-ydx+xdy.
+\]
+
+It’s worth noting that if $\mathbf{\text{F}}=\langle P,Q\rangle$ is any vector field with $Q_{x}-P_{y}=1,$ then the logic of the previous paragraph works. So. \href{https://openstax.org/books/calculus-volume-3/pages/6-4-greens-theorem#fs-id1167793965702}{Equation 6.14} is not the only equation that uses a vector field’s mixed partials to get the area of a region.
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.35}
+\label{cp-6-35}
+Find the area of the region enclosed by the curve with parameterization $\mathbf{\text{r}}(t)=\langle \sin \, t\, \cos \, t,\sin \, t\rangle ,0\le t\le \pi .$
+
+\rasterimage{image-6-4-1.jpg}{An image of a curve in quadrants 1 and 2. The curve begins at the origin, curves up and to the right until about (.5, 1), turns left to go through (0, 1), and curves down going through (-.5, 1) and then goes down and right until it hits the origin again.}
+\begin{solution}
+$\frac{2}{3}$
+\end{solution}
+\end{exercise}

@@ -1,0 +1,103 @@
+%---
+% chapter: 3
+% section: 1
+% subsection: 3
+% title: Limits and Continuity of a Vector-Valued Function
+%---
+% Source: OpenStax Calculus Volume 3, section 3.1, https://openstax.org/books/calculus-volume-3/pages/3-1-vector-valued-functions-and-space-curves
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We now take a look at the \textbf{limit of a vector-valued function}. This is important to understand to study the calculus of vector-valued functions.
+
+\begin{definition}
+\boxnumber{}
+A vector-valued function \textbf{r} approaches the limit \textbf{L} as \emph{t} approaches \emph{a,} written
+
+\[
+\lim _{t\to a}\, \mathbf{\text{r}}(t)=\mathbf{\text{L}},
+\]
+
+provided
+
+\[
+\lim _{t\to a}||\, \mathbf{\text{r}}(t)-\mathbf{\text{L}}||=0.
+\]
+\end{definition}
+
+This is a rigorous definition of the limit of a vector-valued function. In practice, we use the following theorem:
+
+\begin{theorem}[Limit of a Vector-Valued Function]
+\boxnumber{3.1}
+\label{thm-3-1}
+Let \emph{f, g,} and \emph{h} be functions of \emph{t.} Then the limit of the vector-valued function $\mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}$ as \emph{t} approaches \emph{a} is given by
+
+\[
+\lim _{t\to a}\, \mathbf{\text{r}}(t)=[\lim _{t\to a}f(t)]\, \mathbf{\text{i}}+[\lim _{t\to a}g(t)]\, \mathbf{\text{j}},
+\]
+
+provided the limits $\lim _{t\to a}f(t)\, \text{and}\, \lim _{t\to a}g(t)$ exist. Similarly, the limit of the vector-valued function $\mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}+h(t)\, \mathbf{\text{k}}$\textbf{} as \emph{t} approaches \emph{a} is given by
+
+\[
+\lim _{t\to a}\, \mathbf{\text{r}}(t)=[\lim _{t\to a}f(t)]\, \mathbf{\text{i}}+[\lim _{t\to a}g(t)]\, \mathbf{\text{j}}+[\lim _{t\to a}h(t)]\, \mathbf{\text{k}},
+\]
+
+provided the limits $\lim _{t\to a}f(t),\, \lim _{t\to a}g(t)\text{and}\, \lim _{t\to a}h(t)$ exist.
+\end{theorem}
+
+In the following example, we show how to calculate the limit of a vector-valued function.
+
+\begin{example}[Evaluating the Limit of a Vector-Valued Function]
+\boxnumber{3.3}
+\label{ex-3-3}
+For each of the following vector-valued functions, calculate $\lim _{t\to 3}\, \mathbf{\text{r}}(t)$ for
+
+\begin{enumerate}[a.]
+\item $\mathbf{\text{r}}(t)=(t^{2}-3t+4)\, \mathbf{\text{i}}+(4t+3)\, \mathbf{\text{j}}$
+\item $\mathbf{\text{r}}(t)=\frac{2t-4}{t+1}\, \mathbf{\text{i}}+\frac{t}{t^{2}+1}\, \mathbf{\text{j}}+(4t-3)\, \mathbf{\text{k}}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item Use \href{https://openstax.org/books/calculus-volume-3/pages/3-1-vector-valued-functions-and-space-curves#fs-id1169737903941}{Equation 3.3} and substitute the value $t=3$ into the two component expressions: \newline
+
+\[
+\begin{array}{rl} \lim _{t\to 3}\, \mathbf{\text{r}}(t) & =\lim _{t\to 3}[(t^{2}-3t+4)\, \mathbf{\text{i}}+(4t+3)\, \mathbf{\text{j}}] \\ & =[\lim _{t\to 3}(t^{2}-3t+4)]\, \mathbf{\text{i}}+[\lim _{t\to 3}(4t+3)]\, \mathbf{\text{j}} \\ & =4\, \mathbf{\text{i}}+15\, \mathbf{\text{j}}. \end{array}
+\]
+\item Use \href{https://openstax.org/books/calculus-volume-3/pages/3-1-vector-valued-functions-and-space-curves#fs-id1169737911304}{Equation 3.4} and substitute the value $t=3$ into the three component expressions: \newline
+
+\[
+\begin{array}{rl} \lim _{t\to 3}\, \mathbf{\text{r}}(t) & =\lim _{t\to 3}\left( \dfrac{2t-4}{t+1}\, \mathbf{\text{i}}+\dfrac{t}{t^{2}+1}\, \mathbf{\text{j}}+(4t-3)\, \mathbf{\text{k}} \right) \\ & =\left[ \lim _{t\to 3}\left( \dfrac{2t-4}{t+1} \right) \right] \, \mathbf{\text{i}}+\left[ \lim _{t\to 3}\left( \dfrac{t}{t^{2}+1} \right) \right] \, \mathbf{\text{j}}+[\lim _{t\to 3}(4t-3)]\, \mathbf{\text{k}} \\ & =\dfrac{1}{2}\, \mathbf{\text{i}}+\dfrac{3}{10}\, \mathbf{\text{j}}+9\, \mathbf{\text{k}}. \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.3}
+\label{cp-3-3}
+Calculate $\lim _{t\to -2}\, \mathbf{\text{r}}(t)$ for the function $\mathbf{\text{r}}(t)=\sqrt{t^{2}-3t-1}\, \mathbf{\text{i}}+(4t+3)\, \mathbf{\text{j}}+\sin \, \frac{(t+1)\pi}{2}\, \mathbf{\text{k}}.$
+\begin{solution}
+$\lim _{t\to -2}\, \mathbf{\text{r}}(t)=3\, \mathbf{\text{i}}-5\, \mathbf{\text{j}}-\mathbf{\text{k}}$
+\end{solution}
+\end{exercise}
+
+Now that we know how to calculate the limit of a vector-valued function, we can define continuity at a point for such a function.
+
+\begin{definition}
+\boxnumber{}
+Let \emph{f, g,} and \emph{h} be functions of \emph{t.} Then, the vector-valued function $\mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}$ is continuous at point $t=a$ if the following three conditions hold:
+
+\begin{enumerate}
+\item $\mathbf{\text{r}}(a)$ exists
+\item $\lim _{t\to a}\, \mathbf{\text{r}}(t)$ exists
+\item $\lim _{t\to a}\, \mathbf{\text{r}}(t)=\mathbf{\text{r}}(a)$
+\end{enumerate}
+
+Similarly, the vector-valued function $\mathbf{\text{r}}(t)=f(t)\, \mathbf{\text{i}}+g(t)\, \mathbf{\text{j}}+h(t)\, \mathbf{\text{k}}$ is continuous at point $t=a$ if the following three conditions hold:
+
+\begin{enumerate}
+\item $\mathbf{\text{r}}(a)$ exists
+\item $\lim _{t\to a}\, \mathbf{\text{r}}(t)$ exists
+\item $\lim _{t\to a}\, \mathbf{\text{r}}(t)=\mathbf{\text{r}}(a)$
+\end{enumerate}
+\end{definition}

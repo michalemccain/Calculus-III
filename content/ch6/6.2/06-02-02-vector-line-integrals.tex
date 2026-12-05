@@ -1,0 +1,246 @@
+%---
+% chapter: 6
+% section: 2
+% subsection: 2
+% title: Vector Line Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 6.2, https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The second type of line integrals are vector line integrals, in which we integrate along a curve through a vector field. For example, let
+
+\[
+\mathbf{\text{F}}(x,y,z)=P(x,y,z)\mathbf{\text{i}}+Q(x,y,z)\mathbf{\text{j}}+R(x,y,z)\mathbf{\text{k}}
+\]
+
+be a continuous vector field in $\mathbb{R}^{3}$ that represents a force on a particle, and let \emph{C} be a smooth curve in $\mathbb{R}^{3}$ contained in the domain of $\mathbf{\text{F}}.$ How would we compute the work done by $\mathbf{\text{F}}$ in moving a particle along \emph{C}?
+
+To answer this question, first note that a particle could travel in two directions along a curve: a forward direction and a backward direction. The work done by the vector field depends on the direction in which the particle is moving. Therefore, we must specify a direction along curve \emph{C}; such a specified direction is called an \textbf{orientation of a curve}. The specified direction is the \emph{positive} direction along \emph{C}; the opposite direction is the \emph{negative} direction along \emph{C}. When \emph{C} has been given an orientation, \emph{C} is called an \emph{oriented curve} (Figure \ref{fig-6-16}). The work done on the particle depends on the direction along the curve in which the particle is moving.
+
+A \textbf{closed curve} is one for which there exists a parameterization $\mathbf{\text{r}}(t),$ $a\le t\le b,$ such that $\mathbf{\text{r}}(a)=\mathbf{\text{r}}(b),$ and the curve is traversed exactly once. In other words, the parameterization is one-to-one on the domain $(a,b).$
+
+\rasterfigure{fig-6-16}{fig-6-16.jpg}{(a) An oriented curve between two points. (b) A closed oriented curve.}{Two images, labeled A and B. Image A shows a curve C that is an oriented curve. It is a curve that connects two points; it is a line segment with curves. Image B, on the other hand, is a closed curve. It has no endpoints and completely encloses an area.}
+
+Let $\mathbf{\text{r}}(t)$ be a parameterization of \emph{C} for $a\le t\le b$ such that the curve is traversed exactly once by the particle and the particle moves in the positive direction along \emph{C}. Divide the parameter interval $[a,b]$ into \emph{n} subintervals $[t_{i-1},t_{i}],0\le i\le n,$ of equal width. Denote the endpoints of $\mathbf{\text{r}}(t_{0}),\mathbf{\text{r}}(t_{1})\text{,…},\mathbf{\text{r}}(t_{n})$ by $P_{0}\text{,…},P_{n}.$ Points \emph{P$_{\text{i}}$} divide \emph{C} into \emph{n} pieces. Denote the length of the piece from \emph{P$_{\text{i−1}}$} to \emph{P$_{\text{i}}$} by ${\Delta}s_{i}.$ For each \emph{i}, choose a value $t_{i}^{*}$ in the subinterval $[t_{i-1},t_{i}].$ Then, the endpoint of $\mathbf{\text{r}}(t_{i}^{*})$ is a point in the piece of \emph{C} between $P_{i-1}$ and \emph{P$_{\text{i}}$} (Figure \ref{fig-6-17}). If ${\Delta}s_{i}$ is small, then as the particle moves from $P_{i-1}$ to $P_{i}$ along \emph{C}, it moves approximately in the direction of $\mathbf{\text{T}}(P_{i}),$ the unit tangent vector at the endpoint of $\mathbf{\text{r}}(t_{i}^{*}).$ Let $P_{i}^{*}$ denote the endpoint of $\mathbf{\text{r}}(t_{i}^{*}).$ Then, the work done by the force vector field in moving the particle from $P_{i-1}$ to \emph{P$_{\text{i}}$} is $\mathbf{\text{F}}(P_{i}^{*})\cdot ({\Delta}s_{i}\mathbf{\text{T}}(P_{i}^{*})),$ so the total work done along \emph{C} is
+
+\[
+\sum _{i=1}^{n}\mathbf{\text{F}}(P_{i}^{*})\cdot ({\Delta}s_{i}\mathbf{\text{T}}(P_{i}^{*}))=\sum _{i=1}^{n}\mathbf{\text{F}}(P_{i}^{*})\cdot \mathbf{\text{T}}(P_{i}^{*}){\Delta}s_{i}.
+\]
+
+\rasterfigure{fig-6-17}{fig-6-17.jpg}{Curve \emph{C} is divided into \emph{n} pieces, and a point inside each piece is chosen. The dot product of any tangent vector in the \emph{i}th piece with the corresponding vector \textbf{F} is approximated by $\mathbf{\text{F}}(P_{i}^{*})\cdot \mathbf{\text{T}}(P_{i}^{*}).$}{An image of a concave down curve – initially increasing, but later decreasing. Several points are labeled along the curve, as are arrowheads along the curve pointing in the direction of increasing P value. The points are: P\_0, P\_1, P\_i-1, P\_i starred, P\_i, P\_n-1, and Pn. Two arrows have their endpoints at P\_i. The first is an increasing tangent vector labeled T(P\_i starred). The second is labeled F(P\_i starred) and points up and to the left.}
+
+Letting the arc length of the pieces of \emph{C} get arbitrarily small by taking a limit as $n\to \infty$ gives us the work done by the field in moving the particle along \emph{C}. Therefore, the work done by \textbf{F} in moving the particle in the positive direction along \emph{C} is defined as
+
+\[
+W=\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds,
+\]
+
+which gives us the concept of a vector line integral.
+
+\begin{definition}
+\boxnumber{}
+The \textbf{vector line integral} of vector field \textbf{F} along oriented smooth curve \emph{C} is
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds=\lim _{n\to \infty}\sum _{i=1}^{n}\mathbf{\text{F}}(P_{i}^{*})\cdot \mathbf{\text{T}}(P_{i}^{*}){\Delta}s_{i}
+\]
+
+if that limit exists.
+\end{definition}
+
+With scalar line integrals, neither the orientation nor the parameterization of the curve matters. As long as the curve is traversed exactly once by the parameterization, the value of the line integral is unchanged. With vector line integrals, the orientation of the curve does matter. If we think of the line integral as computing work, then this makes sense: if you hike up a mountain, then the gravitational force of Earth does negative work on you. If you walk down the mountain by the exact same path, then Earth’s gravitational force does positive work on you. In other words, reversing the path changes the work value from negative to positive in this case. Note that if \emph{C} is an oriented curve, then we let −\emph{C} represent the same curve but with opposite orientation.
+
+As with scalar line integrals, it is easier to compute a vector line integral if we express it in terms of the parameterization function \textbf{r} and the variable \emph{t}. To translate the integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds$ in terms of \emph{t}, note that unit tangent vector \textbf{T} along \emph{C} is given by $\mathbf{\text{T}}=\frac{\mathbf{r'}(t)}{\| \mathbf{r'}(t)\|}$ (assuming $\| \mathbf{r'}(t)\| \ne 0).$ Since $ds=\| \mathbf{r'}(t)\| dt,$ as we saw when discussing scalar line integrals, we have
+
+\[
+\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds=\mathbf{\text{F}}(\mathbf{\text{r}}(t))\cdot \dfrac{\mathbf{r'}(t)}{\| \mathbf{r'}(t)\|}\| \mathbf{r'}(t)\| dt=\mathbf{\text{F}}(\mathbf{\text{r}}(t))\cdot \mathbf{r'}(t)dt.
+\]
+
+Thus, we have the following formula for computing vector line integrals:
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds=\int _{a}^{b}\mathbf{\text{F}}(\mathbf{\text{r}}(t))\cdot \mathbf{r'}(t)dt.
+\]
+
+Because of \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793635294}{Equation 6.9}, we often use the notation $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ for the line integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds.$
+
+If $\mathbf{\text{r}}(t)=\langle x(t),y(t),z(t)\rangle ,$ then \emph{d}\textbf{r} denotes vector differential $\langle x'(t),y'(t),z'(t)\rangle dt.$
+
+\begin{example}[Evaluating a Vector Line Integral]
+\boxnumber{6.18}
+\label{ex-6-18}
+Find the value of integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $C$ is the semicircle parameterized by $\mathbf{\text{r}}(t)=\langle \cos \, t,\sin \, t\rangle ,$ $0\le t\le \pi$ and $\mathbf{\text{F}}=\langle -y,x\rangle .$
+\begin{solution}
+We can use \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793635294}{Equation 6.9} to convert the variable of integration from \emph{r} to \emph{t}. We then have
+
+\[
+\mathbf{\text{F}}(\mathbf{\text{r}}(t))=\langle -\sin \, t,\cos \, t\rangle \, \text{and}\, \mathbf{r'}(t)=\langle -\sin \, t,\cos \, t\rangle .
+\]
+
+Therefore,
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{0}^{\pi}\langle -\sin \, t,\cos \, t\rangle \cdot \langle -\sin \, t,\cos \, t\rangle dt \\ & =\int _{0}^{\pi}{\sin }^{2}t+\cos ^{2}tdt \\ & =\int _{0}^{\pi}1dt=\pi . \end{array}
+\]
+
+See Figure \ref{fig-6-18}.
+
+\rasterfigure{fig-6-18}{fig-6-18.jpg}{This figure shows curve $\mathbf{\text{r}}(t)=\langle \cos \, t,\sin \, t\rangle ,0\le t\le \pi$ in vector field $\mathbf{\text{F}}=\langle -y,x\rangle .$}{A vector field in two dimensions. The closer the arrows are to the origin, the smaller they are. The further away they are, the longer they are. The arrows surround the origin in a radial pattern. A single curve is plotted and follows the radial pattern in quadrants 1 and 2 over the interval [-1,1]. It is a concave down arch that looks like a downward opening parabola.}
+\end{solution}
+\end{example}
+
+\begin{example}[Reversing Orientation]
+\boxnumber{6.19}
+\label{ex-6-19}
+Find the value of integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $C$ is the semicircle parameterized by $\mathbf{\text{r}}(t)=\langle \cos \, (t+\pi ),\sin \, t\rangle ,0\le t\le \pi$ and $\mathbf{\text{F}}=\langle -y,x\rangle .$
+\begin{solution}
+Notice that this is the same problem as Example \ref{ex-6-18}, except the orientation of the curve has been reversed. In this example, the parameterization starts at $\mathbf{\text{r}}(0)=\langle -1,0\rangle$ and ends at $\mathbf{\text{r}}(\pi )=\langle 1,0\rangle .$ By \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793635294}{Equation 6.9},
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{0}^{\pi}\langle -\sin \, t,\cos \, (t+\pi )\rangle \cdot \langle -\sin \, (t+\pi ),\cos \, t\rangle dt \\ & =\int _{0}^{\pi}\langle -\sin \, t,-\cos \, t\rangle \cdot \langle \sin \, t,\cos \, t\rangle dt \\ & =\int _{0}^{\pi}(-{\sin }^{2}t-{\cos }^{2}t)dt \\ & =\int _{0}^{\pi}-1dt \\ & =-\pi . \end{array}
+\]
+
+Notice that this is the negative of the answer in Example \ref{ex-6-18}. It makes sense that this answer is negative because the orientation of the curve goes against the “flow” of the vector field.
+\end{solution}
+\end{example}
+
+Let \emph{C} be an oriented curve and let −\emph{C} denote the same curve but with the orientation reversed. Then, the previous two examples illustrate the following fact:
+
+\[
+\int _{\mathrm{-C}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=-\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+
+That is, reversing the orientation of a curve changes the sign of a line integral.
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.17}
+\label{cp-6-17}
+Let $\mathbf{\text{F}}=x\mathbf{\text{i}}+y\mathbf{\text{j}}$ be a vector field and let \emph{C} be the curve with parameterization $\langle t,t^{2}\rangle$ for $0\le t\le 2.$ Which is greater: $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds$ or $\int _{-C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds?$
+\begin{solution}
+$\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds$
+\end{solution}
+\end{exercise}
+
+Another standard notation for integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ is $\int _{C}Pdx+Qdy+Rdz.$ In this notation, \emph{P}, \emph{Q}, and \emph{R} are functions, and we think of \emph{d}\textbf{r} as vector $\langle dx,dy,dz\rangle .$ To justify this convention, recall that $d\mathbf{\text{r}}=\mathbf{\text{T}}ds=\mathbf{r'}(t)dt=\left\langle \frac{dx}{dt},\frac{dy}{dt},\frac{dz}{dt} \right\rangle dt.$ Therefore,
+
+\[
+\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\langle P,Q,R\rangle \cdot \langle dx,dy,dz\rangle =Pdx+Qdy+Rdz.
+\]
+
+If $d\mathbf{\text{r}}=\langle dx,dy,dz\rangle ,$ then $\frac{d\mathbf{\text{r}}}{dt}=\left\langle \frac{dx}{dt},\frac{dy}{dt},\frac{dz}{dt} \right\rangle ,$ which implies that $d\mathbf{\text{r}}=\left\langle \frac{dx}{dt},\frac{dy}{dt},\frac{dz}{dt} \right\rangle dt.$ Therefore
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{C}Pdx+Qdy+Rdz \\ & =\int \left( P(\mathbf{\text{r}}(t))\dfrac{dx}{dt}+Q(\mathbf{\text{r}}(t))\dfrac{dy}{dt}+R(\mathbf{\text{r}}(t))\dfrac{dz}{dt} \right) dt. \end{array}
+\]
+
+\begin{example}[Finding the Value of an Integral of the Form $\int _{C}Pdx+Qdy+Rdz$]
+\boxnumber{6.20}
+\label{ex-6-20}
+Find the value of integral $\int _{C}zdx+xdy+ydz,$ where \emph{C} is the curve parameterized by $\mathbf{\text{r}}(t)=\left\langle t^{2},\sqrt{t},t \right\rangle ,1\le t\le 4.$
+\begin{solution}
+As with our previous examples, to compute this line integral we should perform a change of variables to write everything in terms of \emph{t}. In this case, \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167794127155}{Equation 6.10} allows us to make this change:
+
+\[
+\begin{array}{rl} \int _{C}zdx+xdy+ydz & =\int _{1}^{4}\left( t(2t)+t^{2}\left( \dfrac{1}{2\sqrt{t}} \right) +\sqrt{t} \right) dt \\ & =\int _{1}^{4}\left( 2t^{2}+\dfrac{t^{3/2}}{2}+\sqrt{t} \right) dt \\ & ={\left[ \dfrac{2t^{3}}{3}+\dfrac{t^{5/2}}{5}+\dfrac{2t^{3/2}}{3} \right] }_{t=1}^{t=4} \\ & =\dfrac{793}{15}. \end{array}
+\]
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.18}
+\label{cp-6-18}
+Find the value of $\int _{C}4xdx+zdy+4y^{2}dz,$ where $C$ is the curve parameterized by $\mathbf{\text{r}}(t)=\langle 4\, \cos (2t),2\, \sin (2t),3\rangle ,0\le t\le \frac{\pi}{4}.$
+\begin{solution}
+$-26$
+\end{solution}
+\end{exercise}
+
+We have learned how to integrate smooth oriented curves. Now, suppose that \emph{C} is an oriented curve that is not smooth, but can be written as the union of finitely many smooth curves. In this case, we say that \emph{C} is a \textbf{piecewise smooth curve}. To be precise, curve \emph{C} is piecewise smooth if \emph{C} can be written as a union of \emph{n} smooth curves $C_{1},C_{2}\text{,…},C_{n}$ such that the endpoint of $C_{i}$ is the starting point of $C_{i+1}$ (Figure \ref{fig-6-19}). When curves $C_{i}$ satisfy the condition that the endpoint of $C_{i}$ is the starting point of $C_{i+1},$ we write their union as $C_{1}+C_{2}+\cdots +C_{n}.$
+
+\rasterfigure{fig-6-19}{fig-6-19.jpg}{The union of $C_{1},C_{2},C_{3}$ is a piecewise smooth curve.}{Three curves: C\_1, C\_2, and C\_3. One of the endpoints of C\_2 is also an endpoint of C\_1, and the other endpoint of C\_2 is also an end point of C\_3. C\_1’s and C\_3’s other endpoints are not connect to any other curve. C\_1 and C\_3 appear to be nearly straight lines while C\_2 is an increasing concave down curve. There are three arrowheads on each curve segment all pointing in the same direction: C\_1 to C\_2, C\_2 to C\_3, and C\_3 to its other endpoint.}
+
+The next theorem summarizes several key properties of vector line integrals.
+
+\begin{theorem}[Properties of Vector Line Integrals]
+\boxnumber{6.5}
+\label{thm-6-5}
+Let \textbf{F} and \textbf{G} be continuous vector fields with domains that include the oriented smooth curve \emph{C}. Then
+
+\begin{enumerate}[i.]
+\item $\int _{C}(\mathbf{\text{F}}+\mathbf{\text{G}})\cdot d\mathbf{\text{r}}=\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{C}\mathbf{\text{G}}\cdot d\mathbf{\text{r}}$
+\item $\int _{C}k\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=k\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where \emph{k} is a constant
+\item $\int _{-C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=-\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$
+\item Suppose instead that \emph{C} is a piecewise smooth curve in the domains of \textbf{F} and \textbf{G}, where $C=C_{1}+C_{2}+\cdots +C_{n}$ and $C_{1},C_{2}\text{,…},C_{n}$ are smooth curves such that the endpoint of $C_{i}$ is the starting point of $C_{i+1}.$ Then \newline
+
+\[
+\int _{C}\mathbf{F}\cdot d\mathbf{r}=\int _{C_{1}}\mathbf{F}\cdot d\mathbf{r}+\int _{C_{2}}\mathbf{F}\cdot d\mathbf{r}+\cdots +\int _{C_{n}}\mathbf{F}\cdot d\mathbf{r}.
+\]
+\end{enumerate}
+\end{theorem}
+
+Notice the similarities between these items and the properties of single-variable integrals. Properties i. and ii. say that line integrals are linear, which is true of single-variable integrals as well. Property iii. says that reversing the orientation of a curve changes the sign of the integral. If we think of the integral as computing the work done on a particle traveling along \emph{C}, then this makes sense. If the particle moves backward rather than forward, then the value of the work done has the opposite sign. This is analogous to the equation $\int _{a}^{b}f(x)dx=-\int _{b}^{a}f(x)dx.$ Finally, if $[a_{1},a_{2}],[a_{2},a_{3}]\text{,…},[a_{n-1},a_{n}]$ are intervals, then
+
+\[
+\int _{a_{1}}^{a_{n}}f(x)dx=\int _{a_{1}}^{a_{2}}f(x)dx+\int _{a_{2}}^{a_{3}}f(x)dx+\cdots +\int _{a_{n-1}}^{a_{n}}f(x)dx,
+\]
+
+which is analogous to property iv.
+
+\begin{example}[Using Properties to Compute a Vector Line Integral]
+\boxnumber{6.21}
+\label{ex-6-21}
+Find the value of integral $\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds,$ where \emph{C} is the rectangle (oriented counterclockwise) in a plane with vertices $(0,0),(2,0),(2,1),\, \text{and}\, (0,1),$ and where $\mathbf{\text{F}}=\langle x-2y,y-x\rangle$ (Figure \ref{fig-6-20}).
+
+\rasterfigure{fig-6-20}{fig-6-20.jpg}{Rectangle and vector field for Example \ref{ex-6-21}.}{A vector field in two dimensions. The arrows following roughly a 90-degree angle to the origin in quadrants 1 and 3 point to the origin. As the arrows deviate from this angle, they point away from the angle ad become smaller. Above, they point up and to the left, and below, they point down and to the right. A rectangle is drawn in quadrant 1 from 0 to 2 on the x axis and from 0 to 1 on the y axis. C\_1 is the base, C\_2 is the right leg, C\_3 is the top, and C\_4 is the left leg.}
+\begin{solution}
+Note that curve \emph{C} is the union of its four sides, and each side is smooth. Therefore \emph{C} is piecewise smooth. Let $C_{1}$ represent the side from $(0,0)$ to $(2,0),$ let $C_{2}$ represent the side from $(2,0)$ to $(2,1),$ let $C_{3}$ represent the side from $(2,1)$ to $(0,1),$ and let $C_{4}$ represent the side from $(0,1)$ to $(0,0)$ (Figure \ref{fig-6-20}). Then,
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot \mathbf{\text{T}}d\mathbf{\text{r}}=\int _{C_{1}}\mathbf{\text{F}}\cdot \mathbf{\text{T}}d\mathbf{\text{r}}+\int _{C_{2}}\mathbf{\text{F}}\cdot \mathbf{\text{T}}d\mathbf{\text{r}}+\int _{C_{3}}\mathbf{\text{F}}\cdot \mathbf{\text{T}}d\mathbf{\text{r}}+\int _{C_{4}}\mathbf{\text{F}}\cdot \mathbf{\text{T}}d\mathbf{\text{r}}.
+\]
+
+We want to compute each of the four integrals on the right-hand side using \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals#fs-id1167793952322}{Equation 6.8}. Before doing this, we need a parameterization of each side of the rectangle. Here are four parameterizations (note that they traverse \emph{C} counterclockwise):
+
+\[
+\begin{array}{l} C_{1}:\langle t,0\rangle ,0\le t\le 2 \\ C_{2}:\langle 2,t\rangle ,0\le t\le 1 \\ C_{3}:\langle 2-t,1\rangle ,0\le t\le 2 \\ C_{4}:\langle 0,1-t\rangle ,0\le t\le 1. \end{array}
+\]
+
+Therefore,
+
+\[
+\begin{array}{cc} \int _{C_{1}}\mathbf{F}\cdot \mathbf{T}d\mathbf{r} & =\int _{0}^{2}\mathbf{F}(\mathbf{r}(t))\cdot \mathbf{r}'(t)dt \\ & =\int _{0}^{2}\langle t-2(0),0-t\rangle \cdot \langle 1,0\rangle dt=\int _{0}^{2}tdt \\ & ={\left[ \dfrac{t^{2}}{2} \right] }_{0}^{2}=2. \end{array}
+\]
+
+Notice that the value of this integral is positive, which should not be surprising. As we move along curve \emph{C$_{\text{1}}$} from left to right, our movement flows in the general direction of the vector field itself. At any point along \emph{C$_{\text{1}}$}, the tangent vector to the curve and the corresponding vector in the field form an angle that is less than 90°. Therefore, the tangent vector and the force vector have a positive dot product all along \emph{C$_{\text{1}}$}, and the line integral will have positive value.
+
+The calculations for the three other line integrals are done similarly:
+
+\[
+\begin{array}{rl} \int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{0}^{1}\langle 2-2t,t-2\rangle \cdot \langle 0,1\rangle dt \\ & =\int _{0}^{1}(t-2)dt \\ & ={\left[ \dfrac{t^{2}}{2}-2t \right] }_{0}^{1}=-\dfrac{3}{2}, \end{array}
+\]
+
+\[
+\begin{array}{rl} \int _{C_{3}}\mathbf{\text{F}}\cdot \mathbf{\text{T}}ds & =\int _{0}^{2}\langle (2-t)-2,1-(2-t)\rangle \cdot \langle -1,0\rangle dt \\ & =\int _{0}^{2}tdt=2, \end{array}
+\]
+
+and
+
+\[
+\begin{array}{rl} \int _{C_{4}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{0}^{1}\langle -2(1-t),1-t\rangle \cdot \langle 0,-1\rangle dt \\ & =\int _{0}^{1}(t-1)dt \\ & ={\left[ \dfrac{t^{2}}{2}-t \right] }_{0}^{1}=-\dfrac{1}{2}. \end{array}
+\]
+
+Thus, we have $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=2.$
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.19}
+\label{cp-6-19}
+Calculate line integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where \textbf{F} is vector field $\langle y^{2},2xy+1\rangle$ and \emph{C} is a triangle with vertices $(0,0),$ $(4,0),$ and $(0,5),$ oriented counterclockwise.
+\begin{solution}
+0
+\end{solution}
+\end{exercise}

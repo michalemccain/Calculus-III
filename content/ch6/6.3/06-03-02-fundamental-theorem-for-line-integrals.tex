@@ -1,0 +1,260 @@
+%---
+% chapter: 6
+% section: 3
+% subsection: 2
+% title: Fundamental Theorem for Line Integrals
+%---
+% Source: OpenStax Calculus Volume 3, section 6.3, https://openstax.org/books/calculus-volume-3/pages/6-3-conservative-vector-fields
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+Now that we understand some basic curves and regions, let’s generalize the Fundamental Theorem of Calculus to line integrals. Recall that the Fundamental Theorem of Calculus says that if a function $f$ has an antiderivative \emph{F}, then the integral of $f$ from \emph{a} to \emph{b} depends only on the values of \emph{F} at \emph{a} and at \emph{b}—that is,
+
+\[
+\int _{a}^{b}f(x)dx=\text{F}(b)-\text{F}(a).
+\]
+
+If we think of the gradient as a derivative, then the same theorem holds for vector line integrals. We show how this works using a motivational example.
+
+\begin{example}[Evaluating a Line Integral and the Antiderivatives of the Endpoints]
+\boxnumber{6.28}
+\label{ex-6-28}
+Let $\mathbf{\text{F}}(x,y)=\langle 2x,4y\rangle .$ Calculate $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where \emph{C} is the line segment from (0,0) to (2,2)(Figure \ref{fig-6-28}).
+\begin{solution}
+We use \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals}{Equation 6.9} to calculate $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$ Curve \emph{C} can be parameterized by $\mathbf{\text{r}}(t)=\langle 2t,2t\rangle ,0\le t\le 1.$ Then, $\mathbf{\text{F}}(\mathbf{\text{r}}(t))=\langle 4t,8t\rangle$ and $\mathbf{\text{r}}'(t)=\langle 2,2\rangle ,$ which implies that
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{0}^{1}\langle 4t,8t\rangle \cdot \langle 2,2\rangle dt \\ & =\int _{0}^{1}(8t+16t)dt=\int _{0}^{1}24t\, dt \\ & ={[12t^{2}]}_{0}^{1}=12. \end{array}
+\]
+
+\rasterfigure{fig-6-28}{fig-6-28.jpg}{The value of line integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ depends only on the value of the potential function of \textbf{F} at the endpoints of the curve.}{A vector field in two dimensions. The arrows are longer the further away from the origin they are. They stretch out from the origin, forming a rectangular pattern. A line segment is drawn from P\_0 at (0,0) to P\_1 at (2,2).}
+
+Notice that $F={\nabla}f,$ where $f(x,y)=x^{2}+2y^{2}.$ If we think of the gradient as a derivative, then $f$ is an “antiderivative” of \textbf{F}. In the case of single-variable integrals, the integral of derivative $g'(x)$ is $g(b)-g(a),$ where \emph{a} is the start point of the interval of integration and \emph{b} is the endpoint. If vector line integrals work like single-variable integrals, then we would expect integral \textbf{F} to be $f(P_{1})-f(P_{0}),$ where $P_{1}$ is the endpoint of the curve of integration and $P_{0}$ is the start point. Notice that this is the case for this example:
+
+\[
+\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\int _{C}{\nabla}f.d\mathbf{\text{r}}=12
+\]
+
+and
+
+\[
+f(2,2)-f(0,0)=4+8-0=12.
+\]
+
+In other words, the integral of a “derivative” can be calculated by evaluating an “antiderivative” at the endpoints of the curve and subtracting, just as for single-variable integrals.
+\end{solution}
+\end{example}
+
+The following theorem says that, under certain conditions, what happened in the previous example holds for any gradient field. The same theorem holds for vector line integrals, which we call the \textbf{Fundamental Theorem for Line Integrals.}
+
+\begin{theorem}[The Fundamental Theorem for Line Integrals]
+\boxnumber{6.7}
+\label{thm-6-7}
+Let \emph{C} be a piecewise smooth curve with parameterization $\mathbf{\text{r}}(t),a\le t\le b.$ Let $f$ be a function of two or three variables with first-order partial derivatives that exist and are continuous on \emph{C}. Then,
+
+\[
+\int _{C}{\nabla}f.d\mathbf{\text{r}}=f(\mathbf{\text{r}}(b))-f(\mathbf{\text{r}}(a)).
+\]
+\end{theorem}
+
+\subsection*{Proof}
+
+By \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals}{Equation 6.9},
+
+\[
+\int _{C}{\nabla}f.d\mathbf{\text{r}}=\int _{a}^{b}{\nabla}f(\mathbf{\text{r}}(t)).\mathbf{\text{r}}'(t)dt.
+\]
+
+By the chain rule,
+
+\[
+\dfrac{d}{dt}(f(\mathbf{\text{r}}(t))={\nabla}f(\mathbf{\text{r}}(t)).\mathbf{\text{r}}'(t).
+\]
+
+Therefore, by the Fundamental Theorem of Calculus,
+
+\[
+\begin{array}{rl} \int _{C}\nabla f.d\mathbf{\text{r}} & =\int _{a}^{b}{\nabla}f(\mathbf{\text{r}}(t)).\mathbf{\text{r}}'(t)dt \\ & =\int _{a}^{b}\dfrac{d}{dt}(f(\mathbf{\text{r}}(t))dt \\ & ={[f(\mathbf{\text{r}}(t))]}_{t=a}^{t=b} \\ & =f(\mathbf{\text{r}}(b))-f(\mathbf{\text{r}}(a)). \end{array}
+\]
+
+□
+
+We know that if \textbf{F} is a conservative vector field, there are potential functions $f$ such that ${\nabla}f=\mathbf{\text{F}}.$ Therefore $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\int _{C}{\nabla}f\cdot d\mathbf{\text{r}}=f(\mathbf{\text{r}}(b))-f(\mathbf{\text{r}}(a)).$ In other words, just as with the Fundamental Theorem of Calculus, computing the line integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where \textbf{F} is conservative, is a two-step process: (1) find a potential function (“antiderivative”) $f$ for \textbf{F} and (2) compute the value of $f$ at the endpoints of \emph{C} and calculate their difference $f(\mathbf{\text{r}}(b))-f(\mathbf{\text{r}}(a)).$ Keep in mind, however, there is one major difference between the Fundamental Theorem of Calculus and the Fundamental Theorem for Line Integrals. \emph{A function of one variable that is continuous must have an antiderivative. However, a vector field, even if it is continuous, does not need to have a potential function.}
+
+\begin{example}[Applying the Fundamental Theorem]
+\boxnumber{6.29}
+\label{ex-6-29}
+Calculate integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where $\mathbf{\text{F}}(x,y,z)=\left\langle 2x\, \ln \, y,\frac{x^{2}}{y}+z^{2},2yz \right\rangle$ and \emph{C} is a curve with parameterization $\mathbf{\text{r}}(t)=\langle t^{2},t,t\rangle ,1\le t\le e$
+
+\begin{enumerate}[a.]
+\item without using the Fundamental Theorem of Line Integrals and
+\item using the Fundamental Theorem of Line Integrals.
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item First, let’s calculate the integral without the Fundamental Theorem for Line Integrals and instead use \href{https://openstax.org/books/calculus-volume-3/pages/6-2-line-integrals}{Equation 6.9}: \newline
+
+\[
+\begin{array}{cc} \int _{C}\mathbf{F}\cdot d\mathbf{r} & =\int _{1}^{e}\mathbf{F}(\mathbf{r}(t)).\mathbf{r}'(t)dt \\ & =\int _{1}^{e}\left\langle 2t^{2}\ln \, t,\dfrac{t^{4}}{t}+t^{2},2t^{2} \right\rangle .\langle 2t,1,1\rangle dt \\ & =\int _{1}^{e}(4t^{3}\ln \, t+t^{3}+3t^{2})dt \\ & =\int _{1}^{e}4t^{3}\ln \, tdt+\int _{1}^{e}(t^{3}+3t^{2})dt \\ & =\int _{1}^{e}4t^{3}\ln \, tdt+{\left[ \dfrac{t^{4}}{4}+t^{3} \right] }_{1}^{e} \\ & =2\int _{1}^{e}t^{3}\ln \, tdt+\dfrac{e^{4}}{4}+e^{3}-\dfrac{5}{4}. \end{array}
+\]
+
+\newline  Integral $\int _{1}^{e}t^{3}\ln \, tdt$ requires integration by parts. Let $u=\ln \, t$ and $dv=t^{3}.$ Then $u=\ln \, t,dv=t^{3}$ \newline  and \newline
+
+\[
+du=\dfrac{1}{t}dt,v=\dfrac{t^{4}}{4}.
+\]
+
+\newline  Therefore, \newline
+
+\[
+\begin{array}{rl} \int _{1}^{e}t^{3}\ln \, tdt & ={\left[ \dfrac{t^{4}}{4}\ln \, t \right] }_{1}^{e}-\dfrac{1}{4}\int _{1}^{e}t^{3}dt \\ & =\dfrac{e^{4}}{4}-\dfrac{1}{4}\left( \dfrac{e^{4}}{4}-\dfrac{1}{4} \right) . \end{array}
+\]
+
+\newline  Thus, \newline
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot dr & =4\int _{1}^{e}t^{3}\ln \, tdt+\dfrac{e^{4}}{4}+e^{3}-\dfrac{5}{4} \\ & =4\left( \dfrac{e^{4}}{4}-\dfrac{1}{4}\left( \dfrac{e^{4}}{4}-\dfrac{1}{4} \right) \right) +\dfrac{e^{4}}{4}+e^{3}-\dfrac{5}{4} \\ & =e^{4}-\dfrac{e^{4}}{4}+\dfrac{1}{4}+\dfrac{e^{4}}{4}+e^{3}-\dfrac{5}{4} \\ & =e^{4}+e^{3}-1. \end{array}
+\]
+\item Given that $f(x,y,z)=x^{2}\ln \, y+yz^{2}$ is a potential function for \textbf{F}, let’s use the Fundamental Theorem for Line Integrals to calculate the integral. Note that \newline
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{C}{\nabla}f.d\mathbf{\text{r}} \\ & =f(\mathbf{\text{r}}(e))-f(\mathbf{\text{r}}(1)) \\ & =f(e^{2},e,e)-f(1,1,1) \\ & =e^{4}+e^{3}-1. \end{array}
+\]
+
+\newline  This calculation is much more straightforward than the calculation we did in (a). As long as we have a potential function, calculating a line integral using the Fundamental Theorem for Line Integrals is much easier than calculating without the theorem.
+\end{enumerate}
+\end{solution}
+\end{example}
+
+Example \ref{ex-6-29} illustrates a nice feature of the Fundamental Theorem of Line Integrals: it allows us to calculate more easily many vector line integrals. As long as we have a potential function, calculating the line integral is only a matter of evaluating the potential function at the endpoints and subtracting.
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.26}
+\label{cp-6-26}
+Given that $f(x,y)={(x-1)}^{2}y+{(y+1)}^{2}x$ is a potential function for $\mathbf{\text{F}}=\langle 2xy-2y+{(y+1)}^{2},{(x-1)}^{2}+2yx+2x\rangle ,$ calculate integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ where \emph{C} is the lower half of the unit circle oriented counterclockwise.
+
+\rasterimage{image-6-3-2.jpg}{A vector field in two dimensions. The arrows near the origin are the shortest, and the arrows in the upper right and lower left corners of quadrants 1 and 3 are the shortest. The arrows go up and to the left in quadrants 1 and 3. In quadrant 2, the arrows stretch up and to the right for values greater than x=-1. The closer the arrows are to y=1, the more horizontal they become. For values less than x=-1, the arrows point up and form a curve to the left. The closer the arrows are to y=1, the more horizontal they become. Above y=1, it looks like the arrows are shifting from vertical, going down to horizontal. In quadrant 4, the arrows go up and to the right fairly regularly, but they tend to be curving to the right the larger the x value becomes. For y values less than -1, the arrows shift from pointing up to pointing down, following x=1. The lower half of the unit circle with center at the origin is drawn in quadrants 3 and 4.}
+\begin{solution}
+2
+\end{solution}
+\end{exercise}
+
+The Fundamental Theorem for Line Integrals has two important consequences. The first consequence is that if \textbf{F} is conservative and \emph{C} is a closed curve, then the circulation of \textbf{F} along \emph{C} is zero—that is, $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=0.$ To see why this is true, let $f$ be a potential function for \textbf{F}. Since \emph{C} is a closed curve, the terminal point \textbf{r}(b) of \emph{C} is the same as the initial point \textbf{r}(a) of \emph{C}—that is, $\mathbf{\text{r}}(a)=\mathbf{\text{r}}(b).$ Therefore, by the Fundamental Theorem for Line Integrals,
+
+\[
+\begin{array}{rl} \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}} & =\int _{C}{\nabla}f\cdot d\mathbf{\text{r}} \\ & =f(\mathbf{\text{r}}(b))-f(\mathbf{\text{r}}(a)) \\ & =f(\mathbf{\text{r}}(b))-f(\mathbf{\text{r}}(b)) \\ & =0. \end{array}
+\]
+
+Recall that the reason a conservative vector field \textbf{F} is called “conservative” is because such vector fields model forces in which energy is conserved. We have shown gravity to be an example of such a force. If we think of vector field \textbf{F} in integral $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ as a gravitational field, then the equation $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=0$ follows. If a particle travels along a path that starts and ends at the same place, then the work done by gravity on the particle is zero.
+
+The second important consequence of the Fundamental Theorem for Line Integrals is that line integrals of conservative vector fields are independent of path—meaning, they depend only on the endpoints of the given curve, and do not depend on the path between the endpoints.
+
+\begin{definition}
+\boxnumber{}
+Let \textbf{F} be a vector field with domain \emph{D}. The vector field \textbf{F} is \textbf{independent of path} (or \textbf{path independent}) if $\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ for any paths $C_{1}$ and $C_{2}$ in \emph{D} with the same initial and terminal points.
+\end{definition}
+
+The second consequence is stated formally in the following theorem.
+
+\begin{theorem}[Path Independence of Conservative Fields]
+\boxnumber{6.8}
+\label{thm-6-8}
+If \textbf{F} is a conservative vector field, then \textbf{F} is independent of path.
+\end{theorem}
+
+\subsection*{Proof}
+
+Let \emph{D} denote the domain of \textbf{F} and let $C_{1}$ and $C_{2}$ be two paths in \emph{D} with the same initial and terminal points (Figure \ref{fig-6-29}). Call the initial point $P_{1}$ and the terminal point $P_{2}.$ Since \textbf{F} is conservative, there is a potential function $f$ for \textbf{F}. By the Fundamental Theorem for Line Integrals,
+
+\[
+\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=f(P_{2})-f(P_{1})=\int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+
+Therefore, $\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}=\int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}$ and \textbf{F} is independent of path.
+
+□
+
+\rasterfigure{fig-6-29}{fig-6-29.jpg}{The vector field is conservative, and therefore independent of path.}{A vector field in two dimensions. The arrows are shorter the closer to the x axis and line x=1.5 they become. The arrows point up, converging around x=1.5 in quadrant 1. That line is approached from the left and from the right. Below, in quadrant 4, the arrows in the rough interval [1,2.5] curve out, away from the given line x=1.5, but do turn back in and converge to x=1.5 above the x axis. Outside of that interval, the arrows go to the left and right horizontally for x values less than 1 and greater than 2.5, respectively. A line is drawn from P\_1 at the origin to P\_2 at (3,.75) and labeled C\_2. C\_1 is a simple curve that connects the given endpoints above C\_2, C\_3 is a simple curve that connects the given endpoints below C\_2.}
+
+To visualize what independence of path means, imagine three hikers climbing from base camp to the top of a mountain. Hiker 1 takes a steep route directly from camp to the top. Hiker 2 takes a winding route that is not steep from camp to the top. Hiker 3 starts by taking the steep route but halfway to the top decides it is too difficult for him. Therefore he returns to camp and takes the non-steep path to the top. All three hikers are traveling along paths in a gravitational field. Since gravity is a force in which energy is conserved, the gravitational field is conservative. By independence of path, the total amount of work done by gravity on each of the hikers is the same because they all started in the same place and ended in the same place. The work done by the hikers includes other factors such as friction and muscle movement, so the total amount of energy each one expended is not the same, but the net energy expended against gravity is the same for all three hikers.
+
+We have shown that if \textbf{F} is conservative, then \textbf{F} is independent of path. It turns out that if the domain of \textbf{F} is open and connected, then the converse is also true. That is, if \textbf{F} is independent of path and the domain of \textbf{F} is open and connected, then \textbf{F} is conservative. Therefore, the set of conservative vector fields on open and connected domains is precisely the set of vector fields independent of path.
+
+\begin{theorem}[The Path Independence Test for Conservative Fields]
+\boxnumber{6.9}
+\label{thm-6-9}
+If \textbf{F} is a continuous vector field that is independent of path and the domain \emph{D} of \textbf{F} is open and connected, then \textbf{F} is conservative.
+\end{theorem}
+
+\subsection*{Proof}
+
+We prove the theorem for vector fields in $\mathbb{R}^{2}.$ The proof for vector fields in $\mathbb{R}^{3}$ is similar. To show that $\mathbf{\text{F}}=\langle P,Q\rangle$ is conservative, we must find a potential function $f$ for \textbf{F}. To that end, let \emph{X} be a fixed point in \emph{D}. For any point $(x,y)$ in \emph{D}, let \emph{C} be a path from \emph{X} to $(x,y).$ Define $f$$(x,y)$ by $f(x,y)=\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$ (Note that this definition of $f$ makes sense only because \textbf{F} is independent of path. If \textbf{F} was not independent of path, then it might be possible to find another path $C'$ from \emph{X} to $(x,y)$ such that $\int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}\ne \int _{C}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ and in such a case $f$$(x,y)$ would not be a function.) We want to show that $f$ has the property ${\nabla}f=\mathbf{\text{F}}.$
+
+Since domain \emph{D} is open, it is possible to find a disk centered at $(x,y)$ such that the disk is contained entirely inside \emph{D}. Let $(a,y)$ with $a<x$ be a point in that disk. Let \emph{C} be a path from \emph{X} to $(x,y)$ that consists of two pieces: $C_{1}$ and $C_{2}.$ The first piece, $C_{1},$ is any path from \emph{X} to $(a,y)$ that stays inside \emph{D}; $C_{2}$ is the horizontal line segment from $(a,y)$ to $(x,y)$ (Figure \ref{fig-6-30}). Then
+
+\[
+f(x,y)=\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}+\int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+
+The first integral does not depend on \emph{x}, so
+
+\[
+f_{x}=\dfrac{\partial}{\partial x}\int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.
+\]
+
+If we parameterize $C_{2}$ by $\mathbf{\text{r}}(t)=\langle t,y\rangle ,a\le t\le x,$ then
+
+\[
+\begin{array}{cc} f_{x} & =\dfrac{\partial}{\partial x}\int _{C_{2}}\mathbf{F}\cdot d\mathbf{r} \\ & =\dfrac{\partial}{\partial x}\int _{a}^{x}\mathbf{F}(\mathbf{r}(t)).\mathbf{r}'(t)dt \\ & =\dfrac{\partial}{\partial x}\int _{a}^{x}\mathbf{F}(\mathbf{r}(t)).\dfrac{d}{dt}(\langle t,y\rangle )dt \\ & =\dfrac{\partial}{\partial x}\int _{a}^{x}\mathbf{F}(\mathbf{r}(t)).\langle 1,0\rangle dt \\ & =\dfrac{\partial}{\partial x}\int _{a}^{x}P(t,y)dt. \end{array}
+\]
+
+By the Fundamental Theorem of Calculus (part 1),
+
+\[
+f_{x}=\dfrac{\partial}{\partial x}\int _{a}^{x}P(t,y)dt=P(x,y).
+\]
+
+\rasterfigure{fig-6-30}{fig-6-30.jpg}{Here, $C_{1}$ is any path from \emph{X} to $(a,y)$ that stays inside \emph{D}, and $C_{2}$ is the horizontal line segment from $(a,y)$ to $(x,y).$}{A diagram of a region D in the rough shape of a backwards C. It is a simply connected region formed by a closed curve. Another curve C\_1 is drawn inside D from point X to (a,y). C\_2 is a horizontal line segment drawn from (a,y) to (x,y). Arrowheads point to (a,y) on C\_1 and to (x,y) on C\_2.}
+
+A similar argument using a vertical line segment rather than a horizontal line segment shows that $f_{y}=Q(x,y).$
+
+Therefore ${\nabla}f=\mathbf{\text{F}}$ and \textbf{F} is conservative.
+
+□
+
+We have spent a lot of time discussing and proving Path Independence of Conservative \ref{thm-6-8} and The Path Independence Test for Conservative \ref{thm-6-9}, but we can summarize them simply: a vector field \textbf{F} on an open and connected domain is conservative if and only if it is independent of path. This is important to know because conservative vector fields are extremely important in applications, and these theorems give us a different way of viewing what it means to be conservative using path independence.
+
+\begin{example}[Showing That a Vector Field Is Not Conservative]
+\boxnumber{6.30}
+\label{ex-6-30}
+Use path independence to show that vector field $\mathbf{\text{F}}(x,y)=\langle x^{2}y,y+5\rangle$ is not conservative.
+\begin{solution}
+We can indicate that \textbf{F} is not conservative by showing that \textbf{F} is not path independent. We do so by giving two different paths, $C_{1}$ and $C_{2},$ that both start at $(0,0)$ and end at $(1,1),$ and yet $\int _{C_{1}}\mathbf{\text{F}}\cdot dr\ne \int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$
+
+Let $C_{1}$ be the curve with parameterization $\mathbf{r}_{1}(t)=\langle t,t\rangle ,0\le t\le 1$ and let $C_{2}$ be the curve with parameterization $\mathbf{r}_{2}(t)=\langle t,t^{2}\rangle ,0\le t\le 1$ (Figure \ref{fig-6-31}). Then
+
+\[
+\begin{array}{rl} \int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{r} & =\int _{0}^{1}\mathbf{\text{F}}(\mathbf{r}_{1}(t))\cdot \mathbf{r}_{1}{}'(t)dt \\ & =\int _{0}^{1}\langle t^{3},t+5\rangle \cdot \langle 1,1\rangle dt=\int _{0}^{1}(t^{3}+t+5)dt \\ & ={\left[ \dfrac{t^{4}}{4}+\dfrac{t^{2}}{2}+5t \right] }_{0}^{1}=\dfrac{23}{4} \end{array}
+\]
+
+and
+
+\[
+\begin{array}{rl} \int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{r} & =\int _{0}^{1}\mathbf{\text{F}}(\mathbf{r}_{2}(t))\cdot \mathbf{r}_{2}'(t)dt \\ & =\int _{0}^{1}\langle t^{4},t^{2}+5\rangle \cdot \langle 1,2t\rangle dt=\int _{0}^{1}(t^{4}+2t^{3}+10t)dt \\ & ={\left[ \dfrac{t^{5}}{5}+\dfrac{t^{4}}{2}+5t^{2} \right] }_{0}^{1}=\dfrac{57}{10}. \end{array}
+\]
+
+Since $\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}\ne \int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}},$ the value of a line integral of \textbf{F} depends on the path between two given points. Therefore, \textbf{F} is not independent of path, and \textbf{F} is not conservative.
+
+\rasterfigure{fig-6-31}{fig-6-31.jpg}{Curves $C_{1}$ and $C_{2}$ are both oriented from left to right.}{A vector field drawn in two dimensions. The arrows are roughly the same length. They point directly up but tend to shift to the right in the upper right portion of quadrant 1. Curves C\_1 and C\_2 connect the origin to point (1,1). They are both simple curves, and their arrowheads point to (1,1).}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{6.27}
+\label{cp-6-27}
+Show that $\mathbf{\text{F}}(x,y)=\langle xy,x^{2}y^{2}\rangle$ is not path independent by considering the line segment from $(0,0)$ to $(2,2)$ and the piece of the graph of $y=\frac{x^{2}}{2}$ that goes from $(0,0)$ to $(2,2).$
+\begin{solution}
+If $C_{1}$ and $C_{2}$ represent the two curves, then $\int _{C_{1}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}\ne \int _{C_{2}}\mathbf{\text{F}}\cdot d\mathbf{\text{r}}.$
+\end{solution}
+\end{exercise}

@@ -1,0 +1,149 @@
+%---
+% chapter: 4
+% section: 6
+% subsection: 2
+% title: Gradient
+%---
+% Source: OpenStax Calculus Volume 3, section 4.6, https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+The right-hand side of \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167794071305}{Equation 4.37} is equal to $f_{x}(x,y)\cos \, \theta +f_{y}(x,y)\sin \, \theta ,$ which can be written as the dot product of two vectors. Define the first vector as $\nabla f(x,y)=f_{x}(x,y)\text{i}+f_{y}(x,y)\text{j}$ and the second vector as $\mathbf{u}=(\cos \, \theta )\mathbf{i}+(\sin \, \theta )\mathbf{j}.$ Then the right-hand side of the equation can be written as the dot product of these two vectors:
+
+\[
+D_{\mathbf{u}}f(x,y)=\nabla f(x,y)\cdot \mathbf{u}.
+\]
+
+The first vector in \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167794125596}{Equation 4.38} has a special name: the gradient of the function $f.$ The symbol $\nabla$ is called \emph{nabla} and the vector $\nabla f$ is read $\text{“del}\, f\text{.”}$
+
+\begin{definition}
+\boxnumber{}
+Let $z=f(x,y)$ be a function of $x\, \text{and}\, y$ such that $f_{x}$ and $f_{y}$ exist. The vector $\nabla f(x,y)$ is called the \textbf{gradient} of $f$ and is defined as
+
+\[
+\nabla f(x,y)=f_{x}(x,y)\mathbf{i}+f_{y}(x,y)\mathbf{j}.
+\]
+
+The vector $\nabla f(x,y)$ is also written as $\text{“grad}\, f\text{.”}$
+\end{definition}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.28}
+\label{cp-4-28}
+Find the directional derivative $D_{\mathbf{u}}f(x,y)$ of $f(x,y)=3x^{2}y-4xy^{3}+3y^{2}-4x$ in the direction of $\mathbf{u}=\left( \cos \, \frac{\pi}{3} \right) \mathbf{i}+\left( \sin \, \frac{\pi}{3} \right) \mathbf{j}$ using \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167794071305}{Equation 4.37}. What is $D_{\mathbf{u}}f(3,4)?$
+\begin{solution}
+$\begin{array}{l} D_{\mathbf{u}}f(x,y)=\frac{(6xy-4y^{3}-4)(1)}{2}+\frac{(3x^{2}-12xy^{2}+6y)\sqrt{3}}{2} \\ D_{\mathbf{u}}f(3,4)=\frac{72-256-4}{2}+\frac{(27-576+24)\sqrt{3}}{2}=-94-\frac{525\sqrt{3}}{2} \end{array}$
+\end{solution}
+\end{exercise}
+
+If the vector that is given for the direction of the derivative is not a unit vector, then it is only necessary to divide by the norm of the vector. For example, if we wished to find the directional derivative of the function in Example \ref{ex-4-32} in the direction of the vector $\langle -5,12\rangle ,$ we would first divide by its magnitude to get $\mathbf{u}.$ This gives us $\mathbf{u}=\langle -(5/13),12/13\rangle .$ Then
+
+\[
+\begin{array}{rl} D_{\mathbf{u}}f(x,y) & =\nabla f(x,y)\cdot \mathbf{u} \\ & =-\dfrac{5}{13}\left( 2x-\dfrac{77}{12}y \right) +\dfrac{12}{13}(-x+6y) \\ & =-\dfrac{22}{13}x+\dfrac{17}{13}y. \end{array}
+\]
+
+\begin{example}[Finding Gradients]
+\boxnumber{4.33}
+\label{ex-4-33}
+Find the gradient $\nabla f(x,y)$ of each of the following functions:
+
+\begin{enumerate}[a.]
+\item $f(x,y)=x^{2}-xy+3y^{2}$
+\item $f(x,y)=\sin \, 3x\, \cos \, 3y$
+\end{enumerate}
+\begin{solution}
+For both parts a. and b., we first calculate the partial derivatives $f_{x}$ and $f_{y},$ then use \href{https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient#fs-id1167793931842}{Equation 4.39}.
+
+\begin{enumerate}[a.]
+\item \newline $\begin{array}{rll} f_{x}(x,y) & = & 2x-y\, \text{and}\, f_{y}(x,y)=-x+6y,\, \text{so} \\ \nabla f(x,y) & = & f_{x}(x,y)\mathbf{i}+f_{y}(x,y)\mathbf{j} \\ & = & (2x-y)\mathbf{i}+(-x+6y)\mathbf{j.} \end{array}$
+\item \newline $\begin{array}{rll} f_{x}(x,y) & = & 3\, \cos \, 3x\, \cos \, 3y\, \text{and}\, f_{y}(x,y)=-3\, \sin \, 3x\, \sin \, 3y,\, \text{so} \\ \nabla f(x,y) & = & f_{x}(x,y)\mathbf{i}+f_{y}(x,y)\mathbf{j} \\ & = & (3\, \cos \, 3x\, \cos \, 3y)\mathbf{i}-(3\, \sin \, 3x\, \sin \, 3y)\mathbf{j}. \end{array}$
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.29}
+\label{cp-4-29}
+Find the gradient $\nabla f(x,y)$ of $f(x,y)=(x^{2}-3y^{2})/(2x+y).$
+\begin{solution}
+$\nabla f(x,y)=\frac{2x^{2}+2xy+6y^{2}}{{(2x+y)}^{2}}\mathbf{i}-\frac{x^{2}+12xy+3y^{2}}{{(2x+y)}^{2}}\mathbf{j}$
+\end{solution}
+\end{exercise}
+
+The gradient has some important properties. We have already seen one formula that uses the gradient: the formula for the directional derivative. Recall from \href{https://openstax.org/books/calculus-volume-3/pages/2-3-the-dot-product}{The Dot Product} that if the angle between two vectors $\mathbf{a}$ and $\mathbf{b}$ is $\varphi ,$ then $\mathbf{a}\cdot \text{b}=\| \mathbf{a}\| \| \text{b}\| \cos \, \varphi .$ Therefore, if the angle between $\nabla f(x_{0},y_{0})$ and $\mathbf{u}=(\cos \, \theta )\mathbf{i}+(\sin \, \theta )\mathbf{j}$ is $\varphi ,$ we have
+
+\[
+D_{\mathbf{u}}f(x_{0},y_{0})=\nabla f(x_{0},y_{0})\cdot \mathbf{u}=\| \nabla f(x_{0},y_{0})\| \| \mathbf{u}\| \cos \, \varphi =\| \nabla f(x_{0},y_{0})\| \cos \, \varphi .
+\]
+
+The $\| \mathbf{u}\|$ disappears because $\mathbf{u}$ is a unit vector. Therefore, the directional derivative is equal to the magnitude of the gradient evaluated at $(x_{0},y_{0})$ multiplied by $\cos \, \varphi .$ Recall that $\cos \, \varphi$ ranges from $-1$ to $1.$ If $\varphi =0,$ then $\cos \, \varphi =1$ and $\nabla f(x_{0},y_{0})$ and $\mathbf{u}$ both point in the same direction. If $\varphi =\pi ,$ then $\cos \, \varphi =-1$ and $\nabla f(x_{0},y_{0})$ and $\mathbf{u}$ point in opposite directions. In the first case, the value of $D_{\text{u}}f(x_{0},y_{0})$ is maximized; in the second case, the value of $D_{\text{u}}f(x_{0},y_{0})$ is minimized. If $\nabla f(x_{0},y_{0})=0,$ then $D_{\mathbf{u}}f(x_{0},y_{0})=\nabla f(x_{0},y_{0})\cdot \mathbf{u}=0$ for any vector $\mathbf{u}.$ These three cases are outlined in the following theorem.
+
+\begin{theorem}[Properties of the Gradient]
+\boxnumber{4.13}
+\label{thm-4-13}
+Suppose the function $z=f(x,y)$ is differentiable at $(x_{0},y_{0})$ (Figure \ref{fig-4-41}).
+
+\begin{enumerate}[i.]
+\item If $\nabla f(x_{0},y_{0})=\mathbf{0},$ then $D_{\mathbf{u}}f(x_{0},y_{0})=0$ for any unit vector $\mathbf{u}.$
+\item If $\nabla f(x_{0},y_{0})\ne \mathbf{0},$ then $D_{\mathbf{u}}f(x_{0},y_{0})$ is maximized when $\mathbf{u}$ points in the same direction as $\nabla f(x_{0},y_{0}).$ The maximum value of $D_{\mathbf{u}}f(x_{0},y_{0})$ is $\| \nabla f(x_{0},y_{0})\| .$
+\item If $\nabla f(x_{0},y_{0})\ne \mathbf{0},$ then $D_{\mathbf{u}}f(x_{0},y_{0})$ is minimized when $\mathbf{u}$ points in the opposite direction from $\nabla f(x_{0},y_{0}).$ The minimum value of $D_{\mathbf{u}}f(x_{0},y_{0})$ is $-\| \nabla f(x_{0},y_{0})\| .$
+\end{enumerate}
+\end{theorem}
+
+\rasterfigure{fig-4-41}{fig-4-41.jpg}{The gradient indicates the maximum and minimum values of the directional derivative at a point.}{An upward facing paraboloid in xyz space with point P0 (x0, y0, z0). From this point, there are arrows going up, down, and around the paraboloid. On the xy plane, the point (x0, y0) is marked, and the corresponding arrows are drawn onto the plane: the down arrow corresponds to −∇f (most rapid decrease in f), the up arrow corresponds to ∇f (most rapid increase in f), and the arrows around correspond to no change in f. The up/down arrows are perpendicular to the around arrows in their projection on the plane.}
+
+\begin{example}[Finding a Maximum Directional Derivative]
+\boxnumber{4.34}
+\label{ex-4-34}
+Find the direction for which the directional derivative of $f(x,y)=3x^{2}-4xy+2y^{2}$ at $(-2,3)$ is a maximum. What is the maximum value?
+\begin{solution}
+The maximum value of the directional derivative occurs when $\nabla f$ and the unit vector point in the same direction. Therefore, we start by calculating $\nabla f(x,y):$
+
+\[
+\begin{array}{rll} f_{x}(x,y) & = & 6x-4y\, \text{and}\, f_{y}(x,y)=-4x+4y,\, \text{so} \\ \nabla f(x,y) & = & f_{x}(x,y)\mathbf{i}+f_{y}(x,y)\mathbf{j}=(6x-4y)\mathbf{i}+(-4x+4y)\mathbf{j}. \end{array}
+\]
+
+Next, we evaluate the gradient at $(-2,3):$
+
+\[
+\nabla f(-2,3)=(6(-2)-4(3))\mathbf{i}+(-4(-2)+4(3))\mathbf{j}=-24\mathbf{i}+20\mathbf{j}.
+\]
+
+We need to find a unit vector that points in the same direction as $\nabla f(-2,3),$ so the next step is to divide $\nabla f(-2,3)$ by its magnitude, which is $\sqrt{{(-24)}^{2}+{(20)}^{2}}=\sqrt{976}=4\sqrt{61}.$ Therefore,
+
+\[
+\dfrac{\nabla f(-2,3)}{\| \nabla f(-2,3)\|}=\dfrac{-24}{4\sqrt{61}}\mathbf{i}+\dfrac{20}{4\sqrt{61}}\mathbf{j}=\dfrac{-6\sqrt{61}}{61}\mathbf{i}+\dfrac{5\sqrt{61}}{61}\mathbf{j}.
+\]
+
+This is the unit vector that points in the same direction as $\nabla f(-2,3).$ To find the angle corresponding to this unit vector, we solve the equations
+
+\[
+\cos \, \theta =\dfrac{-6\sqrt{61}}{61}\, \text{and}\, \sin \, \theta =\dfrac{5\sqrt{61}}{61}
+\]
+
+for $\theta .$ Since cosine is negative and sine is positive, the angle must be in the second quadrant. Therefore, $\theta =\pi -\arcsin \left( \left( 5\sqrt{61} \right) /61 \right) \approx 2.45\, \text{rad.}$
+
+The maximum value of the directional derivative at $(-2,3)$ is $\| \nabla f(-2,3)\| =4\sqrt{61}$ (see the following figure).
+
+\rasterfigure{fig-4-42}{fig-4-42.jpg}{The maximum value of the directional derivative at $(-2,3)$ is in the direction of the gradient.}{An upward facing paraboloid f(x, y) = 3x2 – 4xy + 2y2 with tangent plane at the point (–2, 3, 54). The tangent plane has equation z = –24x + 20y – 54.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{4.30}
+\label{cp-4-30}
+Find the direction for which the directional derivative of $g(x,y)=4x-xy+2y^{2}$ at $(-2,3)$ is a maximum. What is the maximum value?
+\begin{solution}
+The gradient of $g$ at $(-2,3)$ is $\nabla g(-2,3)=\mathbf{i}+14\mathbf{j}.$ The unit vector that points in the same direction as $\nabla g(-2,3)$ is $\frac{\nabla g(-2,3)}{\| \nabla g(-2,3)\|}=\frac{1}{\sqrt{197}}\mathbf{i}+\frac{14}{\sqrt{197}}\mathbf{j}=\frac{\sqrt{197}}{197}\mathbf{i}+\frac{14\sqrt{197}}{197}\mathbf{j},$ which gives an angle of $\theta =\arcsin \left( \left( 14\sqrt{197} \right) /197 \right) \approx 1.499\, \text{rad}.$ The maximum value of the directional derivative is $\| \nabla g(-2,3)\| =\sqrt{197}.$
+\end{solution}
+\end{exercise}
+
+Figure \ref{fig-4-43} shows a portion of the graph of the function $f(x,y)=3+\sin \, x\, \sin \, y.$ Given a point $(a,b)$ in the domain of $f,$ the maximum value of the gradient at that point is given by $\| \nabla f(a,b)\| .$ This would equal the rate of greatest ascent if the surface represented a topographical map. If we went in the opposite direction, it would be the rate of greatest descent.
+
+\rasterfigure{fig-4-43}{fig-4-43.jpg}{A typical surface in $\mathbb{R}^{3}.$ Given a point on the surface, the directional derivative can be calculated using the gradient.}{An surface in xyz space with point at f(a, b). There is an arrow in the direction of greatest descent.}
+
+When using a topographical map, the steepest slope is always in the direction where the contour lines are closest together (see Figure \ref{fig-4-44}). This is analogous to the contour map of a function, assuming the level curves are obtained for equally spaced values throughout the range of that function.
+
+\rasterfigure{fig-4-44}{fig-4-44.jpg}{Contour map for the function $f(x,y)=x^{2}-y^{2}$ using level values between $-5$ and $5.$}{Two crossing dashed lines that pass through the origin and a series of curved lines approaching the crosses dashed lines as if they are asymptotes.}

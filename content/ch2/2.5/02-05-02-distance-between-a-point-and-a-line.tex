@@ -1,0 +1,73 @@
+%---
+% chapter: 2
+% section: 5
+% subsection: 2
+% title: Distance between a Point and a Line
+%---
+% Source: OpenStax Calculus Volume 3, section 2.5, https://openstax.org/books/calculus-volume-3/pages/2-5-equations-of-lines-and-planes-in-space
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We already know how to calculate the distance between two points in space. We now expand this definition to describe the distance between a point and a line in space. Several real-world contexts exist when it is important to be able to calculate these distances. When building a home, for example, builders must consider “setback” requirements, when structures or fixtures have to be a certain distance from the property line. Air travel offers another example. Airlines are concerned about the distances between populated areas and proposed flight paths.
+
+Let $L$ be a line in the plane and let $M$ be any point not on the line. Then, we define distance $d$ from $M$ to $L$ as the length of line segment $\overline{MP},$ where $P$ is a point on $L$ such that $\overline{MP}$ is perpendicular to $L$ (Figure \ref{fig-2-64}).
+
+\rasterfigure{fig-2-64}{fig-2-64.jpg}{The distance from point $M$ to line $L$ is the length of $\overline{MP}.$}{This figure has two line segments. The first line is labeled “L” and has point P on the segment. The second line segment is drawn from point P to point M and is perpendicular to line L. The second line segment is labeled “d.”}
+
+When we’re looking for the distance between a line and a point in space, Figure \ref{fig-2-64} still applies. We still define the distance as the length of the perpendicular line segment connecting the point to the line. In space, however, there is no clear way to know which point on the line creates such a perpendicular line segment, so we select an arbitrary point on the line and use properties of vectors to calculate the distance. Therefore, let $P$ be an arbitrary point on line $L$ and let $\mathbf{\text{v}}$ be a direction vector for $L$ (Figure \ref{fig-2-65}).
+
+\rasterfigure{fig-2-65}{fig-2-65.jpg}{Vectors $\overrightarrow{PM}$ and \textbf{v} form two sides of a parallelogram with base $\| \mathbf{\text{v}}\|$ and height $d,$ which is the distance between a line and a point in space.}{This figure has a line segment labeled “L.” On the line segment L there is point P. There is a vector drawn from point P to another point M. Also, from M there is a line segment drawn to line L. This segment is perpendicular to line L. There is also a vector labeled “v” on line segment L. A parallelogram has been formed with vector v, line segment P M, and two other segments back to line L.}
+
+By \href{https://openstax.org/books/calculus-volume-3/pages/2-4-the-cross-product}{Area of a Parallelogram}, vectors $\overrightarrow{PM}$ and $\mathbf{\text{v}}$ form two sides of a parallelogram with area $\| \overrightarrow{PM}\, \times \, \mathbf{\text{v}}\| .$ Using a formula from geometry, the area of this parallelogram can also be calculated as the product of its base and height:
+
+\[
+\| \overrightarrow{PM}\, \times \, \mathbf{\text{v}}\| =\| \mathbf{\text{v}}\| d.
+\]
+
+We can use this formula to find a general formula for the distance between a line in space and any point not on the line.
+
+\begin{theorem}[Distance from a Point to a Line]
+\boxnumber{2.12}
+\label{thm-2-12}
+Let $L$ be a line in space passing through point $P$ with direction vector $\mathbf{\text{v}}.$ If $M$ is any point not on $L,$ then the distance from $M$ to $L$ is
+
+\[
+d=\dfrac{\| \overrightarrow{PM}\, \times \, \mathbf{\text{v}}\|}{\| \mathbf{\text{v}}\|}.
+\]
+\end{theorem}
+
+\begin{example}[Calculating the Distance from a Point to a Line]
+\boxnumber{2.47}
+\label{ex-2-47}
+Find the distance between the point $M=(1,1,3)$ and line $\frac{x-3}{4}=\frac{y+1}{2}=z-3.$
+\begin{solution}
+From the symmetric equations of the line, we know that vector $\mathbf{\text{v}}=\langle 4,2,1\rangle$ is a direction vector for the line. Setting the symmetric equations of the line equal to zero, we see that point $P(3,-1,3)$ lies on the line. Then,
+
+\[
+\overrightarrow{PM}=\langle 1-3,1-(-1),3-3\rangle =\langle -2,2,0\rangle .
+\]
+
+To calculate the distance, we need to find $\overrightarrow{PM}\, \times \, \mathbf{\text{v}}:$
+
+\[
+\begin{array}{rl} \overrightarrow{PM}\, \times \, \mathbf{\text{v}} & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ -2 & 2 & 0 \\ 4 & 2 & 1 \end{vmatrix} \\ & =(2-0)\mathbf{\text{i}}-(-2-0)\mathbf{\text{j}}+(-4-8)\mathbf{\text{k}} \\ & =2\mathbf{\text{i}}+2\mathbf{\text{j}}-12\mathbf{\text{k}}. \end{array}
+\]
+
+Therefore, the distance between the point and the line is (Figure \ref{fig-2-66})
+
+\[
+\begin{array}{rl} d & =\dfrac{\| \overrightarrow{PM}\, \times \, \mathbf{\text{v}}\|}{\| \mathbf{\text{v}}\|} \\ & =\dfrac{\sqrt{2^{2}+2^{2}+{12}^{2}}}{\sqrt{4^{2}+2^{2}+1^{2}}} \\ & =\dfrac{2\sqrt{38}}{\sqrt{21}}. \end{array}
+\]
+
+\rasterfigure{fig-2-66}{fig-2-66.jpg}{Point $(1,1,3)$ is approximately $2.7$ units from the line with symmetric equations $\frac{x-3}{4}=\frac{y+1}{2}=z-3.$}{This figure is the first octant of the 3-dimensional coordinate system. There is a 3-dimensional box drawn in the octant. There is a point labeled at (1, 1, 3). There is a line segment labeled “L” inside of the box. Also, there is a perpendicular line segment from the point to line L.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{2.45}
+\label{cp-2-45}
+Find the distance between point $(0,3,6)$ and the line with parametric equations $x=1-t,y=1+2t,z=5+3t.$
+\begin{solution}
+$\sqrt{\frac{10}{7}}$
+\end{solution}
+\end{exercise}

@@ -1,0 +1,173 @@
+%---
+% chapter: 3
+% section: 3
+% subsection: 4
+% title: The Normal and Binormal Vectors
+%---
+% Source: OpenStax Calculus Volume 3, section 3.3, https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature
+% CC BY-NC-SA 4.0. Imported word for word by scripts/openstax_import.py; do not hand-edit.
+
+We have seen that the derivative $\mathbf{r'}(t)$ of a vector-valued function is a tangent vector to the curve defined by $\mathbf{\text{r}}(t),$ and the unit tangent vector $\mathbf{\text{T}}(t)$ can be calculated by dividing $\mathbf{r'}(t)$ by its magnitude. When studying motion in three dimensions, two other vectors are useful in describing the motion of a particle along a path in space: the \textbf{principal unit normal vector} and the \textbf{binormal vector}.
+
+\begin{definition}
+\boxnumber{}
+Let \emph{C} be a three-dimensional \textbf{smooth} curve represented by \textbf{r} over an open interval \emph{I.} If $\mathbf{T'}(t)\ne \mathbf{0},$ then the principal unit normal vector at \emph{t} is defined to be
+
+\[
+\mathbf{\text{N}}(t)=\dfrac{\mathbf{T'}(t)}{\| \mathbf{T'}(t)\|}.
+\]
+
+The binormal vector at \emph{t} is defined as
+
+\[
+\mathbf{\text{B}}(t)=\mathbf{\text{T}}(t)\, \times \, \mathbf{\text{N}}(t),
+\]
+
+where $\mathbf{\text{T}}(t)$ is the unit tangent vector.
+\end{definition}
+
+Note that, by definition, the binormal vector is orthogonal to both the unit tangent vector and the normal vector. Furthermore, $\mathbf{\text{B}}(t)$ is always a unit vector. This can be shown using the formula for the magnitude of a cross product
+
+\[
+\| \mathbf{\text{B}}(t)\| =\| \mathbf{\text{T}}(t)\, \times \, \mathbf{\text{N}}(t)\| =\| \mathbf{\text{T}}(t)\| \| \mathbf{\text{N}}(t)\| \sin \, \theta ,
+\]
+
+where $\theta$ is the angle between $\mathbf{\text{T}}(t)$ and $\mathbf{\text{N}}(t).$ Since $\mathbf{\text{N}}(t)$ is the derivative of a unit vector, property (vii) of the derivative of a vector-valued function tells us that $\mathbf{\text{T}}(t)$ and $\mathbf{\text{N}}(t)$ are orthogonal to each other, so $\theta =\pi /2.$ Furthermore, they are both unit vectors, so their magnitude is 1. Therefore, $\| \mathbf{\text{T}}(t)\| \| \mathbf{\text{N}}(t)\| \sin \, \theta =(1)(1)\sin (\pi /2)=1$ and $\mathbf{\text{B}}(t)$ is a unit vector.
+
+The principal unit normal vector can be challenging to calculate because the unit tangent vector involves a quotient, and this quotient often has a square root in the denominator. In the three-dimensional case, finding the cross product of the unit tangent vector and the unit normal vector can be even more cumbersome. Fortunately, we have alternative formulas for finding these two vectors, and they are presented in \href{https://openstax.org/books/calculus-volume-3/pages/3-4-motion-in-space}{Motion in Space}.
+
+\begin{example}[Finding the Principal Unit Normal Vector and Binormal Vector]
+\boxnumber{3.12}
+\label{ex-3-12}
+For each of the following vector-valued functions, find the principal unit normal vector. Then, if possible, find the binormal vector.
+
+\begin{enumerate}[a.]
+\item $\mathbf{\text{r}}(t)=4\, \cos \, t\, \mathbf{\text{i}}-4\, \sin \, t\, \mathbf{\text{j}}$
+\item $\mathbf{\text{r}}(t)=(6t+2)\, \mathbf{\text{i}}+5t^{2}\, \mathbf{\text{j}}-8t\, \mathbf{\text{k}}$
+\end{enumerate}
+\begin{solution}
+\begin{enumerate}[a.]
+\item This function describes a circle. \newline
+
+\rasterimage{image-3-3-3.jpg}{This figure is the graph of a circle centered at the origin with radius of 2. The orientation of the circle is clockwise. It represents the vector-valued function r(t) = 4costi – 4 sintj.}
+
+\newline  To find the principal unit normal vector, we first must find the unit tangent vector $\mathbf{\text{T}}(t):$ \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{T}}(t) & =\dfrac{\mathbf{r'}(t)}{\| \mathbf{r'}(t)\|} \\ & =\dfrac{-4\, \sin \, t\, \mathbf{\text{i}}-4\, \cos \, t\, \mathbf{\text{j}}}{\sqrt{{(-4\, \sin \, t)}^{2}+{(-4\, \cos \, t)}^{2}}} \\ & =\dfrac{-4\, \sin \, t\, \mathbf{\text{i}}-4\, \cos \, t\, \mathbf{\text{j}}}{\sqrt{16\, {\sin }^{2}t+16\, {\cos }^{2}t}} \\ & =\dfrac{-4\, \sin \, t\, \mathbf{\text{i}}-4\, \cos \, t\, \mathbf{\text{j}}}{\sqrt{16({\sin }^{2}t+{\cos }^{2}t)}} \\ & =\dfrac{-4\, \sin \, t\, \mathbf{\text{i}}-4\, \cos \, t\, \mathbf{\text{j}}}{4} \\ & =-\sin \, t\, \mathbf{\text{i}}-\cos \, t\, \mathbf{\text{j}}. \end{array}
+\]
+
+\newline  Next, we use \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169737271064}{Equation 3.18}: \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{N}}(t) & =\dfrac{\mathbf{T'}(t)}{\| \mathbf{T'}(t)\|} \\ & =\dfrac{-\cos \, t\, \mathbf{\text{i}}+\sin \, t\, \mathbf{\text{j}}}{\sqrt{{(-\cos \, t)}^{2}+{(\sin \, t)}^{2}}} \\ & =\dfrac{-\cos \, t\, \mathbf{\text{i}}+\sin \, t\, \mathbf{\text{j}}}{\sqrt{{\cos }^{2}t+{\sin }^{2}t}} \\ & =-\cos \, t\, \mathbf{\text{i}}+\sin \, t\, \mathbf{\text{j}}. \end{array}
+\]
+
+\newline  Notice that the unit tangent vector and the principal unit normal vector are orthogonal to each other for all values of \emph{t}: \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{T}}(t)\cdot \mathbf{\text{N}}(t) & =\langle -\sin \, t,-\cos \, t\rangle \cdot \langle -\cos \, t,\sin \, t\rangle \\ & =\sin \, t\, \cos \, t-\cos \, t\, \sin \, t \\ & =0. \end{array}
+\]
+
+\newline  Furthermore, the principal unit normal vector points toward the center of the circle from every point on the circle. Since $\mathbf{\text{r}}(t)$ defines a curve in two dimensions, we cannot calculate the binormal vector. \newline
+
+\rasterimage{image-3-3-4.jpg}{This figure is the graph of a circle centered at the origin with radius of 2. The orientation of the circle is clockwise. It represents the vector-valued function r(t) = 4costi – 4 sintj. On the circle in the first quadrant is a vector pointing inward. It is labeled “principal unit normal vector”.}
+\item This function looks like this: \newline
+
+\rasterimage{image-3-3-5.jpg}{This figure is a curve in 3 dimensions. It is inside of a box. The box represents the first octant. The curve starts at the bottom right of the box and curves through the box in a parabolic curve to the top.}
+
+\newline  To find the principal unit normal vector, we first find the unit tangent vector $\mathbf{\text{T}}(t):$ \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{T}}(t) & =\dfrac{\mathbf{r'}(t)}{\| \mathbf{r'}(t)\|} \\ & =\dfrac{6\, \mathbf{\text{i}}+10t\, \mathbf{\text{j}}-8\, \mathbf{\text{k}}}{\sqrt{6^{2}+{(10t)}^{2}+{(-8)}^{2}}} \\ & =\dfrac{6\, \mathbf{\text{i}}+10t\, \mathbf{\text{j}}-8\, \mathbf{\text{k}}}{\sqrt{36+100t^{2}+64}} \\ & =\dfrac{6\, \mathbf{\text{i}}+10t\, \mathbf{\text{j}}-8\mathbf{\text{k}}}{\sqrt{100(t^{2}+1)}} \\ & =\dfrac{3\, \mathbf{\text{i}}+5t\, \mathbf{\text{j}}-4\mathbf{\text{k}}}{5\sqrt{t^{2}+1}} \\ & =\dfrac{3}{5}{(t^{2}+1)}^{-1/2}\mathbf{\text{i}}+t{(t^{2}+1)}^{-1/2}\mathbf{\text{j}}-\dfrac{4}{5}{(t^{2}+1)}^{-1/2}\mathbf{\text{k}}. \end{array}
+\]
+
+\newline  Next, we calculate $\mathbf{T'}(t)$ and $\| \mathbf{T'}(t)\| :$ \newline
+
+\[
+\begin{array}{rl} \mathbf{T'}(t) & =\dfrac{3}{5}\left( -\dfrac{1}{2} \right) {(t^{2}+1)}^{-3/2}(2t)\, \mathbf{\text{i}}+\left( {(t^{2}+1)}^{-1/2}-t\left( \dfrac{1}{2} \right) {(t^{2}+1)}^{-3/2}(2t) \right) \, \mathbf{\text{j}} \\ & \qquad -\dfrac{4}{5}\left( -\dfrac{1}{2} \right) {(t^{2}+1)}^{-3/2}(2t)\, \mathbf{\text{k}} \\ & =-\dfrac{3t}{5{(t^{2}+1)}^{3/2}}\mathbf{\text{i}}+\dfrac{1}{{(t^{2}+1)}^{3/2}}\mathbf{\text{j}}+\dfrac{4t}{5{(t^{2}+1)}^{3/2}}\mathbf{\text{k}} \\ \| \mathbf{T'}(t)\| & =\sqrt{{\left( -\dfrac{3t}{5{(t^{2}+1)}^{3/2}} \right) }^{2}+{\left( -\dfrac{1}{{(t^{2}+1)}^{3/2}} \right) }^{2}+{\left( \dfrac{4t}{5{(t^{2}+1)}^{3/2}} \right) }^{2}} \\ & =\sqrt{\dfrac{9t^{2}}{25{(t^{2}+1)}^{3}}+\dfrac{1}{{(t^{2}+1)}^{3}}+\dfrac{16t^{2}}{25{(t^{2}+1)}^{3}}} \\ & =\sqrt{\dfrac{25t^{2}+25}{25{(t^{2}+1)}^{3}}} \\ & =\sqrt{\dfrac{1}{{(t^{2}+1)}^{2}}} \\ & =\dfrac{1}{t^{2}+1}. \end{array}
+\]
+
+\newline  Therefore, according to \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169737271064}{Equation 3.18}: \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{N}}(t) & =\dfrac{\mathbf{T'}(t)}{\| \mathbf{T'}(t)\|} \\ & =\left( -\dfrac{3t}{5{(t^{2}+1)}^{3/2}}\mathbf{\text{i}}+\dfrac{1}{{(t^{2}+1)}^{3/2}}\mathbf{\text{j}}+\dfrac{4t}{5{(t^{2}+1)}^{3/2}}\mathbf{\text{k}} \right) (t^{2}+1) \\ & =-\dfrac{3t}{5{(t^{2}+1)}^{1/2}}\mathbf{\text{i}}+\dfrac{5}{5{(t^{2}+1)}^{1/2}}\mathbf{\text{j}}+\dfrac{4t}{5{(t^{2}+1)}^{1/2}}\mathbf{\text{k}} \\ & =-\dfrac{3t\, \mathbf{\text{i}}-5\mathbf{\text{j}}-4t\, \mathbf{\text{k}}}{5\sqrt{t^{2}+1}}. \end{array}
+\]
+
+\newline  Once again, the unit tangent vector and the principal unit normal vector are orthogonal to each other for all values of \emph{t}: \newline
+
+\[
+\begin{array}{rl} \mathbf{\text{T}}(t)\cdot \mathbf{\text{N}}(t) & =\left( \dfrac{3\, \mathbf{\text{i}}+5t\, \mathbf{\text{j}}-4\mathbf{\text{k}}}{5\sqrt{t^{2}+1}} \right) \cdot \left( -\dfrac{3t\, \mathbf{\text{i}}-5\mathbf{\text{j}}-4t\, \mathbf{\text{k}}}{5\sqrt{t^{2}+1}} \right) \\ & =\dfrac{3(-3t)-5t(-5)-4(4t)}{5\sqrt{t^{2}+1}} \\ & =\dfrac{-9t+25t-16t}{5\sqrt{t^{2}+1}} \\ & =0. \end{array}
+\]
+
+\newline  Last, since $\mathbf{\text{r}}(t)$ represents a three-dimensional curve, we can calculate the binormal vector using \href{https://openstax.org/books/calculus-volume-3/pages/3-3-arc-length-and-curvature#fs-id1169738200809}{Equation 3.17}: \newline
+
+\[
+\begin{array}{cc} \mathbf{B}(t) & =\mathbf{T}(t)\, \times \, \mathbf{N}(t) \\ & =\begin{vmatrix} \mathbf{\text{i}} & \mathbf{\text{j}} & \mathbf{\text{k}} \\ \dfrac{3}{5\sqrt{t^{2}+1}} & +\dfrac{5t}{5\sqrt{t^{2}+1}} & -\dfrac{4}{5\sqrt{t^{2}+1}} \\ -\dfrac{3t}{5\sqrt{t^{2}+1}} & +\dfrac{5}{5\sqrt{t^{2}+1}} & \dfrac{4t}{5\sqrt{t^{2}+1}} \end{vmatrix} \\ & =\left( \left( +\dfrac{5t}{5\sqrt{t^{2}+1}} \right) \left( \dfrac{4t}{5\sqrt{t^{2}+1}} \right) -\left( -\dfrac{4}{5\sqrt{t^{2}+1}} \right) \left( +\dfrac{5}{5\sqrt{t^{2}+1}} \right) \right) \, \mathbf{i} \\ & \quad +\left( \left( \dfrac{3}{5\sqrt{t^{2}+1}} \right) \left( \dfrac{4t}{5\sqrt{t^{2}+1}} \right) -\left( -\dfrac{4}{5\sqrt{t^{2}+1}} \right) \left( -\dfrac{3t}{5\sqrt{t^{2}+1}} \right) \right) \, \mathbf{j} \\ & \quad +\left( \left( \dfrac{3}{5\sqrt{t^{2}+1}} \right) \left( +\dfrac{5}{5\sqrt{t^{2}+1}} \right) -\left( +\dfrac{5t}{5\sqrt{t^{2}+1}} \right) \left( -\dfrac{3t}{5\sqrt{t^{2}+1}} \right) \right) \, \mathbf{k} \\ & =\left( \dfrac{20t^{2}+20}{25(t^{2}+1)} \right) \, \mathbf{i}+\left( \dfrac{-15-15t^{2}}{25(t^{2}+1)} \right) \, \mathbf{k} \\ & =20\left( \dfrac{t^{2}+1}{25(t^{2}+1)} \right) \, \mathbf{i+}15\left( \dfrac{t^{2}+1}{25(t^{2}+1)} \right) \, \mathbf{k} \\ & =\dfrac{4}{5}\mathbf{i+}\dfrac{3}{5}\mathbf{k}. \end{array}
+\]
+\end{enumerate}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.12}
+\label{cp-3-12}
+Find the unit normal vector for the vector-valued function $\mathbf{\text{r}}(t)=(t^{2}-3t)\, \mathbf{\text{i}}+(4t+1)\, \mathbf{\text{j}}$ and evaluate it at $t=2.$
+\begin{solution}
+$\mathbf{\text{N}}(2)=\frac{\sqrt{2}}{2}(\mathbf{\text{i}}-\mathbf{\text{j}})$
+\end{solution}
+\end{exercise}
+
+For any smooth curve in three dimensions that is defined by a vector-valued function, we now have formulas for the unit tangent vector \textbf{T}, the unit normal vector \textbf{N}, and the binormal vector \textbf{B}. The unit normal vector and the binormal vector form a plane that is perpendicular to the curve at any point on the curve, called the \textbf{normal plane}. In addition, these three vectors form a frame of reference in three-dimensional space called the \textbf{Frenet frame of reference} (also called the \textbf{TNB} frame) (Figure \ref{fig-3-7}). Last, the plane determined by the vectors \textbf{T} and \textbf{N} forms the osculating plane of \emph{C} at any point \emph{P} on the curve.
+
+\rasterfigure{fig-3-7}{fig-3-7.jpg}{This figure depicts a Frenet frame of reference. At every point \emph{P} on a three-dimensional curve, the unit tangent, unit normal, and binormal vectors form a three-dimensional frame of reference.}{This figure is the graph of a curve increasing and decreasing. Along the curve at 4 different points are 3 vectors at each point. The first vector is labeled “T” and is tangent to the curve at the point. The second vector is labeled “N” and is normal to the curve at the point. The third vector is labeled “B” and is orthogonal to T and N.}
+
+Suppose we form a circle in the osculating plane of \emph{C} at point \emph{P} on the curve. Assume that the circle has the same curvature as the curve does at point \emph{P} and let the circle have radius \emph{r.} Then, the curvature of the circle is given by $1/r.$ We call \emph{r} the \textbf{radius of curvature} of the curve, and it is equal to the reciprocal of the curvature. If this circle lies on the concave side of the curve and is tangent to the curve at point \emph{P,} then this circle is called the \textbf{osculating circle} of \emph{C} at \emph{P}, as shown in the following figure.
+
+\rasterfigure{fig-3-8}{fig-3-8.jpg}{In this osculating circle, the circle is tangent to curve \emph{C} at point \emph{P} and shares the same curvature.}{This figure is the graph of a curve with a circle in the middle. The bottom of the circle is the same as part of the curve. Inside of the circle is a vector labeled “r”. It starts at point “P” on the circle and points towards the radius. There is also a line segment perpendicular to the radius and tangent to point P.}
+
+For more information on osculating circles, see this \href{http://www.openstax.org/l/20_OsculCircle1}{demonstration} on curvature and torsion, this \href{http://www.openstax.org/l/20_OsculCircle3}{article} on osculating circles, and this \href{http://www.openstax.org/l/20_OsculCircle2}{discussion} of Serret formulas.
+
+To find the equation of an osculating circle in two dimensions, we need find only the center and radius of the circle.
+
+\begin{example}[Finding the Equation of an Osculating Circle]
+\boxnumber{3.13}
+\label{ex-3-13}
+Find an equation of the osculating circle of the curve defined by the function $y=x^{3}-3x+1$ at $x=1.$
+\begin{solution}
+Figure \ref{fig-3-9} shows the graph of $y=x^{3}-3x+1.$
+
+\rasterfigure{fig-3-9}{fig-3-9.jpg}{We want to find the osculating circle of this graph at the point where $t=1.$}{This figure is the graph of a cubic function y = x\^{}3-3x+1. The curve increases, reaches a maximum at x=-1, decreases passing through the y-axis at 1, then reaching a minimum at x =1 before increasing again.}
+
+First, let’s calculate the curvature at $x=1:$
+
+\[
+\kappa =\dfrac{|f''(x)|}{{(1+{[f'(x)]}^{2})}^{3/2}}=\dfrac{|6x|}{{(1+{[3x^{2}-3]}^{2})}^{3/2}}.
+\]
+
+This gives $\kappa =6.$ Therefore, the radius of the osculating circle is given by $R=\frac{1}{\kappa}=\frac{1}{6}.$ Next, we then calculate the coordinates of the center of the circle. When $x=1,$ the slope of the tangent line is zero. Therefore, the center of the osculating circle is directly above the point on the graph with coordinates $(1,-1).$ The center is located at $\left( 1,-\frac{5}{6} \right) .$ The formula for a circle with radius \emph{r} and center $(h,k)$ is given by ${(x-h)}^{2}+{(y-k)}^{2}=r^{2}.$ Therefore, the equation of the osculating circle is ${(x-1)}^{2}+{\left( y+\frac{5}{6} \right) }^{2}=\frac{1}{36}.$ The graph and its osculating circle appears in the following graph.
+
+\rasterfigure{fig-3-10}{fig-3-10.jpg}{The osculating circle has radius $R=1/6.$}{This figure is the graph of a cubic function y = x\^{}3-3x+1. The curve increases, reaches a maximum at x=-1, decreases passing through the y-axis at 1, then reaching a minimum at x =1 before increasing again. There is a small circle inside of the bend of the cure at x = 1.}
+\end{solution}
+\end{example}
+
+\begin{exercise}
+\boxname{Checkpoint}
+\boxnumber{3.13}
+\label{cp-3-13}
+Find an equation of the osculating circle of the curve defined by the vector-valued function $y=2x^{2}-4x+5$ at $x=1.$
+\begin{solution}
+$\kappa =\frac{4}{{[1+{(4x-4)}^{2}]}^{3/2}}$
+
+At the point $x=1,$ the curvature is equal to 4. Therefore, the radius of the osculating circle is $\frac{1}{4}.$
+
+A graph of this function appears next:
+
+\rasterimage{image-3-3-6.jpg}{This figure is the graph of the function y = 2x\^{}2-4x+5. The curve is a parabola opening up with vertex at (1, 3).}
+
+The vertex of this parabola is located at the point $(1,3).$ Furthermore, the center of the osculating circle is directly above the vertex. Therefore, the coordinates of the center are $\left( 1,\frac{13}{4} \right) .$ The equation of the osculating circle is
+
+${(x-1)}^{2}+{\left( y-\frac{13}{4} \right) }^{2}=\frac{1}{16}.$
+\end{solution}
+\end{exercise}
