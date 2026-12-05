@@ -235,7 +235,7 @@ What the importer converts (fixes go in `scripts/openstax_import.py`, so every s
 
 ## Contents Section Toggles
 
-Click a section in the Contents to show or hide its subsections (Introduction first). Hover does not open a section. Duration is 0s when the reader prefers reduced motion.
+Click a section in the Contents to show or hide its subsections (Introduction first). Hover does not open a section. Duration is 0s when the reader prefers reduced motion. An Expand all / Collapse all control sits to the right of the Contents label; Collapse all leaves the current page's section open so that item stays visible.
 
 | Line | Setting | Current value | What it changes |
 |---:|---|---|---|
@@ -286,3 +286,17 @@ CSS custom properties cannot be used in `@media` queries, so the two breakpoint 
 | 170 | `--set-figure-wide-max` | `1000px` | Figures, tables, and display math may break out this far |
 | 171 | `--set-breakpoint-sidebar` | `1200px` | Pinned, collapsible Contents sidebar at this width and up |
 | 172 | `--set-breakpoint-shell` | `1600px` | Even side margins around the centered sidebar+content group become generous |
+
+
+## Reader Text Size
+
+An **Aa** button in the header (just before the previous/next arrows) opens a compact popover with A−, A+, and Reset. There are five steps (90%, 100%, 112%, 125%, 140%). The choice is remembered in `localStorage` (`tb-reader-scale`) and applied in `<head>` before first paint, so the page does not flash. Only the reading column scales (`--reader-scale` on `<html>`, `font-size` and `--measure` on `.main-col`), so lines stay about 75ch, capped by the available width. The header and Contents sidebar stay the same size. Interactive figures keep their usual size so they still fit; their captions follow the reader size. Escape closes the popover. There are no keyboard shortcuts (they would clash with browser zoom).
+
+| Line | Setting | Current value | What it changes |
+|---:|---|---|---|
+| 176 | `--set-reader-scale-default` | `1` | Starting size (100%) |
+| 177 | `--set-reader-scale-1` | `0.9` | Step 1: 90% |
+| 178 | `--set-reader-scale-2` | `1` | Step 2: 100% |
+| 179 | `--set-reader-scale-3` | `1.12` | Step 3: 112% |
+| 180 | `--set-reader-scale-4` | `1.25` | Step 4: 125% |
+| 181 | `--set-reader-scale-5` | `1.4` | Step 5: 140% |

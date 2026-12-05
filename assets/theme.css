@@ -137,6 +137,7 @@
   /* ===== Type scale (18 px body ≈ 14 pt) ===== */
   --font-size-root: var(--set-font-size-base);
   --font-size-root-wide: var(--set-font-size-base-wide);
+  --reader-scale: var(--set-reader-scale-default);
   --font-size-section: var(--set-font-size-h1);
   --font-size-subsection: var(--set-font-size-h2);
   --font-size-body: 1rem;
@@ -207,6 +208,7 @@
   --shadow-drawer: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 16px 40px rgba(0, 0, 0, 0.18);
   --z-skip: 1000;
   --z-header: 40;
+  --z-popover: 45;
   --z-backdrop: 50;
   --z-drawer: 60;
   --drawer-width: min(22rem, 92vw);
@@ -673,4 +675,25 @@
     --toc-section-toggle-duration: 0s;
     --toc-chevron-duration: 0s;
   }
+}
+
+/* Reading-column typography follows --reader-scale (set on <html>).
+   Font sizes are restated in em so they grow with .main-col's font-size.
+   The header and Contents sidebar keep using rem and stay the same size. */
+.main-col {
+  --measure: calc(var(--set-content-width) * var(--reader-scale));
+  --font-size-body: 1em;
+  --font-size-section: calc(var(--set-font-size-h1) / 1rem * 1em);
+  --font-size-subsection: calc(var(--set-font-size-h2) / 1rem * 1em);
+  --font-size-subhead: 1em;
+  --font-size-callout: 0.93em;
+  --font-size-figure: 0.86em;
+  --font-size-control: 0.79em;
+  --font-size-small: 0.79em;
+  --font-size-kicker: 0.72em;
+  --card-body-size: calc(var(--set-font-size-box-text) / 1rem * 1em);
+  --card-label-size: var(--font-size-small);
+  --label-size: var(--font-size-body);
+  --fig-caption-size: var(--font-size-figure);
+  --breadcrumb-size: 0.8em;
 }

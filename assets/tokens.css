@@ -170,6 +170,16 @@
   --set-figure-wide-max:                   1000px;  /* Figures, tables, and display math may break out this far */
   --set-breakpoint-sidebar:                1200px;  /* Pinned, collapsible Contents sidebar at this width and up */
   --set-breakpoint-shell:                  1600px;  /* Even side margins around the centered sidebar+content group become generous */
+
+  /* ===== READER TEXT SIZE (Aa control in the header) =====
+     Steps are also read by textbook.js from these tokens. Default is 100%. */
+  --set-reader-scale-default:              1;     /* Starting size (100%) */
+  --set-reader-scale-1:                    0.9;   /* Step 1: 90% */
+  --set-reader-scale-2:                    1;     /* Step 2: 100% */
+  --set-reader-scale-3:                    1.12;  /* Step 3: 112% */
+  --set-reader-scale-4:                    1.25;  /* Step 4: 125% */
+  --set-reader-scale-5:                    1.4;   /* Step 5: 140% */
 }
+
 
 

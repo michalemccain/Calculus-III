@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script>
     /* Runs before first paint: marks the page as scripted and restores the
-       remembered sidebar state so the sidebar never flashes open. */
+       remembered sidebar state and reader text size so neither flashes. */
     (function (d) {
       d.classList.add("js");
       try { if (localStorage.getItem("tb-toc-collapsed") === "1") d.classList.add("toc-collapsed"); } catch (e) {}
+      try {
+        var s = parseFloat(localStorage.getItem("tb-reader-scale"));
+        if (s >= 0.8 && s <= 1.6) d.style.setProperty("--reader-scale", String(s));
+      } catch (e) {}
     })(document.documentElement);
   </script>
   <title>{% if not_found %}Page not found — {{ book.title }}{% elif is_glossary|default(false) %}Glossary — {{ book.title }}{% elif page %}{{ page.label }} — {{ book.title }}{% else %}{{ book.title }} · {{ book.subtitle }}{% endif %}</title>
@@ -46,6 +50,19 @@
       </div>
       <div class="site-header__end">
       <p class="site-byline">{{ book.author }}, {{ book.institution }}</p>
+      <div class="text-size" data-text-size>
+        <button type="button" class="text-size__toggle" data-text-size-toggle aria-expanded="false" aria-controls="text-size-popover" aria-haspopup="dialog" aria-label="Text size">
+          <span class="text-size__aa" aria-hidden="true">Aa</span>
+        </button>
+        <div class="text-size__popover" id="text-size-popover" hidden data-text-size-popover role="dialog" aria-label="Text size">
+          <div class="text-size__row">
+            <button type="button" class="text-size__btn" data-text-size-dec aria-label="Decrease text size">A−</button>
+            <span class="text-size__value" data-text-size-value>100%</span>
+            <button type="button" class="text-size__btn" data-text-size-inc aria-label="Increase text size">A+</button>
+          </div>
+          <button type="button" class="text-size__reset" data-text-size-reset>Reset</button>
+        </div>
+      </div>
       {% if page %}
       <nav class="toolbar-nav" aria-label="Previous and next subsection">
         {% if page.prev %}
@@ -70,9 +87,14 @@
     <aside id="toc" class="toc toc--b" aria-label="Table of contents">
       <div class="toc__head">
         <h2 class="toc__heading">Contents</h2>
-        <button type="button" class="toc-close" data-toc-close>
-          Close contents
-        </button>
+        <div class="toc__head-actions">
+          <button type="button" class="toc__expand-all" data-toc-expand-all>
+            Expand all
+          </button>
+          <button type="button" class="toc-close" data-toc-close>
+            Close contents
+          </button>
+        </div>
       </div>
       <nav class="toc__nav">
         <ol class="toc__chapters">

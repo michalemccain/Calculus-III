@@ -217,6 +217,102 @@ video {
   display: none;
 }
 
+
+/* ----- Reader text size (Aa) ----- */
+
+.text-size {
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.text-size__toggle,
+.text-size__btn,
+.text-size__reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--border-width) solid var(--toolbar-btn-border);
+  border-radius: var(--radius-button);
+  background: var(--toolbar-btn-bg);
+  color: var(--color-ink);
+  font-family: var(--font-ui);
+  cursor: pointer;
+}
+
+.text-size__toggle {
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+  padding: 0 var(--space-2);
+}
+
+.text-size__aa {
+  font-weight: var(--font-weight-bold);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.text-size__popover {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  right: 0;
+  z-index: var(--z-popover);
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  min-width: 11rem;
+  padding: var(--space-3);
+  background: var(--color-header-bg);
+  color: var(--color-header-fg);
+  border: var(--border-width) solid var(--toolbar-btn-border);
+  border-radius: var(--radius-button);
+  box-shadow: var(--term-popup-shadow);
+}
+
+.text-size__popover[hidden] {
+  display: none;
+}
+
+.text-size__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.text-size__btn {
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+  padding: 0;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+.text-size__btn.is-disabled,
+.text-size__reset.is-disabled {
+  opacity: var(--ctrl-disabled-opacity);
+  cursor: default;
+}
+
+.text-size__value {
+  flex: 1 1 auto;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: var(--font-size-small);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--font-weight-bold);
+}
+
+.text-size__reset {
+  min-height: var(--min-target);
+  width: 100%;
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-small);
+}
+
+/* Keep the Aa label unscaled; the header does not follow --reader-scale. */
+
 /* ----- Layout ----- */
 
 .layout {
@@ -233,6 +329,19 @@ video {
   min-width: 0;
   max-width: var(--measure);
   padding-top: var(--space-5);
+  /* Reader text size: rem typography is remapped to em in theme.css, and
+     --measure grows with --reader-scale so lines stay about 75ch. */
+  font-size: calc(1rem * var(--reader-scale));
+}
+
+/* Interactive figures keep the unscaled root size so their controls still fit.
+   Captions follow the reader size. */
+.main-col .tb-figure--interactive {
+  font-size: 1rem;
+}
+
+.main-col .tb-figure--interactive > figcaption {
+  font-size: calc(0.86rem * var(--reader-scale));
 }
 
 /* ----- Sidebar TOC ----- */
@@ -263,6 +372,30 @@ video {
   letter-spacing: var(--toc-heading-tracking);
   text-transform: uppercase;
   color: var(--color-toc-kicker);
+}
+
+.toc__head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.toc__expand-all {
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  min-height: var(--min-target);
+  border: 0;
+  background: transparent;
+  color: var(--color-toc-kicker);
+  font-family: var(--font-ui);
+  font-size: var(--font-size-kicker);
+  font-weight: var(--toc-row-weight);
+  letter-spacing: var(--letter-spacing-kicker);
+  line-height: var(--line-height-ui);
+  cursor: pointer;
+  white-space: nowrap;
 }
 
 .toc-close {
@@ -1867,8 +2000,15 @@ a.pager__link:active {
 
   .toc-toggle:hover,
   .toolbar-nav__btn:hover,
+  .text-size__toggle:hover,
+  .text-size__btn:hover:not(.is-disabled),
+  .text-size__reset:hover:not(.is-disabled),
   .ctrl-reset:hover {
     background: var(--color-badge);
+  }
+
+  .toc__expand-all:hover {
+    color: var(--color-ink);
   }
 
   .toc__section > a:hover,

@@ -185,12 +185,76 @@
       if (btn) {
         btn.addEventListener("click", function () {
           setSectionOpen(section, !section.classList.contains("is-open"), true);
+          syncExpandAllButton();
         });
       }
     });
   }
 
+  function tocSections() {
+    return $$("#toc .toc__section[data-toc-section]");
+  }
+
+  function allTocSectionsOpen() {
+    const sections = tocSections();
+    return sections.length > 0 && sections.every(function (section) {
+      return section.classList.contains("is-open");
+    });
+  }
+
+  function syncExpandAllButton() {
+    const btn = $("[data-toc-expand-all]");
+    if (!btn) return;
+    const collapse = allTocSectionsOpen();
+    const label = collapse ? "Collapse all" : "Expand all";
+    btn.textContent = label;
+    btn.setAttribute("aria-label", collapse ? "Collapse all sections" : "Expand all sections");
+  }
+
+  /* Expand or collapse every section at once. Collapse all leaves the
+     current page's section open so the current item stays visible.
+     After the change, the sidebar scroll is adjusted so that item stays
+     in the same place in the viewport (the main page is not scrolled). */
+  function expandOrCollapseAll() {
+    const sections = tocSections();
+    if (!sections.length) return;
+    const collapse = allTocSectionsOpen();
+    const toc = document.getElementById("toc");
+    const current = toc && (
+      toc.querySelector("[aria-current='page']") ||
+      toc.querySelector("li.is-current") ||
+      toc.querySelector("li.is-current-section")
+    );
+    const anchor = (current && current.closest("li.toc__section[data-toc-section]")) || current;
+    const before = (anchor && toc)
+      ? anchor.getBoundingClientRect().top - toc.getBoundingClientRect().top
+      : 0;
+
+    sections.forEach(function (section) {
+      if (collapse && section.classList.contains("is-current-section")) {
+        setSectionOpen(section, true, false);
+        return;
+      }
+      setSectionOpen(section, !collapse, false);
+    });
+    saveOpenSections();
+    syncExpandAllButton();
+
+    if (toc && anchor) {
+      const after = anchor.getBoundingClientRect().top - toc.getBoundingClientRect().top;
+      toc.scrollTop += after - before;
+    }
+  }
+
   initSectionToggles();
+  syncExpandAllButton();
+
+  const expandAllBtn = $("[data-toc-expand-all]");
+  if (expandAllBtn) {
+    expandAllBtn.addEventListener("click", function () {
+      expandOrCollapseAll();
+    });
+  }
 
   /* Re-apply the sidebar scroll after section open state is final, in case
      heights changed slightly after the early inline restore. */
@@ -212,6 +276,7 @@
       const open = isCurrent || !!(stored && stored.has(sectionId(section)));
       setSectionOpen(section, open, false);
     });
+    syncExpandAllButton();
   });
 
   /* ---------- Example and Exercise boxes: Show / Hide the solution ----------
@@ -325,8 +390,164 @@
     });
   });
 
+  /* ---------- Reader text size (Aa) ----------
+   * Steps and the default come from tokens.css (--set-reader-scale-*).
+   * The value is stored in localStorage and applied in <head> before paint.
+   * No keyboard shortcuts: they would clash with browser zoom.
+   */
+  const TEXT_SIZE_KEY = "tb-reader-scale";
+  const textSizeRoot = $("[data-text-size]");
+  const textSizeToggle = $("[data-text-size-toggle]");
+  const textSizePopover = $("[data-text-size-popover]");
+  const textSizeValue = $("[data-text-size-value]");
+  const textSizeDec = $("[data-text-size-dec]");
+  const textSizeInc = $("[data-text-size-inc]");
+  const textSizeReset = $("[data-text-size-reset]");
+
+  function readerSteps() {
+    const cs = getComputedStyle(document.documentElement);
+    const steps = [];
+    for (let i = 1; i <= 9; i++) {
+      const raw = cs.getPropertyValue("--set-reader-scale-" + i).trim();
+      if (!raw) break;
+      const n = parseFloat(raw);
+      if (!isFinite(n) || n <= 0) break;
+      steps.push(n);
+    }
+    return steps.length ? steps : [0.9, 1, 1.12, 1.25, 1.4];
+  }
+
+  function readerDefault() {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue("--set-reader-scale-default").trim();
+    const n = parseFloat(raw);
+    return isFinite(n) && n > 0 ? n : 1;
+  }
+
+  function nearestReaderStep(value, steps) {
+    let best = steps[0];
+    let dist = Math.abs(value - best);
+    for (let i = 1; i < steps.length; i++) {
+      const d = Math.abs(value - steps[i]);
+      if (d < dist) {
+        best = steps[i];
+        dist = d;
+      }
+    }
+    return best;
+  }
+
+  function currentReaderScale(steps) {
+    const raw = getComputedStyle(document.documentElement).getPropertyValue("--reader-scale").trim();
+    const n = parseFloat(raw);
+    if (isFinite(n) && n > 0) return nearestReaderStep(n, steps);
+    return readerDefault();
+  }
+
+  function formatReaderScale(scale) {
+    return Math.round(scale * 100) + "%";
+  }
+
+  function storeReaderScale(scale) {
+    try {
+      window.localStorage.setItem(TEXT_SIZE_KEY, String(scale));
+    } catch (e) {
+      /* Private mode or storage blocked: the choice just lasts for this page. */
+    }
+  }
+
+  function applyReaderScale(scale, persist) {
+    const steps = readerSteps();
+    scale = nearestReaderStep(scale, steps);
+    document.documentElement.style.setProperty("--reader-scale", String(scale));
+    if (persist) storeReaderScale(scale);
+    const def = readerDefault();
+    const idx = steps.indexOf(scale);
+    if (textSizeValue) textSizeValue.textContent = formatReaderScale(scale);
+    if (textSizeDec) {
+      textSizeDec.classList.toggle("is-disabled", idx <= 0);
+      textSizeDec.disabled = idx <= 0;
+    }
+    if (textSizeInc) {
+      textSizeInc.classList.toggle("is-disabled", idx < 0 || idx >= steps.length - 1);
+      textSizeInc.disabled = idx < 0 || idx >= steps.length - 1;
+    }
+    if (textSizeReset) {
+      const atDefault = Math.abs(scale - def) < 0.001;
+      textSizeReset.classList.toggle("is-disabled", atDefault);
+      textSizeReset.disabled = atDefault;
+    }
+    if (textSizeToggle) {
+      textSizeToggle.setAttribute("aria-label", "Text size, currently " + formatReaderScale(scale));
+    }
+  }
+
+  function textSizeIsOpen() {
+    return textSizePopover && !textSizePopover.hidden;
+  }
+
+  function setTextSizeOpen(open) {
+    if (!textSizePopover || !textSizeToggle) return;
+    textSizePopover.hidden = !open;
+    textSizeToggle.setAttribute("aria-expanded", String(open));
+    if (open) {
+      const focusable = textSizePopover.querySelector("button:not([disabled])");
+      if (focusable) focusable.focus();
+    } else {
+      textSizeToggle.focus();
+    }
+  }
+
+  if (textSizeRoot) {
+    applyReaderScale(currentReaderScale(readerSteps()), false);
+
+    if (textSizeToggle) {
+      textSizeToggle.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setTextSizeOpen(!textSizeIsOpen());
+      });
+    }
+    if (textSizeDec) {
+      textSizeDec.addEventListener("click", function () {
+        const steps = readerSteps();
+        const idx = steps.indexOf(currentReaderScale(steps));
+        if (idx > 0) applyReaderScale(steps[idx - 1], true);
+      });
+    }
+    if (textSizeInc) {
+      textSizeInc.addEventListener("click", function () {
+        const steps = readerSteps();
+        const idx = steps.indexOf(currentReaderScale(steps));
+        if (idx >= 0 && idx < steps.length - 1) applyReaderScale(steps[idx + 1], true);
+      });
+    }
+    if (textSizeReset) {
+      textSizeReset.addEventListener("click", function () {
+        applyReaderScale(readerDefault(), true);
+      });
+    }
+
+    document.addEventListener("click", function (event) {
+      if (textSizeIsOpen() && !textSizeRoot.contains(event.target)) {
+        setTextSizeOpen(false);
+      }
+    });
+
+    window.addEventListener("storage", function (event) {
+      if (event.key === TEXT_SIZE_KEY) {
+        const steps = readerSteps();
+        const n = parseFloat(event.newValue);
+        applyReaderScale(isFinite(n) && n > 0 ? n : readerDefault(), false);
+      }
+    });
+  }
+
   document.addEventListener("keydown", function (event) {
     if (event.key !== "Escape") return;
+    if (textSizeIsOpen()) {
+      event.preventDefault();
+      setTextSizeOpen(false);
+      return;
+    }
     if (tocIsOpen()) {
       event.preventDefault();
       setTocOpen(false);
