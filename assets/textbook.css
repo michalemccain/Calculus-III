@@ -2052,3 +2052,7 @@ a.tb-ref {
 .table-wrap tbody tr:nth-child(even) {
   background: var(--color-table-stripe);
 }
+
+/* Chapter names in the Contents are labels, not links. */
+.toc__chapter-label { display: block; cursor: default; }
+.toc__chapter-label:hover .toc__name { text-decoration: none; }

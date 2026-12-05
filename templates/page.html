@@ -74,17 +74,10 @@
         <ol class="toc__chapters">
           {% for chapter in toc %}
           <li class="toc__chapter{% if page and page.chapter == chapter.number %} is-current-chapter{% endif %}">
-            {% if chapter.href %}
-            <a class="toc__chapter-link" href="{{ rel(chapter.href) }}">
-              <span class="toc__kicker">Chapter {{ chapter.number }}</span>
-              <span class="toc__name">{{ chapter.title }}</span>
-            </a>
-            {% else %}
-            <span class="toc__chapter-link toc__coming-soon">
+            <span class="toc__chapter-link toc__chapter-label{% if not chapter.href %} toc__coming-soon{% endif %}">
               <span class="toc__kicker">Chapter {{ chapter.number }}</span>
               <span class="toc__name">{{ chapter.title }}</span>
             </span>
-            {% endif %}
             <ol class="toc__sections">
               {% for section in chapter.sections %}
               {% set section_current = page and page.chapter == chapter.number and page.section == section.number %}
@@ -157,7 +150,7 @@
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li><a href="{{ rel('index.html') }}">{{ book.title }}</a></li>
-          <li><a href="{{ rel(page.chapter_href) }}">Chapter {{ page.chapter }} · {{ page.chapter_title }}</a></li>
+          <li><span>Chapter {{ page.chapter }} · {{ page.chapter_title }}</span></li>
           <li><a href="{{ rel(page.section_href) }}">{{ page.section_label }} {{ page.section_title }}</a></li>
           <li aria-current="page">{{ page.number_label }} {{ page.subsection_title }}</li>
         </ol>
