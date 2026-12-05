@@ -18,9 +18,10 @@
 
   /* ---------- Table of contents ----------
    * One toggle button (data-toc-toggle) serves both layouts:
-   *  - 1100px and wider: the sidebar is persistent; the button collapses it
-   *    (slides it left) and restores it. The choice is remembered in
-   *    localStorage; a tiny script in <head> re-applies it before first paint.
+   *  - 1200px and wider: the sidebar is persistent and pinned; the Contents
+   *    button collapses it (slides it left) and restores it. Default is open.
+   *    The choice is remembered in localStorage; a tiny script in <head>
+   *    re-applies it before first paint so there is no flash.
    *  - Narrower: the sidebar is an off-canvas drawer; the button opens it.
    *    The drawer always starts closed on a new page and is not remembered.
    */
@@ -31,7 +32,7 @@
   const tocToggle = $("[data-toc-toggle]");
   const tocClose = $("[data-toc-close]");
   const tocBackdrop = $("[data-toc-backdrop]");
-  const desktopQuery = window.matchMedia("(min-width: 1100px)");
+  const desktopQuery = window.matchMedia("(min-width: 1200px)");
 
   function isDesktop() {
     return desktopQuery.matches;

@@ -136,6 +136,7 @@
 
   /* ===== Type scale (18 px body ≈ 14 pt) ===== */
   --font-size-root: var(--set-font-size-base);
+  --font-size-root-wide: var(--set-font-size-base-wide);
   --font-size-section: var(--set-font-size-h1);
   --font-size-subsection: var(--set-font-size-h2);
   --font-size-body: 1rem;
@@ -172,18 +173,19 @@
   --space-8: var(--set-space-8);
   --space-paragraph: 0.5rem;
   --measure: var(--set-content-width);
-  --figure-wide-max: 62rem;
+  --figure-wide-max: var(--set-figure-wide-max);
   --content-padding-start: 2.5rem;
   --content-padding-end: 1.5rem;
   --sidebar-width: var(--set-nav-width);
   --sidebar-width-mid: var(--set-nav-width-mid);
-  --layout-max: calc(var(--sidebar-width) + var(--measure) + 6rem);
+  --layout-max: calc(var(--sidebar-width) + var(--figure-wide-max) + var(--layout-gap) + 2 * var(--layout-pad-x));
   --layout-gap: 2rem;
   --layout-gap-mid: 1.25rem;
   --layout-pad-x: 1rem;
   --layout-pad-x-mid: 0.85rem;
   --layout-pad-bottom: 3rem;
-  --breakpoint-sidebar: 1100px;
+  --breakpoint-sidebar: var(--set-breakpoint-sidebar);
+  --breakpoint-shell: var(--set-breakpoint-shell);
   --min-target: 44px;
   --header-height: var(--set-header-height);
   --header-height-short: 3.25rem;
@@ -211,7 +213,7 @@
   --drawer-hidden-transform: translateX(-105%);
   --drawer-visible-transform: none;
 
-  /* ===== Collapsible sidebar (persistent sidebar at 1100px and wider;
+  /* ===== Collapsible sidebar (persistent sidebar at 1200px and wider;
      the phone drawer reuses the same duration and easing) ===== */
   --sidebar-toggle-size: var(--min-target);
   --sidebar-transition-duration: 0.2s;

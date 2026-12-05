@@ -57,7 +57,7 @@ Example: to make Example boxes pale green, change line 50
 | 37 | `--set-color-nav-current` | `#ededed` | Highlight behind the current page in Contents |
 | 38 | `--set-nav-width` | `18rem` | Contents sidebar width |
 | 39 | `--set-nav-width-mid` | `18rem` | Sidebar width on mid-size screens |
-| 40 | `--set-content-width` | `42rem` | Max width of the reading column |
+| 40 | `--set-content-width` | `38.5rem` | Max width of the reading column (about 75ch of the body font; rem so headings match) |
 | 41 | `--set-header-height` | `3.6rem` | Top bar height |
 
 ## Definition Box (Light Brown, Always Open)
@@ -268,3 +268,21 @@ Bold is used only for chapter titles. The current page uses accent-colored text 
 | 161 | `--set-toc-current-accent` | `#005773` | Current page text, and the bar on the tree guide |
 | 162 | `--set-toc-current-accent-width` | `2px` | Accent bar thickness, matches the guide |
 | 163 | `--set-toc-guide-color` | `#c4c4c4` | File-tree guide line (variant B) |
+
+
+## Page Layout (desktop first)
+
+The reading column, sidebar, and page shell share these widths. At **1200px and up** the Contents is a pinned, collapsible left sidebar (sticky, its own scroll, remembered open/closed in `localStorage`, default open). The Contents button in the header stays visible and toggles it; `prefers-reduced-motion` turns the slide off. Below 1200px the Contents is the existing off-canvas drawer.
+
+The header bar is full width. Its inner row, the sidebar+content row, and the footer all use the same max width (`--layout-max` in `theme.css`, built from the sidebar, the figure cap, and padding), so the book title sits over the sidebar and the previous/next arrows sit on the right edge of that shell. On viewports **1600px and wider**, that shell is narrower than the window and is centered with even side margins (no left bias). When the sidebar is closed, the reading column re-centers in the shell.
+
+Body type uses `--set-font-size-base` (18px) and, from 1200px up, a `clamp()` that can rise to `--set-font-size-base-wide`. Figures, interactive figures, tables, and display equations may break out of the reading column, up to `--set-figure-wide-max`, and stay centered in the main column (never under the sidebar).
+
+CSS custom properties cannot be used in `@media` queries, so the two breakpoint pixel values are also written as literals in `assets/textbook.css` and `assets/textbook.js`. Keep those in sync if you change a breakpoint here. There is no “On this page” outline on the right; skip it unless one is added later.
+
+| Line | Setting | Current value | What it changes |
+|---:|---|---|---|
+| 169 | `--set-font-size-base-wide` | `19.5px` | Large-screen cap for the html font-size clamp() |
+| 170 | `--set-figure-wide-max` | `1000px` | Figures, tables, and display math may break out this far |
+| 171 | `--set-breakpoint-sidebar` | `1200px` | Pinned, collapsible Contents sidebar at this width and up |
+| 172 | `--set-breakpoint-shell` | `1600px` | Even side margins around the centered sidebar+content group become generous |

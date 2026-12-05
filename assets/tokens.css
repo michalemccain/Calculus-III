@@ -37,7 +37,7 @@
   --set-color-nav-current:                 #ededed;  /* Highlight behind the current page in Contents */
   --set-nav-width:                         18rem;  /* Contents sidebar width */
   --set-nav-width-mid:                     18rem;  /* Sidebar width on mid-size screens */
-  --set-content-width:                     42rem;  /* Max width of the reading column */
+  --set-content-width:                     38.5rem;  /* Reading column; about 75ch of the body font (use rem so headings share the same width) */
   --set-header-height:                     3.6rem;  /* Top bar height */
 
   /* ===== DEFINITION BOX (light brown, always open) ===== */
@@ -161,5 +161,15 @@
   --set-toc-current-accent:                #005773;  /* Current page text, and the bar on the tree guide */
   --set-toc-current-accent-width:          2px;  /* Accent bar thickness, matches the guide */
   --set-toc-guide-color:                   #c4c4c4;  /* File-tree guide line (variant B) */
+
+  /* ===== PAGE LAYOUT (desktop-first widths and breakpoints) =====
+     Custom properties cannot be used in @media queries, so the px
+     breakpoints below are also written as literals in textbook.css
+     and textbook.js. Keep those in sync when you change a value. */
+  --set-font-size-base-wide:               19.5px;  /* Large-screen cap for the html font-size clamp() */
+  --set-figure-wide-max:                   1000px;  /* Figures, tables, and display math may break out this far */
+  --set-breakpoint-sidebar:                1200px;  /* Pinned, collapsible Contents sidebar at this width and up */
+  --set-breakpoint-shell:                  1600px;  /* Even side margins around the centered sidebar+content group become generous */
 }
+
 

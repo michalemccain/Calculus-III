@@ -34,14 +34,17 @@
 
   <header class="site-header">
     <div class="site-header__inner">
-      <button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc" aria-label="Show navigation">
-        <span class="toc-toggle__icon" aria-hidden="true"></span>
-        Contents
-      </button>
-      <a class="site-title" href="{{ rel('index.html') }}">
-        <span class="site-title__book">{{ book.title }}</span>
-        <span class="site-title__sub">{{ book.subtitle }}</span>
-      </a>
+      <div class="site-header__start">
+        <button type="button" class="toc-toggle" data-toc-toggle aria-expanded="false" aria-controls="toc" aria-label="Show navigation">
+          <span class="toc-toggle__icon" aria-hidden="true"></span>
+          Contents
+        </button>
+        <a class="site-title" href="{{ rel('index.html') }}">
+          <span class="site-title__book">{{ book.title }}</span>
+          <span class="site-title__sub">{{ book.subtitle }}</span>
+        </a>
+      </div>
+      <div class="site-header__end">
       <p class="site-byline">{{ book.author }}, {{ book.institution }}</p>
       {% if page %}
       <nav class="toolbar-nav" aria-label="Previous and next subsection">
@@ -57,6 +60,7 @@
         {% endif %}
       </nav>
       {% endif %}
+      </div>
     </div>
   </header>
 

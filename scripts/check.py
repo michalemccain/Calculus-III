@@ -503,7 +503,7 @@ def check_sidebar_toggle(browser, base: str, rel: str, other_rel: str, name: str
     """Collapsible sidebar: toggle, aria, keyboard, persistence across pages, reduced motion."""
     problems: list[str] = []
     prefix = f"{rel} @ {name}"
-    desktop = size["width"] >= 1100
+    desktop = size["width"] >= 1200
     page = open_page(browser, size)
     btn = page.locator("[data-toc-toggle]")
 

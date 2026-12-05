@@ -13,6 +13,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Slightly larger type on wide screens. The 1200px floor matches
+   --set-breakpoint-sidebar (custom properties cannot be used in @media). */
+@media (min-width: 1200px) {
+  html {
+    font-size: clamp(var(--font-size-root), 0.45vw + 12.6px, var(--font-size-root-wide));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -95,7 +103,23 @@ video {
   min-height: var(--header-height);
   padding: var(--header-pad-y) var(--header-pad-x);
   max-width: var(--layout-max);
+  width: 100%;
   margin: 0 auto;
+}
+
+.site-header__start {
+  display: flex;
+  align-items: center;
+  gap: var(--header-gap);
+  min-width: 0;
+}
+
+.site-header__end {
+  display: flex;
+  align-items: center;
+  gap: var(--header-gap);
+  margin-left: auto;
+  flex: 0 0 auto;
 }
 
 .site-title {
@@ -127,7 +151,7 @@ video {
 }
 
 .site-byline {
-  margin: 0 0 0 auto;
+  margin: 0;
   font-family: var(--font-ui);
   font-size: var(--font-size-toolbar-sub);
   font-weight: var(--font-weight-bold);
@@ -139,7 +163,6 @@ video {
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  margin-left: var(--space-2);
 }
 
 .toolbar-nav__btn {
@@ -552,8 +575,8 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
   list-style-type: disc;
 }
 
-/* Drawer mode (phones and portrait iPads, including 13-inch at 1032px) */
-@media (max-width: 1099px) {
+/* Drawer mode (phones, tablets, and narrow laptops below --set-breakpoint-sidebar) */
+@media (max-width: 1199px) {
   .site-byline {
     display: none;
   }
@@ -610,24 +633,67 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
   }
 }
 
-/* Persistent sidebar from 1100px */
-@media (min-width: 1100px) {
-  /* Room for a wide interactive figure beside the sidebar, capped by
-     --figure-wide-max and by the leftover viewport (never under the TOC). */
+/* Persistent, collapsible sidebar from 1200px (--set-breakpoint-sidebar).
+   The header, layout, and footer share --layout-max so the brand sits over
+   the sidebar column and the pager sits on the right edge of the same shell.
+   On very wide screens (≥ --set-breakpoint-shell, 1600px) that shell is
+   narrower than the viewport and sits in even side margins. */
+@media (min-width: 1200px) {
+  .site-header__inner {
+    padding-left: var(--layout-pad-x);
+    padding-right: var(--layout-pad-x);
+  }
+
+  /* Brand cluster occupies the sidebar column; pager stays at the right edge. */
+  .site-header__start {
+    flex: 0 1 var(--sidebar-width);
+    width: var(--sidebar-width);
+  }
+
+  html.toc-collapsed .site-header__start {
+    flex: 0 1 auto;
+    width: auto;
+  }
+
   .layout {
-    max-width: min(
-      100%,
-      calc(
-        var(--sidebar-width) + var(--figure-wide-max) + var(--layout-gap) +
-          2 * var(--layout-pad-x)
-      )
-    );
+    max-width: min(100%, var(--layout-max));
+    padding-top: var(--space-2);
+  }
+
+  .site-footer__inner {
+    max-width: min(100%, var(--layout-max));
+    padding-left: var(--layout-pad-x);
+    padding-right: var(--layout-pad-x);
   }
 
   .main-col {
     max-width: min(var(--figure-wide-max), 100%);
     container-type: inline-size;
     container-name: main;
+  }
+
+  /* Reading column is centered in the space to the right of the sidebar.
+     Figures, tables, and display equations may break out wider, also centered. */
+  .main-col > .breadcrumb,
+  .main-col > .pager,
+  .article > *:not(.tb-figure):not(.table-wrap):not(.katex-display):not(:has(> .katex-display)) {
+    max-width: var(--measure);
+    margin-inline: auto;
+  }
+
+  .article > .tb-figure,
+  .article > .table-wrap,
+  .article > .katex-display,
+  .article > p:has(> .katex-display) {
+    width: min(var(--figure-wide-max), 100%);
+    max-width: min(var(--figure-wide-max), 100cqi);
+    margin-inline: auto;
+    box-sizing: border-box;
+  }
+
+  .article > .tb-figure:not(.tb-figure--interactive) {
+    width: fit-content;
+    max-width: min(var(--figure-wide-max), 100%);
   }
 
   .toc-close,
@@ -655,8 +721,8 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
   }
 
   /* Collapsed: the sidebar slides out to the left and leaves the row, so the
-     content column grows to its usual maximum and is centered when there is
-     room to spare. Hidden once the slide ends so keyboard focus skips it. */
+     reading column re-centers in the full shell. Hidden once the slide ends
+     so keyboard focus skips it. prefers-reduced-motion sets the duration to 0s. */
   html.toc-collapsed .toc {
     margin-left: var(--sidebar-collapsed-offset);
     opacity: var(--sidebar-collapsed-opacity);
@@ -670,17 +736,19 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
   html.toc-collapsed .main-col {
     margin-inline: auto;
   }
-
-  .layout {
-    padding-top: var(--space-2);
-  }
 }
 
-@media (min-width: 1100px) and (max-width: 1359px) {
+@media (min-width: 1200px) and (max-width: 1599px) {
+  .site-header__inner,
   .layout {
     gap: var(--layout-gap-mid);
     padding-left: var(--layout-pad-x-mid);
     padding-right: var(--layout-pad-x-mid);
+  }
+
+  .layout,
+  .site-header__inner,
+  .site-footer__inner {
     max-width: min(
       100%,
       calc(
@@ -688,6 +756,13 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
           2 * var(--layout-pad-x-mid)
       )
     );
+    padding-left: var(--layout-pad-x-mid);
+    padding-right: var(--layout-pad-x-mid);
+  }
+
+  .site-header__start {
+    flex-basis: var(--sidebar-width-mid);
+    width: var(--sidebar-width-mid);
   }
 
   .toc {
@@ -700,7 +775,7 @@ html.js .toc__section:not(.is-open) .toc__subsections-wrap {
   }
 }
 
-@media (min-width: 1100px) and (max-height: 900px) {
+@media (min-width: 1200px) and (max-height: 900px) {
   :root {
     --header-height: var(--header-height-short);
   }
@@ -1374,8 +1449,8 @@ details.note[open] > .note__body {
   fill: var(--fig-curve-1);
 }
 
-/* Stack controls above the plot on phones and portrait iPads. */
-@media (max-width: 1099px) {
+/* Stack controls above the plot below the pinned-sidebar breakpoint. */
+@media (max-width: 1199px) {
   .interactive-figure__frame {
     flex-direction: column;
   }
@@ -1924,30 +1999,10 @@ details.note > summary {
   text-align: left;
 }
 
-/* On desktop, an interactive figure may break out of the 42rem text column
-   and use the full main column (cqi), up to --figure-wide-max. It stays in
-   the main column — never under the sidebar. Phones and iPad portrait keep
-   the measure-wide stacked layout. The caption stays on the text measure. */
-@media (min-width: 1100px) {
-  /* In-flow prose stays on the text measure. Interactive figures may overflow
-     a measure-wide section and use the main column (100cqi), to the right of
-     the sidebar. */
-  .article > *:not(.tb-figure--interactive) {
-    max-width: var(--measure);
-  }
-
-  .article .tb-figure--interactive {
-    width: 100%;
-    max-width: 100%;
-    width: min(var(--figure-wide-max), 100cqi);
-    max-width: min(var(--figure-wide-max), 100cqi);
-    box-sizing: border-box;
-  }
-
-  .article .tb-figure--interactive > figcaption {
-    max-width: var(--measure);
-  }
-}
+/* Wide-element breakout (figures, tables, display math) is declared with
+   the pinned-sidebar layout at min-width: 1200px, so those elements stay
+   in the main column — never under the sidebar. Narrower viewports keep
+   the measure-wide stacked layout. */
 
 a.tb-ref {
   color: var(--color-link);
