@@ -297,6 +297,52 @@ video {
   margin: var(--space-1) 0;
 }
 
+.toc__section-toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
+  color: var(--color-link);
+  cursor: pointer;
+  min-height: var(--min-target);
+  min-width: var(--min-target);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-button);
+}
+
+.toc__section-toggle:hover {
+  color: var(--color-link-hover);
+}
+
+.toc__section-arrow {
+  flex: 0 0 1em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--toc-section-arrow-size);
+  color: var(--color-toc-kicker);
+  line-height: 1;
+}
+
+.toc__section-arrow::before {
+  content: "\25b8";
+}
+
+.toc__section.is-open .toc__section-arrow::before {
+  content: "\25be";
+}
+
+.toc__section-label {
+  flex: 1 1 auto;
+}
+
 .toc__section > a,
 .toc__subsections a {
   display: flex;
@@ -309,6 +355,36 @@ video {
   border-radius: var(--radius-button);
 }
 
+/* Click-to-toggle subsections: slide open/closed. No hover expand. */
+.toc__subsections-wrap {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.toc__subsections-wrap > .toc__subsections {
+  overflow: hidden;
+  min-height: 0;
+}
+
+html.js .toc__subsections-wrap {
+  transition:
+    grid-template-rows var(--toc-section-toggle-duration) var(--toc-section-toggle-easing),
+    opacity var(--toc-section-toggle-duration) var(--toc-section-toggle-easing),
+    visibility 0s linear;
+}
+
+html.js .toc__section:not(.is-open) .toc__subsections-wrap {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--toc-section-toggle-duration) var(--toc-section-toggle-easing),
+    opacity var(--toc-section-toggle-duration) var(--toc-section-toggle-easing),
+    visibility 0s linear var(--toc-section-toggle-duration);
+}
+
 .toc__subsections {
   margin: var(--space-1) 0 var(--space-2);
   padding-left: var(--toc-indent);
@@ -319,6 +395,7 @@ video {
 }
 
 .toc li.is-current > a,
+.toc li.is-current-section > .toc__section-toggle,
 .toc li.is-current-section > a {
   font-weight: var(--font-weight-bold);
   color: var(--color-ink);
@@ -326,6 +403,11 @@ video {
 
 .toc li.is-current > a {
   background: var(--color-current-bg);
+}
+
+/* Learning Objectives: always bullets, never numbered (numbers look like subsections). */
+.article h2 + ul {
+  list-style-type: disc;
 }
 
 /* Drawer mode (phones and portrait iPads, including 13-inch at 1032px) */

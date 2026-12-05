@@ -232,3 +232,13 @@ What the importer converts (fixes go in `scripts/openstax_import.py`, so every s
   one color family each: NOTE BOXES settings in `assets/tokens.css`). The set is fixed; a new kind needs a new entry in
   `NOTE_BOXES` (importer) and `NOTE_BOX_ENVS` (pipeline).
 
+
+## Contents Section Toggles
+
+Click a section in the Contents to show or hide its subsections (Introduction first). Hover does not open a section. Duration is 0s when the reader prefers reduced motion.
+
+| Line | Setting | Current value | What it changes |
+|---:|---|---|---|
+| 141 | `--set-toc-section-toggle-duration` | `0.2s` | Open/close animation of a section's subsections |
+| 142 | `--set-toc-section-toggle-easing` | `ease` | Open/close easing |
+| 143 | `--set-toc-section-arrow-size` | `0.85em` | ▸ closed / ▾ open arrow size |

@@ -87,20 +87,26 @@
             {% endif %}
             <ol class="toc__sections">
               {% for section in chapter.sections %}
-              <li class="toc__section{% if page and page.chapter == chapter.number and page.section == section.number %} is-current-section{% endif %}">
-                {% if section.href %}
+              {% set section_current = page and page.chapter == chapter.number and page.section == section.number %}
+              <li class="toc__section{% if section_current %} is-current-section is-open{% endif %}"{% if section.subsections %} data-toc-section="{{ section.number_label }}"{% endif %}>
+                {% if section.subsections %}
+                <button type="button" class="toc__section-toggle" data-toc-section-toggle aria-expanded="{% if section_current %}true{% else %}false{% endif %}" aria-controls="toc-subs-{{ chapter.number }}-{{ section.number }}">
+                  <span class="toc__section-arrow" aria-hidden="true"></span>
+                  <span class="toc__section-label">{{ section.number_label }} {{ section.title }}</span>{% if section.draft %} <span class="tag tag--draft">Draft</span>{% endif %}
+                </button>
+                <div class="toc__subsections-wrap" id="toc-subs-{{ chapter.number }}-{{ section.number }}"{% if not section_current %} inert{% endif %}>
+                  <ol class="toc__subsections">
+                    {% for sub in section.subsections %}
+                    <li{% if page and page.slug == sub.slug %} class="is-current"{% endif %}>
+                      <a href="{{ rel(sub.href) }}"{% if page and page.slug == sub.slug %} aria-current="page"{% endif %}>{% if sub.number_label %}{{ sub.number_label }} {% endif %}{{ sub.subsection_title }}</a>
+                    </li>
+                    {% endfor %}
+                  </ol>
+                </div>
+                {% elif section.href %}
                 <a href="{{ rel(section.href) }}">{{ section.number_label }} {{ section.title }}</a>{% if section.draft %} <span class="tag tag--draft">Draft</span>{% endif %}
                 {% else %}
                 <span class="toc__coming-soon">{{ section.number_label }} {{ section.title }}</span>
-                {% endif %}
-                {% if section.subsections %}
-                <ol class="toc__subsections">
-                  {% for sub in section.subsections %}
-                  <li{% if page and page.slug == sub.slug %} class="is-current"{% endif %}>
-                    <a href="{{ rel(sub.href) }}"{% if page and page.slug == sub.slug %} aria-current="page"{% endif %}>{{ sub.number_label }} {{ sub.subsection_title }}</a>
-                  </li>
-                  {% endfor %}
-                </ol>
                 {% endif %}
               </li>
               {% endfor %}
@@ -113,6 +119,33 @@
         <a class="toc__footer-link"{% if is_glossary|default(false) %} aria-current="page"{% endif %} href="{{ rel('glossary.html') }}">Glossary</a>
       </p>
     </aside>
+    <script>
+      /* Apply remembered open/closed Contents sections before first paint.
+         The current section always starts open. No hover expand. */
+      (function () {
+        var open = null;
+        try {
+          var raw = localStorage.getItem("tb-toc-sections-open");
+          open = raw ? JSON.parse(raw) : null;
+        } catch (e) { open = null; }
+        if (!open || !Array.isArray(open)) return;
+        var set = Object.create(null);
+        for (var i = 0; i < open.length; i++) set[open[i]] = true;
+        var sections = document.querySelectorAll("#toc .toc__section[data-toc-section]");
+        for (var j = 0; j < sections.length; j++) {
+          var el = sections[j];
+          var shouldOpen = !!set[el.getAttribute("data-toc-section")] || el.classList.contains("is-current-section");
+          el.classList.toggle("is-open", shouldOpen);
+          var btn = el.querySelector("[data-toc-section-toggle]");
+          if (btn) btn.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+          var panel = el.querySelector(".toc__subsections-wrap");
+          if (panel) {
+            if (shouldOpen) panel.removeAttribute("inert");
+            else panel.setAttribute("inert", "");
+          }
+        }
+      })();
+    </script>
 
     <div class="main-col">
       {% if page %}

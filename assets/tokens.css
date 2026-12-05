@@ -136,4 +136,9 @@
   --set-preview-bg:                        #fff1c2;  /* Banner fill */
   --set-preview-text:                      #5a3d00;  /* Banner text */
   --set-preview-border:                    #e0b84a;  /* Banner bottom line */
+
+  /* ===== CONTENTS SECTION TOGGLES (click to show/hide subsections) ===== */
+  --set-toc-section-toggle-duration:       0.2s;  /* Open/close animation of a section's subsections */
+  --set-toc-section-toggle-easing:         ease;  /* Open/close easing */
+  --set-toc-section-arrow-size:            0.85em;  /* ▸ closed / ▾ open arrow size */
 }

@@ -682,9 +682,11 @@ def main() -> int:
     abstract = page.find(attrs={"data-type": "abstract"})
     objectives = []
     for li in abstract.find_all("li"):
-        tok = li.find(class_="os-abstract-token").get_text(strip=True)
+        # Omit OpenStax abstract tokens such as "2.1.1". They look like
+        # subsection numbers and are confusing next to 2.1.1, 2.1.2, …
+        # Learning Objectives stay a bulleted itemize list, not enumerate.
         content = imp.inlines(li.find(class_="os-abstract-content")).strip()
-        objectives.append(f"\\item \\textbf{{{tok}}} {content}")
+        objectives.append(f"\\item {content}")
     intro_nodes = []
     for c in page.children:
         if isinstance(c, Tag) and c.name == "section":

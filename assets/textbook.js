@@ -1,8 +1,9 @@
 /**
- * Collapsible table of contents (desktop sidebar and phone drawer) and help tips.
+ * Collapsible table of contents (desktop sidebar and phone drawer),
+ * click-to-toggle section subsections, and help tips.
  * Keyboard: Enter/Space toggles, Escape closes, Tab moves focus.
  * Touch: tap to toggle; tap outside to close.
- * Mouse: click to toggle; optional hover is not used (avoids touch conflicts).
+ * Mouse: click to toggle. Hover is never used to expand sections.
  */
 (function () {
   "use strict";
@@ -124,6 +125,81 @@
   });
 
   syncTocToggle();
+
+  /* ---------- Contents section toggles ----------
+   * Each section row is a button (▸ closed, ▾ open). Click, Enter, or Space
+   * opens or closes its subsections (Introduction first). Hover does not open
+   * anything. The current section starts open; others start closed, except
+   * sections the reader already opened, which are remembered in localStorage.
+   */
+  const SECTION_STORAGE_KEY = "tb-toc-sections-open";
+
+  function sectionId(el) {
+    return el.getAttribute("data-toc-section");
+  }
+
+  function loadOpenSections() {
+    try {
+      const raw = window.localStorage.getItem(SECTION_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      if (Array.isArray(parsed)) {
+        return new Set(parsed.filter(function (id) { return typeof id === "string"; }));
+      }
+    } catch (e) {
+      /* Private mode or storage blocked. */
+    }
+    return null;
+  }
+
+  function saveOpenSections() {
+    const ids = $$(".toc__section.is-open[data-toc-section]").map(sectionId).filter(Boolean);
+    try {
+      window.localStorage.setItem(SECTION_STORAGE_KEY, JSON.stringify(ids));
+    } catch (e) {
+      /* Private mode or storage blocked: the choice just lasts for this page. */
+    }
+  }
+
+  function setSectionOpen(section, open, persist) {
+    section.classList.toggle("is-open", open);
+    const btn = $("[data-toc-section-toggle]", section);
+    const panel = $(".toc__subsections-wrap", section);
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+    if (panel) {
+      if (open) panel.removeAttribute("inert");
+      else panel.setAttribute("inert", "");
+    }
+    if (persist) saveOpenSections();
+  }
+
+  function initSectionToggles() {
+    const sections = $$("#toc .toc__section[data-toc-section]");
+    if (!sections.length) return;
+    const stored = loadOpenSections();
+    sections.forEach(function (section) {
+      const isCurrent = section.classList.contains("is-current-section");
+      const open = isCurrent || !!(stored && stored.has(sectionId(section)));
+      setSectionOpen(section, open, false);
+      const btn = $("[data-toc-section-toggle]", section);
+      if (btn) {
+        btn.addEventListener("click", function () {
+          setSectionOpen(section, !section.classList.contains("is-open"), true);
+        });
+      }
+    });
+  }
+
+  initSectionToggles();
+
+  window.addEventListener("storage", function (event) {
+    if (event.key !== SECTION_STORAGE_KEY) return;
+    const stored = loadOpenSections();
+    $$("#toc .toc__section[data-toc-section]").forEach(function (section) {
+      const isCurrent = section.classList.contains("is-current-section");
+      const open = isCurrent || !!(stored && stored.has(sectionId(section)));
+      setSectionOpen(section, open, false);
+    });
+  });
 
   /* ---------- Example and Exercise boxes: Show / Hide the solution ----------
    * The solution is in the HTML inside a [hidden] panel. The button is a real

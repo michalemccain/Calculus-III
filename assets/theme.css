@@ -338,6 +338,9 @@
   --toc-heading-tracking: var(--letter-spacing-kicker);
   --toc-font-size: var(--set-font-size-nav);
   --toc-indent: 0.7rem;
+  --toc-section-toggle-duration: var(--set-toc-section-toggle-duration);
+  --toc-section-toggle-easing: var(--set-toc-section-toggle-easing);
+  --toc-section-arrow-size: var(--set-toc-section-arrow-size);
   --breadcrumb-size: 0.8rem;
   --breadcrumb-sep: "/";
   --pager-radius: var(--radius-button);
@@ -647,5 +650,6 @@
   :root {
     --sidebar-transition-duration: 0s;
     --card-reveal-duration: 0s;
+    --toc-section-toggle-duration: 0s;
   }
 }
