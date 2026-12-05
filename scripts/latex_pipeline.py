@@ -71,6 +71,7 @@ class LatexError(Exception):
 
 KNOWN_ENVIRONMENTS = {
     "definition", "theorem", "procedure", "example", "solution", "approach", "note", "summary",
+    "studentproject", "media", "strategy",
     "equation", "equation*", "align", "align*", "aligned", "cases", "gather",
     "gather*", "gathered", "split", "alignedat", "alignat", "alignat*",
     "multline", "multline*",
@@ -141,7 +142,9 @@ KNOWN_MACROS = {
     "hline", "cline", "multicolumn", "multirow",
 }
 
-BOX_ENVS = ("definition", "theorem", "procedure", "example", "summary", "exercise")
+# Note boxes: same card look as Definition (header bar + accent bar, always open), own colors in tokens.css.
+NOTE_BOX_ENVS = ("studentproject", "media", "strategy")
+BOX_ENVS = ("definition", "theorem", "procedure", "example", "summary", "exercise") + NOTE_BOX_ENVS
 COLLAPSIBLE_ENVS = ("solution", "note")
 NUMBERED_MATH_ENVS = ("equation", "align", "gather")
 UNNUMBERED_MATH_ENVS = (
@@ -164,6 +167,9 @@ ENV_DISPLAY_NAME = {
     "example": "Example",
     "summary": "Summary",
     "exercise": "Exercise",
+    "studentproject": "Student Project",
+    "media": "Media",
+    "strategy": "Problem-Solving Strategy",
 }
 
 
@@ -1583,7 +1589,7 @@ class TexConverter:
                             env, number, title_html, inner_html, example_parts[1], example_parts[2], label,
                             tech=tech,
                         )))
-                    elif env == "definition":
+                    elif env == "definition" or env in NOTE_BOX_ENVS:
                         pieces.append(self.stash_html(render_card(
                             env, number, title_html, inner_html, label
                         )))

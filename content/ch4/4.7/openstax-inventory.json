@@ -153,17 +153,19 @@
     "356"
   ],
   "equations": 43,
-  "inline_math": 452,
+  "inline_math": 450,
   "images_unnumbered": [
     "image-4-7-1.jpg",
     "image-4-7-2.jpg"
   ],
   "warnings": [
-    "unhandled note 'Problem-Solving Strategy'",
-    "unhandled block <h4 title ['os-subtitle']>",
-    "unhandled note 'Problem-Solving Strategy'",
-    "unhandled block <h4 title ['os-subtitle']>"
+    "empty math element in the source (dropped)",
+    "empty math element in the source (dropped)"
   ],
+  "tables": 0,
+  "notes": {
+    "strategy": 2
+  },
   "subsections": [
     "Critical Points",
     "Second Derivative Test",

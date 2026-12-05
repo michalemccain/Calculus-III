@@ -225,6 +225,8 @@
     "image-5-6-20.jpg"
   ],
   "warnings": [],
+  "tables": 0,
+  "notes": {},
   "subsections": [
     "Center of Mass in Two Dimensions",
     "Moments of Inertia",
@@ -422,7 +424,5 @@
     }
   ],
   "answers_found": 35,
-  "unmapped_mathml": [
-    "≃"
-  ]
+  "unmapped_mathml": []
 }

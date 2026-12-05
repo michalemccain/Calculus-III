@@ -9,31 +9,16 @@
 
 Sometimes it is useful to write or identify the equation of a conic section in polar form. To do this, we need the concept of the focal parameter. The \textbf{focal parameter} of a conic section \emph{p} is defined as the distance from a focus to the nearest directrix. The following table gives the focal parameters for the different types of conics, where \emph{a} is the length of the semi-major axis (i.e., half the length of the major axis), \emph{c} is the distance from the origin to the focus, and \emph{e} is the eccentricity. In the case of a parabola, \emph{a} represents the distance from the vertex to the focus.
 
-Conic
-
-\emph{e}
-
-\emph{p}
-
-Ellipse
-
-$0<e<1$
-
-$\frac{a^{2}-c^{2}}{c}=\frac{a(1-e^{2})}{e}$
-
-Parabola
-
-$e=1$
-
-$2a$
-
-Hyperbola
-
-$e>1$
-
-$\frac{c^{2}-a^{2}}{c}=\frac{a(e^{2}-1)}{e}$
-
-Table  1.1   Eccentricities and Focal Parameters of the Conic Sections
+\begin{table}
+\caption{\textbf{Table 1.1.}}
+\begin{tabular}{lll}
+Conic & \emph{e} & \emph{p} \\
+\hline
+Ellipse & $0<e<1$ & $\frac{a^{2}-c^{2}}{c}=\frac{a(1-e^{2})}{e}$ \\
+Parabola & $e=1$ & $2a$ \\
+Hyperbola & $e>1$ & $\frac{c^{2}-a^{2}}{c}=\frac{a(e^{2}-1)}{e}$ \\
+\end{tabular}
+\end{table}
 
 Using the definitions of the focal parameter and eccentricity of the conic section, we can derive an equation for any conic section in polar coordinates. In particular, we assume that one of the foci of a given conic section lies at the pole. Then using the definition of the various conic sections in terms of distances, it is possible to prove the following theorem.
 
@@ -60,45 +45,14 @@ r=\dfrac{3}{1+2\, \cos \, \theta}.
 \begin{solution}
 The constant term in the denominator is 1, so the eccentricity of the conic is 2. This is a hyperbola. The focal parameter \emph{p} can be calculated by using the equation $ep=3.$ Since $e=2,$ this gives $p=\frac{3}{2}.$ The cosine function appears in the denominator, so the hyperbola is horizontal. Pick a few values for $\theta$ and create a table of values. Then we can graph the hyperbola (Figure \ref{fig-1-55}).
 
-$\theta$
-
-$r$
-
-$\theta$
-
-$r$
-
-0
-
-1
-
-$\pi$
-
-−3
-
-$\frac{\pi}{4}$
-
-$\frac{3}{1+\sqrt{2}}\approx 1.2426$
-
-$\frac{5\pi}{4}$
-
-$\frac{3}{1-\sqrt{2}}\approx -7.2426$
-
-$\frac{\pi}{2}$
-
-3
-
-$\frac{3\pi}{2}$
-
-3
-
-$\frac{3\pi}{4}$
-
-$\frac{3}{1-\sqrt{2}}\approx -7.2426$
-
-$\frac{7\pi}{4}$
-
-$\frac{3}{1+\sqrt{2}}\approx 1.2426$
+\begin{tabular}{cccc}
+$\theta$ & $r$ & $\theta$ & $r$ \\
+\hline
+0 & 1 & $\pi$ & −3 \\
+$\frac{\pi}{4}$ & $\frac{3}{1+\sqrt{2}}\approx 1.2426$ & $\frac{5\pi}{4}$ & $\frac{3}{1-\sqrt{2}}\approx -7.2426$ \\
+$\frac{\pi}{2}$ & 3 & $\frac{3\pi}{2}$ & 3 \\
+$\frac{3\pi}{4}$ & $\frac{3}{1-\sqrt{2}}\approx -7.2426$ & $\frac{7\pi}{4}$ & $\frac{3}{1+\sqrt{2}}\approx 1.2426$ \\
+\end{tabular}
 
 \rasterfigure{fig-1-55}{fig-1-55.jpg}{Graph of the hyperbola described in Example \ref{ex-1-23}.}{Graph of a hyperbola with equation r = 3/(1 + 2 cosθ), center at (2, 0), and vertices at (1, 0) and (3, 0).}
 \end{solution}

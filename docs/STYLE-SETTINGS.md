@@ -106,57 +106,86 @@ Example: to make Example boxes pale green, change line 50
 | 74 | `--set-approach-border` | `#b4dcbc` | "How to Approach" outline |
 | 75 | `--set-approach-heading` | `#25623a` | "How to Approach" heading |
 
+## Note Boxes (Student Project, Media, Problem-Solving Strategy; Same Card Shape As Definition)
+
+| Line | Setting | Current value | What it changes |
+|---:|---|---|---|
+| 78 | `--set-project-bar` | `#ebe5f4` | Student Project: header bar fill |
+| 79 | `--set-project-bar-border` | `#d8cdea` | Student Project: line under the header bar |
+| 80 | `--set-project-label` | `#4a3877` | Student Project: label text |
+| 81 | `--set-project-accent` | `#8a78b6` | Student Project: thick left accent bar |
+| 82 | `--set-media-bar` | `#e0f0f2` | Media: header bar fill |
+| 83 | `--set-media-bar-border` | `#c6e1e5` | Media: line under the header bar |
+| 84 | `--set-media-label` | `#1f5d66` | Media: label text |
+| 85 | `--set-media-accent` | `#4d98a2` | Media: thick left accent bar |
+| 86 | `--set-strategy-bar` | `#e4f1e5` | Problem-Solving Strategy: header bar fill |
+| 87 | `--set-strategy-bar-border` | `#cae2cc` | Problem-Solving Strategy: line under the header bar |
+| 88 | `--set-strategy-label` | `#2b5e33` | Problem-Solving Strategy: label text |
+| 89 | `--set-strategy-accent` | `#6aa571` | Problem-Solving Strategy: thick left accent bar |
+
+## Tables (One Shared Look For Every Table In The Book)
+
+| Line | Setting | Current value | What it changes |
+|---:|---|---|---|
+| 92 | `--set-table-head-bg` | `#e8edf4` | Header row fill |
+| 93 | `--set-table-head-text` | `#1f2a37` | Header row text |
+| 94 | `--set-table-border` | `#d5dbe3` | Cell lines and outer frame |
+| 95 | `--set-table-stripe` | `#f7f9fb` | Every other body row (use the page color for no stripes) |
+| 96 | `--set-table-caption` | `#5b6673` | Caption text under the table |
+| 97 | `--set-table-cell-pad-y` | `0.4rem` | Cell padding, top and bottom |
+| 98 | `--set-table-cell-pad-x` | `0.75rem` | Cell padding, left and right |
+
 ## Box Shape
 
 | Line | Setting | Current value | What it changes |
 |---:|---|---|---|
-| 78 | `--set-box-radius` | `8px` | Corner rounding of Definition/Example/Exercise boxes |
-| 79 | `--set-box-radius-theorem` | `8px` | Corner rounding of Theorem boxes |
-| 80 | `--set-box-border-width` | `1px` | Box outline thickness |
-| 81 | `--set-box-accent-width` | `6px` | Left accent bar thickness |
-| 82 | `--set-radius-small` | `5px` | Figure frame corner rounding |
-| 83 | `--set-radius-button` | `3px` | Button corner rounding |
-| 84 | `--set-border-width` | `1px` | Default thin border |
+| 101 | `--set-box-radius` | `8px` | Corner rounding of Definition/Example/Exercise boxes |
+| 102 | `--set-box-radius-theorem` | `8px` | Corner rounding of Theorem boxes |
+| 103 | `--set-box-border-width` | `1px` | Box outline thickness |
+| 104 | `--set-box-accent-width` | `6px` | Left accent bar thickness |
+| 105 | `--set-radius-small` | `5px` | Figure frame corner rounding |
+| 106 | `--set-radius-button` | `3px` | Button corner rounding |
+| 107 | `--set-border-width` | `1px` | Default thin border |
 
 ## Spacing Scale (Used Everywhere)
 
 | Line | Setting | Current value | What it changes |
 |---:|---|---|---|
-| 87 | `--set-space-1` | `0.25rem` |  |
-| 88 | `--set-space-2` | `0.5rem` |  |
-| 89 | `--set-space-3` | `0.7rem` |  |
-| 90 | `--set-space-4` | `1rem` |  |
-| 91 | `--set-space-5` | `1.25rem` |  |
-| 92 | `--set-space-6` | `1.5rem` |  |
-| 93 | `--set-space-7` | `2rem` |  |
-| 94 | `--set-space-8` | `2.5rem` |  |
+| 110 | `--set-space-1` | `0.25rem` |  |
+| 111 | `--set-space-2` | `0.5rem` |  |
+| 112 | `--set-space-3` | `0.7rem` |  |
+| 113 | `--set-space-4` | `1rem` |  |
+| 114 | `--set-space-5` | `1.25rem` |  |
+| 115 | `--set-space-6` | `1.5rem` |  |
+| 116 | `--set-space-7` | `2rem` |  |
+| 117 | `--set-space-8` | `2.5rem` |  |
 
 ## Figure + Plot Palette (Interactive Figures Read These)
 
 | Line | Setting | Current value | What it changes |
 |---:|---|---|---|
-| 97 | `--set-plot-red` | `#eb1c45` | Curve 1, x-axis |
-| 98 | `--set-plot-cyan` | `#00a1d9` | Curve 2 |
-| 99 | `--set-plot-green` | `#009966` | Curve 3, y-axis |
-| 100 | `--set-plot-orange` | `#ff8000` | Curve 4, highlights |
-| 101 | `--set-plot-blue` | `#0066cc` | Curve 6, z-axis |
-| 102 | `--set-plot-bg` | `#fdfdfd` | Plot background |
-| 103 | `--set-figure-frame-bg` | `#f2f2f2` | Gray frame around figures |
-| 104 | `--set-figure-caption` | `#005496` | Figure caption color |
-| 105 | `--set-surface-top` | `#d99933` | 3D surface: top side color |
-| 106 | `--set-surface-bottom` | `#879b91` | 3D surface: underside color |
-| 107 | `--set-surface-bottom-light` | `#afbcb6` | 3D surface: underside highlight |
-| 108 | `--set-plot-line-width` | `2px` | Curve thickness |
-| 109 | `--set-plot-grid` | `#d3d3d3` | Grid lines |
-| 110 | `--set-plot-label-size` | `13px` | Axis label size |
+| 120 | `--set-plot-red` | `#eb1c45` | Curve 1, x-axis |
+| 121 | `--set-plot-cyan` | `#00a1d9` | Curve 2 |
+| 122 | `--set-plot-green` | `#009966` | Curve 3, y-axis |
+| 123 | `--set-plot-orange` | `#ff8000` | Curve 4, highlights |
+| 124 | `--set-plot-blue` | `#0066cc` | Curve 6, z-axis |
+| 125 | `--set-plot-bg` | `#fdfdfd` | Plot background |
+| 126 | `--set-figure-frame-bg` | `#f2f2f2` | Gray frame around figures |
+| 127 | `--set-figure-caption` | `#005496` | Figure caption color |
+| 128 | `--set-surface-top` | `#d99933` | 3D surface: top side color |
+| 129 | `--set-surface-bottom` | `#879b91` | 3D surface: underside color |
+| 130 | `--set-surface-bottom-light` | `#afbcb6` | 3D surface: underside highlight |
+| 131 | `--set-plot-line-width` | `2px` | Curve thickness |
+| 132 | `--set-plot-grid` | `#d3d3d3` | Grid lines |
+| 133 | `--set-plot-label-size` | `13px` | Axis label size |
 
 ## Preview Banner (Preview Builds Only; Never On The Live Site)
 
 | Line | Setting | Current value | What it changes |
 |---:|---|---|---|
-| 113 | `--set-preview-bg` | `#fff1c2` | Banner fill |
-| 114 | `--set-preview-text` | `#5a3d00` | Banner text |
-| 115 | `--set-preview-border` | `#e0b84a` | Banner bottom line |
+| 136 | `--set-preview-bg` | `#fff1c2` | Banner fill |
+| 137 | `--set-preview-text` | `#5a3d00` | Banner text |
+| 138 | `--set-preview-border` | `#e0b84a` | Banner bottom line |
 
 ## Interactive figures (one line in a content file)
 
@@ -190,4 +219,16 @@ Example: to make Example boxes pale green, change line 50
 python3 scripts/openstax_import.py --section 2.3 --fetch --dry-run     # temp folder only
 python3 scripts/openstax_import.py --section 2.3 --fetch --print-toc   # into the repo + book.yaml entry
 ```
+
+What the importer converts (fixes go in `scripts/openstax_import.py`, so every section benefits):
+
+- **Math:** MathML → TeX via `scripts/openstax_mml2tex.py`; `finish_math()` maps Unicode (Greek, minus, ×, ≃ …) to
+  TeX, escapes `_ # % &` inside `	ext{}` (OpenStax uses `____` blanks), drops a trailing lone backslash, and drops
+  empty `<math/>` elements (noted in the section's `openstax-inventory.json` warnings).
+- **Tables:** `egin{tabular}` (header row, column alignment, `\multicolumn`, `\multirow`), numbered tables get a
+  caption under the table. One shared look: the TABLES settings in `assets/tokens.css`.
+- **Note boxes:** OpenStax "Student Project", "Media" and "Problem-Solving Strategy" become
+  `egin{studentproject}[Title]`, `egin{media}` and `egin{strategy}[Title]` (same card as Definition,
+  one color family each: NOTE BOXES settings in `assets/tokens.css`). The set is fixed; a new kind needs a new entry in
+  `NOTE_BOXES` (importer) and `NOTE_BOX_ENVS` (pipeline).
 

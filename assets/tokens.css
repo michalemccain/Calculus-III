@@ -74,6 +74,29 @@
   --set-approach-border:                   #b4dcbc;  /* "How to Approach" outline */
   --set-approach-heading:                  #25623a;  /* "How to Approach" heading */
 
+  /* ===== NOTE BOXES (Student Project, Media, Problem-Solving Strategy; same card shape as Definition) ===== */
+  --set-project-bar:                       #ebe5f4;  /* Student Project: header bar fill */
+  --set-project-bar-border:                #d8cdea;  /* Student Project: line under the header bar */
+  --set-project-label:                     #4a3877;  /* Student Project: label text */
+  --set-project-accent:                    #8a78b6;  /* Student Project: thick left accent bar */
+  --set-media-bar:                         #e0f0f2;  /* Media: header bar fill */
+  --set-media-bar-border:                  #c6e1e5;  /* Media: line under the header bar */
+  --set-media-label:                       #1f5d66;  /* Media: label text */
+  --set-media-accent:                      #4d98a2;  /* Media: thick left accent bar */
+  --set-strategy-bar:                      #e4f1e5;  /* Problem-Solving Strategy: header bar fill */
+  --set-strategy-bar-border:               #cae2cc;  /* Problem-Solving Strategy: line under the header bar */
+  --set-strategy-label:                    #2b5e33;  /* Problem-Solving Strategy: label text */
+  --set-strategy-accent:                   #6aa571;  /* Problem-Solving Strategy: thick left accent bar */
+
+  /* ===== TABLES (one shared look for every table in the book) ===== */
+  --set-table-head-bg:                     #e8edf4;  /* Header row fill */
+  --set-table-head-text:                   #1f2a37;  /* Header row text */
+  --set-table-border:                      #d5dbe3;  /* Cell lines and outer frame */
+  --set-table-stripe:                      #f7f9fb;  /* Every other body row (use the page color for no stripes) */
+  --set-table-caption:                     #5b6673;  /* Caption text under the table */
+  --set-table-cell-pad-y:                  0.4rem;  /* Cell padding, top and bottom */
+  --set-table-cell-pad-x:                  0.75rem;  /* Cell padding, left and right */
+
   /* ===== BOX SHAPE ===== */
   --set-box-radius:                        8px;  /* Corner rounding of Definition/Example/Exercise boxes */
   --set-box-radius-theorem:                8px;  /* Corner rounding of Theorem boxes */

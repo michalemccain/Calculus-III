@@ -221,31 +221,11 @@
     "image-5-5-6.jpg",
     "image-5-5-7.jpg"
   ],
-  "warnings": [
-    "unhandled block <table None []>",
-    "unhandled block <thead None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <th None []>",
-    "unhandled block <th None []>",
-    "unhandled block <th None []>",
-    "unhandled block <th None []>",
-    "unhandled block <th None []>",
-    "unhandled block <tbody None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled note 'Student Project'",
-    "unhandled block <h4 title ['os-subtitle']>"
-  ],
+  "warnings": [],
+  "tables": 1,
+  "notes": {
+    "studentproject": 1
+  },
   "subsections": [
     "Review of Cylindrical Coordinates",
     "Integration in Cylindrical Coordinates",
@@ -402,7 +382,5 @@
     }
   ],
   "answers_found": 31,
-  "unmapped_mathml": [
-    "Ε"
-  ]
+  "unmapped_mathml": []
 }

@@ -295,6 +295,29 @@
   --color-definition-card-label: var(--set-definition-label);
   --color-definition-card-accent: var(--set-definition-accent);
 
+  /* Note boxes: same card as Definition, one color family each (tokens.css, NOTE BOXES). */
+  --color-studentproject-card-bar-bg: var(--set-project-bar);
+  --color-studentproject-card-bar-border: var(--set-project-bar-border);
+  --color-studentproject-card-label: var(--set-project-label);
+  --color-studentproject-card-accent: var(--set-project-accent);
+  --color-media-card-bar-bg: var(--set-media-bar);
+  --color-media-card-bar-border: var(--set-media-bar-border);
+  --color-media-card-label: var(--set-media-label);
+  --color-media-card-accent: var(--set-media-accent);
+  --color-strategy-card-bar-bg: var(--set-strategy-bar);
+  --color-strategy-card-bar-border: var(--set-strategy-bar-border);
+  --color-strategy-card-label: var(--set-strategy-label);
+  --color-strategy-card-accent: var(--set-strategy-accent);
+
+  /* Tables (tokens.css, TABLES). */
+  --color-table-head-bg: var(--set-table-head-bg);
+  --color-table-head-text: var(--set-table-head-text);
+  --color-table-border: var(--set-table-border);
+  --color-table-stripe: var(--set-table-stripe);
+  --color-table-caption: var(--set-table-caption);
+  --table-cell-pad-y: var(--set-table-cell-pad-y);
+  --table-cell-pad-x: var(--set-table-cell-pad-x);
+
   /* ===== Numbered display equations ===== */
   /* Viewport breakpoint at which numbered display-equation tags
      move below the math (see textbook.css). 640px matches the

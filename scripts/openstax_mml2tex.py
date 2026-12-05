@@ -4,7 +4,7 @@ from bs4 import NavigableString
 import re
 
 MO = {
-    '−': '-', '–': '-', '—': '-', '≤': r'\le ', '≥': r'\ge ', '≠': r'\ne ',
+    '≃': r'\simeq ', '≅': r'\cong ', '∼': r'\sim ', '−': '-', '–': '-', '—': '-', '≤': r'\le ', '≥': r'\ge ', '≠': r'\ne ',
     '≈': r'\approx ', '∈': r'\in ', '∉': r'\notin ', '±': r'\pm ', '∓': r'\mp ',
     '×': r'\times ', '·': r'\cdot ', '⋅': r'\cdot ', '∞': r'\infty ',
     '→': r'\to ', '←': r'\leftarrow ', '↔': r'\leftrightarrow ',
@@ -35,7 +35,11 @@ GREEK = {
     'ς': 'varsigma', 'τ': 'tau', 'υ': 'upsilon', 'φ': 'varphi', 'ϕ': 'phi',
     'χ': 'chi', 'ψ': 'psi', 'ω': 'omega',
     'Γ': 'Gamma', 'Δ': 'Delta', 'Θ': 'Theta', 'Λ': 'Lambda', 'Ξ': 'Xi',
-    'Π': 'Pi', 'Σ': 'Sigma', 'Φ': 'Phi', 'Ψ': 'Psi', 'Ω': 'Omega',
+    'Π': 'Pi', 'Σ': 'Sigma', 'Φ': 'Phi', 'Ψ': 'Psi', 'Ω': 'Omega', 'Υ': 'Upsilon',
+    # Capital Greek letters that look exactly like Latin capitals (no TeX macro exists).
+    'Α': 'mathrm{A}', 'Β': 'mathrm{B}', 'Ε': 'mathrm{E}', 'Ζ': 'mathrm{Z}', 'Η': 'mathrm{H}',
+    'Ι': 'mathrm{I}', 'Κ': 'mathrm{K}', 'Μ': 'mathrm{M}', 'Ν': 'mathrm{N}', 'Ο': 'mathrm{O}',
+    'Ρ': 'mathrm{P}', 'Τ': 'mathrm{T}', 'Χ': 'mathrm{X}',
 }
 FUNCS = {
     'sin', 'cos', 'tan', 'cot', 'sec', 'csc',

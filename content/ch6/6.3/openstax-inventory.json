@@ -196,10 +196,11 @@
     "image-6-3-4.jpg",
     "image-6-3-5.jpg"
   ],
-  "warnings": [
-    "unhandled note 'Problem-Solving Strategy'",
-    "unhandled block <h4 title ['os-subtitle']>"
-  ],
+  "warnings": [],
+  "tables": 0,
+  "notes": {
+    "strategy": 1
+  },
   "subsections": [
     "Curves and Regions",
     "Fundamental Theorem for Line Integrals",

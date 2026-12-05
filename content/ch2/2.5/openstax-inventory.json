@@ -226,10 +226,11 @@
     "image-2-5-10.jpg",
     "image-2-5-11.jpg"
   ],
-  "warnings": [
-    "unhandled note 'Student Project'",
-    "unhandled block <h4 title ['os-subtitle']>"
-  ],
+  "warnings": [],
+  "tables": 0,
+  "notes": {
+    "studentproject": 1
+  },
   "subsections": [
     "Equations for a Line in Space",
     "Distance between a Point and a Line",

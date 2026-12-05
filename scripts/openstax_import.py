@@ -180,12 +180,32 @@ TEX_SPECIAL = {
 
 
 # Unicode that OpenStax MathML leaves inside math; KaTeX (strict) rejects it, so map it to TeX.
-UNICODE_MATH = {
+UNICODE_MATH = {  # (Greek letters are added below from the converter table)
     "Δ": r"\Delta", "Ω": r"\Omega", "π": r"\pi", "∇": r"\nabla", "±": r"\pm", "−": "-",
     "⋯": r"\cdots", "″": "''", "∠": r"\angle", "×": r"\times", "‖": r"\|", "•": r"\bullet",
     "\u200b": "",
 }
+# OpenStax note headings -> our fixed set of extra box types (see assets/tokens.css, NOTE BOXES).
+NOTE_BOXES = {"Student Project": "studentproject", "Media": "media", "Problem-Solving Strategy": "strategy"}
+UNICODE_MATH.update({ch: "\\" + name for ch, name in mml.GREEK.items()})
 _TEXT_ARG = re.compile(r"\\text\{([^{}]*)\}")
+_TEXT_SPECIALS = re.compile(r"(?<!\\)([_#%&])")
+
+
+def finish_math(tex: str) -> str:
+    """Make converter output safe for KaTeX and for our $...$ scanner (reusable for every section).
+
+    - Unicode inside math / \\text{...} becomes TeX macros (fix_unicode_math);
+    - _ # % & inside \\text{...} are escaped (OpenStax uses ____ blanks in matrices);
+    - a trailing lone backslash (from a stripped "\\ ") is removed, since it would escape the closing $;
+    - the result is trimmed.
+    """
+    tex = fix_unicode_math(tex)
+    tex = _TEXT_ARG.sub(lambda m: "\\text{" + _TEXT_SPECIALS.sub(r"\\\1", m.group(1)) + "}", tex)
+    tex = tex.strip()
+    while re.search(r"(?<!\\)(?:\\\\)*\\$", tex):
+        tex = tex[:-1].rstrip()
+    return tex
 
 
 def fix_unicode_math(tex: str) -> str:
@@ -240,7 +260,7 @@ class Importer:
             "figures": [], "definitions": 0, "rules": [], "theorems": [], "examples": [],
             "checkpoints": [], "checkpoints_without_answer": [], "exercises": [],
             "exercises_with_answer": [], "exercises_without_answer": [], "equations": 0,
-            "inline_math": 0, "images_unnumbered": [], "warnings": [],
+            "inline_math": 0, "images_unnumbered": [], "warnings": [], "tables": 0, "notes": {},
         }
         self.img_n = 0
         self._index_labels()
@@ -274,8 +294,11 @@ class Importer:
 
     # ------------------------------------------------------------ inline
     def math(self, m: Tag) -> str:
-        display = m.get("display") == "block"
-        tex = fix_unicode_math(mml.mathml_to_latex(m, display=display))
+        display = m.get("display") == "block" and not getattr(self, "_in_cell", False)
+        tex = finish_math(mml.mathml_to_latex(m, display=display))
+        if not tex:  # an empty <math/> in the OpenStax source: nothing to show, but say so
+            self.inventory["warnings"].append("empty math element in the source (dropped)")
+            return ""
         if display:
             self.inventory["equations"] += 1
             return "\n\\[\n" + tex + "\n\\]\n"
@@ -304,9 +327,9 @@ class Importer:
         if name == "br":
             return " \\newline "
         if name == "sup":
-            return "$^{\\text{" + el.get_text() + "}}$"
+            return "$" + finish_math("^{\\text{" + el.get_text() + "}}") + "$"
         if name == "sub":
-            return "$_{\\text{" + el.get_text() + "}}$"
+            return "$" + finish_math("_{\\text{" + el.get_text() + "}}") + "$"
         if name == "a":
             href = el.get("href", "")
             text = el.get_text(" ", strip=True)
@@ -330,6 +353,82 @@ class Importer:
 
     def inlines(self, el: Tag) -> str:
         return "".join(self.inline(c) for c in el.children)
+
+
+    # ------------------------------------------------------------ tables
+    def cell(self, td: Tag) -> str:
+        """One table cell as a single line of TeX (display math becomes inline)."""
+        self._in_cell = True
+        try:
+            bits = []
+            for c in td.children:
+                if isinstance(c, Tag) and c.name in ("p", "div"):
+                    bits.append(self.inlines(c) + " ")
+                else:
+                    bits.append(self.inline(c))
+        finally:
+            self._in_cell = False
+        txt = "".join(bits).replace("\\newline", " ")
+        return re.sub(r"\s+", " ", txt).strip()
+
+    def table(self, t: Tag, caption: str | None = None) -> str:
+        """HTML <table> -> TeX tabular (Pandoc turns it back into an HTML table; shared look in tokens.css)."""
+        rows = []  # (cells as TeX, is_header)
+        pending: dict[int, tuple[int, int]] = {}   # column -> (rows still covered, width)
+        aligns: list[str] = []
+        for tr in t.find_all("tr"):
+            is_head = tr.find_parent("thead") is not None
+            out, col = [], 0
+
+            def fill():
+                nonlocal col
+                while col in pending and pending[col][0] > 0:
+                    left, width = pending[col]
+                    out.append(f"\\multicolumn{{{width}}}{{c}}{{}}" if width > 1 else "")
+                    pending[col] = (left - 1, width)
+                    col += width
+            for td in tr.find_all(["td", "th"], recursive=False):
+                fill()
+                cs, rs = int(td.get("colspan", 1)), int(td.get("rowspan", 1))
+                al = {"left": "l", "right": "r", "center": "c"}.get(td.get("data-align", ""), "c")
+                if cs == 1 and col >= len(aligns):
+                    aligns.append(al)
+                body = self.cell(td)
+                if rs > 1:
+                    body = f"\\multirow{{{rs}}}{{*}}{{{body}}}"
+                    pending[col] = (rs - 1, cs)
+                if cs > 1:
+                    body = f"\\multicolumn{{{cs}}}{{{al}}}{{{body}}}"
+                out.append(body)
+                col += cs
+            fill()
+            rows.append((out, is_head))
+        ncols = max(sum(1 for _ in r) for r, _ in rows) if rows else 0
+        spec = "".join(aligns + ["c"] * (ncols - len(aligns)))[:max(ncols, 1)]
+        lines = [f"\\begin{{tabular}}{{{spec}}}"]
+        last_head = max((i for i, (_, h) in enumerate(rows) if h), default=-1)
+        for i, (cells, _h) in enumerate(rows):
+            lines.append(" & ".join(cells) + " \\\\")
+            if i == last_head:
+                lines.append("\\hline")
+        lines.append("\\end{tabular}")
+        self.inventory["tables"] += 1
+        tab = "\n".join(lines)
+        if caption:
+            return "\\begin{table}\n\\caption{" + caption + "}\n" + tab + "\n\\end{table}"
+        return tab
+
+    def table_block(self, div: Tag) -> str:
+        """<div class="os-table"> = table + optional "Table 1.5 Title" caption below it."""
+        t = div.find("table")
+        cap = div.find(class_="os-caption-container")
+        caption = None
+        if cap is not None:
+            num = cap.find(class_="os-number")
+            text = cap.find(class_="os-caption")
+            label = f"\\textbf{{Table {num.get_text(strip=True)}.}} " if num else ""
+            caption = (label + (self.inlines(text).strip() if text else "")).strip()
+        return self.table(t, caption)
 
     # ------------------------------------------------------------ blocks
     def para(self, p: Tag) -> str:
@@ -373,7 +472,7 @@ class Importer:
 
     def equation(self, div: Tag) -> str:
         m = div.find("math")
-        tex = fix_unicode_math(mml.mathml_to_latex(m, display=True))
+        tex = finish_math(mml.mathml_to_latex(m, display=True))
         self.inventory["equations"] += 1
         return "\\[\n" + tex + "\n\\]"
 
@@ -463,6 +562,14 @@ class Importer:
             self.inventory["rules"].append(title)
             return "\n".join([f"\\begin{{theorem}}[{esc(title)}]", "\\boxname{Rule:}", "\\boxnumber{}",
                               self.blocks(body), "\\end{theorem}"])
+        box = NOTE_BOXES.get(head_text)
+        if box:
+            sub = body.find("h4", class_="os-subtitle")
+            title = self.inlines(sub).strip() if sub else None
+            parts = [c for c in body.children if c is not sub]
+            self.inventory["notes"][box] = self.inventory["notes"].get(box, 0) + 1
+            opt = f"[{title}]" if title else ""
+            return "\n".join([f"\\begin{{{box}}}{opt}", "\\boxnumber{}", self.blocks_list(parts), f"\\end{{{box}}}"])
         self.inventory["warnings"].append(f"unhandled note {head_text!r}")
         return self.blocks(body)
 
@@ -499,6 +606,10 @@ class Importer:
             return self.inline(el).strip()
         if el.name == "math":
             return self.math(el).strip()
+        if el.name == "div" and "os-table" in cls and el.find("table"):
+            return self.table_block(el)
+        if el.name == "table":
+            return self.table(el)
         if el.name in ("div", "span"):
             return self.blocks(el)
         self.inventory["warnings"].append(f"unhandled block <{el.name} {dt} {cls}>")
@@ -508,7 +619,7 @@ class Importer:
         out = []
         buf = []  # loose inline nodes
         for c in nodes:
-            if isinstance(c, NavigableString) or (isinstance(c, Tag) and c.name in ("span", "em", "strong", "a", "math") and dtype(c) not in ("media",)):
+            if isinstance(c, NavigableString) or (isinstance(c, Tag) and c.name in ("span", "em", "strong", "a", "math", "sub", "sup", "i", "b") and dtype(c) not in ("media",)):
                 buf.append(c)
                 continue
             if buf:

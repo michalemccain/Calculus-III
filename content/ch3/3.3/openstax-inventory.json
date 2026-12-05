@@ -178,10 +178,11 @@
     "image-3-3-13.jpg",
     "image-3-3-14.jpg"
   ],
-  "warnings": [
-    "unhandled note 'Media'",
-    "unhandled note 'Media'"
-  ],
+  "warnings": [],
+  "tables": 0,
+  "notes": {
+    "media": 2
+  },
   "subsections": [
     "Arc Length for Vector Functions",
     "Arc-Length Parameterization",

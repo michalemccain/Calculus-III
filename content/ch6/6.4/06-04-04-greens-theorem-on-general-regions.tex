@@ -125,8 +125,8 @@ $105\pi$
 \end{solution}
 \end{exercise}
 
-Measuring Area from a Boundary: The Planimeter
-
+\begin{studentproject}[Measuring Area from a Boundary: The Planimeter]
+\boxnumber{}
 \rasterfigure{fig-6-47}{fig-6-47.jpg}{This magnetic resonance image of a patient’s brain shows a tumor, which is highlighted in red. (credit: modification of work by Christaras A, Wikimedia Commons)}{An MRI image of a patient’s brain with a tumor highlighted in red.}
 
 Imagine you are a doctor who has just received a magnetic resonance image of your patient’s brain. The brain has a tumor (Figure \ref{fig-6-47}). How large is the tumor? To be precise, what is the area of the red region? The red cross-section of the tumor has an irregular shape, and therefore it is unlikely that you would be able to find a set of equations or inequalities for the region and then be able to calculate its area by conventional means. You could approximate the area by chopping the region into tiny squares (a Riemann sum approach), but this method always gives an answer with some error.
@@ -139,7 +139,10 @@ A rolling planimeter is a device that measures the area of a planar region by tr
 
 Let \emph{C} denote the boundary of region \emph{D}, the area to be calculated. As the tracer traverses curve \emph{C}, assume the roller moves along the \emph{y}-axis (since the roller does not rotate, one can assume it moves along a straight line). Use the coordinates $(x,y)$ to represent points on boundary \emph{C}, and coordinates $(0,Y)$ to represent the position of the pivot. As the planimeter traces \emph{C}, the pivot moves along the \emph{y}-axis while the tracer arm rotates on the pivot.
 
+\begin{media}
+\boxnumber{}
 Watch a \href{http://www.openstax.org/l/20_planimeter}{short animation} of a planimeter in action.
+\end{media}
 
 Begin the analysis by considering the motion of the tracer as it moves from point $(x,y)$ counterclockwise to point $(x+dx,y+dy)$ that is close to $(x,y)$ (Figure \ref{fig-6-49}). The pivot also moves, from point $(0,Y)$ to nearby point $(0,Y+dY).$ How much does the wheel turn as a result of this motion? To answer this question, break the motion into two parts. First, roll the pivot along the \emph{y}-axis from $(0,Y)$ to $(0,Y+dY)$ without rotating the tracer arm. The tracer arm then ends up at point $(x,y+dY)$ while maintaining a constant angle $\phi$ with the \emph{x}-axis. Second, rotate the tracer arm by an angle $d\theta$ without moving the roller. Now the tracer is at point $(x+dx,y+dy).$ Let $l$ be the distance from the pivot to the wheel and let \emph{L} be the distance from the pivot to the tracer (the length of the tracer arm).
 
@@ -157,3 +160,4 @@ Begin the analysis by considering the motion of the tracer as it moves from poin
 \item Use Green’s theorem to show that the area of \emph{D} is $\int _{C}xdy.$ The logic is similar to the logic used to show that the area of $D=\frac{1}{2}\int _{C}-ydx+xdy.$
 \item Conclude that the area of \emph{D} equals the length of the tracer arm multiplied by the total rolling distance of the wheel. \newline You now know how a planimeter works and you have used Green’s theorem to justify that it works. To calculate the area of a planar region \emph{D}, use a planimeter to trace the boundary of the region. The area of the region is the length of the tracer arm multiplied by the distance the wheel rolled.
 \end{enumerate}
+\end{studentproject}

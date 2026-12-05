@@ -216,6 +216,8 @@
     "image-2-3-4.jpg"
   ],
   "warnings": [],
+  "tables": 0,
+  "notes": {},
   "subsections": [
     "The Dot Product and Its Properties",
     "Using the Dot Product to Find the Angle between Two Vectors",

@@ -221,41 +221,11 @@
     "image-5-7-14.jpg",
     "image-5-7-15.jpg"
   ],
-  "warnings": [
-    "unhandled note 'Problem-Solving Strategy'",
-    "unhandled block <h4 title ['os-subtitle']>",
-    "unhandled block <table None ['unnumbered']>",
-    "unhandled block <thead None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <th None []>",
-    "unhandled block <th None []>",
-    "unhandled block <th None []>",
-    "unhandled block <tbody None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <tr None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>",
-    "unhandled block <td None []>"
-  ],
+  "warnings": [],
+  "tables": 1,
+  "notes": {
+    "strategy": 1
+  },
   "subsections": [
     "Planar Transformations",
     "Jacobians",
@@ -461,7 +431,5 @@
     }
   ],
   "answers_found": 34,
-  "unmapped_mathml": [
-    "≃"
-  ]
+  "unmapped_mathml": []
 }

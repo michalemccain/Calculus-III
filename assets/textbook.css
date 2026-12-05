@@ -735,6 +735,35 @@ video {
   --color-card-accent: var(--color-definition-card-accent);
 }
 
+.box--studentproject,
+.box--media,
+.box--strategy {
+  --color-card-bar-bg: var(--color-note-bar-bg);
+  --color-card-label: var(--color-note-label);
+  --color-card-accent: var(--color-note-accent);
+}
+
+.box--studentproject {
+  --color-note-bar-bg: var(--color-studentproject-card-bar-bg);
+  --color-note-bar-border: var(--color-studentproject-card-bar-border);
+  --color-note-label: var(--color-studentproject-card-label);
+  --color-note-accent: var(--color-studentproject-card-accent);
+}
+
+.box--media {
+  --color-note-bar-bg: var(--color-media-card-bar-bg);
+  --color-note-bar-border: var(--color-media-card-bar-border);
+  --color-note-label: var(--color-media-card-label);
+  --color-note-accent: var(--color-media-card-accent);
+}
+
+.box--strategy {
+  --color-note-bar-bg: var(--color-strategy-card-bar-bg);
+  --color-note-bar-border: var(--color-strategy-card-bar-border);
+  --color-note-label: var(--color-strategy-card-label);
+  --color-note-accent: var(--color-strategy-card-accent);
+}
+
 .box--exercise {
   --color-card-bar-bg: var(--color-exercise-card-bar-bg);
   --color-card-label: var(--color-exercise-card-label);
@@ -761,6 +790,12 @@ video {
 /* Line under the bar on Definitions only; Examples and Exercises stay unchanged. */
 .box--definition .box__bar {
   border-bottom: var(--card-border-width) solid var(--color-definition-card-bar-border);
+}
+
+.box--studentproject .box__bar,
+.box--media .box__bar,
+.box--strategy .box__bar {
+  border-bottom: var(--card-border-width) solid var(--color-note-bar-border);
 }
 
 .box__bar .tech-badge {
@@ -1768,4 +1803,47 @@ a.tb-ref {
 .preview-banner a {
   color: inherit;
   font-weight: var(--font-weight-bold);
+}
+
+/* ----- Tables: one shared look (settings in tokens.css, TABLES) ----- */
+
+.table-wrap {
+  margin: var(--space-4) 0;
+  overflow-x: auto;
+}
+
+.table-wrap table {
+  width: auto;
+  min-width: 50%;
+  margin: 0 auto;
+  border-collapse: collapse;
+  border: var(--border-width, 1px) solid var(--color-table-border);
+  font-family: var(--card-font);
+  font-size: var(--card-body-size);
+  line-height: 1.35;
+}
+
+.table-wrap caption {
+  caption-side: bottom;
+  padding-top: var(--space-2);
+  color: var(--color-table-caption);
+  font-size: var(--font-size-small);
+  text-align: left;
+}
+
+.table-wrap th,
+.table-wrap td {
+  padding: var(--table-cell-pad-y) var(--table-cell-pad-x);
+  border: var(--border-width, 1px) solid var(--color-table-border);
+  vertical-align: middle;
+}
+
+.table-wrap thead th {
+  background: var(--color-table-head-bg);
+  color: var(--color-table-head-text);
+  font-weight: var(--font-weight-bold);
+}
+
+.table-wrap tbody tr:nth-child(even) {
+  background: var(--color-table-stripe);
 }

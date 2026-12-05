@@ -515,6 +515,8 @@ def copy_assets() -> None:
 
 def hoist_inline_styles(html: str, class_map: dict[str, str]) -> str:
     """Move style="..." attributes into generated classes (no inline styles)."""
+    # Tables scroll sideways on narrow screens instead of breaking the page.
+    html = re.sub(r"<table\b[\s\S]*?</table>", lambda m: '<div class="table-wrap">' + m.group(0) + "</div>", html)
     style_re = re.compile(r"\sstyle=(['\"])(.*?)\1", re.I | re.S)
 
     def class_name(decls: str) -> str:

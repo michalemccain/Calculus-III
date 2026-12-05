@@ -30,8 +30,8 @@ Assume $z=f(x,y)$ is a differentiable function of two variables defined on a clo
 
 The proof of this theorem is a direct consequence of the extreme value theorem and Fermat’s theorem. In particular, if either extremum is not located on the boundary of $D,$ then it is located at an interior point of $D.$ But an interior point $(x_{0},y_{0})$ of $D$ that’s an absolute extremum is also a local extremum; hence, $(x_{0},y_{0})$ is a critical point of $f$ by Fermat’s theorem. Therefore the only possible values for the global extrema of $f$ on $D$ are the extreme values of $f$ on the interior or boundary of $D.$
 
-Finding Absolute Maximum and Minimum Values
-
+\begin{strategy}[Finding Absolute Maximum and Minimum Values]
+\boxnumber{}
 Let $z=f(x,y)$ be a continuous function of two variables defined on a closed, bounded set $D,$ and assume $f$ is differentiable on $D.$ To find the absolute maximum and minimum values of $f$ on $D,$ do the following:
 
 \begin{enumerate}
@@ -40,6 +40,7 @@ Let $z=f(x,y)$ be a continuous function of two variables defined on a closed, bo
 \item Determine the maximum and minimum values of $f$ on the boundary of its domain.
 \item The maximum and minimum values of $f$ will occur at one of the values obtained in steps $2\, \text{and}\, 3.$
 \end{enumerate}
+\end{strategy}
 
 Finding the maximum and minimum values of $f$ on the boundary of $D$ can be challenging. If the boundary is a rectangle or set of straight lines, then it is possible to parameterize the line segments and determine the maxima on each of these segments, as seen in Example \ref{ex-4-40}. The same approach can be used for other shapes such as circles and ellipses.
 
@@ -72,7 +73,7 @@ Use the problem-solving strategy for finding absolute extrema of a function to d
 
 \rasterfigure{fig-4-52}{fig-4-52.jpg}{Graph of the domain of the function $f(x,y)=x^{2}-2xy+4y^{2}-4x-2y+24.$}{A rectangle is drawn in the first quadrant with one corner at the origin, horizontal length 4, and height 2. This rectangle is marked D, and the sides are marked in counterclockwise order from the side overlapping the x axis L1, L2, L3, and L4.}
 
-\newline  $L_{1}$ is the line segment connecting $(0,0)$ and $(4,0),$ and it can be parameterized by the equations $x(t)=t,y(t)=0$ for $0\le t\le 4.$ Define $g(t)=f(x(t),y(t)).$ This gives $g(t)=t^{2}-4t+24.$ Differentiating \emph{g} leads to $g'(t)=2t-4.$ Therefore, $g$ has a critical value at $t=2,$ which corresponds to the point $(2,0).$ Calculating $f(2,0)$ gives the \emph{z-}value $20.$ \newline  $L_{2}$ is the line segment connecting $(4,0)$ and $(4,2),$ and it can be parameterized by the equations $x(t)=4,y(t)=t$ for $0\le t\le 2.$ Again, define $g(t)=f(x(t),y(t)).$ This gives $g(t)=4t^{2}-10t+24.$ Then, $g'(t)=8t-10.$ $g$ has a critical value at $t=\frac{5}{4},$ which corresponds to the point $\left( 4,\frac{5}{4} \right) .$ Calculating $f\left( 4,\frac{5}{4} \right)$ gives the \emph{z-}value $17.75.$ \newline  $L_{3}$ is the line segment connecting $(0,2)$ and $(4,2),$ and it can be parameterized by the equations $x(t)=t,y(t)=2$ for $0\le t\le 4.$ Again, define $g(t)=f(x(t),y(t)).$ This gives $g(t)=t^{2}-8t+36.$ The critical value $$ corresponds to the point $(4,2).$ So, calculating $f(4,2)$ gives the \emph{z-}value $20.$ \newline  $L_{4}$ is the line segment connecting $(0,0)$ and $(0,2),$ and it can be parameterized by the equations $x(t)=0,y(t)=t$ for $0\le t\le 2.$ This time, $g(t)=4t^{2}-2t+24$ and the critical value $t=\frac{1}{4}$ correspond to the point $\left( 0,\frac{1}{4} \right) .$ Calculating $f\left( 0,\frac{1}{4} \right)$ gives the \emph{z-}value $23.75.$ \newline  We also need to find the values of $f(x,y)$ at the corners of its domain. These corners are located at $(0,0),(4,0),(4,2)\, \text{and}\, (0,2):$ \newline
+\newline  $L_{1}$ is the line segment connecting $(0,0)$ and $(4,0),$ and it can be parameterized by the equations $x(t)=t,y(t)=0$ for $0\le t\le 4.$ Define $g(t)=f(x(t),y(t)).$ This gives $g(t)=t^{2}-4t+24.$ Differentiating \emph{g} leads to $g'(t)=2t-4.$ Therefore, $g$ has a critical value at $t=2,$ which corresponds to the point $(2,0).$ Calculating $f(2,0)$ gives the \emph{z-}value $20.$ \newline  $L_{2}$ is the line segment connecting $(4,0)$ and $(4,2),$ and it can be parameterized by the equations $x(t)=4,y(t)=t$ for $0\le t\le 2.$ Again, define $g(t)=f(x(t),y(t)).$ This gives $g(t)=4t^{2}-10t+24.$ Then, $g'(t)=8t-10.$ $g$ has a critical value at $t=\frac{5}{4},$ which corresponds to the point $\left( 4,\frac{5}{4} \right) .$ Calculating $f\left( 4,\frac{5}{4} \right)$ gives the \emph{z-}value $17.75.$ \newline  $L_{3}$ is the line segment connecting $(0,2)$ and $(4,2),$ and it can be parameterized by the equations $x(t)=t,y(t)=2$ for $0\le t\le 4.$ Again, define $g(t)=f(x(t),y(t)).$ This gives $g(t)=t^{2}-8t+36.$ The critical value  corresponds to the point $(4,2).$ So, calculating $f(4,2)$ gives the \emph{z-}value $20.$ \newline  $L_{4}$ is the line segment connecting $(0,0)$ and $(0,2),$ and it can be parameterized by the equations $x(t)=0,y(t)=t$ for $0\le t\le 2.$ This time, $g(t)=4t^{2}-2t+24$ and the critical value $t=\frac{1}{4}$ correspond to the point $\left( 0,\frac{1}{4} \right) .$ Calculating $f\left( 0,\frac{1}{4} \right)$ gives the \emph{z-}value $23.75.$ \newline  We also need to find the values of $f(x,y)$ at the corners of its domain. These corners are located at $(0,0),(4,0),(4,2)\, \text{and}\, (0,2):$ \newline
 
 \[
 \begin{array}{rllll} f(0,0) & = & {(0)}^{2}-2(0)(0)+4{(0)}^{2}-4(0)-2(0)+24 & = & 24 \\ f(4,0) & = & {(4)}^{2}-2(4)(0)+4{(0)}^{2}-4(4)-2(0)+24 & = & 24 \\ f(4,2) & = & {(4)}^{2}-2(4)(2)+4{(2)}^{2}-4(4)-2(2)+24 & = & 20 \\ f(0,2) & = & {(0)}^{2}-2(0)(2)+4{(2)}^{2}-4(0)-2(2)+24 & = & 36. \end{array}
@@ -203,7 +204,7 @@ $L_{1}$ is the line segment connecting $(0,0)$ and $(50,0),$ and it can be param
 
 Setting $g'(t)=0$ yields the critical point $t=24,$ which corresponds to the point $(24,0)$ in the domain of $f.$ Calculating $f(24,0)$ gives $576.$
 
-$L_{2}$ is the line segment connecting $$ and $(50,25),$ and it can be parameterized by the equations $x(t)=50,y(t)=t$ for $0\le t\le 25.$ Once again, we define $g(t)=f(x(t),y(t)):$
+$L_{2}$ is the line segment connecting and $(50,25),$ and it can be parameterized by the equations $x(t)=50,y(t)=t$ for $0\le t\le 25.$ Once again, we define $g(t)=f(x(t),y(t)):$
 
 \[
 \begin{array}{rl} g(t) & =f(x(t),y(t)) \\ & =f(50,t) \\ & =48(50)+96t-{50}^{2}-2(50)t-9t^{2} \\ & =-9t^{2}-4t-100. \end{array}
