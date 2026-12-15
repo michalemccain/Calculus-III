@@ -2,9 +2,21 @@
 """Build the Interactive Lessons site (standard library only).
 
 Writes site-output/:
-  index.html                       list of chapters and pages
-  01-01-parametric-equations.html  Section 1.1, copied from OpenStax
-  style.css, images/, fonts/
+  index.html                       shell for the chapter list
+  01-01-parametric-equations.html  shell for Section 1.1 (the URL Canvas embeds)
+  content/index.html               the chapter list itself
+  content/01-01-parametric-equations.html  Section 1.1 itself, copied from OpenStax
+  fonts/
+
+Cache workaround: GitHub Pages tells browsers to keep pages for 10 minutes
+(cache-control: max-age=600), so a plain refresh could show an old copy.
+Each public page is therefore a small shell that never changes. On every load
+the shell fetches its content file from content/ with a fresh timestamp and
+cache: "no-store", and puts it on the page. The stylesheet is inside that
+content file, so styles update the same way. Images are named by the SHA-1 of
+their contents, so a changed image gets a new file name.
+Change the shell templates only when necessary: a changed shell can take up
+to 10 minutes to reach a browser that has the old shell cached.
 
 Section 1.1 is OpenStax Calculus Volume 3, section 1.1, copied word for word.
 The source is the unmodified OpenStax archive JSON saved in
@@ -180,6 +192,98 @@ def transform(xhtml: str, openstax_url: str) -> str:
     return body, removed
 
 
+SHELL = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{robots}  <title>{title}</title>
+  <link rel="preload" href="fonts/STIXTwoMath-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <style>body{{margin:0;background:#fff}}</style>
+  <script>
+  (function () {{
+    var src = "content/{content}";
+    function show(html) {{
+      var doc = new DOMParser().parseFromString(html, "text/html");
+      var head = document.head;
+      Array.prototype.forEach.call(doc.head.querySelectorAll("style, link"), function (n) {{
+        head.appendChild(document.importNode(n, true));
+      }});
+      document.body.className = doc.body.className;
+      if (doc.body.hasAttribute("data-build")) {{
+        document.body.setAttribute("data-build", doc.body.getAttribute("data-build"));
+      }}
+      var main = document.getElementById("content");
+      main.innerHTML = "";
+      Array.prototype.forEach.call(doc.body.childNodes, function (n) {{
+        main.appendChild(document.importNode(n, true));
+      }});
+      if (location.hash.length > 1) {{
+        var id = decodeURIComponent(location.hash.slice(1));
+        var el = document.getElementById(id) || document.getElementsByName(id)[0];
+        if (el) el.scrollIntoView();
+      }}
+    }}
+    function load() {{
+      fetch(src + "?v=" + Date.now(), {{ cache: "no-store" }})
+        .then(function (r) {{ if (!r.ok) throw new Error(r.status); return r.text(); }})
+        .then(show)
+        .catch(function () {{
+          document.getElementById("content").innerHTML =
+            '<p style="font:18px system-ui,sans-serif;padding:1.25rem">This page could not be loaded. <a href="' + src + '">Open it directly.</a></p>';
+        }});
+    }}
+    load();
+    window.addEventListener("pageshow", function (e) {{ if (e.persisted) load(); }});
+  }})();
+  </script>
+</head>
+<body>
+<main id="content"><noscript><p style="font:18px system-ui,sans-serif;padding:1.25rem"><a href="content/{content}">Open this page</a></p></noscript></main>
+</body>
+</html>
+"""
+
+FRAGMENT = """<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+{robots}  <title>{title}</title>
+  <style>
+{css}  </style>
+</head>
+<body class="{body_class}" data-build="{stamp}">
+{body}
+</body>
+</html>
+"""
+
+
+def build_stamp() -> str:
+    """Short commit SHA, put on the content files only (never on the shells)."""
+    import os
+    import subprocess
+    sha = os.environ.get("GITHUB_SHA") or os.environ.get("TB_PREVIEW_SHA")
+    if not sha:
+        try:
+            sha = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True,
+                                 text=True, check=True).stdout.strip()
+        except Exception:
+            sha = "unknown"
+    return sha[:7]
+
+
+def shell_page(title: str, content: str, preview: bool) -> str:
+    return SHELL.format(robots=robots_tag(preview), title=html.escape(title), content=content)
+
+
+def fragment(title: str, body_class: str, body: str, preview: bool, stamp: str) -> str:
+    css = (ASSETS / "style.css").read_text(encoding="utf-8")
+    css = "\n".join(("    " + line if line.strip() else line) for line in css.splitlines()) + "\n"
+    return FRAGMENT.format(robots=robots_tag(preview), title=html.escape(title), css=css,
+                           body_class=body_class, stamp=stamp, body=body)
+
+
 def build_section(chapter, page, preview: bool) -> str:
     data = json.loads((SRC / page["source"]).read_text(encoding="utf-8"))
     url = OPENSTAX_BOOK + page["openstax_slug"]
@@ -193,12 +297,7 @@ def build_section(chapter, page, preview: bool) -> str:
         % (ATTRIBUTION.format(url=url), changes_text(removed))
     )
     title = "%s %s \u2013 %s" % (page["number"], page["title"], SITE)
-    return PAGE.format(
-        robots=robots_tag(preview),
-        title=html.escape(title),
-        body_class="section",
-        body=crumbs + "\n" + body + "\n" + footer,
-    )
+    return "<main>\n" + crumbs + "\n" + body + "\n" + footer + "\n</main>", title
 
 
 def build_index(preview: bool) -> str:
@@ -211,7 +310,7 @@ def build_index(preview: bool) -> str:
                 % (pg["file"], pg["number"], html.escape(pg["title"]))
             )
         parts.append("</ul></section>")
-    return PAGE.format(robots=robots_tag(preview), title=SITE, body_class="index", body="\n".join(parts))
+    return "<main>\n" + "\n".join(parts) + "\n</main>"
 
 
 def main() -> None:
@@ -221,19 +320,27 @@ def main() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    (OUT / "index.html").write_text(build_index(args.preview), encoding="utf-8")
+    stamp = build_stamp()
+    content = OUT / "content"
+    content.mkdir()
+    (OUT / "index.html").write_text(shell_page(SITE, "index.html", args.preview), encoding="utf-8")
+    (content / "index.html").write_text(
+        fragment(SITE, "index", build_index(args.preview), args.preview, stamp), encoding="utf-8")
     for ch in CHAPTERS:
         for pg in ch["pages"]:
-            (OUT / pg["file"]).write_text(build_section(ch, pg, args.preview), encoding="utf-8")
-            print("wrote", OUT / pg["file"])
-    shutil.copy(ASSETS / "style.css", OUT / "style.css")
+            body, title = build_section(ch, pg, args.preview)
+            (OUT / pg["file"]).write_text(shell_page(title, pg["file"], args.preview), encoding="utf-8")
+            (content / pg["file"]).write_text(
+                fragment(title, "section", body, args.preview, stamp), encoding="utf-8")
+            print("wrote", OUT / pg["file"], "and", content / pg["file"])
     # Copy only the images the built pages actually use.
     used = set()
-    for f in OUT.glob("*.html"):
+    for f in content.glob("*.html"):
         used.update(re.findall(r'src="images/([^"]+)"', f.read_text(encoding="utf-8")))
     (OUT / "images").mkdir()
     for name in sorted(used):
         shutil.copy(SRC / "images" / name, OUT / "images" / name)
+    # Content files refer to images as "images/...", relative to the page (the site root).
     shutil.copytree(ASSETS / "fonts", OUT / "fonts")
     print("wrote", OUT / "index.html")
 
