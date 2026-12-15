@@ -183,8 +183,6 @@ def transform(xhtml: str, openstax_url: str) -> str:
     body = re.sub(r"<a [^>]*>", link, body)
     body = expand_self_closing(body)
     # Leave out OpenStax Student Project boxes.
-    # Learning Objectives: drop the 1.1.x numbers; CSS shows the list with round bullets.
-    body = re.sub(r'<span class="os-abstract-token">.*?</span>\s*', "", body, flags=re.S)
     body, removed = remove_student_projects(body)
     # A forced line break right before a block (equation, table) only adds an empty line.
     body = re.sub(r'<span data-type="newline"><br></br?></span>\s*(?=<div)', "", body)
