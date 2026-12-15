@@ -1,15 +1,21 @@
 /* Interactive Lessons: simple, readable, fluid (works inside an iframe). */
-@font-face {
-  font-family: "STIX Two Math";
-  src: url("fonts/STIXTwoMath-Regular.woff2") format("woff2");
-  font-display: swap;
-}
+/* Textbook look (Michael, Dec 15, 2026): STIX Two Text for body and headings.
+   Font paths are relative to this stylesheet (style.css at the site root). Each
+   content fragment links it as ../style.css, so the fonts resolve to /fonts/
+   both when the page is shown through its shell and when the content file is
+   opened directly. */
+@font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
 :root { --text: #1d1d1f; --muted: #5f6368; --line: #d9dde3; --accent: #0b5cad; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font: 18px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: "STIX Two Text", Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  line-height: 1.65;
   color: var(--text);
   background: #fff;
 }
@@ -19,7 +25,12 @@ h1, h2, h3 { line-height: 1.25; }
 h1 { font-size: 2rem; margin: .4rem 0 1rem; }
 .crumbs { margin: 0; color: var(--muted); font-size: .85rem; }
 img { max-width: 100%; height: auto; }
-math { font-family: "STIX Two Math", "Latin Modern Math", "Cambria Math", "Noto Sans Math", math, serif; font-size: 1.08em; }
+/* Equations are drawn by MathJax at build time (scripts/mathjax_prerender.mjs).
+   The original MathML stays next to each drawing, hidden, for accessibility. */
+.mj-source { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.mj-prerendered { position: relative; }
+.mj-prerendered.mj-display { display: block; }
+.mj-prerendered mjx-container[display] { margin: .2em 0; }
 [data-type="equation"] { margin: 1rem 0; overflow-x: auto; overflow-y: hidden; text-align: center; }
 mtd[columnalign="left"] { text-align: left; }
 mtd[columnalign="right"] { text-align: right; }
