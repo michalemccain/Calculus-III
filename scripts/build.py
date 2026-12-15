@@ -275,6 +275,36 @@ def build_stamp() -> str:
     return sha[:7]
 
 
+# Comparison pages for Section 1.1 (Michael, Dec 15, 2026):
+#   01-01-parametric-equations-mathjax.html   same page, math drawn by MathJax
+#   01-01-parametric-equations-textbook.html  MathJax math + STIX Two Text body font
+# Both are ordinary cache-workaround shells that load their own content file from
+# content/. Those content files are made from the normal section fragment by
+# scripts/mathjax_prerender.mjs (Node + the "mathjax" npm package), which draws
+# every equation ahead of time as SVG with MathJax's TeX-style fonts. The pages
+# therefore need no MathJax in the browser: no delay, no flash of native MathML,
+# and the same look in every browser. The original page and its fragment are
+# not touched.
+MATHJAX_VARIANTS = {
+    "01-01-parametric-equations.html": [
+        ("01-01-parametric-equations-mathjax.html", " (MathJax)", []),
+        ("01-01-parametric-equations-textbook.html", " (MathJax + STIX Two Text)", ["--textbook"]),
+    ],
+}
+
+
+def write_mathjax_variants(page_file: str, title: str, preview: bool, content) -> None:
+    import subprocess
+    for alt, suffix, flags in MATHJAX_VARIANTS.get(page_file, []):
+        (OUT / alt).write_text(shell_page(title + suffix, alt, preview), encoding="utf-8")
+        subprocess.run(
+            ["node", str(ROOT / "scripts" / "mathjax_prerender.mjs"),
+             str(content / page_file), str(content / alt), *flags],
+            check=True, cwd=ROOT,
+        )
+        print("wrote", OUT / alt, "and", content / alt)
+
+
 def shell_page(title: str, content: str, preview: bool) -> str:
     return SHELL.format(robots=robots_tag(preview), title=html.escape(title), content=content)
 
@@ -335,6 +365,7 @@ def main() -> None:
             (content / pg["file"]).write_text(
                 fragment(title, "section", body, args.preview, stamp), encoding="utf-8")
             print("wrote", OUT / pg["file"], "and", content / pg["file"])
+            write_mathjax_variants(pg["file"], title, args.preview, content)
     # Copy only the images the built pages actually use.
     used = set()
     for f in content.glob("*.html"):
