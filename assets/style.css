@@ -1,103 +1,192 @@
-/* Interactive Lessons: simple, readable, fluid (works inside an iframe). */
-/* Textbook look (Michael, Dec 15, 2026): STIX Two Text for body and headings.
-   Font paths are relative to this stylesheet (style.css at the site root). Each
-   content fragment links it as ../style.css, so the fonts resolve to /fonts/
-   both when the page is shown through its shell and when the content file is
-   opened directly. */
+/* Interactive Lessons: the old site's look (commit c9f8a91), carried over on Dec 15, 2026.
+   Colors, fonts, sizes and box shapes come from tokens.css (the old site-settings file,
+   inlined ahead of this file). This file maps those settings onto the OpenStax markup.
+   Kept from the new build: STIX Two Text body at 19px, MathJax SVG math, round-bullet
+   learning objectives. Font paths are relative to the site root (fonts/...). */
 @font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-Regular.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
 @font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
 @font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-BoldItalic.woff2") format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
-:root { --text: #1d1d1f; --muted: #5f6368; --line: #d9dde3; --accent: #0b5cad; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/SourceSans3-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Source Sans 3"; src: url("fonts/SourceSans3-Italic-Variable.woff2") format("woff2"); font-weight: 200 900; font-style: italic; font-display: swap; }
+
+:root {
+  --text: var(--set-color-text);
+  --muted: var(--set-color-muted);
+  --line: var(--set-color-rule);
+  --accent: var(--set-color-link);
+  --measure: var(--set-content-width);
+  --wide: var(--set-figure-wide-max);
+  --ui: var(--set-font-ui);
+  --box-font: var(--set-font-ui);   /* old look: text inside boxes is the sans-serif UI font; set to var(--set-font-text) to use STIX Two Text in boxes */
+}
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { font-size: var(--set-font-size-base); -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  font-family: "STIX Two Text", Georgia, "Times New Roman", serif;
-  font-size: 19px;
-  line-height: 1.65;
+  font-family: var(--set-font-text);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: var(--set-line-height-text);
   color: var(--text);
-  background: #fff;
+  background: var(--set-color-page-bg);
+  text-rendering: optimizeLegibility;
 }
-main { max-width: 52rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
-a { color: var(--accent); }
-h1, h2, h3 { line-height: 1.25; }
-h1 { font-size: 2rem; margin: .4rem 0 1rem; }
-.crumbs { margin: 0; color: var(--muted); font-size: .85rem; }
+a { color: var(--accent); text-underline-offset: .12em; }
+@media (hover: hover) and (pointer: fine) { a:hover { color: var(--set-color-link-hover); } }
+:focus-visible { outline: 3px solid var(--set-color-focus); outline-offset: 3px; }
 img { max-width: 100%; height: auto; }
+
+/* ----- Header bar (old site-header: light gray bar, brand at left, byline at right; not sticky, no buttons) ----- */
+.site-header { background: var(--set-color-header-bg); border-bottom: .5px solid var(--set-color-header-rule); font-family: var(--ui); }
+.site-header__inner { display: flex; align-items: center; gap: .85rem; min-height: var(--set-header-height); padding: .4rem 1.1rem; max-width: var(--wide); margin: 0 auto; }
+.site-title { display: flex; flex-direction: column; justify-content: center; gap: .1rem; min-width: 0; }
+.site-title__book { font-weight: 700; font-size: .78rem; letter-spacing: .04em; line-height: 1.2; text-transform: uppercase; }
+.site-title__sub { font-size: .61rem; color: var(--muted); line-height: 1.3; }
+.site-byline { margin: 0 0 0 auto; font-size: .61rem; font-weight: 700; white-space: nowrap; }
+
+/* ----- Page column: reading column centered, figures/tables/display math may go wider ----- */
+.layout { max-width: var(--wide); margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+.article { max-width: var(--wide); margin: 0 auto; }
+/* everything in the running text sits in the reading column; figures, tables and display math (below) may be wider */
+.article :where([data-type="page"], section, .os-eos) > :where(:not(section):not(.os-eos)) { max-width: var(--measure); margin-left: auto; margin-right: auto; }
+
+/* ----- Breadcrumb (old breadcrumb: small sans, gray, "/" between) ----- */
+.crumbs { max-width: var(--measure); margin: 0 auto; font-family: var(--ui); font-size: .8rem; line-height: 1.3; color: var(--muted); }
+.crumbs ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 0; list-style: none; margin: 0 0 1rem; padding: 0; }
+.crumbs li { margin: 0; padding: 0; }
+.crumbs li:not(:last-child)::after { content: "/"; margin: 0 .5rem; color: var(--line); }
+.crumbs li[aria-current="page"] { color: var(--text); }
+
 /* Equations are drawn by MathJax at build time (scripts/mathjax_prerender.mjs).
    The original MathML stays next to each drawing, hidden, for accessibility. */
 .mj-source { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
 .mj-prerendered { position: relative; }
 .mj-prerendered.mj-display { display: block; }
 .mj-prerendered mjx-container[display] { margin: .2em 0; }
-[data-type="equation"] { margin: 1rem 0; overflow-x: auto; overflow-y: hidden; text-align: center; }
+[data-type="equation"] { margin: 1rem auto; padding: .25rem 0; overflow-x: auto; overflow-y: hidden; text-align: center; text-indent: 0; }
+.article section > [data-type="equation"] { width: min(var(--wide), 100%); max-width: min(var(--wide), 100%); }
 mtd[columnalign="left"] { text-align: left; }
 mtd[columnalign="right"] { text-align: right; }
 [data-type="equation"] > math, math[display="block"] { display: block math; }
 
-/* index */
-.index h1 { margin-top: 2rem; }
-.chapter h2 { font-size: 1.15rem; margin: 1.8rem 0 .4rem; }
+/* ----- Index page ----- */
+.index h1 { margin: 1.5rem 0 .5rem; font-family: var(--ui); font-size: var(--set-font-size-h1); letter-spacing: .04em; color: var(--set-color-heading); }
+.chapter h2 { font-family: var(--ui); font-size: 1.15rem; margin: 1.8rem 0 .4rem; letter-spacing: .04em; }
 .chapter ul { list-style: none; margin: 0; padding: 0; }
 .chapter li { border-top: 1px solid var(--line); }
 .chapter li:last-child { border-bottom: 1px solid var(--line); }
 .chapter li a { display: block; padding: .7rem .5rem; text-decoration: none; }
-.chapter li a:hover { background: #f3f7fc; }
-.num { display: inline-block; min-width: 2.6rem; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .chapter li a:hover { background: var(--set-color-nav-current); } }
+.num { display: inline-block; min-width: 2.6rem; color: var(--muted); font-family: var(--ui); }
 
-/* section content (OpenStax markup) */
+/* ----- Article typography (old .article rules) ----- */
+/* Section title, e.g. "1.1 Parametric Equations": big, teal, thin rule under it */
+h1[data-type="document-title"] { margin: 0 auto .7rem; padding-bottom: .5rem; border-bottom: .5px solid var(--line); font-family: var(--ui); font-size: var(--set-font-size-h1); font-weight: 700; letter-spacing: .04em; line-height: 1.2; color: var(--set-color-heading); }
 [data-type="document-title"] .os-divider { white-space: pre; }
-h2[data-type="title"], h2[data-type="document-title"] { font-size: 1.5rem; margin: 2.2rem 0 .6rem; }
-h3 { font-size: 1.1rem; margin: 1.2rem 0 .4rem; }
-p { margin: .8rem 0; }
-[data-type="abstract"] { background: #f4f6f9; border: 1px solid var(--line); border-radius: 6px; padding: .2rem 1.2rem .6rem; margin: 1rem 0 1.5rem; }
-[data-type="abstract"] h2 { margin: .9rem 0 .4rem; font-size: 1.15rem; }
-.os-abstract { list-style: disc outside; padding-left: 1.5rem; margin: 0; }
-.os-abstract li { margin: .35rem 0; }
-.os-abstract li::marker { color: var(--text); }
+/* Subsection headings: bold sans, black */
+h2[data-type="title"], h2[data-type="document-title"] { margin: 1.5rem auto .5rem; font-family: var(--ui); font-size: var(--set-font-size-h2); font-weight: 700; letter-spacing: .04em; line-height: 1.2; color: var(--text); }
+h3 { margin: 1.25rem 0 .5rem; font-family: var(--ui); font-size: 1rem; font-weight: 700; line-height: 1.2; color: var(--text); }
+h3.os-subtitle { font-size: 1rem; }
+.article p, .article li { margin-top: 0; margin-bottom: .5rem; }
+/* Paragraph indent, as in the old book: every paragraph of the running text except the first one under a heading */
+.article section > p, .article [data-type="page"] > p { text-indent: 1.5em; }
+.article section > p:first-child, .article section > h2 + p, .article section > h3 + p, .article h1 + p, .article h2 + p, .article h3 + p, .article p:first-of-type { text-indent: 0; }
+.article ul, .article ol { padding-left: 1.5rem; }
+.article ol[type="a"] > li, .article ol > li { margin: 0 0 .5rem; }
 [data-type="term"] { font-weight: 700; }
 [data-type="term"].no-emphasis { font-weight: inherit; }
 
-/* figures */
-.os-figure { margin: 1.5rem 0; text-align: center; }
+/* Learning objectives: plain heading and round bullets (no box, no numbers) */
+[data-type="abstract"] { margin-top: 0; }
+[data-type="abstract"] h2 { margin-top: 1.5rem; }
+.os-abstract { list-style: disc outside; padding-left: 1.5rem; margin: 0 0 .75rem; }
+.os-abstract li { margin: 0 0 .5rem; }
+.os-abstract li::marker { color: var(--text); }
+
+/* ----- Figures (old raster figure: centered image, bold blue caption below, left-aligned) ----- */
+.os-figure { margin: 1.5rem auto; width: fit-content; max-width: min(var(--wide), 100%); text-align: center; text-indent: 0; }
 .os-figure figure { margin: 0; }
-.os-figure img { display: block; margin: 0 auto; }
-.os-caption-container { margin: .6rem auto 0; font-size: .92rem; color: #333; text-align: left; max-width: 40rem; }
+.os-figure img { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.os-caption-container { margin: .5rem 0 0; font-family: var(--ui); font-size: .86rem; font-weight: 700; color: var(--set-figure-caption); text-align: left; text-indent: 0; line-height: 1.25; }
 .os-title-label { font-weight: 700; }
 .os-caption { display: inline; }
+.article section > .os-figure { max-width: min(var(--wide), 100%); }
+.article .os-caption-container { margin-left: 0; margin-right: 0; max-width: none; }
 
-/* boxes */
-[data-type="note"], [data-type="example"] { margin: 1.5rem 0; padding: .2rem 1.1rem 1rem; border-radius: 6px; border: 1px solid var(--line); border-left-width: 5px; }
-[data-type="note"]:not(.checkpoint):not(.project) { background: #eef5fc; border-left-color: #2f7fd1; }
-[data-type="example"] { background: #fafafa; border-left-color: #8a8f98; }
-.checkpoint { background: #eef8f0; border-left-color: #3b9a5a; }
-.project { background: #fff8e8; border-left-color: #d49a1c; }
-[data-type="note"] > .os-title, [data-type="example"] > .os-title { font-size: 1.1rem; margin: .9rem 0 .4rem; }
-[data-type="note"] .os-title .os-divider, [data-type="example"] .os-title .os-divider { white-space: pre; }
-[data-type="solution"] { margin-top: 1rem; padding-top: .2rem; border-top: 1px dashed var(--line); }
-[data-type="solution"] h3 { margin: .6rem 0 .3rem; font-size: 1rem; }
-h3.os-subtitle { font-size: 1.1rem; }
-ol[type="a"] > li, ol > li { margin: .4rem 0; }
+/* ----- Boxes: Definition, Example, Checkpoint (old "card" boxes: label bar, thick left accent) ----- */
+.article [data-type="note"], .article [data-type="example"] {
+  --card-bar: var(--set-example-bar); --card-label: var(--set-example-label); --card-accent: var(--set-example-accent);
+  --card-border: var(--set-example-border); --card-divider: var(--set-example-divider);
+  position: relative; margin: var(--set-space-5) auto; padding: 0;
+  background: var(--set-color-page-bg);
+  border: var(--set-box-border-width) solid var(--card-border);
+  border-left: var(--set-box-accent-width) solid var(--card-accent);
+  border-radius: var(--set-box-radius);
+  font-family: var(--box-font); font-size: var(--set-font-size-box-text); text-indent: 0;
+}
+.article .note-definition { --card-bar: var(--set-definition-bar); --card-label: var(--set-definition-label); --card-accent: var(--set-definition-accent); }
+.article .note-media { --card-bar: var(--set-media-bar); --card-label: var(--set-media-label); --card-accent: var(--set-media-accent); --card-bar-line: var(--set-media-bar-border); }
+.article .note-strategy { --card-bar: var(--set-strategy-bar); --card-label: var(--set-strategy-label); --card-accent: var(--set-strategy-accent); --card-bar-line: var(--set-strategy-bar-border); }
+.article .note-definition { --card-bar-line: var(--set-definition-bar-border); }
+.article .checkpoint { --card-bar: var(--set-exercise-bar); --card-label: var(--set-exercise-label); --card-accent: var(--set-exercise-accent); --card-border: var(--set-exercise-border); --card-divider: var(--set-exercise-divider); }
+/* the label bar ("DEFINITION", "EXAMPLE 1.1", "CHECKPOINT 1.1") */
+.article [data-type="note"] > h2.os-title, .article [data-type="example"] > h2.os-title {
+  margin: 0; padding: .75rem 1rem; background: var(--card-bar); border-radius: 0 calc(var(--set-box-radius) - 1px) 0 0;
+  border-bottom: var(--set-box-border-width) solid var(--card-bar-line, transparent);
+  font-family: var(--box-font); font-size: .79rem; font-weight: 700; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase; color: var(--card-label);
+}
+.article [data-type="note"] > h2.os-title .os-divider, .article [data-type="example"] > h2.os-title .os-divider { display: none; }
+.os-note-body, [data-type="example"] > .body { padding: .7rem 1rem; }
+.os-note-body > :first-child, [data-type="example"] > .body > :first-child { margin-top: 0; }
+.os-note-body > :last-child, [data-type="example"] > .body > :last-child { margin-bottom: 0; }
+/* the example's own title, e.g. "Graphing a Parametrically Defined Curve" */
+.article [data-type="example"] h3[data-type="title"] { margin: 0 0 .5rem; font-family: var(--box-font); font-size: 1.15rem; font-weight: 700; line-height: 1.2; color: var(--text); }
+/* worked solution: a divider line across the box, then a bold "Solution" heading */
+.article [data-type="example"] [data-type="solution"] { margin: .9rem -1rem 0; padding: .7rem 1rem 0; border-top: var(--set-box-border-width) solid var(--card-divider); }
+.article [data-type="example"] [data-type="solution"] > h3 { margin: 0 0 .5rem; font-family: var(--box-font); font-size: 1rem; font-weight: 700; color: var(--text); }
+.article [data-type="example"] .os-solution-container > :last-child { margin-bottom: 0; }
+.article [data-type="note"] p, .article [data-type="example"] p, .article [data-type="note"] li, .article [data-type="example"] li { text-indent: 0; }
+/* a figure inside a box fits the box */
+.article [data-type="note"] .os-figure, .article [data-type="example"] .os-figure { max-width: 100%; }
+.article [data-type="note"] [data-type="equation"], .article [data-type="example"] [data-type="equation"] { width: 100%; max-width: 100%; }
+/* Theorem and any other box without its own color: the old plain bordered box with a green label */
+.article .note-theorem { --card-accent: var(--set-color-rule); border-left-width: var(--set-box-border-width); border-radius: var(--set-box-radius-theorem); }
+.article .note-theorem > h2.os-title { background: none; padding: .7rem 1rem 0; color: var(--set-theorem-color); }
 
-/* tables */
-.os-table { overflow-x: auto; margin: 1rem 0; }
-table { border-collapse: collapse; margin: 0 auto; }
-th, td { border: 1px solid #b8bec8; padding: .3rem .8rem; text-align: center; }
-th { background: #eef1f5; }
+/* ----- Tables (old shared table look) ----- */
+.os-table { margin: 1rem auto; overflow-x: auto; max-width: 100%; text-indent: 0; }
+.article section > .os-table { max-width: min(var(--wide), 100%); }
+table { width: auto; min-width: 50%; margin: 0 auto; border-collapse: collapse; border: 1px solid var(--set-table-border); font-family: var(--box-font); font-size: var(--set-font-size-box-text); line-height: 1.35; }
+caption { caption-side: bottom; padding-top: .5rem; color: var(--set-table-caption); font-size: .79rem; text-align: left; }
+th, td { padding: var(--set-table-cell-pad-y) var(--set-table-cell-pad-x); border: 1px solid var(--set-table-border); text-align: center; vertical-align: middle; }
+thead th { background: var(--set-table-head-bg); color: var(--set-table-head-text); font-weight: 700; }
+tbody tr:nth-child(even) { background: var(--set-table-stripe); }
 
-/* exercises */
-.os-section-exercises-container { margin-top: 2.5rem; padding-top: .5rem; border-top: 2px solid var(--line); }
-.section-exercises [data-type="exercise"] { margin: .6rem 0; }
-.section-exercises [data-type="problem"] { display: flex; gap: .4rem; align-items: baseline; }
+/* ----- Section exercises: one blue card per exercise, labeled "EXERCISE n" (old Exercise card) ----- */
+.os-section-exercises-container { margin-top: 2.5rem; }
+.os-section-exercises-container > h2[data-type="document-title"] { padding-bottom: .5rem; border-bottom: .5px solid var(--line); }
+.section-exercises [data-type="exercise"] {
+  margin: var(--set-space-5) auto; padding: 0; background: var(--set-color-page-bg);
+  border: var(--set-box-border-width) solid var(--set-exercise-border); border-left: var(--set-box-accent-width) solid var(--set-exercise-accent);
+  border-radius: var(--set-box-radius); font-family: var(--box-font); font-size: var(--set-font-size-box-text); text-indent: 0;
+}
+.section-exercises [data-type="problem"] { display: block; }
 .section-exercises .os-divider { display: none; }
-.section-exercises .os-number { font-weight: 700; min-width: 2.2rem; text-align: right; flex: none; margin-right: .2rem; }
-.section-exercises .os-number::after { content: "."; }
-.section-exercises .os-problem-container { flex: 1; min-width: 0; }
-.section-exercises .os-problem-container > p:first-child { margin-top: 0; }
+.section-exercises .os-number {
+  display: block; padding: .75rem 1rem; background: var(--set-exercise-bar); border-radius: 0 calc(var(--set-box-radius) - 1px) 0 0;
+  font-family: var(--box-font); font-size: .79rem; font-weight: 700; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase; text-decoration: none; color: var(--set-exercise-label);
+}
+.section-exercises .os-number::before { content: "Exercise "; }
+.section-exercises .os-problem-container { padding: .7rem 1rem; }
+.section-exercises .os-problem-container > :first-child { margin-top: 0; }
+.section-exercises .os-problem-container > :last-child { margin-bottom: 0; }
+.article .section-exercises p { text-indent: 0; }
 
-/* attribution */
-.attribution { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .85rem; color: var(--muted); line-height: 1.5; }
-.attribution a { color: var(--accent); }
+/* ----- Footer (old site-footer: light gray band, thin rule on top, small sans text) ----- */
+.site-footer { border-top: 1px solid var(--line); background: var(--set-color-footer-bg); color: var(--muted); font-family: var(--ui); font-size: .79rem; line-height: 1.4; }
+.site-footer__inner { max-width: var(--wide); margin: 0 auto; padding: 1rem 1.1rem 1.5rem; }
+.site-footer p { margin: 0 0 .25rem; }
+.site-footer a { color: inherit; }
 
 :target { background: #fff6c8; }

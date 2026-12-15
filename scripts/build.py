@@ -164,6 +164,34 @@ def remove_student_projects(body: str):
     return body, removed
 
 
+NOTE_RE = re.compile(r'<div data-type="note"([^>]*)>(\s*<h\d class="os-title"[^>]*>)(.*?)(</h\d>)', re.S)
+
+
+def classify_notes(body: str) -> str:
+    """Give each note box a kind for the old site's box colors (see assets/style.css):
+    Definition = light brown, Media = teal, Problem-Solving Strategy = green, Checkpoint = blue
+    (it already has class="checkpoint"); any other note (Theorem, Rule, ...) gets the plain bordered box."""
+    def kind(m):
+        attrs = m.group(1)
+        if "checkpoint" in attrs or "note-" in attrs:
+            return m.group(0)
+        label = " ".join(re.sub(r"<[^>]+>", "", m.group(3)).split()).lower()
+        if label.startswith("definition"):
+            k = "note-definition"
+        elif label.startswith("media") or "link to learning" in label:
+            k = "note-media"
+        elif "strategy" in label:
+            k = "note-strategy"
+        else:
+            k = "note-theorem"
+        if 'class="' in attrs:
+            attrs = attrs.replace('class="', 'class="%s ' % k, 1)
+        else:
+            attrs += ' class="%s"' % k
+        return '<div data-type="note"%s>%s%s%s' % (attrs, m.group(2), m.group(3), m.group(4))
+    return NOTE_RE.sub(kind, body)
+
+
 def transform(xhtml: str, openstax_url: str) -> str:
     body = extract_body(xhtml)
     # MathML: keep the presentation MathML, drop the unused MathML-Content copy.
@@ -189,6 +217,7 @@ def transform(xhtml: str, openstax_url: str) -> str:
     # A forced line break right before a block (equation, table) only adds an empty line.
     body = re.sub(r'<span data-type="newline"><br></br?></span>\s*(?=<div)', "", body)
     body = re.sub(r'<span data-type="newline"><br\s*/?></span>\s*(?=<div)', "", body)
+    body = classify_notes(body)
     # Page title becomes the h1; the other headings move up one level (h3 -> h2, h4 -> h3).
     body = re.sub(r"<(/?)h([234])\b", lambda m: "<%sh%d" % (m.group(1), int(m.group(2)) - 1), body)
     return body, removed
@@ -251,6 +280,7 @@ FRAGMENT = """<!DOCTYPE html>
 <head>
   <meta charset="utf-8">
 {robots}  <title>{title}</title>
+  <link rel="preload" href="fonts/SourceSans3-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <style>
 {css}  </style>
 </head>
@@ -286,11 +316,26 @@ def shell_page(title: str, content: str, preview: bool) -> str:
     return SHELL.format(robots=robots_tag(preview), title=html.escape(title), content=content)
 
 
+def site_css() -> str:
+    """The old site's settings file (tokens.css) followed by the rules that use it."""
+    return ((ASSETS / "tokens.css").read_text(encoding="utf-8") + "\n"
+            + (ASSETS / "style.css").read_text(encoding="utf-8"))
+
+
 def fragment(title: str, body_class: str, body: str, preview: bool, stamp: str) -> str:
-    css = (ASSETS / "style.css").read_text(encoding="utf-8")
+    css = site_css()
     css = "\n".join(("    " + line if line.strip() else line) for line in css.splitlines()) + "\n"
     return FRAGMENT.format(robots=robots_tag(preview), title=html.escape(title), css=css,
                            body_class=body_class, stamp=stamp, body=body)
+
+
+HEADER = (
+    '<header class="site-header"><div class="site-header__inner">'
+    '<div class="site-title"><span class="site-title__book">Interactive Lessons</span>'
+    '<span class="site-title__sub">Calculus III &middot; MATH V21C</span></div>'
+    '<p class="site-byline">Michael McCain, Ventura College</p>'
+    '</div></header>'
+)
 
 
 def build_section(chapter, page, preview: bool) -> str:
@@ -298,15 +343,17 @@ def build_section(chapter, page, preview: bool) -> str:
     url = OPENSTAX_BOOK + page["openstax_slug"]
     body, removed = transform(data["content"], url)
     crumbs = (
-        '<p class="crumbs">%s &rsaquo; Chapter %d &ldquo;%s&rdquo;</p>'
-        % (SITE, chapter["number"], html.escape(chapter["title"]))
+        '<nav class="crumbs" aria-label="Breadcrumb"><ol><li>%s</li><li>Chapter %d &middot; %s</li>'
+        '<li aria-current="page">%s %s</li></ol></nav>'
+        % (SITE, chapter["number"], html.escape(chapter["title"]), page["number"], html.escape(page["title"]))
     )
     footer = (
-        '<footer class="attribution"><p>%s</p><p>%s</p></footer>'
+        '<footer class="site-footer"><div class="site-footer__inner"><p>%s</p><p>%s</p></div></footer>'
         % (ATTRIBUTION.format(url=url), changes_text(removed))
     )
     title = "%s %s \u2013 %s" % (page["number"], page["title"], SITE)
-    return "<main>\n" + crumbs + "\n" + body + "\n" + footer + "\n</main>", title
+    return (HEADER + '\n<div class="layout">\n' + crumbs + '\n<div class="article">\n' + body
+            + '\n</div>\n</div>\n' + footer), title
 
 
 def build_index(preview: bool) -> str:
@@ -319,7 +366,7 @@ def build_index(preview: bool) -> str:
                 % (pg["file"], pg["number"], html.escape(pg["title"]))
             )
         parts.append("</ul></section>")
-    return "<main>\n" + "\n".join(parts) + "\n</main>"
+    return HEADER + '\n<div class="layout">\n' + "\n".join(parts) + "\n</div>"
 
 
 def main() -> None:
@@ -351,7 +398,7 @@ def main() -> None:
         shutil.copy(SRC / "images" / name, OUT / "images" / name)
     # Content files refer to images as "images/...", relative to the page (the site root).
     # Every content file: link the shared stylesheet, then draw the equations.
-    shutil.copy(ASSETS / "style.css", OUT / "style.css")
+    (OUT / "style.css").write_text(site_css(), encoding="utf-8")
     for f in sorted(content.glob("*.html")):
         text = f.read_text(encoding="utf-8")
         # <base> only matters when the content file is opened directly (noscript
