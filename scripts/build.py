@@ -230,7 +230,7 @@ def collapse_solutions(body: str) -> str:
             '<span class="box__toggle-icon" aria-hidden="true"></span></summary>'
             % (html.escape(name), show, hide)
         )
-        panel = '<details class="sol-toggle %s">%s%s</details>' % (cls, summary, body[start:end])
+        panel = '<details class="sol-toggle %s" open>%s%s</details>' % (cls, summary, body[start:end])
         body = body[:start] + panel + body[end:]
     return body
 
@@ -314,6 +314,11 @@ SHELL = """<!DOCTYPE html>
         document.body.setAttribute("data-build", doc.body.getAttribute("data-build"));
       }}
       var main = document.getElementById("content");
+      /* Solutions are written open, so they show when script does not run. With
+         script, collapse them, as the old site did (a #anchor inside one opens it below). */
+      Array.prototype.forEach.call(doc.querySelectorAll("details.sol-toggle"), function (d) {{
+        d.removeAttribute("open");
+      }});
       main.innerHTML = "";
       Array.prototype.forEach.call(doc.body.childNodes, function (n) {{
         main.appendChild(document.importNode(n, true));
@@ -367,14 +372,6 @@ FRAGMENT = """<!DOCTYPE html>
   <link rel="preload" href="fonts/SourceSans3-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <style>
 {css}  </style>
-  <noscript>
-    <style>
-      /* No script (the old site showed every solution then): show the solutions open. */
-      details.sol-toggle > summary.box__toggle {{ display: none; }}
-      details.sol-toggle:not([open]) > [data-type="solution"] {{ display: block; }}
-      details.sol-toggle::details-content {{ content-visibility: visible; display: block; }}
-    </style>
-  </noscript>
 </head>
 <body class="{body_class}" data-build="{stamp}">
 {body}
