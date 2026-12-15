@@ -190,3 +190,47 @@ tbody tr:nth-child(even) { background: var(--set-table-stripe); }
 .site-footer a { color: inherit; }
 
 :target { background: #fff6c8; }
+
+/* ----- Collapsible solutions (old site, c9f8a91): Show/Hide button in the box's label bar -----
+   The panel is a native <details>; its <summary> is styled as the old button and placed in the bar. */
+.article details.sol-toggle { display: block; }
+.article details.sol-toggle > summary.box__toggle {
+  position: absolute; top: 0; right: .5rem; z-index: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: .25rem;
+  min-height: 44px; min-width: 44px; padding: 0 .5rem;
+  list-style: none; cursor: pointer; user-select: none;
+  font-family: var(--box-font); font-size: 1rem; font-weight: 700; line-height: 1.2;
+  color: var(--set-example-toggle);
+}
+.article details.sol-toggle > summary.box__toggle::-webkit-details-marker { display: none; }
+.article details.sol-toggle > summary.box__toggle::marker { content: ""; }
+.article details.sol-toggle > summary.box__toggle:focus-visible { outline: 3px solid var(--set-color-focus); outline-offset: -3px; border-radius: 3px; }
+.article .sol-exercise > summary.box__toggle { color: var(--set-exercise-toggle); }
+.article details.sol-toggle[open] > summary.box__toggle { color: var(--set-example-toggle-open); }
+.article details.sol-toggle.sol-exercise[open] > summary.box__toggle { color: var(--set-exercise-toggle-open); }
+@media (hover: hover) and (pointer: fine) {
+  .article details.sol-toggle > summary.box__toggle:hover { color: var(--set-color-hover); }
+  .article details.sol-toggle.sol-exercise > summary.box__toggle:hover { color: var(--set-exercise-toggle-hover); }
+  .article details.sol-toggle[open] > summary.box__toggle:hover { color: var(--set-example-toggle-open-hover); }
+  .article details.sol-toggle.sol-exercise[open] > summary.box__toggle:hover { color: var(--set-exercise-toggle-open-hover); }
+}
+.article .box__toggle-hide { display: none; }
+.article details.sol-toggle[open] .box__toggle-hide { display: inline; }
+.article details.sol-toggle[open] .box__toggle-show { display: none; }
+.article .box__toggle-icon { display: inline-block; min-width: 1em; text-align: center; }
+.article .box__toggle-icon::before { content: "\25B8"; }
+.article details.sol-toggle[open] .box__toggle-icon::before { content: "\25BE"; }
+/* keep the label clear of the button */
+.article [data-type="example"] > h2.os-title, .article .checkpoint > h2.os-title, .article .section-exercises [data-type="exercise"] .os-number { padding-right: 8.5rem; }
+
+/* the opened solution fades in, as the old panel did (0.2s); no motion if the reader asks for none */
+@keyframes sol-reveal { from { opacity: 0; } to { opacity: 1; } }
+.article details.sol-toggle[open] > [data-type="solution"] { animation: sol-reveal .2s ease; }
+@media (prefers-reduced-motion: reduce) { .article details.sol-toggle[open] > [data-type="solution"] { animation: none; } }
+
+/* Solutions print open, as on the old site. */
+@media print {
+  .article details.sol-toggle > summary.box__toggle { display: none; }
+  .article details.sol-toggle:not([open]) > [data-type="solution"] { display: block; }
+  .article details.sol-toggle::details-content { content-visibility: visible; display: block; }
+}

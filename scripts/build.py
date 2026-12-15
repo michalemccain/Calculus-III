@@ -167,6 +167,74 @@ def remove_student_projects(body: str):
 NOTE_RE = re.compile(r'<div data-type="note"([^>]*)>(\s*<h\d class="os-title"[^>]*>)(.*?)(</h\d>)', re.S)
 
 
+SOLUTION_OPEN = re.compile(r'<div\b[^>]*\bdata-type="solution"[^>]*>')
+BOX_OPEN = re.compile(r'<div\b[^>]*\bdata-type="(example|exercise|note)"[^>]*>')
+
+
+def enclosing_boxes(body: str, pos: int):
+    """[(kind, start, open tag)] of every example/exercise/note <div> that contains pos, innermost last."""
+    found = []
+    for m in BOX_OPEN.finditer(body, 0, pos):
+        if end_of_div(body, m.start()) > pos:
+            found.append((m.group(1), m.start(), m.group(0)))
+    return found
+
+
+def collapse_solutions(body: str) -> str:
+    """Old site behavior (c9f8a91): the solution of an Example, Checkpoint or section Exercise
+    sits in a panel that starts hidden, with a Show/Hide button in the box's label bar.
+    Here the panel is a native <details> whose <summary> is styled as that button, so it
+    works without script (the content is loaded by the shell, which cannot run scripts)."""
+    starts = [m.start() for m in SOLUTION_OPEN.finditer(body)]
+    for start in reversed(starts):
+        end = end_of_div(body, start)
+        boxes = enclosing_boxes(body, start)
+        if not boxes:
+            continue
+        # the solution sits inside the example's inner exercise wrapper, so look at all enclosing boxes
+        pick = None
+        for kind_, bstart_, btag_ in reversed(boxes):
+            if kind_ == "example" or (kind_ == "note" and "checkpoint" in btag_):
+                pick = (kind_, bstart_, btag_)
+                break
+        if pick is None:
+            pick = boxes[-1]
+            for kind_, bstart_, btag_ in reversed(boxes):
+                if kind_ == "exercise":
+                    pick = (kind_, bstart_, btag_)
+                    break
+        kind, bstart, btag = pick
+        if kind == "example":
+            name_m = re.search(r'<span class="os-number">([^<]*)</span>', body[bstart:bstart + 600])
+            name = "Example " + (name_m.group(1).strip() if name_m else "")
+            show, hide, cls = "Show", "Hide", "sol-example"
+        elif kind == "note" and "checkpoint" in btag:
+            name_m = re.search(r'<span class="os-number">([^<]*)</span>', body[bstart:bstart + 600])
+            name = "Checkpoint " + (name_m.group(1).strip() if name_m else "")
+            show, hide, cls = "Show Solution", "Hide Solution", "sol-exercise"
+        else:
+            # a section exercise: only if it is inside the section-exercises container
+            if kind != "exercise":
+                continue
+            container = body.rfind('os-section-exercises-container', 0, bstart)
+            if container < 0:
+                continue
+            num_m = re.search(r'class="os-number"[^>]*>([^<]*)<', body[bstart:start])
+            name = "Exercise " + (num_m.group(1).strip() if num_m else "")
+            show, hide, cls = "Show Solution", "Hide Solution", "sol-exercise"
+        name = name.strip()
+        summary = (
+            '<summary class="box__toggle" aria-label="Show or hide the solution for %s">'
+            '<span class="box__toggle-text box__toggle-show">%s</span>'
+            '<span class="box__toggle-text box__toggle-hide">%s</span>'
+            '<span class="box__toggle-icon" aria-hidden="true"></span></summary>'
+            % (html.escape(name), show, hide)
+        )
+        panel = '<details class="sol-toggle %s">%s%s</details>' % (cls, summary, body[start:end])
+        body = body[:start] + panel + body[end:]
+    return body
+
+
 def classify_notes(body: str) -> str:
     """Give each note box a kind for the old site's box colors (see assets/style.css):
     Definition = light brown, Media = teal, Problem-Solving Strategy = green, Checkpoint = blue
@@ -218,6 +286,7 @@ def transform(xhtml: str, openstax_url: str) -> str:
     body = re.sub(r'<span data-type="newline"><br></br?></span>\s*(?=<div)', "", body)
     body = re.sub(r'<span data-type="newline"><br\s*/?></span>\s*(?=<div)', "", body)
     body = classify_notes(body)
+    body = collapse_solutions(body)
     # Page title becomes the h1; the other headings move up one level (h3 -> h2, h4 -> h3).
     body = re.sub(r"<(/?)h([234])\b", lambda m: "<%sh%d" % (m.group(1), int(m.group(2)) - 1), body)
     return body, removed
@@ -252,9 +321,24 @@ SHELL = """<!DOCTYPE html>
       if (location.hash.length > 1) {{
         var id = decodeURIComponent(location.hash.slice(1));
         var el = document.getElementById(id) || document.getElementsByName(id)[0];
-        if (el) el.scrollIntoView();
+        if (el) {{
+          for (var d = el.parentElement; d; d = d.parentElement) {{
+            if (d.tagName === "DETAILS") d.open = true;
+          }}
+          el.scrollIntoView();
+        }}
       }}
     }}
+    window.addEventListener("hashchange", function () {{
+      if (location.hash.length > 1) {{
+        var id;
+        try {{ id = decodeURIComponent(location.hash.slice(1)); }} catch (e) {{ return; }}
+        var el = document.getElementById(id);
+        for (var d = el && el.parentElement; d; d = d.parentElement) {{
+          if (d.tagName === "DETAILS" && !d.open) {{ d.open = true; el.scrollIntoView(); }}
+        }}
+      }}
+    }});
     function load() {{
       fetch(src + "?v=" + Date.now(), {{ cache: "no-store" }})
         .then(function (r) {{ if (!r.ok) throw new Error(r.status); return r.text(); }})
@@ -283,6 +367,14 @@ FRAGMENT = """<!DOCTYPE html>
   <link rel="preload" href="fonts/SourceSans3-Variable.woff2" as="font" type="font/woff2" crossorigin>
   <style>
 {css}  </style>
+  <noscript>
+    <style>
+      /* No script (the old site showed every solution then): show the solutions open. */
+      details.sol-toggle > summary.box__toggle {{ display: none; }}
+      details.sol-toggle:not([open]) > [data-type="solution"] {{ display: block; }}
+      details.sol-toggle::details-content {{ content-visibility: visible; display: block; }}
+    </style>
+  </noscript>
 </head>
 <body class="{body_class}" data-build="{stamp}">
 {body}
