@@ -347,3 +347,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Cache check (Dec 15, 2026): second preview deploy to confirm a cached shell loads the new content.
