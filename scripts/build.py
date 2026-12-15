@@ -9,6 +9,8 @@ Writes site-output/:
 Section 1.1 is OpenStax Calculus Volume 3, section 1.1, copied word for word.
 The source is the unmodified OpenStax archive JSON saved in
 content/openstax/ with the original image files in content/openstax/images/.
+OpenStax "Student Project" boxes are left out of every section, at Michael's request
+(Dec 15, 2026), so each page is an adaptation.
 This script only wraps it in the site layout: it drops OpenStax's developer
 head/script, turns the MathML-Content annotations off, points figures at the
 local copies of the images, and points links to other OpenStax pages at
@@ -50,17 +52,21 @@ CHAPTERS = [
 ]
 
 ATTRIBUTION = (
-    'This page is copied from <a href="{url}">OpenStax Calculus Volume 3</a> '
+    'This page is adapted from <a href="{url}">OpenStax Calculus Volume 3</a> '
     "(Gilbert Strang, Edwin &ldquo;Jed&rdquo; Herman, et al.), {url}, licensed under "
     '<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> '
     "(https://creativecommons.org/licenses/by-nc-sa/4.0/). "
     'Download for free at <a href="https://openstax.org">openstax.org</a>.'
 )
-CHANGES = (
-    "The wording, equations and figures are unchanged. Only the page layout was changed, "
-    "and links to other OpenStax pages (such as the answer key) go to openstax.org. "
-    "As the license requires, this page is shared under the same CC BY-NC-SA 4.0 license."
-)
+CHANGES = "Changes: %s. This page is shared under the same license."
+
+
+def changes_text(removed: int) -> str:
+    if removed == 0:
+        return ("Changes: only the page layout was changed. "
+                "This page is shared under the same license.")
+    noun = "Student Project" if removed == 1 else "Student Projects"
+    return CHANGES % ("the %s %s removed" % (noun, "was" if removed == 1 else "were"))
 
 PAGE = """<!DOCTYPE html>
 <html lang="en">
@@ -105,6 +111,47 @@ def expand_self_closing(s: str) -> str:
     return re.sub(r"<([A-Za-z][A-Za-z0-9:-]*)([^<>]*?)\s*/>", fix, s)
 
 
+def end_of_div(s: str, start: int) -> int:
+    """Index just after the </div> that closes the <div> starting at start."""
+    depth = 0
+    for m in re.finditer(r"<div\b[^>]*>|</div\s*>", s[start:]):
+        if m.group(0).startswith("</"):
+            depth -= 1
+            if depth == 0:
+                return start + m.end()
+        elif not m.group(0).endswith("/>"):
+            depth += 1
+    raise ValueError("unclosed <div>")
+
+
+PROJECT_OPEN = re.compile(r'<div\b[^>]*\bclass="[^"]*\bproject\b[^"]*"[^>]*>')
+
+
+def remove_student_projects(body: str):
+    """Drop every OpenStax Student Project box (div.project: heading, text,
+    parts and figures), plus links elsewhere that point into a removed box.
+    Returns (new body, number of boxes removed)."""
+    removed = 0
+    ids = set()
+    while True:
+        m = PROJECT_OPEN.search(body)
+        if not m:
+            break
+        end = end_of_div(body, m.start())
+        ids.update(re.findall(r'id="([^"]+)"', body[m.start():end]))
+        body = body[:m.start()].rstrip("\n") + "\n" + body[end:].lstrip("\n")
+        removed += 1
+
+    def unlink(m):
+        frag = re.search(r'href="[^"]*#([^"]+)"', m.group(0))
+        if frag and frag.group(1) in ids:
+            return m.group(1)
+        return m.group(0)
+    if ids:
+        body = re.sub(r"<a\b[^>]*>(.*?)</a>", unlink, body, flags=re.S)
+    return body, removed
+
+
 def transform(xhtml: str, openstax_url: str) -> str:
     body = extract_body(xhtml)
     # MathML: keep the presentation MathML, drop the unused MathML-Content copy.
@@ -123,25 +170,27 @@ def transform(xhtml: str, openstax_url: str) -> str:
         return tag.replace(href.group(0), 'href="' + url + '"')
     body = re.sub(r"<a [^>]*>", link, body)
     body = expand_self_closing(body)
+    # Leave out OpenStax Student Project boxes.
+    body, removed = remove_student_projects(body)
     # A forced line break right before a block (equation, table) only adds an empty line.
     body = re.sub(r'<span data-type="newline"><br></br?></span>\s*(?=<div)', "", body)
     body = re.sub(r'<span data-type="newline"><br\s*/?></span>\s*(?=<div)', "", body)
     # Page title becomes the h1; the other headings move up one level (h3 -> h2, h4 -> h3).
     body = re.sub(r"<(/?)h([234])\b", lambda m: "<%sh%d" % (m.group(1), int(m.group(2)) - 1), body)
-    return body
+    return body, removed
 
 
 def build_section(chapter, page, preview: bool) -> str:
     data = json.loads((SRC / page["source"]).read_text(encoding="utf-8"))
     url = OPENSTAX_BOOK + page["openstax_slug"]
-    body = transform(data["content"], url)
+    body, removed = transform(data["content"], url)
     crumbs = (
         '<p class="crumbs">%s &rsaquo; Chapter %d &ldquo;%s&rdquo;</p>'
         % (SITE, chapter["number"], html.escape(chapter["title"]))
     )
     footer = (
         '<footer class="attribution"><p>%s</p><p>%s</p></footer>'
-        % (ATTRIBUTION.format(url=url), CHANGES)
+        % (ATTRIBUTION.format(url=url), changes_text(removed))
     )
     title = "%s %s \u2013 %s" % (page["number"], page["title"], SITE)
     return PAGE.format(
@@ -178,7 +227,13 @@ def main() -> None:
             (OUT / pg["file"]).write_text(build_section(ch, pg, args.preview), encoding="utf-8")
             print("wrote", OUT / pg["file"])
     shutil.copy(ASSETS / "style.css", OUT / "style.css")
-    shutil.copytree(SRC / "images", OUT / "images")
+    # Copy only the images the built pages actually use.
+    used = set()
+    for f in OUT.glob("*.html"):
+        used.update(re.findall(r'src="images/([^"]+)"', f.read_text(encoding="utf-8")))
+    (OUT / "images").mkdir()
+    for name in sorted(used):
+        shutil.copy(SRC / "images" / name, OUT / "images" / name)
     shutil.copytree(ASSETS / "fonts", OUT / "fonts")
     print("wrote", OUT / "index.html")
 
