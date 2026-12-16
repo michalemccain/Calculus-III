@@ -234,3 +234,46 @@ tbody tr:nth-child(even) { background: var(--set-table-stripe); }
   .article details.sol-toggle:not([open]) > [data-type="solution"] { display: block; }
   .article details.sol-toggle::details-content { content-visibility: visible; display: block; }
 }
+
+/* ----- Subsection accordion (Michael, Dec 15, 2026) -----
+   Each subsection is a <details>; its heading is the <summary>. Panels are written open and
+   the shell script collapses them after loading, so without script and in print all are open. */
+.article details.sub-toggle { display: block; margin: 0 auto; max-width: none; border-bottom: 1px solid var(--line); }
+.article details.sub-toggle > summary.sub-summary {
+  display: flex; align-items: baseline; gap: .6rem; cursor: pointer; list-style: none;
+  max-width: none; margin: 0; padding: .35rem 0;
+}
+.article details.sub-toggle > summary.sub-summary::-webkit-details-marker { display: none; }
+.article details.sub-toggle > summary.sub-summary::marker { content: ""; }
+.article details.sub-toggle > summary.sub-summary:focus-visible { outline: 3px solid var(--set-color-focus); outline-offset: 2px; border-radius: 3px; }
+.article details.sub-toggle > summary.sub-summary > h2 { margin: .4rem 0; color: var(--set-color-heading); flex: 0 1 auto; }
+.article .sub-icon { flex: none; display: inline-block; width: 0; height: 0; align-self: center; margin: 0 .15rem 0 .1rem;
+  border-top: .38em solid transparent; border-bottom: .38em solid transparent; border-left: .6em solid var(--set-color-heading); }
+.article details.sub-toggle[open] > summary .sub-icon { border-left: .38em solid transparent; border-right: .38em solid transparent;
+  border-top: .6em solid var(--set-color-heading); border-bottom: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .article details.sub-toggle > summary.sub-summary:hover > h2 { color: var(--set-color-link-hover); }
+  .article details.sub-toggle > summary.sub-summary:hover .sub-icon { border-left-color: var(--set-color-link-hover); }
+  .article details.sub-toggle[open] > summary.sub-summary:hover .sub-icon { border-top-color: var(--set-color-link-hover); border-left-color: transparent; }
+}
+.article details.sub-toggle > .sub-body { padding-bottom: .6rem; }
+.article details.sub-toggle[open] > .sub-body { animation: sol-reveal .2s ease; }
+@media (prefers-reduced-motion: reduce) { .article details.sub-toggle[open] > .sub-body { animation: none; } }
+
+/* Expand all / Collapse all: small buttons in the old button style */
+.article .sub-controls { display: flex; justify-content: flex-end; gap: .5rem; margin: 1.5rem auto .25rem; }
+.article .sub-all {
+  font-family: var(--ui); font-size: .86rem; font-weight: 700; color: var(--set-example-toggle);
+  background: var(--set-color-page-bg); border: 1px solid var(--set-example-border); border-radius: var(--set-radius-button);
+  padding: .35rem .8rem; min-height: 2.2rem; cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) { .article .sub-all:hover { color: var(--set-color-hover); border-color: var(--set-color-hover); } }
+.article .sub-all:focus-visible { outline: 3px solid var(--set-color-focus); outline-offset: 2px; }
+
+/* Print: every subsection open, no toggles or controls */
+@media print {
+  .article .sub-controls { display: none; }
+  .article .sub-icon { display: none; }
+  .article details.sub-toggle:not([open]) > .sub-body { display: block; }
+  .article details.sub-toggle::details-content { content-visibility: visible; display: block; }
+}

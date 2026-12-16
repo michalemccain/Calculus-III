@@ -235,6 +235,73 @@ def collapse_solutions(body: str) -> str:
     return body
 
 
+SUBSECTION_OPEN = re.compile(r'<section\b[^>]*\bdata-depth="1"[^>]*>')
+EXERCISES_OPEN = '<div class="os-eos os-section-exercises-container"'
+
+
+def end_of_section(s: str, start: int) -> int:
+    depth = 0
+    for m in re.finditer(r"<section\b[^>]*>|</section\s*>", s[start:]):
+        if m.group(0).startswith("</"):
+            depth -= 1
+            if depth == 0:
+                return start + m.end()
+        else:
+            depth += 1
+    raise ValueError("unclosed <section>")
+
+
+def subsection_panel(inner: str, heading_re: str) -> str:
+    """Wrap a subsection: its heading becomes the <summary> of an open <details>."""
+    m = re.search(heading_re, inner, flags=re.S)
+    if not m:
+        return inner
+    head = m.group(0)
+    rest = inner[:m.start()] + inner[m.end():]
+    return ('<details class="sub-toggle" open><summary class="sub-summary">%s'
+            '<span class="sub-icon" aria-hidden="true"></span></summary>'
+            '<div class="sub-body">%s</div></details>' % (head, rest))
+
+
+ACCORDION_CONTROLS = (
+    '<div class="sub-controls">'
+    '<button type="button" class="sub-all" data-sub-all="open">Expand all</button>'
+    '<button type="button" class="sub-all" data-sub-all="close">Collapse all</button>'
+    '</div>'
+)
+
+
+def make_accordion(body: str) -> str:
+    """Each subsection (and the section exercises) becomes an accordion panel.
+    Panels are written open; the shell script collapses them after loading, so
+    without script, and when printing, everything is open."""
+    spans = []
+    for m in SUBSECTION_OPEN.finditer(body):
+        if "section-exercises" in m.group(0):
+            continue
+        spans.append((m.start(), end_of_section(body, m.start()), "sub"))
+    e = body.find(EXERCISES_OPEN)
+    if e >= 0:
+        spans.append((e, end_of_div(body, e), "ex"))
+    if not spans:
+        return body
+    spans.sort()
+    out = []
+    pos = 0
+    for n, (start, end, kind) in enumerate(spans):
+        out.append(body[pos:start])
+        if n == 0:
+            out.append(ACCORDION_CONTROLS)
+        chunk = body[start:end]
+        if kind == "sub":
+            out.append(subsection_panel(chunk, r'<h2\b[^>]*\bdata-type="title"[^>]*>.*?</h2>'))
+        else:
+            out.append(subsection_panel(chunk, r'<h2\b[^>]*\bdata-type="document-title"[^>]*>.*?</h2>'))
+        pos = end
+    out.append(body[pos:])
+    return "".join(out)
+
+
 def classify_notes(body: str) -> str:
     """Give each note box a kind for the old site's box colors (see assets/style.css):
     Definition = light brown, Media = teal, Problem-Solving Strategy = green, Checkpoint = blue
@@ -289,6 +356,7 @@ def transform(xhtml: str, openstax_url: str) -> str:
     body = collapse_solutions(body)
     # Page title becomes the h1; the other headings move up one level (h3 -> h2, h4 -> h3).
     body = re.sub(r"<(/?)h([234])\b", lambda m: "<%sh%d" % (m.group(1), int(m.group(2)) - 1), body)
+    body = make_accordion(body)
     return body, removed
 
 
@@ -316,7 +384,7 @@ SHELL = """<!DOCTYPE html>
       var main = document.getElementById("content");
       /* Solutions are written open, so they show when script does not run. With
          script, collapse them, as the old site did (a #anchor inside one opens it below). */
-      Array.prototype.forEach.call(doc.querySelectorAll("details.sol-toggle"), function (d) {{
+      Array.prototype.forEach.call(doc.querySelectorAll("details.sol-toggle, details.sub-toggle"), function (d) {{
         d.removeAttribute("open");
       }});
       main.innerHTML = "";
@@ -343,6 +411,14 @@ SHELL = """<!DOCTYPE html>
           if (d.tagName === "DETAILS" && !d.open) {{ d.open = true; el.scrollIntoView(); }}
         }}
       }}
+    }});
+    document.addEventListener("click", function (e) {{
+      var btn = e.target && e.target.closest ? e.target.closest("[data-sub-all]") : null;
+      if (!btn) return;
+      var open = btn.getAttribute("data-sub-all") === "open";
+      Array.prototype.forEach.call(document.querySelectorAll("details.sub-toggle"), function (d) {{
+        d.open = open;
+      }});
     }});
     function load() {{
       fetch(src + "?v=" + Date.now(), {{ cache: "no-store" }})
