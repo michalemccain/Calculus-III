@@ -251,7 +251,7 @@ def end_of_section(s: str, start: int) -> int:
     raise ValueError("unclosed <section>")
 
 
-def subsection_panel(inner: str, heading_re: str, number: str = "", exercises: bool = False) -> str:
+def subsection_panel(inner: str, heading_re: str, number: str = "") -> str:
     """Wrap a subsection: its heading becomes the <summary> of an open <details>.
     A subsection gets its number (1.1.1, 1.1.2, ...) as a label before the title."""
     m = re.search(heading_re, inner, flags=re.S)
@@ -261,10 +261,9 @@ def subsection_panel(inner: str, heading_re: str, number: str = "", exercises: b
     if number:
         head = re.sub(r"(<h2\b[^>]*>)", r'\1<span class="sub-num">%s</span>' % number, head, count=1)
     rest = inner[:m.start()] + inner[m.end():]
-    cls = "sub-toggle sub-exercises" if exercises else "sub-toggle"
-    return ('<details class="%s" open><summary class="sub-summary">%s'
+    return ('<details class="sub-toggle" open><summary class="sub-summary">%s'
             '<span class="sub-icon" aria-hidden="true"></span></summary>'
-            '<div class="sub-body">%s</div></details>' % (cls, head, rest))
+            '<div class="sub-body">%s</div></details>' % (head, rest))
 
 
 ACCORDION_CONTROLS = (
@@ -299,7 +298,7 @@ def make_accordion(body: str) -> str:
     k = 0
     for n, (start, end, kind) in enumerate(spans):
         out.append(body[pos:start])
-        if n == 0:
+        if kind == "sub" and k == 0:
             out.append(ACCORDION_CONTROLS)
         chunk = body[start:end]
         if kind == "sub":
@@ -307,7 +306,8 @@ def make_accordion(body: str) -> str:
             number = "%s.%d" % (sec, k) if sec else ""
             out.append(subsection_panel(chunk, r'<h2\b[^>]*\bdata-type="title"[^>]*>.*?</h2>', number))
         else:
-            out.append(subsection_panel(chunk, r'<h2\b[^>]*\bdata-type="document-title"[^>]*>.*?</h2>', "", True))
+            # Section exercises are not an accordion: a normal, always-visible heading.
+            out.append(chunk)
         pos = end
     out.append(body[pos:])
     return "".join(out)
@@ -338,6 +338,34 @@ def classify_notes(body: str) -> str:
     return NOTE_RE.sub(kind, body)
 
 
+
+# runs before the heading levels move up, so the heading is still an h3 here
+ABSTRACT_RE = re.compile(r'<div data-type="abstract"([^>]*)>(\s*)<(h[23])\b([^>]*)>(.*?)</\3>', re.S)
+
+
+def box_objectives(body: str) -> str:
+    """Learning Objectives becomes a label-bar card like Definition/Example/Checkpoint:
+    the heading is the label bar, the bullet list sits in the card body."""
+    def rep(m):
+        attrs = m.group(1)
+        if 'class="' in attrs:
+            attrs = attrs.replace('class="', 'class="objectives-box ', 1)
+        else:
+            attrs += ' class="objectives-box"'
+        return ('<div data-type="abstract"%s>%s<%s class="os-title"%s>%s</%s>\n<div class="os-note-body">'
+                % (attrs, m.group(2), m.group(3), m.group(4), m.group(5), m.group(3)))
+    out = []
+    pos = 0
+    for m in ABSTRACT_RE.finditer(body):
+        out.append(body[pos:m.start()])
+        out.append(rep(m))
+        end = end_of_div(body, m.start())
+        out.append(body[m.end():end - len("</div>")] + "</div></div>")
+        pos = end
+    out.append(body[pos:])
+    return "".join(out)
+
+
 def transform(xhtml: str, openstax_url: str) -> str:
     body = extract_body(xhtml)
     # MathML: keep the presentation MathML, drop the unused MathML-Content copy.
@@ -364,6 +392,7 @@ def transform(xhtml: str, openstax_url: str) -> str:
     body = re.sub(r'<span data-type="newline"><br></br?></span>\s*(?=<div)', "", body)
     body = re.sub(r'<span data-type="newline"><br\s*/?></span>\s*(?=<div)', "", body)
     body = classify_notes(body)
+    body = box_objectives(body)
     body = collapse_solutions(body)
     # Page title becomes the h1; the other headings move up one level (h3 -> h2, h4 -> h3).
     body = re.sub(r"<(/?)h([234])\b", lambda m: "<%sh%d" % (m.group(1), int(m.group(2)) - 1), body)

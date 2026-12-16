@@ -15,8 +15,12 @@
   --muted: var(--set-color-muted);
   --line: var(--set-color-rule);
   --accent: var(--set-color-link);
-  --measure: var(--set-content-width);
-  --wide: var(--set-figure-wide-max);
+  /* Fluid page column (Michael, Dec 16, 2026): the content scales with the viewport,
+     with side padding, capped only on very large screens. Everything uses this one column. */
+  --page-pad: clamp(1rem, 2.6vw, 2.75rem);
+  --column-max: 80rem;
+  --measure: 100%;
+  --wide: 100%;
   --ui: var(--set-font-ui);
   --box-font: var(--set-font-ui);   /* old look: text inside boxes is the sans-serif UI font; set to var(--set-font-text) to use STIX Two Text in boxes */
 }
@@ -39,16 +43,16 @@ img { max-width: 100%; height: auto; }
 
 /* ----- Header bar (old site-header: light gray bar, brand at left, byline at right; not sticky, no buttons) ----- */
 .site-header { background: var(--set-color-header-bg); border-bottom: .5px solid var(--set-color-header-rule); font-family: var(--ui); }
-.site-header__inner { display: flex; align-items: center; gap: .85rem; min-height: var(--set-header-height); padding: .4rem 1.1rem; max-width: var(--wide); margin: 0 auto; }
+.site-header__inner { display: flex; align-items: center; gap: .85rem; min-height: var(--set-header-height); padding: .4rem var(--page-pad); max-width: calc(var(--column-max) + 2 * var(--page-pad)); margin: 0 auto; }
 .site-title { display: flex; flex-direction: column; justify-content: center; gap: .1rem; min-width: 0; }
 .site-title__book { font-weight: 700; font-size: .78rem; letter-spacing: .04em; line-height: 1.2; text-transform: uppercase; }
 .site-title__sub { font-size: .61rem; color: var(--muted); line-height: 1.3; }
 .site-byline { margin: 0 0 0 auto; font-size: .61rem; font-weight: 700; white-space: nowrap; }
 
 /* ----- Page column: reading column centered, figures/tables/display math may go wider ----- */
-.layout { max-width: var(--wide); margin: 0 auto; padding: 1.25rem 1rem 3rem; }
-.article { max-width: var(--wide); margin: 0 auto; }
-/* everything in the running text sits in the reading column; figures, tables and display math (below) may be wider */
+.layout { max-width: calc(var(--column-max) + 2 * var(--page-pad)); margin: 0 auto; padding: 1.25rem var(--page-pad) 3rem; }
+.article { max-width: 100%; margin: 0 auto; }
+/* everything in the running text sits in the page column; figures, tables and display math stay inside it too */
 .article :where([data-type="page"], section, .os-eos) > :where(:not(section):not(.os-eos)) { max-width: var(--measure); margin-left: auto; margin-right: auto; }
 
 /* ----- Breadcrumb (old breadcrumb: small sans, gray, "/" between) ----- */
@@ -115,7 +119,7 @@ h3.os-subtitle { font-size: 1rem; }
 .article .os-caption-container { margin-left: 0; margin-right: 0; max-width: none; }
 
 /* ----- Boxes: Definition, Example, Checkpoint (old "card" boxes: label bar, thick left accent) ----- */
-.article [data-type="note"], .article [data-type="example"] {
+.article [data-type="note"], .article [data-type="example"], .article .objectives-box {
   --card-bar: var(--set-example-bar); --card-label: var(--set-example-label); --card-accent: var(--set-example-accent);
   --card-border: var(--set-example-border); --card-divider: var(--set-example-divider);
   position: relative; margin: var(--set-space-5) auto; padding: 0;
@@ -131,7 +135,7 @@ h3.os-subtitle { font-size: 1rem; }
 .article .note-definition { --card-bar-line: var(--set-definition-bar-border); }
 .article .checkpoint { --card-bar: var(--set-exercise-bar); --card-label: var(--set-exercise-label); --card-accent: var(--set-exercise-accent); --card-border: var(--set-exercise-border); --card-divider: var(--set-exercise-divider); }
 /* the label bar ("DEFINITION", "EXAMPLE 1.1", "CHECKPOINT 1.1") */
-.article [data-type="note"] > h2.os-title, .article [data-type="example"] > h2.os-title {
+.article [data-type="note"] > h2.os-title, .article [data-type="example"] > h2.os-title, .article .objectives-box > h2.os-title {
   margin: 0; padding: .75rem 1rem; background: var(--card-bar); border-radius: 0 calc(var(--set-box-radius) - 1px) 0 0;
   border-bottom: var(--set-box-border-width) solid var(--card-bar-line, transparent);
   font-family: var(--box-font); font-size: .79rem; font-weight: 700; letter-spacing: .06em; line-height: 1.2; text-transform: uppercase; color: var(--card-label);
@@ -185,7 +189,7 @@ tbody tr:nth-child(even) { background: var(--set-table-stripe); }
 
 /* ----- Footer (old site-footer: light gray band, thin rule on top, small sans text) ----- */
 .site-footer { border-top: 1px solid var(--line); background: var(--set-color-footer-bg); color: var(--muted); font-family: var(--ui); font-size: .79rem; line-height: 1.4; }
-.site-footer__inner { max-width: var(--wide); margin: 0 auto; padding: 1rem 1.1rem 1.5rem; }
+.site-footer__inner { max-width: calc(var(--column-max) + 2 * var(--page-pad)); margin: 0 auto; padding: 1rem var(--page-pad) 1.5rem; }
 .site-footer p { margin: 0 0 .25rem; }
 .site-footer a { color: inherit; }
 
@@ -238,16 +242,13 @@ tbody tr:nth-child(even) { background: var(--set-table-stripe); }
 /* ----- Subsection accordion (Michael, Dec 15, 2026) -----
    Each subsection is a <details>; its heading is the <summary>. Panels are written open and
    the shell script collapses them after loading, so without script and in print all are open.
-   Layout: the <details> stays as wide as the page so figures, tables and display math inside a
-   panel can still break out to --wide, as before. The header row and the controls are held to
-   the reading column (--measure) and centered, the same column as the section title and text. */
-.article details.sub-toggle { display: block; margin: 0 auto; max-width: none; }
+   Layout: everything sits in the one fluid page column, so panels, rows and controls are full width. */
+.article details.sub-toggle { display: block; margin: 0; }
 .article details.sub-toggle > summary.sub-summary {
   display: flex; align-items: center; gap: .75rem; cursor: pointer; list-style: none;
-  box-sizing: border-box; width: 100%; max-width: var(--measure); margin: 0 auto;
+  box-sizing: border-box; width: 100%; margin: 0;
   padding: .8rem .6rem .8rem .25rem;
   border-bottom: 1px solid var(--line);
-  transition: background-color .15s ease;
 }
 .article .sub-controls + details.sub-toggle > summary.sub-summary { border-top: 1px solid var(--line); }
 .article details.sub-toggle > summary.sub-summary::-webkit-details-marker { display: none; }
@@ -265,8 +266,11 @@ tbody tr:nth-child(even) { background: var(--set-table-stripe); }
   border-top: .36em solid transparent; border-bottom: .36em solid transparent; border-left: .56em solid var(--set-color-heading);
   transform-origin: 40% 50%; transition: transform .18s ease; }
 .article details.sub-toggle[open] > summary .sub-icon { transform: rotate(90deg); }
+/* hover: only the title text and its number change color (link hover orange); no background change */
 @media (hover: hover) and (pointer: fine) {
-  .article details.sub-toggle > summary.sub-summary:hover { background: var(--set-color-nav-current); }
+  .article details.sub-toggle > summary.sub-summary:hover > h2,
+  .article details.sub-toggle > summary.sub-summary:hover .sub-num { color: var(--set-color-link-hover); }
+  .article details.sub-toggle > summary.sub-summary > h2, .article .sub-num { transition: color .15s ease; }
 }
 @media (prefers-reduced-motion: reduce) {
   .article .sub-icon, .article details.sub-toggle > summary.sub-summary { transition: none; }
@@ -277,7 +281,7 @@ tbody tr:nth-child(even) { background: var(--set-table-stripe); }
 
 /* Expand all / Collapse all: quiet text-style controls at the right edge of the column */
 .article .sub-controls { box-sizing: border-box; display: flex; justify-content: flex-end; align-items: baseline; gap: .2rem;
-  width: 100%; max-width: var(--measure); margin: 1.25rem auto .35rem; padding-right: .6rem; }
+  width: 100%; margin: 1.25rem 0 .35rem; padding-right: .6rem; }
 .article .sub-all {
   font-family: var(--ui); font-size: .8rem; font-weight: 600; color: var(--muted);
   background: none; border: 0; border-radius: 3px; padding: .2rem .35rem; cursor: pointer;
@@ -295,5 +299,19 @@ tbody tr:nth-child(even) { background: var(--set-table-stripe); }
   .article details.sub-toggle::details-content { content-visibility: visible; display: block; }
 }
 
-/* The section exercises row has no number; its title lines up with the subsection titles after their numbers */
-.article details.sub-exercises > summary.sub-summary > h2 { padding-left: calc(2.7rem + .7rem); }
+/* Section exercises: not an accordion. A normal, always-visible heading in the subsection rows'
+   typography, with no chevron, indented to line up with the subsection titles after their numbers,
+   with the same hairline above. */
+.article .os-eos.os-section-exercises-container > h2[data-type="document-title"] {
+  margin: 0; padding: .8rem .6rem .8rem calc(.25rem + 2.7rem + .7rem);
+  border-top: 1px solid var(--line); border-bottom: 0;
+  font-size: 1.25rem; color: var(--set-color-heading);
+}
+
+/* Learning Objectives: a label-bar card like the other boxes, in a light teal from the #005773 heading family */
+.article .objectives-box {
+  --card-bar: #dcebef; --card-label: #005773; --card-accent: #3d8499;
+  --card-border: #c3dbe2; --card-bar-line: #c3dbe2;
+}
+.article .objectives-box .os-abstract { margin: 0; font-family: var(--box-font); }
+.article .objectives-box .os-abstract li::marker { color: var(--card-accent); }
