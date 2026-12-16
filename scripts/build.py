@@ -251,16 +251,20 @@ def end_of_section(s: str, start: int) -> int:
     raise ValueError("unclosed <section>")
 
 
-def subsection_panel(inner: str, heading_re: str) -> str:
-    """Wrap a subsection: its heading becomes the <summary> of an open <details>."""
+def subsection_panel(inner: str, heading_re: str, number: str = "", exercises: bool = False) -> str:
+    """Wrap a subsection: its heading becomes the <summary> of an open <details>.
+    A subsection gets its number (1.1.1, 1.1.2, ...) as a label before the title."""
     m = re.search(heading_re, inner, flags=re.S)
     if not m:
         return inner
     head = m.group(0)
+    if number:
+        head = re.sub(r"(<h2\b[^>]*>)", r'\1<span class="sub-num">%s</span>' % number, head, count=1)
     rest = inner[:m.start()] + inner[m.end():]
-    return ('<details class="sub-toggle" open><summary class="sub-summary">%s'
+    cls = "sub-toggle sub-exercises" if exercises else "sub-toggle"
+    return ('<details class="%s" open><summary class="sub-summary">%s'
             '<span class="sub-icon" aria-hidden="true"></span></summary>'
-            '<div class="sub-body">%s</div></details>' % (head, rest))
+            '<div class="sub-body">%s</div></details>' % (cls, head, rest))
 
 
 ACCORDION_CONTROLS = (
@@ -274,7 +278,9 @@ ACCORDION_CONTROLS = (
 def make_accordion(body: str) -> str:
     """Each subsection (and the section exercises) becomes an accordion panel.
     Panels are written open; the shell script collapses them after loading, so
-    without script, and when printing, everything is open."""
+    without script, and when printing, everything is open.
+    Subsections are numbered from the section number in the page title
+    ("1.1" -> "1.1.1", "1.1.2", ...); the section exercises get no number."""
     spans = []
     for m in SUBSECTION_OPEN.finditer(body):
         if "section-exercises" in m.group(0):
@@ -286,17 +292,22 @@ def make_accordion(body: str) -> str:
     if not spans:
         return body
     spans.sort()
+    num_m = re.search(r'<h1\b[^>]*\bdata-type="document-title"[^>]*>\s*<span class="os-number">([^<]+)</span>', body)
+    sec = num_m.group(1).strip() if num_m else ""
     out = []
     pos = 0
+    k = 0
     for n, (start, end, kind) in enumerate(spans):
         out.append(body[pos:start])
         if n == 0:
             out.append(ACCORDION_CONTROLS)
         chunk = body[start:end]
         if kind == "sub":
-            out.append(subsection_panel(chunk, r'<h2\b[^>]*\bdata-type="title"[^>]*>.*?</h2>'))
+            k += 1
+            number = "%s.%d" % (sec, k) if sec else ""
+            out.append(subsection_panel(chunk, r'<h2\b[^>]*\bdata-type="title"[^>]*>.*?</h2>', number))
         else:
-            out.append(subsection_panel(chunk, r'<h2\b[^>]*\bdata-type="document-title"[^>]*>.*?</h2>'))
+            out.append(subsection_panel(chunk, r'<h2\b[^>]*\bdata-type="document-title"[^>]*>.*?</h2>', "", True))
         pos = end
     out.append(body[pos:])
     return "".join(out)

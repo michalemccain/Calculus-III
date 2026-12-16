@@ -237,43 +237,63 @@ tbody tr:nth-child(even) { background: var(--set-table-stripe); }
 
 /* ----- Subsection accordion (Michael, Dec 15, 2026) -----
    Each subsection is a <details>; its heading is the <summary>. Panels are written open and
-   the shell script collapses them after loading, so without script and in print all are open. */
-.article details.sub-toggle { display: block; margin: 0 auto; max-width: none; border-bottom: 1px solid var(--line); }
+   the shell script collapses them after loading, so without script and in print all are open.
+   Layout: the <details> stays as wide as the page so figures, tables and display math inside a
+   panel can still break out to --wide, as before. The header row and the controls are held to
+   the reading column (--measure) and centered, the same column as the section title and text. */
+.article details.sub-toggle { display: block; margin: 0 auto; max-width: none; }
 .article details.sub-toggle > summary.sub-summary {
-  display: flex; align-items: baseline; gap: .6rem; cursor: pointer; list-style: none;
-  max-width: none; margin: 0; padding: .35rem 0;
+  display: flex; align-items: center; gap: .75rem; cursor: pointer; list-style: none;
+  box-sizing: border-box; width: 100%; max-width: var(--measure); margin: 0 auto;
+  padding: .8rem .6rem .8rem .25rem;
+  border-bottom: 1px solid var(--line);
+  transition: background-color .15s ease;
 }
+.article .sub-controls + details.sub-toggle > summary.sub-summary { border-top: 1px solid var(--line); }
 .article details.sub-toggle > summary.sub-summary::-webkit-details-marker { display: none; }
 .article details.sub-toggle > summary.sub-summary::marker { content: ""; }
-.article details.sub-toggle > summary.sub-summary:focus-visible { outline: 3px solid var(--set-color-focus); outline-offset: 2px; border-radius: 3px; }
-.article details.sub-toggle > summary.sub-summary > h2 { margin: .4rem 0; color: var(--set-color-heading); flex: 0 1 auto; }
-.article .sub-icon { flex: none; display: inline-block; width: 0; height: 0; align-self: center; margin: 0 .15rem 0 .1rem;
-  border-top: .38em solid transparent; border-bottom: .38em solid transparent; border-left: .6em solid var(--set-color-heading); }
-.article details.sub-toggle[open] > summary .sub-icon { border-left: .38em solid transparent; border-right: .38em solid transparent;
-  border-top: .6em solid var(--set-color-heading); border-bottom: 0; }
-@media (hover: hover) and (pointer: fine) {
-  .article details.sub-toggle > summary.sub-summary:hover > h2 { color: var(--set-color-link-hover); }
-  .article details.sub-toggle > summary.sub-summary:hover .sub-icon { border-left-color: var(--set-color-link-hover); }
-  .article details.sub-toggle[open] > summary.sub-summary:hover .sub-icon { border-top-color: var(--set-color-link-hover); border-left-color: transparent; }
+.article details.sub-toggle > summary.sub-summary:focus-visible { outline: 3px solid var(--set-color-focus); outline-offset: -3px; border-radius: 3px; }
+/* subsection title: same teal and heading font as the section title, a step smaller so it reads as subordinate */
+.article details.sub-toggle > summary.sub-summary > h2 {
+  display: flex; align-items: baseline; gap: .7rem; flex: 1 1 auto; min-width: 0;
+  margin: 0; font-size: 1.25rem; color: var(--set-color-heading);
 }
-.article details.sub-toggle > .sub-body { padding-bottom: .6rem; }
+.article .sub-num { flex: none; min-width: 2.7rem; font-variant-numeric: tabular-nums; font-weight: 600;
+  color: var(--set-color-heading); opacity: .7; }
+/* chevron at the right edge of the column: points right when closed, turns to point down when open */
+.article .sub-icon { flex: none; display: inline-block; width: 0; height: 0; margin: 0 .2rem 0 auto;
+  border-top: .36em solid transparent; border-bottom: .36em solid transparent; border-left: .56em solid var(--set-color-heading);
+  transform-origin: 40% 50%; transition: transform .18s ease; }
+.article details.sub-toggle[open] > summary .sub-icon { transform: rotate(90deg); }
+@media (hover: hover) and (pointer: fine) {
+  .article details.sub-toggle > summary.sub-summary:hover { background: var(--set-color-nav-current); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .article .sub-icon, .article details.sub-toggle > summary.sub-summary { transition: none; }
+}
+.article details.sub-toggle > .sub-body { padding: .4rem 0 1.2rem; }
 .article details.sub-toggle[open] > .sub-body { animation: sol-reveal .2s ease; }
 @media (prefers-reduced-motion: reduce) { .article details.sub-toggle[open] > .sub-body { animation: none; } }
 
-/* Expand all / Collapse all: small buttons in the old button style */
-.article .sub-controls { display: flex; justify-content: flex-end; gap: .5rem; margin: 1.5rem auto .25rem; }
+/* Expand all / Collapse all: quiet text-style controls at the right edge of the column */
+.article .sub-controls { box-sizing: border-box; display: flex; justify-content: flex-end; align-items: baseline; gap: .2rem;
+  width: 100%; max-width: var(--measure); margin: 1.25rem auto .35rem; padding-right: .6rem; }
 .article .sub-all {
-  font-family: var(--ui); font-size: .86rem; font-weight: 700; color: var(--set-example-toggle);
-  background: var(--set-color-page-bg); border: 1px solid var(--set-example-border); border-radius: var(--set-radius-button);
-  padding: .35rem .8rem; min-height: 2.2rem; cursor: pointer;
+  font-family: var(--ui); font-size: .8rem; font-weight: 600; color: var(--muted);
+  background: none; border: 0; border-radius: 3px; padding: .2rem .35rem; cursor: pointer;
 }
-@media (hover: hover) and (pointer: fine) { .article .sub-all:hover { color: var(--set-color-hover); border-color: var(--set-color-hover); } }
+.article .sub-all + .sub-all::before { content: "\00B7"; margin-right: .45rem; color: var(--line); font-weight: 400; }
+@media (hover: hover) and (pointer: fine) { .article .sub-all:hover { color: var(--set-color-heading); text-decoration: underline; } }
 .article .sub-all:focus-visible { outline: 3px solid var(--set-color-focus); outline-offset: 2px; }
 
 /* Print: every subsection open, no toggles or controls */
 @media print {
   .article .sub-controls { display: none; }
   .article .sub-icon { display: none; }
+  .article details.sub-toggle > summary.sub-summary { background: none; }
   .article details.sub-toggle:not([open]) > .sub-body { display: block; }
   .article details.sub-toggle::details-content { content-visibility: visible; display: block; }
 }
+
+/* The section exercises row has no number; its title lines up with the subsection titles after their numbers */
+.article details.sub-exercises > summary.sub-summary > h2 { padding-left: calc(2.7rem + .7rem); }
